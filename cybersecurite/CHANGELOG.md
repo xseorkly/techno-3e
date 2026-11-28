@@ -1,0 +1,29 @@
+# Formation cybersécurité — journal des modifications
+
+## 28 novembre 2026 — application de l'audit du site
+
+**Actualité des outils et du droit**
+- Veille vulnérabilités : la NVD n'enrichit plus que les CVE prioritaires depuis le 15/04/2026. Ajout de l'EUVD (ENISA), de CVE.org et du CERT-FR dans les modules 05 et 06, le lab 03 et le catalogue.
+- `lab-api-cve.ps1` interroge trois sources (NVD, CVE.org, EUVD), signale celle qui échoue sans bloquer les autres et indique si la NVD a enrichi la fiche.
+- Mises à jour : loi « Résilience » (NIS2) et référentiel ReCyF, AI Act (IA à haut risque en éducation au 2/12/2027), ESU Windows 10 année 2, WSUS déprécié, licence de l'Extension Pack VirtualBox, GLPI 11, Wazuh 4.14, licence PingCastle (Netwrix), paliers du quickstart Wazuh, limites de `LastLogonDate` et `Get-HotFix`.
+
+**Structure et cohérence**
+- Une seule navigation sur toutes les pages ; le module 06 passe sur la page du jour 2.
+- Page d'accueil : public cible clarifié (socle obligatoire + parcours expert facultatif), charte de travail unique, deux études de cas.
+- Durées : module 01 de 30 à 45 min, module 04 de 2 h à 1 h 45 (total inchangé : 12 h).
+- Blocs « Et dans votre établissement ? » repliables ; avertissements répétés regroupés dans la charte.
+- Correction : 14 lots dans l'inventaire Horizon (et non 12). Balises `meta description` ajoutées.
+
+**Nouveaux contenus**
+- Étude de cas petit établissement « École française Azur » (`cas-petit-etablissement.html`, `inventaire-azur.csv`, `constats-azur.csv`) et encadré « Et dans un petit établissement ? » dans chaque module.
+- Lab 08 : audit d'un tenant Microsoft 365 / Google Workspace (ScubaGear, ScubaGoggles, Maester) avec rapport fictif `lab-tenant-resultats.csv` ; volet « identités cloud » dans le module 07, inventaire cloud dans le module 04.
+- 12 nouvelles fiches outils (32 au total) : audit du cloud, sauvegarde, sensibilisation, correctifs, messagerie (SPF/DKIM/DMARC), journalisation (Sysmon, Sigma), outils ANSSI, mots de passe, durcissement, réseau, chemins d'attaque AD. Section « Revue des outils ».
+- Menaces réelles des établissements scolaires (module 01), base de fiches pays mutualisée, exercice de crise chronométré avec injects (module 10).
+- Évaluation : 50 questions de quiz corrigées (`evaluation.html`) et production finale avec grille.
+
+**Recette**
+- Workflow GitHub Actions : correction de la lecture du PCAPNG par TShark (refus d'accès sur le runner), assertions adaptées aux trois sources CVE.
+
+**Reste à faire par le formateur**
+- Recette sur machines virtuelles (AD, PingCastle, Greenbone, Wazuh, tenant de formation).
+- Relecture des modules 02-03 par le DPO de l'AEFE et du lab 08 par un administrateur Microsoft 365 du réseau.
