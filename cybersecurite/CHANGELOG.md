@@ -1,5 +1,16 @@
 # Formation cybersécurité — journal des modifications
 
+## 29 novembre 2026 — refonte pédagogique : 22 établissements, 22 stratégies
+
+- Fil conducteur « 22 établissements · 22 infrastructures · 22 stratégies · une méthodologie commune » affiché sur toutes les pages ; accueil réécrit (philosophie, rôle du formateur, charte d'intelligence collective, méthode en 7 étapes, productions, ce que l'on emporte).
+- Les 11 ateliers (modules 01 à 10 et atelier pays) suivent la même démarche : situation, « Et vous, comment faites-vous dans votre établissement ? », réflexion collective, apports et solutions, comparaison et aide à la décision (grille de 9 critères pondérables), transposition (conserver, améliorer, remplacer, mettre en place), « Quelle stratégie pour mon établissement ? ». Déroulé indicatif : plus de la moitié du temps en échanges.
+- Les cas Horizon et Azur deviennent des repères communs pour pratiquer la méthode, pas des modèles.
+- Les laboratoires deviennent des démonstrations (10 à 15 min par le formateur) avec une grille « Et pour mon établissement ? » ; les procédures complètes sont conservées comme tutoriels pour expérimenter après la formation.
+- Boîte à outils : chaque fiche reçoit une « fiche d'aide à la décision » (problèmes auxquels l'outil répond, autres solutions, selon l'infrastructure, maintenance, découvrir sans installer).
+- Nouvelle page « Portrait des 22 établissements » : portrait de chaque établissement, export CSV et tableau des 22 pour le formateur (lecture locale des fichiers).
+- Le carnet devient un document de synthèse individuel qui se remplit automatiquement (sauvegarde dans le navigateur) et assemble la feuille de route : court, moyen et long terme, indicateurs, argumentaire pour la direction ; impression PDF, sauvegarde et reprise sur un autre appareil.
+- Évaluation finale alignée sur la feuille de route ; guide de test repositionné comme ressource pour après la formation.
+
 ## 29 novembre 2026 — textes simplifiés et glossaire
 
 - Tous les textes réécrits en langage simple et explicite : accueil, modules 01 à 10, ateliers pratiques (00 à 08), boîte à outils, guide de test, école Azur, dossier Horizon, ressources, carnet, évaluation, page formateur.
