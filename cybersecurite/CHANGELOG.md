@@ -61,6 +61,6 @@
 
 
 ### 29/11/2026 — Lecture progressive
-- Accordéons natifs sur l’accueil, les dix ateliers (7 étapes), les démonstrations, le catalogue de 32 outils et les pages documentaires.
+- Accordéons natifs sur l’accueil, les dix modules et l’atelier transversal pays (7 étapes chacun), les démonstrations, le catalogue de 32 outils et les pages documentaires.
 - Titres, durées et productions repérables ; boutons tout déplier/replier, liens profonds et impression intégrale.
 - Contenus, champs et données existants conservés ; diaporama inchangé.

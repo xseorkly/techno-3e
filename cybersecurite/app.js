@@ -82,7 +82,7 @@ function initAccordeonsCyber(){
   const directHeading=el=>Array.from(el.children).find(n=>n.matches('h2'));
   const sections=Array.from(main.querySelectorAll('section.card')).filter(el=>el.parentElement===main);
   if(modulePages.includes(page)){
-    const modules=sections.filter(s=>/^m(?:[1-9]|10)$/.test(s.id));
+    const modules=sections.filter(s=>/^(?:m(?:[1-9]|10)|pays)$/.test(s.id));
     modules.forEach((s,i)=>{
       const steps=Array.from(s.querySelectorAll('.etape')).filter(e=>/-e[1-7]$/.test(e.id));
       for(const step of steps){
