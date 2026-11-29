@@ -325,3 +325,47 @@ table.matrice th[scope=row] small{font-size:.76rem;line-height:1.3}
 .focus-pied{margin:0;padding:10px 16px;font-size:.82rem;color:#4a5560;border-top:1px solid #e1e6e3}
 @media (max-width:900px){.focus-cols{grid-template-columns:1fr}.fcol{border-right:0;border-bottom:1px solid #e1e6e3}}
 @media print{.focus{break-inside:auto}.focus-tete{background:none;color:#000}.focus-tete h3{color:#000!important}}
+
+/* Lecture progressive — accordéons natifs, charte de la formation. */
+.cyber-fold-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px auto 22px;padding:12px 0;border-bottom:1px solid var(--filet,#d9dedb)}
+.cyber-fold-label{flex:1 1 220px;font-size:.86rem;color:var(--encre,#17171b);font-weight:600}
+.cyber-fold-controls button{margin:0;padding:8px 11px;font-size:.68rem;letter-spacing:.07em}
+main .cyber-fold-host.card{margin-bottom:24px}
+main .cyber-fold-host.card:has(> .cyber-fold[open]){margin-bottom:42px}
+main .cyber-fold{margin:0;padding:0;border:1px solid var(--filet,#d9dedb);border-left:3px solid var(--vert,#0a7d66);background:#fff;border-radius:4px;min-width:0}
+main .cyber-fold > summary{list-style:none;position:relative;display:block;padding:15px 48px 15px 17px;cursor:pointer;color:var(--encre,#17171b);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+main .cyber-fold > summary::-webkit-details-marker{display:none}
+main .cyber-fold > summary::after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 1.65rem/1 system-ui;color:var(--vert,#0a7d66)}
+main .cyber-fold[open] > summary::after{content:'−'}
+main .cyber-fold > summary:hover{background:#f1f7f5}
+main .cyber-fold[open] > summary{border-bottom:1px solid var(--filet,#d9dedb);background:#f1f7f5;margin-bottom:0}
+main .cyber-fold > summary:focus-visible{outline:3px solid var(--jaune,#e7a947);outline-offset:2px}
+main .cyber-fold > summary h2{margin:0!important;max-width:none;font-size:clamp(1.2rem,2.4vw,1.8rem);line-height:1.2}
+main .cyber-fold-body{padding:16px 18px;min-width:0}
+main .cyber-fold-body > :last-child{margin-bottom:0}
+main .cyber-fold-production{font-size:.84rem;line-height:1.4;margin:8px 0 0;color:var(--vert,#0a7d66);font-weight:600}
+main .cyber-fold-host--step{margin:10px 0 0;padding:0;border:0}
+main .cyber-fold--step{border-left-color:var(--vert,#0a7d66)}
+main .etape[id$="-e5"] > .cyber-fold,main .etape[id$="-e6"] > .cyber-fold{border-left-color:var(--bleu,#1e5a96)}
+main .etape[id$="-e7"] > .cyber-fold{border-left-color:var(--nuit,#0f1e2e)}
+main .cyber-fold--step > summary{padding:10px 44px 10px 12px}
+main .cyber-fold--step > summary .etape-t{margin:0;font-size:1.08rem;line-height:1.35}
+main .cyber-fold--step .cyber-fold-body{padding:14px 16px}
+main .cyber-fold--tool > summary h2{font-size:clamp(1.1rem,2vw,1.5rem)}
+main article.tool-entry[hidden]{display:none!important}
+main .cyber-fold-host--tool{margin-bottom:16px!important}
+@media(max-width:600px){
+  main .cyber-fold-body,main .cyber-fold--step .cyber-fold-body{padding:12px 9px}
+  main .cyber-fold > summary{padding-left:12px;padding-right:38px}
+  main .cyber-fold > summary::after{right:11px}
+  main .cyber-fold--step > summary .etape-t{font-size:1rem;gap:8px}
+  main .cyber-fold--step > summary .etape-t b{width:28px;height:28px}
+}
+@media print{
+  main .cyber-fold,main .cyber-fold[open] > summary{background:#fff;border:0}
+  main .cyber-fold > summary{padding:4px 0;cursor:default}
+  main .cyber-fold > summary::after{display:none}
+  main .cyber-fold-body,main .cyber-fold--step .cyber-fold-body{padding:4px 0}
+  main .cyber-fold-host.card{margin-bottom:18px!important}
+  main .cyber-fold-controls{display:none!important}
+}

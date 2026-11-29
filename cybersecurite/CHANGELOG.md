@@ -58,3 +58,9 @@
 **Reste à faire par le formateur**
 - Recette sur machines virtuelles (AD, PingCastle, Greenbone, Wazuh, tenant de formation).
 - Relecture des modules 02-03 par le DPO de l'AEFE et du lab 08 par un administrateur Microsoft 365 du réseau.
+
+
+### 29/11/2026 — Lecture progressive
+- Accordéons natifs sur l’accueil, les dix ateliers (7 étapes), les démonstrations, le catalogue de 32 outils et les pages documentaires.
+- Titres, durées et productions repérables ; boutons tout déplier/replier, liens profonds et impression intégrale.
+- Contenus, champs et données existants conservés ; diaporama inchangé.

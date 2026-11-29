@@ -13,8 +13,12 @@ function openTargetDetails(){
   try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
   const target=document.getElementById(id);
   if(!target)return;
+  // Les identifiants historiques restent sur leurs éléments d'origine.
+  const own=Array.from(target.children).find(el=>el.matches('details.cyber-fold'));
+  if(own)own.open=true;
   let el=target;
   while(el){if(el.tagName==='DETAILS')el.open=true;el=el.parentElement;}
+  return target;
 }
 window.addEventListener('hashchange',openTargetDetails);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openTargetDetails);else openTargetDetails();
@@ -43,3 +47,114 @@ function annoterSigles(){
     }}
 }
 document.addEventListener('DOMContentLoaded',annoterSigles);
+
+// Lecture progressive : les contenus et champs existants sont déplacés, jamais recréés.
+function initAccordeonsCyber(){
+  const main=document.querySelector('main');
+  if(!main||main.dataset.cyberAccordeons)return;
+  const page=location.pathname.split('/').pop()||'index.html';
+  const modulePages=['juridique.html','audit.html','proteger.html'];
+  const resourcePages=['laboratoires.html','logiciels.html','cas-petit-etablissement.html','guide-recette.html','ressources.html','dossier-ingenierie.html','recette-technique.html'];
+  if(page!=='index.html'&&!modulePages.includes(page)&&!resourcePages.includes(page))return;
+  main.dataset.cyberAccordeons='1';
+  function fold(host,heading,kind,open=false){
+    if(!heading||heading.parentElement!==host)return null;
+    const d=document.createElement('details');d.className='cyber-fold cyber-fold--'+kind;d.open=open;
+    const summary=document.createElement('summary');
+    const body=document.createElement('div');body.className='cyber-fold-body';
+    host.insertBefore(d,heading);d.append(summary,body);
+    summary.append(heading);
+    // Garder les noeuds et leurs écouteurs (formulaires, scripts, exports et liens).
+    while(d.nextSibling)body.append(d.nextSibling);
+    host.classList.add('cyber-fold-host','cyber-fold-host--'+kind);
+    return d;
+  }
+  function controls(label,scope,getPanels){
+    const bar=document.createElement('div');bar.className='cyber-fold-controls no-print';
+    const caption=document.createElement('span');caption.className='cyber-fold-label';caption.textContent=label;bar.append(caption);
+    for(const [text,open] of [['Tout déplier',true],['Tout replier',false]]){
+      const b=document.createElement('button');b.type='button';b.textContent=text;
+      b.addEventListener('click',()=>getPanels(scope).forEach(d=>{d.open=open}));bar.append(b);
+    }
+    return bar;
+  }
+  const visiblePanels=scope=>Array.from(scope.querySelectorAll('details')).filter(d=>!d.closest('[hidden],.practice'));
+  const directHeading=el=>Array.from(el.children).find(n=>n.matches('h2'));
+  const sections=Array.from(main.querySelectorAll('section.card')).filter(el=>el.parentElement===main);
+  if(modulePages.includes(page)){
+    const modules=sections.filter(s=>/^m(?:[1-9]|10)$/.test(s.id));
+    modules.forEach((s,i)=>{
+      const steps=Array.from(s.querySelectorAll('.etape')).filter(e=>/-e[1-7]$/.test(e.id));
+      for(const step of steps){
+        const h=Array.from(step.children).find(n=>n.matches('h3.etape-t'));
+        fold(step,h,'step',step.id.endsWith('-e1'));
+      }
+      const h=directHeading(s);
+      // La production reste lisible même lorsque l'atelier est replié.
+      const atelier=typeof ATELIERS!=='undefined'?ATELIERS[s.id]:null;
+      const module=fold(s,h,'module',i===0);
+      if(module){
+        if(atelier){
+          const p=document.createElement('p');p.className='cyber-fold-production';
+          p.textContent='Production : '+atelier.production;
+          module.querySelector('summary').append(p);
+        }
+        const body=module.querySelector('.cyber-fold-body');
+        const first=steps[0];
+        if(first)body.insertBefore(controls('Les 7 étapes de cet atelier',s,scope=>Array.from(scope.querySelectorAll('details.cyber-fold--step'))),first);
+      }
+    });
+    // Les rappels, démonstrations et l'atelier pays restent accessibles par leur titre.
+    for(const s of sections.filter(s=>!modules.includes(s)))fold(s,directHeading(s),'section',false);
+  }else if(page==='index.html'){
+    // Garder la couverture, le diaporama, le programme et le lancement immédiatement visibles.
+    for(const s of sections){
+      const h=directHeading(s);
+      if(!h||s.id==='commencer'||s.querySelectorAll('h2').length>1)continue;
+      fold(s,h,'section',s.id==='public');
+    }
+  }else{
+    for(const s of sections){
+      const h=directHeading(s);
+      // Les filtres du catalogue et le simulateur de budget sont des outils de travail.
+      if(!h||page==='logiciels.html'&&['catalogue','budget'].includes(s.id))continue;
+      fold(s,h,'section',false);
+    }
+    if(page==='logiciels.html'){
+      main.querySelectorAll('article.tool-entry').forEach(el=>fold(el,directHeading(el),'tool',false));
+    }
+  }
+  if(!main.querySelector('details.cyber-fold'))return;
+  const bar=controls('Lecture à la carte · cliquez sur un titre pour ouvrir ou fermer',main,visiblePanels);
+  const hero=main.querySelector(':scope > .hero');
+  if(hero)hero.after(bar);else main.prepend(bar);
+  const followHash=()=>{
+    const target=openTargetDetails();
+    if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  };
+  followHash();
+  // Un deuxième clic sur le même lien doit aussi rouvrir le panneau.
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a)return;
+    const u=new URL(a.href,location.href);
+    if(u.origin===location.origin&&u.pathname===location.pathname&&u.hash&&u.hash===location.hash){
+      requestAnimationFrame(followHash);
+    }
+  });
+  window.addEventListener('hashchange',followHash);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAccordeonsCyber);
+else initAccordeonsCyber();
+
+// Une impression ou un PDF contient les ressources même si elles étaient repliées.
+let cyberPrintState=null;
+window.addEventListener('beforeprint',()=>{
+  if(cyberPrintState)return;
+  cyberPrintState=Array.from(document.querySelectorAll('main details')).map(d=>[d,d.open]);
+  cyberPrintState.forEach(([d])=>{if(!d.closest('.practice'))d.open=true});
+});
+window.addEventListener('afterprint',()=>{
+  if(!cyberPrintState)return;
+  cyberPrintState.forEach(([d,open])=>{d.open=open});cyberPrintState=null;
+});
