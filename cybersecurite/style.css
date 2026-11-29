@@ -377,23 +377,33 @@ main .cyber-fold-host--tool{margin-bottom:16px!important}
 @media(max-width:680px){.hero .sign.formateurs{grid-template-columns:1fr;gap:10px}}
 @media print{.hero .sign.formateurs p,.hero .sign.formateurs b,.hero .sign.formateurs .formateurs-label{color:#222}}
 
-/* Couverture de l'accueil : logos institutionnels agrandis. */
-.home .marque{flex-wrap:wrap;gap:18px}
-.home .marque .logos-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:100%;min-width:0}
-.home .marque .logos-hero img{display:block;flex:0 1 auto;max-width:100%;object-fit:contain}
-.home .marque .logos-hero .irf{height:80px;width:auto;box-sizing:border-box;padding:8px 11px;background:#fff;border-radius:4px}
-.home .marque .logos-hero .rf-aefe{height:122px;width:auto;background:#fff;border-radius:4px}
-.home .marque .logos-hero .enov{height:50px;width:auto}
-.home .marque em{flex:1 1 200px}
-@media(max-width:850px){
-  .home .marque .logos-hero{gap:12px}
-  .home .marque .logos-hero .irf{height:68px}
-  .home .marque .logos-hero .rf-aefe{height:100px}
-  .home .marque .logos-hero .enov{height:42px}
+
+/* Couverture compacte : une seule rangée institutionnelle, sans hauteur d'écran imposée. */
+body.home .hero.cover{min-height:0;height:auto;margin-bottom:32px;background-position:center 42%;display:block}
+body.home .hero.cover::after{background:linear-gradient(115deg,rgba(8,24,44,.95),rgba(8,44,62,.85) 65%,rgba(7,74,73,.72))}
+body.home .hero.cover .home-brandbar{display:block;width:100%;max-width:none;padding:0;margin:0;background:#fff;border-bottom:3px solid #0a7d66}
+body.home .home-brandbar .logos-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.35fr);align-items:center;gap:clamp(12px,3vw,34px);width:100%;max-width:950px;margin:0 auto;padding:clamp(12px,2.1vw,22px) clamp(16px,4vw,36px);box-sizing:border-box}
+body.home .home-brandbar .home-brand{display:flex;align-items:center;justify-content:center;min-width:0;width:100%}
+body.home .home-brandbar .home-brand img{display:block;width:100%;height:auto;max-width:100%;max-height:112px;object-fit:contain;filter:none;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-sizing:border-box}
+body.home .home-brandbar .irf-slot img{max-width:245px}
+body.home .home-brandbar .aefe-slot img{max-width:310px}
+body.home .home-brandbar .enov-slot img{max-width:76px;max-height:58px}
+body.home .hero.cover .txt{margin:0 auto;padding:clamp(28px,5vw,58px) clamp(18px,4vw,42px) clamp(25px,4vw,45px);max-width:1180px;width:100%;box-sizing:border-box}
+body.home .hero.cover .kicker{max-width:none;font-size:clamp(10px,1.2vw,12px);letter-spacing:.13em;margin:0 0 15px;line-height:1.55}
+body.home .hero.cover h1{max-width:none;font-size:clamp(2rem,4.4vw,3.8rem);line-height:1.1;margin:0 0 18px}
+body.home .hero.cover h1 b{display:block;font-size:.80em;font-style:normal;margin-top:8px;line-height:1.12}
+body.home .hero.cover .chapo{max-width:78ch;font-size:clamp(1rem,1.7vw,1.16rem);line-height:1.6;margin:0 0 18px}
+body.home .hero.cover .fil22{max-width:100%;font-size:clamp(.72rem,1.3vw,.88rem);font-weight:600;line-height:1.5;margin:0 0 20px;letter-spacing:.04em}
+body.home .hero.cover .sign.formateurs{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;padding-top:16px}
+body.home .hero.cover .sign.formateurs p{font-size:.86rem;line-height:1.5}
+body.home .hero.cover .sign.formateurs .formateurs-label{font-size:.75rem}
+@media(max-width:600px){
+ body.home .topbar .tb-days{display:none}
+ body.home .home-brandbar .logos-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.34fr);gap:10px;padding:12px 14px}
+ body.home .home-brandbar .home-brand img{max-height:74px}
+ body.home .home-brandbar .enov-slot img{max-height:40px}
+ body.home .hero.cover .txt{padding:24px 18px 26px}
+ body.home .hero.cover h1{font-size:clamp(1.95rem,7vw,2.6rem)}
+ body.home .hero.cover .sign.formateurs{grid-template-columns:1fr;gap:11px}
 }
-@media(max-width:480px){
-  .home .marque .logos-hero .irf{height:60px}
-  .home .marque .logos-hero .rf-aefe{height:auto;width:min(100%,240px)}
-  .home .marque .logos-hero .enov{height:36px}
-  .home .marque em{text-align:left;margin-left:0}
-}
+@media print{body.home .hero.cover .home-brandbar{border:0}body.home .hero.cover::after{display:none}body.home .hero.cover .txt{padding:14px 0}}
