@@ -376,3 +376,24 @@ main .cyber-fold-host--tool{margin-bottom:16px!important}
 .hero .sign.formateurs .formateurs-label{grid-column:1/-1;color:var(--jaune,#9be7d0);text-transform:uppercase;letter-spacing:.15em;font-size:.73rem;font-weight:700}
 @media(max-width:680px){.hero .sign.formateurs{grid-template-columns:1fr;gap:10px}}
 @media print{.hero .sign.formateurs p,.hero .sign.formateurs b,.hero .sign.formateurs .formateurs-label{color:#222}}
+
+/* Couverture de l'accueil : logos institutionnels agrandis. */
+.home .marque{flex-wrap:wrap;gap:18px}
+.home .marque .logos-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:100%;min-width:0}
+.home .marque .logos-hero img{display:block;flex:0 1 auto;max-width:100%;object-fit:contain}
+.home .marque .logos-hero .irf{height:80px;width:auto;box-sizing:border-box;padding:8px 11px;background:#fff;border-radius:4px}
+.home .marque .logos-hero .rf-aefe{height:122px;width:auto;background:#fff;border-radius:4px}
+.home .marque .logos-hero .enov{height:50px;width:auto}
+.home .marque em{flex:1 1 200px}
+@media(max-width:850px){
+  .home .marque .logos-hero{gap:12px}
+  .home .marque .logos-hero .irf{height:68px}
+  .home .marque .logos-hero .rf-aefe{height:100px}
+  .home .marque .logos-hero .enov{height:42px}
+}
+@media(max-width:480px){
+  .home .marque .logos-hero .irf{height:60px}
+  .home .marque .logos-hero .rf-aefe{height:auto;width:min(100%,240px)}
+  .home .marque .logos-hero .enov{height:36px}
+  .home .marque em{text-align:left;margin-left:0}
+}
