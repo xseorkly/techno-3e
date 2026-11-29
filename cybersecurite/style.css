@@ -440,3 +440,10 @@ body.home header.hero.cover .sign.formateurs .formateurs-label{font-size:.75rem}
   body.home header.hero.cover .txt{padding:20px 0}
   body.home header.hero.cover .logos-hero{padding:0}
 }
+/* Logo République française – AEFE en premier et plus grand */
+html body.home header.hero.cover .home-brandbar .aefe-slot img{height:118px;padding:8px 16px}
+html body.home header.hero.cover .home-brandbar .irf-slot img{height:86px}
+html body.home header.hero.cover .home-brandbar .enov-slot img{height:52px}
+@media (max-width:700px){html body.home header.hero.cover .home-brandbar .aefe-slot img{height:70px;padding:5px 9px}html body.home header.hero.cover .home-brandbar .irf-slot img{height:52px}html body.home header.hero.cover .home-brandbar .enov-slot img{height:34px}}
+html body.home header.hero.cover .home-brandbar .logos-hero{display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:clamp(12px,2.4vw,28px)}
+html body.home header.hero.cover .home-brandbar .home-brand{flex:0 0 auto;width:auto!important}
