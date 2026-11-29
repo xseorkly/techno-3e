@@ -1,5 +1,12 @@
 # Formation cybersécurité — journal des modifications
 
+## 29 novembre 2026 — textes simplifiés et glossaire
+
+- Tous les textes réécrits en langage simple et explicite : accueil, modules 01 à 10, ateliers pratiques (00 à 08), boîte à outils, guide de test, école Azur, dossier Horizon, ressources, carnet, évaluation, page formateur.
+- Boîte à outils : un encadré « En clair » en tête des 32 fiches (ce que fait l'outil en une phrase, et une image pour se le représenter) ; intitulés plus parlants (« À quoi ça sert au quotidien », « Ce qu'on obtient à la fin », « Ce que l'outil ne dit pas »…).
+- Glossaire de 135 sigles et termes, avec explication au survol (ou au toucher) de la première occurrence de chaque sigle sur toutes les pages ; 27 entrées ajoutées (Secure Score, snapshot, WAPT, Sigma, KVM, 802.1X…).
+- Le menu « Sommaire » fonctionne désormais aussi sur les pages Dossier Horizon et Recette technique.
+
 ## 29 novembre 2026 — nouveau web design éditorial
 
 - Design repris du site « Alvéole e-nov » (Cédric Deanaz) : couverture photo plein écran avec dégradé magenta, titres en Georgia, bandeau de chiffres clés, sections numérotées en chiffres romains, bandeau citation, tableaux éditoriaux, pied de page sombre.

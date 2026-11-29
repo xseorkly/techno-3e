@@ -240,3 +240,5 @@ abbr.gl:focus{outline:2px solid var(--jaune)}
 .gl-liste dd{margin:4px 0 0;max-width:70ch}
 .gl-liste dd .cat{display:inline-block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--vert);margin-top:4px}
 @media print{abbr.gl::after{display:none}}
+
+.enclair{background:#E8F5F1;border-left:4px solid var(--vert,#0A7D66);padding:12px 16px;margin:6px 0 16px;border-radius:4px}.enclair>b{display:block;color:var(--vert,#0A7D66);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.enclair p{margin:4px 0}.enclair .image{color:#3a4a55;font-size:.95em}
