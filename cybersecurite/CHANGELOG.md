@@ -6,6 +6,7 @@
 - Logos de l'IRF Europe du Sud Est / AEFE et d'e-nov (`img/logo-irf.png`, `img/logo-enov.png`) dans la couverture de chaque page.
 - Images de couverture originales sur la cybersécurité, générées pour le site (`img/cyber-cover.jpg`, `img/cyber-bandeau.jpg`).
 - Navigation : barre supérieure fixe et sommaire escamotable (bouton « Sommaire », touche Échap pour fermer).
+- Palette déclinée en vert et bleu (vert émeraude #0A7D66, bleu #1E5A96, bleu nuit #0F1E2E, menthe #9BE7D0) ; images de couverture régénérées sans reflets violets.
 - Page d'accueil réorganisée : public, charte, démarche, programme, deux études de cas, laboratoires, outils, recette, parcours expert.
 
 ## 28 novembre 2026 — application de l'audit du site
