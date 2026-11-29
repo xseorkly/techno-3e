@@ -378,44 +378,65 @@ main .cyber-fold-host--tool{margin-bottom:16px!important}
 @media print{.hero .sign.formateurs p,.hero .sign.formateurs b,.hero .sign.formateurs .formateurs-label{color:#222}}
 
 
-/* Couverture compacte : une seule rangée institutionnelle, sans hauteur d'écran imposée. */
-body.home .hero.cover{min-height:0;height:auto;margin-bottom:32px;background-position:center 42%;display:block}
-body.home .hero.cover::after{background:linear-gradient(115deg,rgba(8,24,44,.95),rgba(8,44,62,.85) 65%,rgba(7,74,73,.72))}
-body.home .hero.cover .home-brandbar{display:block;width:100%;max-width:none;padding:0;margin:0;background:#fff;border-bottom:3px solid #0a7d66}
-body.home .home-brandbar .logos-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.35fr);align-items:center;gap:clamp(12px,3vw,34px);width:100%;max-width:950px;margin:0 auto;padding:clamp(12px,2.1vw,22px) clamp(16px,4vw,36px);box-sizing:border-box}
-body.home .home-brandbar .home-brand{display:flex;align-items:center;justify-content:center;min-width:0;width:100%}
-body.home .home-brandbar .home-brand img{display:block;width:100%;height:auto;max-width:100%;max-height:112px;object-fit:contain;filter:none;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-sizing:border-box}
-body.home .home-brandbar .irf-slot img{max-width:245px}
-body.home .home-brandbar .aefe-slot img{max-width:310px}
-body.home .home-brandbar .enov-slot img{max-width:76px;max-height:58px}
-body.home .hero.cover .txt{margin:0 auto;padding:clamp(28px,5vw,58px) clamp(18px,4vw,42px) clamp(25px,4vw,45px);max-width:1180px;width:100%;box-sizing:border-box}
-body.home .hero.cover .kicker{max-width:none;font-size:clamp(10px,1.2vw,12px);letter-spacing:.13em;margin:0 0 15px;line-height:1.55}
-body.home .hero.cover h1{max-width:none;font-size:clamp(2rem,4.4vw,3.8rem);line-height:1.1;margin:0 0 18px}
-body.home .hero.cover h1 b{display:block;font-size:.80em;font-style:normal;margin-top:8px;line-height:1.12}
-body.home .hero.cover .chapo{max-width:78ch;font-size:clamp(1rem,1.7vw,1.16rem);line-height:1.6;margin:0 0 18px}
-body.home .hero.cover .fil22{max-width:100%;font-size:clamp(.72rem,1.3vw,.88rem);font-weight:600;line-height:1.5;margin:0 0 20px;letter-spacing:.04em}
-body.home .hero.cover .sign.formateurs{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;padding-top:16px}
-body.home .hero.cover .sign.formateurs p{font-size:.86rem;line-height:1.5}
-body.home .hero.cover .sign.formateurs .formateurs-label{font-size:.75rem}
-@media(max-width:600px){
- body.home .topbar .tb-days{display:none}
- body.home .home-brandbar .logos-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.34fr);gap:10px;padding:12px 14px}
- body.home .home-brandbar .home-brand img{max-height:74px}
- body.home .home-brandbar .enov-slot img{max-height:40px}
- body.home .hero.cover .txt{padding:24px 18px 26px}
- body.home .hero.cover h1{font-size:clamp(1.95rem,7vw,2.6rem)}
- body.home .hero.cover .sign.formateurs{grid-template-columns:1fr;gap:11px}
+
+/* Accueil — grande couverture institutionnelle, fond cyber continu. */
+body.home header.hero.cover{
+  display:flex;flex-direction:column;position:relative;
+  min-height:max(710px,calc(92vh - 56px));height:auto;
+  margin:0 0 70px;padding:0;
+  background:#102b42 url("img/cyber-cover.jpg") center 45% / cover no-repeat;
+  color:#fff;border:0;border-radius:0
 }
-@media print{body.home .hero.cover .home-brandbar{border:0}body.home .hero.cover::after{display:none}body.home .hero.cover .txt{padding:14px 0}}
-/* Bandeau des logos posé sur le fond de la couverture (accueil) */
-html body.home header.hero.cover .home-brandbar{background:transparent;border-bottom:0}
-html body.home header.hero.cover .home-brandbar .logos-hero{max-width:1180px;justify-content:start;grid-template-columns:auto auto auto;gap:clamp(14px,2.4vw,28px);padding:clamp(18px,2.6vw,28px) 28px 0}
-html body.home header.hero.cover .home-brandbar .home-brand{width:auto}
-html body.home header.hero.cover .home-brandbar .home-brand img{width:auto;max-width:none}
-html body.home header.hero.cover .home-brandbar .irf-slot img{height:84px;max-height:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-html body.home header.hero.cover .home-brandbar .aefe-slot img{height:84px;max-height:none;background:#fff;padding:6px 12px;box-sizing:content-box;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-html body.home header.hero.cover .home-brandbar .enov-slot img{height:56px;max-height:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
-@media (max-width:700px){html body.home header.hero.cover .home-brandbar .logos-hero{grid-template-columns:auto auto auto;gap:10px;padding:14px 16px 0}html body.home header.hero.cover .home-brandbar .irf-slot img,html body.home header.hero.cover .home-brandbar .aefe-slot img{height:52px}html body.home header.hero.cover .home-brandbar .aefe-slot img{padding:4px 8px}html body.home header.hero.cover .home-brandbar .enov-slot img{height:36px}}
-html body.home header.hero.cover .home-brandbar .logos-hero{padding-left:clamp(18px,4vw,42px);padding-right:clamp(18px,4vw,42px)}
-html body.home header.hero.cover .home-brandbar .irf-slot img{height:96px}
-@media (max-width:700px){html body.home header.hero.cover .home-brandbar .irf-slot img{height:60px}}
+body.home header.hero.cover::after{
+  background:linear-gradient(180deg,rgba(8,38,53,.28) 0%,rgba(9,43,60,.40) 28%,rgba(9,29,49,.83) 78%,rgba(9,25,43,.96) 100%)
+}
+body.home header.hero.cover .home-brandbar{
+  display:block;width:100%;max-width:1180px;padding:0;margin:0 auto;
+  background:transparent;border:0
+}
+body.home header.hero.cover .logos-hero{
+  display:grid;grid-template-columns:minmax(0,250px) minmax(0,290px) minmax(0,82px);
+  align-items:center;justify-content:start;gap:clamp(16px,2.4vw,30px);
+  padding:clamp(28px,4vw,48px) clamp(24px,5vw,56px) 0;max-width:100%;
+  box-sizing:border-box
+}
+body.home header.hero.cover .home-brand{display:flex;align-items:center;justify-content:center;min-width:0;width:100%}
+body.home header.hero.cover .home-brand img{
+  display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;box-sizing:border-box;filter:none
+}
+body.home header.hero.cover .irf-slot img{box-shadow:0 3px 14px #0003}
+body.home header.hero.cover .aefe-slot img{box-shadow:0 3px 14px #0003}
+body.home header.hero.cover .enov-slot img{filter:drop-shadow(0 2px 5px #0006);max-height:70px}
+body.home header.hero.cover .txt{
+  margin:auto auto 0;padding:clamp(70px,9vh,115px) clamp(24px,5vw,56px) clamp(34px,5vw,60px);
+  width:100%;max-width:1180px;box-sizing:border-box
+}
+body.home header.hero.cover .kicker{max-width:70ch;font-size:12px;letter-spacing:.17em;line-height:1.55;margin:0 0 18px}
+body.home header.hero.cover h1{max-width:none;font-size:clamp(2.6rem,6vw,5rem);line-height:1.06;margin:0 0 24px}
+body.home header.hero.cover h1 b{display:block;font-size:.81em;font-style:italic;line-height:1.12;margin-top:8px}
+body.home header.hero.cover .chapo{max-width:70ch;font-size:clamp(1rem,1.7vw,1.23rem);line-height:1.6;margin:0 0 22px}
+body.home header.hero.cover .fil22{max-width:100%;font-size:clamp(.75rem,1.2vw,.91rem);font-weight:600;line-height:1.5;margin:0 0 24px;letter-spacing:.045em}
+body.home header.hero.cover .sign.formateurs{max-width:960px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;padding-top:18px}
+body.home header.hero.cover .sign.formateurs p{font-size:.87rem;line-height:1.5}
+body.home header.hero.cover .sign.formateurs .formateurs-label{font-size:.75rem}
+@media(max-width:720px){
+  body.home header.hero.cover{min-height:0;margin-bottom:32px}
+  body.home header.hero.cover .logos-hero{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.29fr);
+    gap:10px;padding:22px 18px 0
+  }
+  body.home header.hero.cover .home-brand img{max-height:100px}
+  body.home header.hero.cover .enov-slot img{max-height:48px}
+  body.home header.hero.cover .txt{padding:clamp(54px,9vh,84px) 20px 36px;margin:0 auto}
+  body.home header.hero.cover h1{font-size:clamp(2.25rem,8vw,3.8rem)}
+  body.home header.hero.cover .kicker{font-size:10px;letter-spacing:.12em}
+  body.home header.hero.cover .sign.formateurs{grid-template-columns:1fr;gap:12px}
+  body.home .topbar .tb-days{display:none}
+}
+@media print{
+  body.home header.hero.cover{min-height:0!important;background:none!important;color:#000!important;margin-bottom:20px}
+  body.home header.hero.cover::after{display:none}
+  body.home header.hero.cover .txt{padding:20px 0}
+  body.home header.hero.cover .logos-hero{padding:0}
+}
