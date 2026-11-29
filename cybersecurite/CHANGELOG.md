@@ -1,5 +1,9 @@
 # Formation cybersécurité — journal des modifications
 
+## 29 novembre 2026 — focus théorique dans chaque atelier
+
+- L'étape 4 de chacun des 11 ateliers s'ouvre sur une carte « Focus · l'essentiel à retenir » en trois colonnes : côté technique, côté juridique (RGPD, Code pénal, obligations de déclaration…), pour l'établissement (qui décide, quelles preuves, quel argument pour la direction). Six points détaillés par colonne, en langage simple, avec des sources officielles.
+
 ## 29 novembre 2026 — refonte pédagogique : 22 établissements, 22 stratégies
 
 - Fil conducteur « 22 établissements · 22 infrastructures · 22 stratégies · une méthodologie commune » affiché sur toutes les pages ; accueil réécrit (philosophie, rôle du formateur, charte d'intelligence collective, méthode en 7 étapes, productions, ce que l'on emporte).
