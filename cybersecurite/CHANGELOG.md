@@ -1,5 +1,13 @@
 # Formation cybersécurité — journal des modifications
 
+## 29 novembre 2026 — nouveau web design éditorial
+
+- Design repris du site « Alvéole e-nov » (Cédric Deanaz) : couverture photo plein écran avec dégradé magenta, titres en Georgia, bandeau de chiffres clés, sections numérotées en chiffres romains, bandeau citation, tableaux éditoriaux, pied de page sombre.
+- Logos de l'IRF Europe du Sud Est / AEFE et d'e-nov (`img/logo-irf.png`, `img/logo-enov.png`) dans la couverture de chaque page.
+- Images de couverture originales sur la cybersécurité, générées pour le site (`img/cyber-cover.jpg`, `img/cyber-bandeau.jpg`).
+- Navigation : barre supérieure fixe et sommaire escamotable (bouton « Sommaire », touche Échap pour fermer).
+- Page d'accueil réorganisée : public, charte, démarche, programme, deux études de cas, laboratoires, outils, recette, parcours expert.
+
 ## 28 novembre 2026 — application de l'audit du site
 
 **Actualité des outils et du droit**

@@ -18,3 +18,7 @@ function openTargetDetails(){
 }
 window.addEventListener('hashchange',openTargetDetails);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openTargetDetails);else openTargetDetails();
+
+function toggleNav(force){const open=typeof force==='boolean'?force:!document.body.classList.contains('nav-open');document.body.classList.toggle('nav-open',open);const b=document.querySelector('.menu-btn');if(b)b.setAttribute('aria-expanded',open?'true':'false')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleNav(false)});
+document.addEventListener('click',e=>{const a=e.target.closest('aside a');if(a)toggleNav(false)});
