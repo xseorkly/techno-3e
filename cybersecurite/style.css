@@ -230,3 +230,13 @@ main ul li,.pedagogy ul li{padding-left:22px}
 pre{border-left-color:var(--vert)}
 button:hover,.btn:hover{background:var(--vert)}
 .btn,button{background:var(--nuit)}
+
+/* sigles expliqués au survol ou au toucher */
+abbr.gl{text-decoration:none;border-bottom:1px dotted var(--vert);cursor:help;position:relative}
+abbr.gl:hover::after,abbr.gl:focus::after{content:attr(data-def);position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:min(320px,80vw);background:var(--nuit);color:#fff;font-size:.82rem;line-height:1.5;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;padding:10px 12px;border-left:3px solid var(--vert);box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:normal}
+abbr.gl:focus{outline:2px solid var(--jaune)}
+.gl-liste dt{font-family:var(--serif);font-size:1.15rem;font-weight:700;margin-top:18px}
+.gl-liste dt small{font-family:var(--sans);font-weight:400;color:var(--gris);font-size:.85rem;margin-left:8px}
+.gl-liste dd{margin:4px 0 0;max-width:70ch}
+.gl-liste dd .cat{display:inline-block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--vert);margin-top:4px}
+@media print{abbr.gl::after{display:none}}
