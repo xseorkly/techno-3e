@@ -369,3 +369,10 @@ main .cyber-fold-host--tool{margin-bottom:16px!important}
   main .cyber-fold-host.card{margin-bottom:18px!important}
   main .cyber-fold-controls{display:none!important}
 }
+
+/* Équipe de formateurs sur la couverture */
+.hero .sign.formateurs{max-width:76ch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px}
+.hero .sign.formateurs p{font-size:.83rem;line-height:1.5;margin:0;color:rgba(255,255,255,.92);font-weight:400;max-width:none}
+.hero .sign.formateurs .formateurs-label{grid-column:1/-1;color:var(--jaune,#9be7d0);text-transform:uppercase;letter-spacing:.15em;font-size:.73rem;font-weight:700}
+@media(max-width:680px){.hero .sign.formateurs{grid-template-columns:1fr;gap:10px}}
+@media print{.hero .sign.formateurs p,.hero .sign.formateurs b,.hero .sign.formateurs .formateurs-label{color:#222}}
