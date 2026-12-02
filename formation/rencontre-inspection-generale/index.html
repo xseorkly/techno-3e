@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr" style="--hh: 78px;"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rencontre avec l'inspecteur général</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE : compte rendu éditorial, neutre, pour l'équipe de Mermoz
+   IDEA : une revue en rubriques, une rubrique par vue
+   PICTURE : grilles de cartes, frise, étapes numérotées
+   COLOUR and TYPE : charte Mermoz, thème clair blanc neige ; Playfair + Lato
+   LAYOUT : en-tête encre, menu latéral à deux niveaux, plein écran */
+:root{--encre:#2C3A4E;--papier:#FFFAFA;--creme:#F3EDE2;--texte:#24211D;--gris:#5E5A54;--filet:#D9D0C1;
+--vert:#2C7658;--brique:#AD4846;--turquoise:#009199;--ciel:#7AB1E9;--orange:#DD663C;--magenta:#AD028D;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--hh,78px) + 16px)}
+body{margin:0;background:var(--papier);color:var(--texte);font:18px/1.6 Lato,Arial,sans-serif;overflow-x:clip}
+a{color:var(--vert)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--vert);outline-offset:2px}
+header{background:var(--encre);color:var(--creme);display:flex;align-items:center;gap:16px;padding:10px max(2vw,14px)}
+header .pas{background:var(--papier);border-radius:10px;padding:4px;display:flex}
+header .pas img{width:44px;height:44px;display:block}
+header .t{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(18px,2.2vw,24px);line-height:1.2}
+header .t small{display:block;font:400 14px/1.3 Lato,Arial,sans-serif;color:#B3B3AD}
+#burger{display:none;margin-left:auto;background:none;border:1px solid #4B5B70;color:var(--creme);font:700 16px Lato,sans-serif;padding:10px 16px;border-radius:8px;min-height:44px;cursor:pointer}
+.top{position:sticky;top:0;z-index:20}
+.bandeau{height:6px;background:linear-gradient(90deg,#2C7658 0 16.66%,#AD4846 0 33.33%,#009199 0 50%,#7AB1E9 0 66.66%,#DD663C 0 83.33%,#AD028D 0)}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - var(--hh,78px))}
+nav{background:var(--creme);border-right:1px solid var(--filet);padding:22px 14px;position:sticky;top:var(--hh,78px);height:calc(100vh - var(--hh,78px));overflow-y:auto}
+nav ul{list-style:none;margin:0;padding:0}
+nav>ul>li>a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--texte);font-weight:700;font-size:16px}
+nav>ul>li>a:hover{background:#fff}
+nav>ul>li.on>a{background:var(--vert);color:#fff}
+nav ul ul{margin:4px 0 10px 14px;border-left:2px solid var(--vert);padding-left:8px}
+nav ul ul a{display:block;padding:5px 8px;font-size:15px;color:var(--gris);text-decoration:none;border-radius:6px}
+nav ul ul a:hover{color:var(--vert);background:#fff}
+main{padding:clamp(24px,3.5vw,56px) clamp(18px,3.5vw,56px) 40px}
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+.sur{font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--vert);font-size:14px;margin:0 0 8px}
+h1,h2,.h3{font-family:'Playfair Display',Georgia,serif;color:var(--texte);text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08;margin:0 0 14px}
+h2{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0 0 26px}
+.h3{font-size:24px;margin:0 0 16px;padding-top:22px;border-top:1px solid var(--filet)}
+.chapo{font-size:21px;color:var(--gris);max-width:none;margin:0 0 28px;columns:auto}
+.sub{margin-bottom:34px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;position:relative}
+.card h3{font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--texte)}
+.card p{margin:0}
+.card.wide{margin-bottom:18px}
+.card.note{background:var(--creme);border:0;border-left:4px solid var(--vert)}
+a.tile{text-decoration:none;color:var(--texte);transition:border-color .2s}
+a.tile:hover{border-color:var(--vert)}
+.num{font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:700;color:var(--vert);line-height:1;display:block;margin-bottom:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:rgba(173,72,70,.12);color:var(--brique);border-radius:4px;padding:0 6px;white-space:nowrap}
+.cap{font-style:italic;color:var(--gris);font-size:16px;margin:4px 0 0}
+blockquote{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.35;border-left:4px solid var(--vert);margin:0 0 22px;padding:4px 0 4px 22px}
+.date .d{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:22px;color:var(--vert);display:block;margin-bottom:6px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-bottom:18px}
+.lbl{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--gris);margin:0 0 6px!important}
+.colg{border-top:5px solid var(--turquoise)}.cold{border-top:5px dashed var(--orange)}
+.th{border-top:5px solid}.t1{border-top-color:var(--vert)}.t2{border-top-color:var(--brique)}.t3{border-top-color:var(--turquoise)}
+.th .num{color:var(--texte)}
+.steps{list-style:none;counter-reset:s;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--filet);border-radius:10px;padding:16px 18px 18px;position:relative}
+.steps li::before{content:counter(s);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:20px;color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
+.steps li:nth-child(1)::before{background:var(--vert)}.steps li:nth-child(2)::before{background:var(--brique)}.steps li:nth-child(3)::before{background:var(--turquoise)}
+.steps li:nth-child(4)::before{background:var(--ciel);color:var(--texte)}.steps li:nth-child(5)::before{background:var(--orange)}.steps li:nth-child(6)::before{background:var(--magenta)}
+.steps b{display:block;font-size:18px}.steps span{display:block;font-size:16px;color:var(--gris)}
+.act{border-left:4px solid var(--vert)}
+.ref a{display:inline-block;margin-top:8px;font-weight:700;font-size:16px}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--filet);padding-top:18px;margin-top:30px}
+.pn a{font-weight:700;text-decoration:none;padding:10px 0}
+footer{background:var(--encre);color:var(--creme);padding:26px max(2vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+footer .logos{display:flex;align-items:center;gap:16px}
+footer .zao{height:56px;border-radius:6px;display:block}
+footer .pas{background:var(--papier);border-radius:10px;padding:4px;display:flex}
+footer .pas img{width:48px;height:48px;display:block}
+footer .bv{width:58px;height:58px}
+footer .sig{font-size:16px;line-height:1.5}
+footer .sig b{color:var(--creme)}
+footer .sig span{color:#B3B3AD}
+@media(max-width:860px){
+ #burger{display:block}
+ .wrap{grid-template-columns:1fr}
+ nav{position:fixed;top:var(--hh,78px);height:calc(100vh - var(--hh,78px));left:0;width:min(86vw,320px);z-index:30;transform:translateX(-105%);transition:transform .25s;box-shadow:none}
+ nav.open{transform:none;border-right:2px solid var(--vert)}
+ body{font-size:17px}
+}
+</style>
+<meta name="robots" content="noindex,nofollow"><style>html{visibility:hidden}html.authorized{visibility:visible}:root{--encre:#14262B;--papier:#F4F7F7;--creme:#E2EFEE;--texte:#14262B;--gris:#5A6C71;--filet:#D2DEDE;--vert:#0E6E6B;--brique:#C2185B}body{font-family:"Source Sans 3",system-ui,sans-serif}h1,h2,.h3,.card h3,header .t,.num,blockquote,.date .d{font-family:Archivo,system-ui,sans-serif}.back-formation{color:white;font-size:14px;white-space:nowrap}header .t{flex:1}@media(max-width:600px){header{flex-wrap:wrap}.back-formation{order:4}}</style><script>(()=>{let ok=false;try{ok=localStorage.getItem('formation_teachers_unlocked_v1')==='1'||sessionStorage.getItem('formation_teachers_unlocked_v1')==='1'}catch(e){}if(ok){document.documentElement.classList.add('authorized')}else{location.replace('../index.html?retour='+encodeURIComponent(location.pathname+location.search+location.hash))}})();</script></head>
+<body>
+<div class="top" id="top"><header>
+  <span class="pas"><img src="data:image/png;base64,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" alt="Logo du Lycée Français Jean-Mermoz"></span>
+  <div class="t">Rencontre avec l'inspecteur général<small>Séminaire des formateurs de technologie · 2 décembre 2026</small></div>
+  <a class="back-formation" href="../index.html">← Espace formation</a><button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div class="bandeau" aria-hidden="true"></div></div>
+<div class="wrap">
+  <nav id="menu" aria-label="Rubriques"><ul id="navlist"><li class=""><a href="#accueil">Accueil</a></li><li class=""><a href="#calendrier">Calendrier des programmes</a></li><li class="on"><a href="#programme" aria-current="page">Programme aménagé</a><ul><li><a href="#esprit">Esprit du texte</a></li><li><a href="#structure">Structure du tableau</a></li><li><a href="#themes">Les trois thèmes</a></li><li><a href="#vocabulaire">Vocabulaire en débat</a></li></ul></li><li class=""><a href="#didactique">Points d'attention didactiques</a></li><li class=""><a href="#snt">SNT</a></li><li class=""><a href="#dnb">DNB 2027</a></li><li class=""><a href="#concours">Concours général du collège</a></li><li class=""><a href="#actions">Pistes pour l'équipe</a></li><li class=""><a href="#references">Références</a></li></ul></nav>
+  <main id="main">
+<!-- ========== ACCUEIL ========== -->
+<section class="view on" id="accueil" data-title="Accueil">
+  <p class="sur">Séminaire des formateurs de technologie · Agence AEFE · 2 décembre 2026</p>
+  <h1>Rencontre avec l'inspecteur général</h1>
+  <p class="chapo">Compte rendu thématique de l'échange avec l'inspection générale (IGÉSR) : programmes de technologie du cycle 4, SNT, DNB 2027 et Concours général du collège.</p>
+
+  <div class="sub" id="essentiel" data-title="L'essentiel">
+    <h2 class="h3">L'essentiel en six points</h2>
+    <div class="cards">
+      <a class="card tile" href="#calendrier"><span class="num">1</span><h3>Nouveau programme de technologie</h3><p>Programme aménagé présenté au CSP le 26 novembre 2026 ; mise en œuvre envisagée à partir de la rentrée 2027 en 5e, puis 4e et 3e.</p></a>
+      <a class="card tile" href="#programme"><span class="num">2</span><h3>Continuité assumée</h3><p>Même philosophie, mêmes trois thèmes ; les repères de progressivité deviennent des objectifs d'apprentissage répartis par niveau.</p></a>
+      <a class="card tile" href="#didactique"><span class="num">3</span><h3>L'objet technique au centre</h3><p>L'informatique s'aborde par les systèmes embarqués et la matérialité de l'objet ; pas de norme de représentation imposée.</p></a>
+      <a class="card tile" href="#snt"><span class="num">4</span><h3>SNT réécrite</h3><p>Révision orientée IA et informatique fondamentale, sans programmation avancée ; consultation prévue en janvier 2027.</p></a>
+      <a class="card tile" href="#dnb"><span class="num">5</span><h3>DNB 2027</h3><p>Au moins 2 points de maîtrise de la langue, programme de 3e évalué, questions construites en deux temps.</p></a>
+      <a class="card tile" href="#concours"><span class="num">6</span><h3>Concours général du collège</h3><p>Épreuve « Informatique, technologie et numérique » de 2 h 30, en deux parties (technologie et algorithmique), avec un pseudo-code non évalué en soi.</p></a>
+    </div>
+  </div>
+
+  <div class="sub" id="lecture" data-title="Mode de lecture">
+    <h2 class="h3">Mode de lecture</h2>
+    <div class="cards">
+      <div class="card note"><h3>Propos tenus au conditionnel</h3><p>L'inspecteur a insisté : tout ce qui touche aux futurs programmes reste soumis à la décision finale du ministre. Les éléments présentés ici sont des orientations, pas des textes en vigueur.</p></div>
+      <div class="card note"><h3>Source du compte rendu</h3><p>Synthèse établie à partir d'un enregistrement audio de 1 h 37, transcrit automatiquement. Les passages peu audibles sont signalés <span class="tag">à vérifier</span>.</p></div>
+      <div class="card note"><h3>Références vérifiées</h3><p>Les textes officiels cités ont été contrôlés sur les sites institutionnels ; ils sont regroupés dans la rubrique <a href="#references">Références</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CALENDRIER ========== -->
+<section class="view" id="calendrier" data-title="Calendrier des programmes">
+  <p class="sur">Rubrique 1</p>
+  <h2>Comment s'écrit un programme, et où en est la technologie</h2>
+
+  <div class="sub" id="fabrication" data-title="Fabrication d'un programme">
+    <h3 class="h3">Le circuit d'un programme</h3>
+    <ol class="steps">
+      <li><b>Saisine</b><span>Le ministre saisit le Conseil supérieur des programmes (CSP), instance indépendante.</span></li>
+      <li><b>Groupe d'experts</b><span>Un groupe (GEPP pour une écriture, GRP pour une révision) rédige le projet : universitaires, inspecteurs, professeurs repérés comme formateurs.</span></li>
+      <li><b>Vote du CSP</b><span>Le groupe présente sa copie à une quinzaine de membres ; le CSP peut l'ajuster avant de la rendre publique.</span></li>
+      <li><b>Consultation</b><span>La DGESCO consulte associations de professeurs, organisations syndicales et formateurs.</span></li>
+      <li><b>CSE</b><span>Passage et vote au Conseil supérieur de l'éducation.</span></li>
+      <li><b>Décision</b><span>Le ministre arrête seul le programme définitif.</span></li>
+    </ol>
+    <p class="cap">Schéma : étapes d'élaboration décrites par l'inspecteur.</p>
+  </div>
+
+  <div class="sub" id="chronologie" data-title="Chronologie">
+    <h3 class="h3">Chronologie du programme de technologie</h3>
+    <div class="cards">
+      <div class="card date"><span class="d">7 avril 2023</span><p>Sollicitation du groupe d'élaboration du programme ; écriture en un temps très court (copie rendue fin juin).</p></div>
+      <div class="card date"><span class="d">29 février 2024</span><p>Publication au BO n° 9 ; application en 5e à la rentrée 2024, en 4e en 2025, en 3e en 2026.</p></div>
+      <div class="card date"><span class="d">13 mars 2024</span><p>Nouvelle saisine : révision de tous les programmes du cycle 4, technologie comprise. Constitution d'un groupe de révision (GRP).</p></div>
+      <div class="card date"><span class="d">Juin 2025</span><p>Remise du projet d'aménagement du programme, puis phase de consultation <span class="tag">date à vérifier</span>.</p></div>
+      <div class="card date"><span class="d">26 novembre 2026</span><p>Présentation de la version stabilisée devant le CSP.</p></div>
+      <div class="card date"><span class="d">Début 2027</span><p>Publication envisagée avant la période de réserve électorale (à partir de début mars 2027).</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="previsionnel" data-title="Mise en œuvre envisagée">
+    <h3 class="h3">Mise en œuvre envisagée</h3>
+    <div class="cards">
+      <div class="card"><h3>Rentrée 2027</h3><p>Entrée en vigueur en 5e, puis déploiement progressif en 4e et en 3e les années suivantes.</p></div>
+      <div class="card"><h3>Formation</h3><p>Des actions nationales (PNF) sont déjà préparées par la DGESCO et l'inspection générale, pour être lancées dès la publication.</p></div>
+      <div class="card"><h3>Besoin de stabilité</h3><p>L'inspecteur reconnaît l'effort de déploiement en cours et souhaite qu'un programme puisse ensuite s'installer dans la durée.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROGRAMME ========== -->
+<section class="view" id="programme" data-title="Programme aménagé">
+  <p class="sur">Rubrique 2</p>
+  <h2>Le programme aménagé de technologie : une explicitation, pas une rupture</h2>
+
+  <div class="sub" id="esprit" data-title="Esprit du texte">
+    <h3 class="h3">Esprit du texte</h3>
+    <blockquote>Le projet d'aménagement a été pensé comme une forme de document d'accompagnement, une explicitation du programme en vigueur.</blockquote>
+    <div class="cards">
+      <div class="card"><h3>Continuité</h3><p>Le programme de 2024 venait d'entrer en vigueur : le groupe a choisi de ne pas le déconstruire. Les ajustements portent sur la clarté de quelques formulations.</p></div>
+      <div class="card"><h3>Répartition par niveau</h3><p>Le temps plus long de la révision a permis de répartir les connaissances sur la 5e, la 4e et la 3e, ce qui n'avait pas pu être fait en 2023.</p></div>
+      <div class="card"><h3>Progressivité vers l'autonomie</h3><p>Le texte précise les guidances : documents fournis et étayage présents en 5e, retirés progressivement en 4e puis en 3e.</p></div>
+      <div class="card"><h3>Un tout indivisible</h3><p>Aucune hiérarchie ni priorisation entre les contenus : en introduire une créerait une part optionnelle dans un programme pensé comme un tout.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="structure" data-title="Structure du tableau">
+    <h3 class="h3">Structure du tableau</h3>
+    <div class="cols2">
+      <div class="card colg"><p class="lbl">Colonne de gauche</p><h3>Objectifs d'apprentissage</h3><p>Issus des actuels repères de progressivité, dans la continuité de ce qui se pratique aujourd'hui.</p></div>
+      <div class="card cold"><p class="lbl">Colonne de droite</p><h3>Attendus de formation</h3><p>La formulation « l'élève est capable de… » disparaît à la demande du ministère, mais la colonne est conservée : tous les acteurs consultés l'ont jugée utile. Elle précise, avec des verbes à l'infinitif, ce que recouvrent les objectifs.</p></div>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Attendus de fin de cycle</h3><p>Ils correspondent désormais aux attendus du niveau 3e.</p></div>
+      <div class="card"><h3>Ce qui sera conservé</h3><p>Une grande part du projet d'aménagement connu est maintenue, parfois légèrement remaniée ; « quelques pavés » ont changé.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="themes" data-title="Les trois thèmes">
+    <h3 class="h3">Les trois thèmes, inchangés</h3>
+    <div class="cards">
+      <div class="card th t1"><span class="num">1</span><h3>L'objet et sa place dans la société</h3><p>Objet abordé en boîte noire : son influence, sa place, le choisir, l'utiliser, son contexte social et environnemental.</p></div>
+      <div class="card th t2"><span class="num">2</span><h3>Fonctionnement et constitution</h3><p>Ce qui se passe à l'intérieur : constituants, matérialité, informatique embarquée, écosystème et objets communicants.</p></div>
+      <div class="card th t3"><span class="num">3</span><h3>Initiation à la démarche d'ingénierie</h3><p>De la conception à la réalisation d'un prototype accessible à des collégiens.</p></div>
+    </div>
+    <div class="card note wide"><h3>Point de vigilance</h3><p>Le découpage en thèmes facilite l'appropriation, mais une séquence peut et doit puiser dans plusieurs thèmes. Traiter les thèmes de façon cloisonnée empêche les élèves de relier les notions, par exemple de comprendre une chaîne d'énergie et de questionner en même temps la place d'un objet dans la société.</p></div>
+  </div>
+
+  <div class="sub" id="vocabulaire" data-title="Vocabulaire en débat">
+    <h3 class="h3">Vocabulaire en débat</h3>
+    <div class="cards">
+      <div class="card"><h3>« Développement durable »</h3><p>Terme contesté lors des consultations ; il devrait être remplacé par une formulation autour de la transition écologique et des enjeux environnementaux. Le fond ne change pas : tout objet a un impact, et l'enjeu est de faire des choix techniques raisonnés pour un besoin donné, parfois en faveur de solutions sobres.</p></div>
+      <div class="card"><h3>Argumenter sans bonne réponse unique</h3><p>Pas d'analyse de cycle de vie chiffrée attendue : une première argumentation qualitative sur l'impact des objets, dans des situations où plusieurs réponses argumentées sont recevables.</p></div>
+      <div class="card"><h3>« Démarche d'ingénierie »</h3><p>Expression discutée par une organisation syndicale. Il s'agit d'une initiation, au service d'une culture technologique du citoyen et de l'éveil d'appétences pour l'orientation.</p></div>
+      <div class="card"><h3>Le nom de la discipline</h3><p>Un participant a proposé « sciences de l'ingénieur » au collège, par cohérence avec le lycée. Le sujet a été posé puis arbitré sans changement. L'inspecteur souligne la polysémie du mot « technologie » et la nécessité, d'abord, de converger au sein de la filière STI.</p></div>
+    </div>
+    <p class="cap">Exemple cité par un participant : en STI2D, l'intitulé « architecture et construction » attirerait bien plus de filles que l'ancien « génie civil ».</p>
+  </div>
+</section>
+
+<!-- ========== DIDACTIQUE ========== -->
+<section class="view" id="didactique" data-title="Points d'attention didactiques">
+  <p class="sur">Rubrique 3</p>
+  <h2>Points d'attention pour l'enseignement</h2>
+
+  <div class="sub" id="objet" data-title="Objet technique et réel">
+    <h3 class="h3">Rester sur l'objet technique et le réel</h3>
+    <div class="cards">
+      <div class="card"><h3>Deux entrées complémentaires</h3><p>Les mathématiques abordent l'informatique par des programmes qui manipulent des données. La technologie l'aborde par les systèmes embarqués et l'écosystème d'un objet. Une activité comme le jeu de Nim, sans objet technique, sort du champ de la discipline.</p></div>
+      <div class="card"><h3>Formaliser les concepts</h3><p>Le rapport de l'inspection générale sur l'enseignement de l'informatique aux cycles 3 et 4 a constaté que la technologie développe la pensée informatique mais formalise insuffisamment les concepts, notamment lors des synthèses.</p></div>
+      <div class="card"><h3>Trois mondes, des écarts</h3><p>Entre ce que l'on veut, ce que l'on simule et ce que l'on obtient, il existe toujours un écart. Faire appréhender cet écart est un objectif en soi.</p></div>
+      <div class="card"><h3>Ramener du concret</h3><p>Face à des machines très anthropomorphes, le matériel réel reste un élément clé, même s'il demande du temps d'entretien.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="representations" data-title="Représentations libres">
+    <h3 class="h3">Représentations : pas de norme imposée</h3>
+    <div class="cards">
+      <div class="card"><h3>Aucune norme d'analyse fonctionnelle</h3><p>Pas de cours sur une norme (SysML ou autre). La forme d'une flèche ou d'un bloc importe peu ; le respect d'une norme ne sera pas évalué.</p></div>
+      <div class="card"><h3>Ce qui compte</h3><p>Organiser les éléments, montrer le sens des échanges, produire un schéma compréhensible par d'autres.</p></div>
+      <div class="card"><h3>Éviter un biais</h3><p>Entrer d'emblée par l'ingénierie système fige les solutions ; une démarche logique part d'abord de l'expérience utilisateur souhaitée.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="erreur" data-title="Algorithme et erreur">
+    <h3 class="h3">Penser l'algorithme et structurer l'analyse de l'erreur</h3>
+    <div class="cards">
+      <div class="card"><h3>Algorithme avant programme</h3><p>Un biais fréquent : passer directement du besoin à l'assemblage de blocs. Un programme qui échoue peut venir d'un algorithme mal pensé ou d'une traduction défaillante ; les élèves doivent apprendre à distinguer les deux.</p></div>
+      <div class="card"><h3>L'erreur, oui ; le hasard, non</h3><p>Exemple observé en classe : des élèves motivés modifient des paramètres au hasard pendant 35 minutes et finissent démotivés, sans avoir identifié que la position de départ du robot était un paramètre. L'enjeu est de guider une analyse méthodique du dysfonctionnement.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="programmation" data-title="Programmation et IA">
+    <h3 class="h3">Faut-il encore apprendre à programmer ?</h3>
+    <div class="cards">
+      <div class="card"><h3>Position de l'inspecteur</h3><p>Oui, aujourd'hui : écrire quelques lignes permet de comprendre qu'un ordinateur n'a rien de magique. La question pourra être reposée dans quelques années.</p></div>
+      <div class="card"><h3>Pas de cours de syntaxe</h3><p>La programmation par blocs reste la référence du programme ; le passage au texte (Python, par exemple en 3e) est possible si les outils le permettent, sans cours de syntaxe.</p></div>
+      <div class="card"><h3>Débat dans la salle</h3><p>Plusieurs participants questionnent la place des blocs à l'heure de l'IA et insistent sur l'expression du besoin et de l'algorithme. L'inspecteur rappelle les limites actuelles du code généré pour des systèmes d'information complexes.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="chiffrement" data-title="Chiffrement">
+    <h3 class="h3">Chiffrement : rester au principe</h3>
+    <div class="card wide"><p>Le programme demande le principe : sur un réseau, des informations peuvent être interceptées ; le chiffrement les rend inexploitables. Les séquences détaillées sur le code de César ou le binaire dépassent l'objectif. Le programme étant ambitieux, ne pas aller plus loin que nécessaire.</p></div>
+  </div>
+
+  <div class="sub" id="ia" data-title="Intelligence artificielle">
+    <h3 class="h3">Intelligence artificielle</h3>
+    <div class="cards">
+      <div class="card"><h3>Pas d'algorithmique de l'IA</h3><p>Pas de rétropropagation ni de programmation d'un modèle. En revanche, entraîner un modèle de classification avec quelques catégories et quelques images permet d'aborder biais et alignement.</p></div>
+      <div class="card"><h3>Exemple de séquence</h3><p>Un modèle entraîné à reconnaître vélos et trottinettes à partir d'images d'une seule couleur échoue dès que la couleur change : une façon concrète de faire comprendre les biais de données.</p></div>
+      <div class="card"><h3>Littératie de l'IA</h3><p>L'IA générative est utilisée en deuxième intention : l'élève fait d'abord sa propre proposition, puis la confronte à l'outil, dans le respect du cadre d'usage.</p></div>
+      <div class="card note"><h3>Cadre d'usage</h3><p>Pas de manipulation d'IA générative par les élèves eux-mêmes avant la 4e. Le cadre pourrait évoluer, notamment avec la fusion annoncée des moteurs de recherche et de l'IA générative.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SNT ========== -->
+<section class="view" id="snt" data-title="SNT">
+  <p class="sur">Rubrique 4</p>
+  <h2>SNT : un programme réécrit pour la rentrée 2027</h2>
+
+  <div class="sub" id="snt-saisine" data-title="Saisine et calendrier">
+    <h3 class="h3">Saisine et calendrier</h3>
+    <div class="cards">
+      <div class="card date"><span class="d">20 juillet 2026</span><p>Saisine du CSP pour réviser l'ensemble du programme de SNT et y intégrer la formation à l'intelligence artificielle.</p></div>
+      <div class="card date"><span class="d">Décembre 2026</span><p>Vote du projet par le CSP et publication sur le site du ministère.</p></div>
+      <div class="card date"><span class="d">Janvier 2027</span><p>Consultation, à un rythme soutenu ; publication nécessaire avant mars pour une mise en œuvre à la rentrée 2027.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="snt-orientations" data-title="Orientations">
+    <h3 class="h3">Orientations connues</h3>
+    <div class="cards">
+      <div class="card"><h3>Informatique fondamentale</h3><p>Un enseignement davantage orienté vers la compréhension des systèmes numériques, sans programmation avancée.</p></div>
+      <div class="card"><h3>Articulation avec le lycée technologique</h3><p>La lettre de saisine demande une articulation avec STI2D et avec l'enseignement de systèmes d'information de gestion (SIG) en STMG, en écho au rapport de l'inspection générale sur l'informatique au lycée.</p></div>
+      <div class="card"><h3>Qui enseignera ?</h3><p>Selon l'inspecteur, l'enseignement resterait ouvert aux disciplines à dimension scientifique. Les participants pointent des besoins de formation.</p></div>
+      <div class="card"><h3>Un enjeu citoyen</h3><p>Exemples évoqués : services « gratuits » qui captent les usages, plateformes qui augmentent leurs prix une fois installées, souveraineté numérique européenne.</p></div>
+    </div>
+    <p class="cap">L'inspecteur ne fait pas partie du groupe SNT : ces éléments sont donnés avec toutes les réserves d'usage.</p>
+  </div>
+</section>
+
+<!-- ========== DNB ========== -->
+<section class="view" id="dnb" data-title="DNB 2027">
+  <p class="sur">Rubrique 5</p>
+  <h2>DNB 2027 : deux évolutions majeures</h2>
+
+  <div class="sub" id="langue" data-title="Maîtrise de la langue">
+    <h3 class="h3">Maîtrise de la langue</h3>
+    <div class="cards">
+      <div class="card"><h3>Le cadre</h3><p>Au moins 2 points par épreuve, sur la base d'une grille commune à quatre paliers (note de service du 11 septembre 2026).</p></div>
+      <div class="card"><h3>Le lexique disciplinaire compte</h3><p>Le lexique évalué inclut le vocabulaire technique : employer « constituant » et non un terme approximatif.</p></div>
+      <div class="card"><h3>Organisation de la pensée</h3><p>Une question imposera une rédaction (argumentaire, justification d'un choix, protocole expliqué), pour évaluer la langue sur un texte suffisant.</p></div>
+      <div class="card"><h3>Pas de découpage mécanique</h3><p>Chaque ligne de la grille donne une tendance ; l'expertise du correcteur fixe ensuite le nombre de points, sans découpage en quarts de point.</p></div>
+    </div>
+    <div class="card note wide"><h3>Conseil de classe, issu des échanges</h3><p>Entraîner les élèves, dès la 5e, à rédiger des réponses qui reprennent les termes de la question : « Les constituants qui appartiennent à la chaîne d'énergie sont… ». Dans le contexte de l'AEFE, où de nombreux élèves sont allophones, cet entraînement est d'autant plus nécessaire.</p></div>
+  </div>
+
+  <div class="sub" id="niveau3e" data-title="Programme de 3e">
+    <h3 class="h3">Évaluer le programme de 3e</h3>
+    <div class="cards">
+      <div class="card"><h3>Changement de texte</h3><p>Les épreuves portent désormais sur le programme de la classe de 3e, et non plus du cycle 4. Une question de niveau 5e ne peut plus constituer une question entière.</p></div>
+      <div class="card"><h3>Questions en deux temps</h3><p>Une première étape accessible permet de cranter des points (ex. : repérer dans un texte ce qui relève de la chaîne d'énergie), une seconde vise l'attendu de 3e (ex. : représenter la chaîne d'énergie). Un élève qui ne traite que la première partie plafonne.</p></div>
+      <div class="card"><h3>Documents allégés</h3><p>Moins de documents techniques, informations placées au niveau de la question, pas de « pavé » où chercher une seule donnée.</p></div>
+      <div class="card"><h3>Programmation au DNB</h3><p>Scratch reste présent, sous forme de structure fournie à paramétrer ; pas d'écriture complète d'algorithme.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="correction" data-title="Correction et harmonisation">
+    <h3 class="h3">Correction et harmonisation</h3>
+    <div class="cards">
+      <div class="card"><h3>Évaluer finement</h3><p>Une chaîne imparfaite mais avec quelques constituants logiquement organisés mérite des points : sortir du « juste ou faux ».</p></div>
+      <div class="card"><h3>Sujet de référence, question 3</h3><p>Pour le protocole de vérification d'un capteur de profondeur, aucun calcul d'incertitude n'est attendu : comparer à une distance connue, puis répéter la mesure ou varier les distances, constitue déjà une très bonne réponse.</p></div>
+      <div class="card"><h3>Éléments de correction</h3><p>L'inspection générale pilote désormais les sujets du DNB et fournira des corrigés gradués pour guider les correcteurs, y compris ceux d'autres disciplines.</p></div>
+      <div class="card"><h3>Épreuve de sciences</h3><p>Le tirage de deux disciplines sur trois relève d'une décision politique ; aucune évolution n'est annoncée.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="besoins" data-title="Besoins particuliers">
+    <h3 class="h3">Élèves à besoins particuliers</h3>
+    <div class="cards">
+      <div class="card"><h3>Troubles du langage écrit</h3><p>Principe annoncé : pour les élèves concernés, l'orthographe et la syntaxe sont retirées ; restent évalués le lexique et l'organisation de la pensée. Modalités opérationnelles encore en cours d'arbitrage.</p></div>
+      <div class="card"><h3>Élève non voyant</h3><p>Seule la partie programmation par blocs est retirée ; le reste du sujet se traite.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONCOURS ========== -->
+<section class="view" id="concours" data-title="Concours général du collège">
+  <p class="sur">Rubrique 6</p>
+  <h2>Concours général du collège : « Informatique, technologie et numérique »</h2>
+
+  <div class="sub" id="format" data-title="Format de l'épreuve">
+    <h3 class="h3">Format de l'épreuve</h3>
+    <div class="cards">
+      <div class="card"><h3>2 h 30, deux parties</h3><p>Une partie technologique (objet ou système intégrant de l'informatique embarquée) et une partie algorithmique relevant des mathématiques, sur un thème commun (véhicules autonomes dans le sujet zéro).</p></div>
+      <div class="card"><h3>Tout le programme</h3><p>Focus sur l'informatique, mais l'ensemble du programme de technologie est mobilisable.</p></div>
+      <div class="card"><h3>Parties indépendantes</h3><p>Questions conçues pour qu'un élève puisse réutiliser une fonction qu'il n'a pas su écrire et passer d'une partie à l'autre.</p></div>
+      <div class="card"><h3>Calendrier</h3><p>Première session en février 2027 ; un sujet zéro est disponible sur Éduscol. Calendrier propre au réseau AEFE non encore connu <span class="tag">à vérifier</span>.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="pseudocode" data-title="Pseudo-code">
+    <h3 class="h3">Pourquoi un pseudo-code ?</h3>
+    <div class="cards">
+      <div class="card"><h3>Le problème des blocs à l'écrit</h3><p>Dessiner des blocs sur papier limite le type de questions, alourdit les sujets de captures d'écran et pénalise certains élèves.</p></div>
+      <div class="card"><h3>Ce qui est évalué</h3><p>La manière de structurer le traitement d'un problème, pas la maîtrise du pseudo-code : un signe égal à la place d'une flèche n'a aucune importance.</p></div>
+      <div class="card"><h3>Hors programme et hors DNB</h3><p>Le pseudo-code n'entre ni dans le programme de technologie ni au DNB ; il peut servir d'outil en classe si besoin.</p></div>
+      <div class="card"><h3>Types de questions</h3><p>Paramétrer un programme, critiquer ou modifier un pseudo-code existant (ex. : empêcher la batterie de descendre sous 20 % de charge), réutiliser des fonctions pour résoudre un problème final plus exigeant.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="inscription" data-title="Inscription et correction">
+    <h3 class="h3">Inscription et correction</h3>
+    <div class="cards">
+      <div class="card"><h3>Élèves volontaires</h3><p>Tout élève de 3e volontaire peut s'inscrire ; objectif d'environ 10 % des collégiens cette année, avec une attention à la parité.</p></div>
+      <div class="card"><h3>Inviter, pas désigner</h3><p>Encourager aussi des élèves qui ne se proposent pas spontanément ou qui n'apparaissent pas dans les radars.</p></div>
+      <div class="card"><h3>Double correction</h3><p>Chaque copie est corrigée par un professeur de technologie et un professeur de mathématiques ; pas de note communiquée, mais des prix et des accessits.</p></div>
+      <div class="card"><h3>Organisation</h3><p>L'inspection générale produit les sujets ; correction, organisation et remise des prix relèvent du niveau académique.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="vigilances" data-title="Vigilances">
+    <h3 class="h3">Vigilances</h3>
+    <div class="card note wide"><p>Les échanges ont pointé un risque de dérives lorsque l'épreuve se déroule dans les établissements : lors d'une édition à distance des Olympiades d'informatique, des établissements jamais vus auparavant ont rendu des copies parfaites. Dans le réseau, la diversité des statuts d'établissement et l'enjeu de « vitrine » appellent une réflexion sur les conditions de passation.</p></div>
+    <p class="cap">Pratique partagée par un participant : préparer les élèves dans un club dès la 4e et le début de la 3e.</p>
+  </div>
+</section>
+
+<!-- ========== ACTIONS ========== -->
+<section class="view" id="actions" data-title="Pistes pour l'équipe">
+  <p class="sur">Rubrique 7</p>
+  <h2>Pistes pour l'équipe de technologie, SNT et NSI</h2>
+
+  <div class="sub" id="court-terme" data-title="Dès maintenant">
+    <h3 class="h3">Dès maintenant</h3>
+    <div class="cards">
+      <div class="card act"><span class="num">1</span><h3>Préparer le DNB 2027</h3><p>Intégrer dans les évaluations de 3e des questions en deux temps et au moins une question à rédiger ; partager la grille de maîtrise de la langue avec les élèves.</p></div>
+      <div class="card act"><span class="num">2</span><h3>Travailler le lexique</h3><p>Constituer un lexique technique de cycle 4 et entraîner la reprise des termes de la question dans les réponses, dès la 5e.</p></div>
+      <div class="card act"><span class="num">3</span><h3>Concours général</h3><p>Repérer et inviter des élèves de 3e ; étudier le sujet zéro en binôme avec un collègue de mathématiques.</p></div>
+      <div class="card act"><span class="num">4</span><h3>Revoir les séquences « informatique »</h3><p>Vérifier qu'elles partent d'un objet technique, distinguent algorithme et programme et structurent l'analyse de l'erreur.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="moyen-terme" data-title="D'ici la rentrée 2027">
+    <h3 class="h3">D'ici la rentrée 2027</h3>
+    <div class="cards">
+      <div class="card act"><span class="num">5</span><h3>Suivre la publication</h3><p>Lire le programme aménagé de technologie dès sa parution (début 2027) et repérer ce qui change pour la progression de 5e.</p></div>
+      <div class="card act"><span class="num">6</span><h3>Anticiper la nouvelle SNT</h3><p>Suivre la consultation de janvier 2027 et faire remonter l'avis de l'équipe ; inventorier les activités IA existantes réutilisables.</p></div>
+      <div class="card act"><span class="num">7</span><h3>IA et classification</h3><p>Construire une activité d'entraînement d'un modèle de classification autour d'un objet, pour aborder les biais de données.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RÉFÉRENCES ========== -->
+<section class="view" id="references" data-title="Références">
+  <p class="sur">Rubrique 8</p>
+  <h2>Références vérifiées</h2>
+  <div class="sub" id="textes" data-title="Textes officiels">
+    <h3 class="h3">Textes officiels</h3>
+    <div class="cards">
+      <div class="card ref"><h3>Programme de technologie du cycle 4</h3><p>Arrêté du 9 février 2024, BO n° 9 du 29 février 2024.</p><a href="https://www.education.gouv.fr/bo/2024/Hebdo9/MENE2402802A">education.gouv.fr</a></div>
+      <div class="card ref"><h3>Ressources d'accompagnement</h3><p>Ressources du programme de technologie au cycle 4, Éduscol.</p><a href="https://eduscol.education.gouv.fr/5745/ressources-d-accompagnement-du-programme-de-technologie-au-cycle-4">eduscol.education.gouv.fr</a></div>
+      <div class="card ref"><h3>Maîtrise de la langue aux examens</h3><p>Note de service du 11 septembre 2026, BO spécial n° 4 du 17 septembre 2026.</p><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2623195N">education.gouv.fr</a></div>
+      <div class="card ref"><h3>Révision du programme de SNT</h3><p>Lettre de saisine du 20 juillet 2026 au CSP.</p><a href="https://www.education.gouv.fr/le-conseil-superieur-des-programmes/revision-du-programme-de-sciences-numeriques-et-technologie-snt-de-seconde-505738">education.gouv.fr</a></div>
+      <div class="card ref"><h3>Concours général du collège</h3><p>Présentation officielle ; première session en février 2027.</p><a href="https://eduscol.education.gouv.fr/7102/le-concours-general-du-college">eduscol.education.gouv.fr</a></div>
+      <div class="card ref"><h3>Sujet zéro</h3><p>Exemple de sujet « Informatique, technologie et numérique », 2 h 30.</p><a href="https://eduscol.education.gouv.fr/sites/default/files/document/cgc-sujet-0-informatique-technologie-et-numerique-129697.pdf">eduscol.education.gouv.fr</a></div>
+    </div>
+  </div>
+  <div class="sub" id="non-verifie" data-title="Non vérifié">
+    <h3 class="h3">Éléments non vérifiés</h3>
+    <div class="card note wide"><p>Dates internes du groupe de révision (remise de la copie, présentation au CSP du 26 novembre 2026), objectif de 10 % de participants au concours, calendrier du concours dans le réseau AEFE : propos de l'inspecteur, sans texte publié consulté.</p></div>
+  </div>
+</section>
+
+    <div class="pn" id="pn"><a href="#calendrier">← Calendrier des programmes</a><a href="#didactique">Points d'attention didactiques →</a></div>
+  </main>
+</div>
+<footer>
+  <div class="logos">
+    <img class="zao" src="data:image/png;base64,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" alt="Logo AEFE zone Afrique occidentale">
+    <span class="pas"><img src="data:image/png;base64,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" alt="Logo du Lycée Français Jean-Mermoz"></span>
+    <svg class="bv" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Logo BV — Bruno Vuillemin"><path d="M120.52 43.62 A60 60 0 0 1 156.38 79.48" fill="none" stroke="#2C7658" stroke-width="10" stroke-linecap="round"></path><path d="M159.09 89.58 A60 60 0 0 1 145.96 138.57" fill="none" stroke="#AD4846" stroke-width="10" stroke-linecap="round"></path><path d="M138.57 145.96 A60 60 0 0 1 89.58 159.09" fill="none" stroke="#009199" stroke-width="10" stroke-linecap="round"></path><path d="M79.48 156.38 A60 60 0 0 1 43.62 120.52" fill="none" stroke="#7AB1E9" stroke-width="10" stroke-linecap="round"></path><path d="M40.91 110.42 A60 60 0 0 1 54.04 61.43" fill="none" stroke="#DD663C" stroke-width="10" stroke-linecap="round"></path><path d="M61.43 54.04 A60 60 0 0 1 110.42 40.91" fill="none" stroke="#AD028D" stroke-width="10" stroke-linecap="round"></path><g transform="translate(100 100) scale(0.10420 -0.10420) translate(-702.0 -351.0)" stroke-linejoin="round"><path d="M500 360Q550 349 579.0 311.0Q608 273 608 222Q608 206 605 191Q590 103 519.0 51.5Q448 0 338 0H11L135 702H451Q546 702 598.0 663.0Q650 624 650 555Q650 538 647 520Q636 458 596.0 417.0Q556 376 500 360ZM468 491Q469 497 469 507Q469 536 450.0 551.5Q431 567 394 567H282L256 417H367Q410 417 436.0 436.0Q462 455 468 491ZM437 232Q437 261 416.0 277.5Q395 294 358 294H234L206 136H332Q376 136 402.0 156.0Q428 176 435 214Q437 226 437 232Z" fill="#2C3A4E" stroke="#2C3A4E" stroke-width="105.6"></path><path d="M500 360Q550 349 579.0 311.0Q608 273 608 222Q608 206 605 191Q590 103 519.0 51.5Q448 0 338 0H11L135 702H451Q546 702 598.0 663.0Q650 624 650 555Q650 538 647 520Q636 458 596.0 417.0Q556 376 500 360ZM468 491Q469 497 469 507Q469 536 450.0 551.5Q431 567 394 567H282L256 417H367Q410 417 436.0 436.0Q462 455 468 491ZM437 232Q437 261 416.0 277.5Q395 294 358 294H234L206 136H332Q376 136 402.0 156.0Q428 176 435 214Q437 226 437 232Z" fill="#F3EDE2"></path><g transform="translate(599.0 0)"><path d="M264 702 345 172 612 702H794L421 0H207L82 702Z" fill="#2C3A4E" stroke="#2C3A4E" stroke-width="105.6"></path><path d="M264 702 345 172 612 702H794L421 0H207L82 702Z" fill="#7AB1E9"></path></g></g></svg>
+  </div>
+  <div class="sig"><b>Bruno Vuillemin - Formateur Technologie - NSI - SNT zone ZAO</b><br><span>Lycée Français Jean-Mermoz — Dakar · Compte rendu mis à jour le 2 décembre 2026</span></div>
+</footer>
+<script>
+{
+const views=[...document.querySelectorAll('.view')];
+const nav=document.getElementById('navlist'),menu=document.getElementById('menu'),burger=document.getElementById('burger'),pn=document.getElementById('pn');
+const parentOf={};const top=document.getElementById('top');const setH=()=>document.documentElement.style.setProperty('--hh',top.offsetHeight+'px');new ResizeObserver(setH).observe(top);setH();
+views.forEach(v=>v.querySelectorAll('.sub').forEach(s=>parentOf[s.id]=v.id));
+function render(vid){
+  nav.innerHTML=views.map(v=>{
+    const on=v.id===vid;
+    const subs=on?'<ul>'+[...v.querySelectorAll('.sub')].map(s=>`<li><a href="#${s.id}">${s.dataset.title}</a></li>`).join('')+'</ul>':'';
+    return `<li class="${on?'on':''}"><a href="#${v.id}"${on?' aria-current="page"':''}>${v.dataset.title}</a>${subs}</li>`;
+  }).join('');
+  const i=views.findIndex(v=>v.id===vid);
+  const p=views[i-1],n=views[i+1];
+  pn.innerHTML=(p?`<a href="#${p.id}">← ${p.dataset.title}</a>`:'<span></span>')+(n?`<a href="#${n.id}">${n.dataset.title} →</a>`:'<span></span>');
+}
+function go(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  let vid=views.some(v=>v.id===h)?h:(parentOf[h]||'accueil');
+  views.forEach(v=>v.classList.toggle('on',v.id===vid));
+  render(vid);
+  menu.classList.remove('open');burger.setAttribute('aria-expanded','false');
+  if(parentOf[h]){const el=document.getElementById(h);requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));}
+  else window.scrollTo(0,0);
+}
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+window.addEventListener('hashchange',go);
+go();
+}
+</script>
+
+
+</body></html>
