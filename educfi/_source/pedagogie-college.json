@@ -1,0 +1,288 @@
+{
+  "prototype-25-euros": {
+    "levier": {
+      "dire": "« Votre client a validé le cahier des charges. Il ajoute une contrainte : le prototype ne doit pas coûter plus de 25 €. Comme dans une vraie entreprise. »",
+      "eviter": "Ne pas présenter le budget comme un exercice de calcul à part. C'est une contrainte du cahier des charges, au même titre que la fonction."
+    },
+    "gestes": [
+      {"prof": "Rappelle le cahier des charges et ajoute la contrainte de coût au tableau.", "eleves": "Repèrent fonctions obligatoires et contrainte.", "relance": "« Quelles fonctions sont obligatoires ? Lesquelles sont au choix ? »"},
+      {"prof": "Distribue la liste de prix, laisse les équipes chercher.", "eleves": "Testent des combinaisons et calculent.", "relance": "« Votre solution remplit-elle toutes les fonctions ? Combien vous reste-t-il ? »"},
+      {"prof": "Exige une nomenclature propre (composant, fonction, prix).", "eleves": "Rédigent la nomenclature.", "relance": "« Pourquoi garder une marge plutôt que tout dépenser ? »"},
+      {"prof": "Organise un oral court par équipe, comme une revue de projet.", "eleves": "Justifient leur choix technique et économique.", "relance": "« Si le moteur était indispensable, que proposeriez-vous au client ? »"},
+      {"prof": "Fait formuler ce qui a été sacrifié pour tenir le budget.", "eleves": "Identifient l'arbitrage fonction / coût.", "relance": "« Dans votre vie, quand avez-vous renoncé à une option pour tenir un budget ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Choisir le moteur parce qu'il est « plus impressionnant ».", "reponse": "Faire calculer le total : 27 € dépasse le budget, la solution est refusée."},
+      {"erreur": "Dépenser exactement 25 € sans marge.", "reponse": "Poser la question de la casse d'un composant : qui paie ?"},
+      {"erreur": "Oublier les fixations ou la structure.", "reponse": "Revenir au cahier des charges : ce qui est obligatoire se compte en premier."}
+    ],
+    "evaluer": {
+      "discipline": ["La solution remplit les deux fonctions (détecter, signaler).", "La nomenclature est complète et juste."],
+      "decision": ["Le coût total respecte le budget avec une marge.", "L'équipe justifie l'arbitrage entre fonction et coût."]
+    }
+  },
+  "smartphone-quatre-ans": {
+    "levier": {
+      "dire": "« Votre téléphone vient de tomber dans l'eau. Vous en rachetez un et vous le garderez quatre ans. Vous êtes l'expert technique : lequel recommandez-vous ? »",
+      "eviter": "Ne pas parler de marques réelles ni du prix des téléphones des élèves. Les modèles A, B et C sont fictifs."
+    },
+    "gestes": [
+      {"prof": "Pose la situation et fait voter : lequel achèteriez-vous ?", "eleves": "Votent, souvent pour le moins cher (B).", "relance": "« Sur quel critère avez-vous choisi ? »"},
+      {"prof": "Distribue les fiches techniques par groupes.", "eleves": "Relèvent prix, indice de réparabilité, durée de vie.", "relance": "« Que veut dire un indice de 3/10 ? »"},
+      {"prof": "Demande le coût sur quatre ans, sans donner la méthode.", "eleves": "Calculent, découvrent que B coûte plus que C.", "relance": "« Combien de téléphones B faudra-t-il acheter en quatre ans ? »"},
+      {"prof": "Donne un besoin (photos, stockage) et demande un choix argumenté.", "eleves": "Choisissent avec au moins deux critères.", "relance": "« Le moins cher sur quatre ans répond-il à ce besoin ? »"},
+      {"prof": "Compare avec le vote initial et fait écrire la règle.", "eleves": "Expliquent ce qui a changé dans leur choix.", "relance": "« Pour quel autre objet ce raisonnement marche-t-il ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Ne comparer que les prix d'achat.", "reponse": "Faire compléter une ligne « ce qui arrivera en 4 ans » pour chaque téléphone."},
+      {"erreur": "Oublier de racheter B au bout de deux ans.", "reponse": "Dessiner une frise de quatre ans et y placer chaque dépense."},
+      {"erreur": "Penser que le plus cher est forcément le meilleur.", "reponse": "Montrer que A coûte plus que C sur quatre ans : le prix ne dit pas tout."}
+    ],
+    "evaluer": {
+      "discipline": ["Les critères techniques sont lus et expliqués (réparabilité, durée de vie).", "Le tableau de comparaison est complet."],
+      "decision": ["Les trois coûts sur quatre ans sont justes.", "Le choix final s'appuie sur le coût total et le besoin."]
+    }
+  },
+  "cout-appareil-electrique": {
+    "levier": {
+      "dire": "« Le service intendance doit remplacer les lampes du CDI. Deux modèles. Il vous demande un avis argumenté de physiciens. »",
+      "eviter": "Ne pas demander les factures d'électricité des familles. Le tarif est fictif et fourni."
+    },
+    "gestes": [
+      {"prof": "Présente les deux lampes et leur prix ; fait deviner la moins chère « au total ».", "eleves": "Font une première hypothèse.", "relance": "« Qu'est-ce qui coûte, à part l'achat ? »"},
+      {"prof": "Rappelle E = P × t et les unités.", "eleves": "Convertissent watts et heures, puis Wh en kWh.", "relance": "« Pourquoi les fournisseurs facturent-ils en kWh ? »"},
+      {"prof": "Laisse calculer énergie et coût sur un an.", "eleves": "Calculent et comparent.", "relance": "« Vos résultats ont-ils un ordre de grandeur raisonnable ? »"},
+      {"prof": "Pose la question du temps de « remboursement » du surcoût.", "eleves": "Calculent l'économie par jour, puis le nombre de jours.", "relance": "« Et si la lampe n'était allumée qu'une heure par jour ? »"},
+      {"prof": "Fait rédiger l'avis à l'intendance en trois phrases.", "eleves": "Rédigent une recommandation chiffrée.", "relance": "« Quel argument convaincra le plus ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Oublier de convertir les Wh en kWh avant d'appliquer le tarif.", "reponse": "Faire écrire l'unité du tarif (€/kWh) et vérifier la cohérence des unités."},
+      {"erreur": "Comparer seulement les prix d'achat.", "reponse": "Additionner achat et coût d'usage sur un an dans un tableau."},
+      {"erreur": "Confondre puissance et énergie.", "reponse": "Comparer : une lampe puissante allumée une minute consomme peu d'énergie."}
+    ],
+    "evaluer": {
+      "discipline": ["La relation E = P × t est appliquée avec les bonnes unités.", "Les conversions Wh / kWh sont justes."],
+      "decision": ["Le coût total sur un an est calculé pour les deux lampes.", "La recommandation est argumentée par des chiffres."]
+    }
+  },
+  "solde-releve-compte": {
+    "levier": {
+      "dire": "« Voici un document que vous recevrez bientôt : un relevé de compte. Il est rempli de nombres positifs et négatifs. Exactement ce que nous travaillons. »",
+      "eviter": "Ne pas demander aux élèves s'ils ont un compte ou combien il y a dessus. Noé est un personnage fictif."
+    },
+    "gestes": [
+      {"prof": "Projette le relevé et fait chercher le sens de débit, crédit, solde.", "eleves": "Proposent des définitions, les associent au signe − ou +.", "relance": "« Un débit fait-il monter ou descendre le solde ? »"},
+      {"prof": "Fait calculer le solde ligne par ligne.", "eleves": "Additionnent et soustraient les décimaux.", "relance": "« Comment vérifier ton résultat final autrement ? »"},
+      {"prof": "Pose le projet des écouteurs à 70 €.", "eleves": "Comparent et calculent ce qui manque.", "relance": "« Que se passe-t-il si Noé paie quand même ? »"},
+      {"prof": "Révèle le paiement de 4,80 € pas encore enregistré.", "eleves": "Calculent l'argent réellement disponible.", "relance": "« Pourquoi le solde affiché peut-il être trompeur ? »"},
+      {"prof": "Fait écrire la règle.", "eleves": "Copient la règle.", "relance": "« Quels paiements mettent du temps à apparaître ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Additionner tous les montants sans tenir compte du sens.", "reponse": "Faire colorier débits et crédits de deux couleurs avant de calculer."},
+      {"erreur": "Erreurs de calcul avec les centimes (14,99).", "reponse": "Proposer d'arrondir pour estimer, puis de calculer exactement et comparer."},
+      {"erreur": "Croire qu'on peut toujours payer si le solde est presque suffisant.", "reponse": "Expliquer simplement que la banque peut refuser le paiement."}
+    ],
+    "evaluer": {
+      "discipline": ["Les soldes intermédiaires sont justes.", "L'élève vérifie son résultat par une seconde méthode."],
+      "decision": ["Il conclut que l'achat est impossible et calcule le manque.", "Il tient compte de l'opération en attente."]
+    }
+  },
+  "droit-au-compte": {
+    "levier": {
+      "dire": "« Peut-on vivre aujourd'hui sans compte bancaire ? Donnez-moi trois situations où c'est impossible. » Puis : « Alors, avoir un compte, est-ce un droit ? »",
+      "eviter": "Ne pas évoquer de situations réelles d'élèves ou de familles en difficulté. Les trois cas sont fictifs."
+    },
+    "gestes": [
+      {"prof": "Lance la question et note les idées au tableau.", "eleves": "Listent salaire, aides, achats en ligne, sécurité.", "relance": "« Comment ferait-on sans compte pour recevoir un salaire ? »"},
+      {"prof": "Apporte la règle : le droit au compte en France.", "eleves": "Reformulent la règle avec leurs mots.", "relance": "« Qui garantit ce droit ? Que faut-il faire ? »"},
+      {"prof": "Distribue une situation par groupe.", "eleves": "Identifient le droit, la règle, la démarche.", "relance": "« Pourquoi la loi protège-t-elle les mineurs ? »"},
+      {"prof": "Organise la mise en commun et complète un tableau.", "eleves": "Présentent et débattent.", "relance": "« Une règle qui protège peut-elle aussi limiter ? »"},
+      {"prof": "Fait rédiger la définition en deux phrases.", "eleves": "Rédigent la trace écrite.", "relance": "« À quel autre droit ce droit ressemble-t-il ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser qu'une banque est obligée d'ouvrir un compte à tout le monde directement.", "reponse": "Préciser : elle peut refuser, mais la Banque de France peut désigner une banque."},
+      {"erreur": "Penser qu'un mineur peut tout faire seul en ligne.", "reponse": "Rappeler le rôle des représentants légaux et pourquoi il protège."},
+      {"erreur": "Confondre droit et obligation.", "reponse": "Faire distinguer : avoir le droit de… / être obligé de…"}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie le droit, la règle et l'institution qui le garantit.", "Il argumente à partir d'une situation."],
+      "decision": ["Il indique la bonne démarche pour Mme R.", "Il explique pourquoi Léo doit avoir l'accord de ses parents."]
+    }
+  },
+  "epargne-tableur": {
+    "levier": {
+      "dire": "« Inès veut un vélo à 600 €. Elle hésite entre trois façons d'économiser. Le tableur va lui répondre en quelques secondes. »",
+      "eviter": "Ne pas demander combien les élèves peuvent épargner. Les montants sont ceux d'Inès."
+    },
+    "gestes": [
+      {"prof": "Présente le projet d'Inès et les trois scénarios.", "eleves": "Estiment à l'œil le scénario le plus rapide.", "relance": "« Quel scénario choisirais-tu sans calculer ? »"},
+      {"prof": "Fait construire la feuille et recopier la formule.", "eleves": "Écrivent =B2+25 et recopient vers le bas.", "relance": "« Pourquoi ne pas taper chaque valeur à la main ? »"},
+      {"prof": "Demande de lire dans le tableur le mois où 600 € est atteint.", "eleves": "Comparent les trois scénarios.", "relance": "« Combien de mois l'apport de 100 € fait-il gagner ? »"},
+      {"prof": "Fait passer du tableur à la fonction et à l'équation.", "eleves": "Écrivent f(x) = 25x + 100 et résolvent.", "relance": "« Le tableur et l'équation donnent-ils la même réponse ? »"},
+      {"prof": "Fait écrire la règle.", "eleves": "Copient la règle.", "relance": "« Que change un imprévu au mois 6 ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Écrire =B2+25 avec des références figées ($B$2).", "reponse": "Observer la recopie : la référence doit se décaler."},
+      {"erreur": "Compter 0 € au mois 1 au lieu du mois 0.", "reponse": "Faire préciser ce que représente la ligne « mois 0 »."},
+      {"erreur": "Oublier l'apport dans l'équation.", "reponse": "Comparer avec la colonne du tableur au mois 0."}
+    ],
+    "evaluer": {
+      "discipline": ["La formule est juste et correctement recopiée.", "L'équation est posée et résolue."],
+      "decision": ["Les trois délais sont trouvés.", "L'élève explique l'effet de l'apport et de la régularité."]
+    }
+  },
+  "epargne-et-inflation": {
+    "levier": {
+      "dire": "« Yanis a plus d'euros qu'il y a un an. Pourtant il ne peut plus acheter ce qu'il voulait. Comment est-ce possible ? Les pourcentages vont nous le dire. »",
+      "eviter": "Ne pas faire un exposé sur l'économie. Les élèves découvrent l'inflation par le calcul."
+    },
+    "gestes": [
+      {"prof": "Pose l'énigme et fait voter : plus riche ou plus pauvre ?", "eleves": "Votent et donnent une raison.", "relance": "« Être riche, c'est avoir beaucoup d'euros, ou pouvoir acheter beaucoup ? »"},
+      {"prof": "Fait calculer le scénario 1.", "eleves": "Appliquent 1 % et 3 %.", "relance": "« 200 × 1,01 : que représente ce 1,01 ? »"},
+      {"prof": "Fait calculer le scénario 2.", "eleves": "Comparent les deux scénarios.", "relance": "« Qu'est-ce qui décide si Yanis s'enrichit ? »"},
+      {"prof": "Anime le débat sur somme d'argent et pouvoir d'achat.", "eleves": "Formulent la différence.", "relance": "« Pourquoi les prix augmentent-ils ? Qui le mesure ? »"},
+      {"prof": "Fait définir inflation et pouvoir d'achat.", "eleves": "Rédigent les définitions avec un exemple.", "relance": "« Quel prix as-tu vu augmenter récemment ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Additionner les pourcentages (3 % − 1 % = « il perd 2 € »).", "reponse": "Calculer les deux montants, puis comparer : il manque 4 €."},
+      {"erreur": "Penser que l'épargne protège toujours.", "reponse": "Comparer les deux scénarios : tout dépend du taux et de l'inflation."},
+      {"erreur": "Confondre taux d'intérêt et inflation.", "reponse": "Faire associer chaque taux à ce qu'il fait évoluer : la somme ou les prix."}
+    ],
+    "evaluer": {
+      "discipline": ["Les coefficients multiplicateurs sont utilisés correctement.", "Les montants des deux scénarios sont justes."],
+      "decision": ["L'élève conclut correctement sur le pouvoir d'achat.", "Il définit l'inflation avec ses mots."]
+    }
+  },
+  "comptant-ou-douze-fois": {
+    "levier": {
+      "dire": "« Voici une publicité : “Votre console pour seulement 45 € par mois !” Seulement ? Les mathématiques vont nous dire ce que veut dire ce “seulement”. »",
+      "eviter": "Ne pas dire « le crédit, c'est mal ». Le crédit est un outil : les élèves doivent pouvoir calculer s'il est supportable."
+    },
+    "gestes": [
+      {"prof": "Projette la publicité et demande l'avis spontané.", "eleves": "Réagissent, souvent séduits par la mensualité.", "relance": "« 45 €, c'est peu ou beaucoup ? Par rapport à quoi ? »"},
+      {"prof": "Fait calculer le coût total et le surcoût.", "eleves": "Calculent 540 €, 40 €, puis 8 %.", "relance": "« Ces 40 €, qui les reçoit et pourquoi ? »"},
+      {"prof": "Présente le budget de Tom.", "eleves": "Calculent ce qui reste chaque mois.", "relance": "« 15 € de marge, est-ce suffisant ? »"},
+      {"prof": "Introduit l'imprévu au mois 3.", "eleves": "Constatent qu'il manque 15 €.", "relance": "« Que peut faire Tom ? Qu'aurait-il dû prévoir ? »"},
+      {"prof": "Fait lire et recopier la mention obligatoire des publicités de crédit.", "eleves": "Expliquent chaque mot de la mention.", "relance": "« Pourquoi la loi impose-t-elle cette phrase ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Comparer 45 € à 500 € et conclure que le crédit est moins cher.", "reponse": "Faire calculer le total payé sur 12 mois."},
+      {"erreur": "Penser que « sans frais » veut dire « sans risque ».", "reponse": "Comparer 125 € par mois au budget disponible de Tom."},
+      {"erreur": "Oublier les imprévus dans le budget.", "reponse": "Ajouter une ligne « imprévus » au budget mensuel."}
+    ],
+    "evaluer": {
+      "discipline": ["Le coût total, le surcoût et le pourcentage sont justes.", "Le budget mensuel est correctement calculé."],
+      "decision": ["L'élève juge la capacité de remboursement de Tom.", "Il explique pourquoi l'offre « 4 fois sans frais » ne convient pas."]
+    }
+  },
+  "payer-plus-tard": {
+    "levier": {
+      "dire": "« Cette publicité utilise au moins cinq procédés que nous avons étudiés en argumentation. Saurez-vous tous les trouver ? »",
+      "eviter": "Ne pas commencer par le crédit. On commence par la langue ; le crédit apparaît quand les élèves lisent les petites lignes."
+    },
+    "gestes": [
+      {"prof": "Fait lire la publicité en silence, puis recueille les premières impressions.", "eleves": "Disent ce qu'ils ont retenu.", "relance": "« Qu'avez-vous lu en premier ? Et en dernier ? »"},
+      {"prof": "Guide l'analyse : modes, temps, adverbes, ponctuation.", "eleves": "Relèvent impératifs, marques d'urgence, promesses.", "relance": "« Pourquoi l'impératif plutôt qu'une question ? »"},
+      {"prof": "Fait lire les petits caractères à voix haute.", "eleves": "Découvrent les frais et le mot « crédit ».", "relance": "« Pourquoi ces informations sont-elles écrites en petit ? »"},
+      {"prof": "Lance la réécriture honnête.", "eleves": "Réécrivent l'annonce en trois phrases.", "relance": "« Votre version donne-t-elle toutes les informations utiles ? Est-elle encore attirante ? »"},
+      {"prof": "Fait comparer quelques réécritures.", "eleves": "Votent pour la plus claire et justifient.", "relance": "« Quels procédés retrouvez-vous dans les publicités que vous voyez sur vos téléphones ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Ne pas lire les petits caractères.", "reponse": "En faire la consigne n° 2 et les agrandir à l'écran."},
+      {"erreur": "Penser que « payer plus tard » est gratuit.", "reponse": "Calculer les frais : 3,75 €, et faire nommer ce que c'est : un crédit."},
+      {"erreur": "Réécriture qui supprime toute information commerciale.", "reponse": "Préciser l'objectif : honnête et complète, pas forcément négative."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie au moins trois procédés de persuasion.", "La réécriture est correcte et argumentée."],
+      "decision": ["Le prix total et les versements sont justes.", "L'élève nomme l'offre comme un crédit et en tire une règle."]
+    }
+  },
+  "paiement-sans-contact": {
+    "levier": {
+      "dire": "« Quand vous approchez une carte d'un terminal, il se passe une dizaine d'échanges d'informations en deux secondes. Nous allons les reconstituer. »",
+      "eviter": "Ne pas demander qui a une carte bancaire. Partir de l'objet technique, pas des habitudes des familles."
+    },
+    "gestes": [
+      {"prof": "Raconte les deux paiements d'Inès.", "eleves": "Repèrent la différence : code demandé ou non.", "relance": "« Pourquoi le terminal a-t-il demandé le code la deuxième fois ? »"},
+      {"prof": "Fait dessiner la chaîne d'information.", "eleves": "Placent carte, terminal, banques, flèches.", "relance": "« Quelle information passe à chaque flèche ? »"},
+      {"prof": "Explique la portée de la NFC et le plafond.", "eleves": "Relient portée et plafond à la sécurité.", "relance": "« Que se passe-t-il si quelqu'un vole la carte ? »"},
+      {"prof": "Fait remplir le tableau comparatif des moyens de paiement.", "eleves": "Indiquent un avantage et un risque pour chacun.", "relance": "« Quel moyen de paiement te permet le mieux de voir ce que tu dépenses ? »"},
+      {"prof": "Fait écrire la synthèse.", "eleves": "Copient la règle.", "relance": "« Quels autres objets communiquent en NFC ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que la carte « contient l'argent ».", "reponse": "Montrer sur le schéma que l'argent reste à la banque ; la carte transmet une autorisation."},
+      {"erreur": "Croire qu'on peut lire une carte à plusieurs mètres.", "reponse": "Revenir à la portée de quelques centimètres de la NFC."},
+      {"erreur": "Penser qu'un moyen de paiement est « le meilleur » dans tous les cas.", "reponse": "Utiliser le tableau : chacun a des avantages et des risques."}
+    ],
+    "evaluer": {
+      "discipline": ["La chaîne d'information est correcte et orientée.", "L'élève explique la portée de la NFC."],
+      "decision": ["Il explique le rôle du plafond et du code.", "Le tableau comparatif est complet et juste."]
+    }
+  },
+  "payer-a-l-etranger": {
+    "levier": {
+      "dire": "« Le voyage à Londres est dans trois semaines. Aujourd'hui, vous vous entraînez à acheter un souvenir en anglais, sans vous faire avoir sur le prix. »",
+      "eviter": "Ne pas demander combien d'argent de poche les élèves emporteront. Le budget de l'activité est fictif."
+    },
+    "gestes": [
+      {"prof": "Montre une boutique de souvenirs (photo) et le sweat à 25 £.", "eleves": "Devinent le prix en euros.", "relance": "« Is it more or less than 25 euros? Why? »"},
+      {"prof": "Fait travailler le lexique et le dialogue d'achat.", "eleves": "Répètent et préparent le dialogue en binômes.", "relance": "« How do you ask if there is a fee? »"},
+      {"prof": "Fait calculer les trois montants (sans frais, carte, espèces).", "eleves": "Utilisent le taux de change et les 2 %.", "relance": "« Pourquoi le bureau de change donne-t-il moins de livres ? »"},
+      {"prof": "Organise le jeu de rôle vendeur / client.", "eleves": "Jouent la scène et intègrent la question des frais.", "relance": "« Did you get the information you needed? »"},
+      {"prof": "Fait formuler la règle en français puis en anglais.", "eleves": "Copient la règle.", "relance": "« Quelle question poserais-tu dans notre pays d'accueil ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Multiplier par 0,85 au lieu de diviser.", "reponse": "Faire raisonner : 1 € vaut moins d'une livre, donc 25 £ valent plus de 25 €."},
+      {"erreur": "Penser que les espèces sont toujours gratuites.", "reponse": "Comparer avec le taux du bureau de change : la commission est cachée dans le taux."},
+      {"erreur": "Ne pas oser poser la question des frais.", "reponse": "Faire répéter la phrase et la jouer plusieurs fois."}
+    ],
+    "evaluer": {
+      "discipline": ["Le dialogue en langue étrangère est compréhensible et complet.", "La question des frais est posée."],
+      "decision": ["Les trois montants en euros sont justes.", "L'élève choisit le moyen de paiement le plus avantageux et le justifie."]
+    }
+  },
+  "faux-sms": {
+    "levier": {
+      "dire": "« Vous recevez trois messages. Un seul est fiable. Vous avez deux minutes pour le trouver. »",
+      "eviter": "Ne pas faire raconter aux élèves des arnaques subies par leur famille. Si un élève en parle spontanément, l'écouter sans entrer dans les détails."
+    },
+    "gestes": [
+      {"prof": "Projette les trois SMS et lance le chronomètre.", "eleves": "Votent : fiable ou non.", "relance": "« Qu'est-ce qui t'a fait douter ? »"},
+      {"prof": "Construit avec la classe la grille d'indices.", "eleves": "Relèvent urgence, lien, demande, expéditeur.", "relance": "« Le vrai collège enverrait-il un lien inconnu ? »"},
+      {"prof": "Présente l'offre « essai à 1 € ».", "eleves": "Calculent le coût sur 12 mois.", "relance": "« Pourquoi l'essai est-il si peu cher ? »"},
+      {"prof": "Fait lister les bons réflexes.", "eleves": "Formulent : ne pas cliquer, vérifier, en parler, signaler.", "relance": "« Si tu as déjà cliqué, que fais-tu ? »"},
+      {"prof": "Fait écrire la règle des trois signaux.", "eleves": "Copient la règle.", "relance": "« Ces signaux existent-ils aussi dans les courriels et les messages privés ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser qu'un message avec un logo officiel est forcément vrai.", "reponse": "Montrer qu'un logo se copie en une seconde ; vérifier par l'application officielle."},
+      {"erreur": "Croire que 1,99 € de frais est sans risque.", "reponse": "Expliquer que le but est de récupérer le numéro de carte, pas les 1,99 €."},
+      {"erreur": "Avoir honte d'avoir cliqué.", "reponse": "Dédramatiser : en parler vite à un adulte est le bon réflexe."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie au moins trois indices de manipulation.", "Il distingue un message fiable d'un message douteux."],
+      "decision": ["Il cite les bons réflexes dans le bon ordre.", "Le coût annuel de l'abonnement est juste."]
+    }
+  },
+  "doubler-son-argent": {
+    "levier": {
+      "dire": "« Cette publication a été vue 200 000 fois. Votre mission : écrire en commentaire une réponse argumentée qui protège les autres lecteurs. »",
+      "eviter": "Ne pas moquer les personnes qui se font avoir ni les influenceurs suivis par les élèves. On analyse un message, pas des personnes."
+    },
+    "gestes": [
+      {"prof": "Projette la publication et recueille les réactions.", "eleves": "Disent si cela les tenterait.", "relance": "« Qu'est-ce qui rend ce message convaincant ? »"},
+      {"prof": "Distribue la grille : auteur, preuves, promesse, pression.", "eleves": "Analysent en groupes.", "relance": "« Une capture d'écran, est-ce une preuve ? »"},
+      {"prof": "Fait calculer le gain promis en pourcentage.", "eleves": "Trouvent 1 900 % en un mois.", "relance": "« Combien rapporte un livret d'épargne en un an ? »"},
+      {"prof": "Fait lister les vérifications avant de verser de l'argent.", "eleves": "Proposent des démarches concrètes.", "relance": "« Qui pourrait avoir intérêt à ce que tu investisses ? »"},
+      {"prof": "Fait rédiger le commentaire argumenté.", "eleves": "Écrivent un commentaire de cinq lignes.", "relance": "« Ton commentaire convaincrait-il un ami ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que beaucoup d'abonnés prouvent la fiabilité.", "reponse": "Rappeler que les abonnés et les mentions « j'aime » s'achètent."},
+      {"erreur": "Croire « garanti sans risque ».", "reponse": "Poser la règle : plus le gain promis est élevé, plus le risque est grand."},
+      {"erreur": "Réponse agressive envers l'auteur.", "reponse": "Exiger un commentaire qui argumente sans insulter."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève distingue fait, opinion et promesse.", "Le commentaire est argumenté et respectueux."],
+      "decision": ["Le pourcentage de gain est calculé et jugé irréaliste.", "L'élève cite au moins deux vérifications à faire."]
+    }
+  }
+}

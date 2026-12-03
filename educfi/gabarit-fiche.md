@@ -26,11 +26,17 @@ le corrigé est vérifié, et la séance a été testée en classe ou relue par 
 
 (La décision financière et la notion visée.)
 
-## Déroulé
+## Le levier : comment lancer la séance
 
-1. … (durée)
-2. … (durée)
-3. … (durée)
+À dire aux élèves (la phrase exacte, qui part de la discipline) :
+
+À éviter (ce qu'on ne dit pas : pas de « cours sur l'argent », rien sur la situation des familles) :
+
+## Déroulé : pour chaque étape
+
+1. Étape (durée) – Le professeur : … – Les élèves : … – Question de relance : …
+2. Étape (durée) – Le professeur : … – Les élèves : … – Question de relance : …
+3. Étape (durée) – Le professeur : … – Les élèves : … – Question de relance : …
 
 ## Document élève
 
@@ -46,6 +52,17 @@ Consignes :
 ## Corrigé
 
 (Réponses chiffrées et vérifiées.)
+
+## Erreurs fréquentes et comment réagir
+
+- Erreur : … → Réponse : …
+- Erreur : … → Réponse : …
+
+## Évaluer
+
+Dans la discipline :
+
+Sur la décision financière :
 
 ## À retenir
 

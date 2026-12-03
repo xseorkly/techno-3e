@@ -1,0 +1,111 @@
+{
+  "gouter-12-euros": {
+    "levier": {
+      "dire": "« Aujourd'hui, nous avons une mission pour la classe : préparer le goûter de vendredi. Nous avons exactement 12 €. Votre travail : proposer un goûter qui respecte les règles, et prouver par un calcul que c'est possible. »",
+      "eviter": "Ne pas annoncer « une leçon sur l'argent » ni parler du budget des familles. La séance est une séance de calcul : l'argent est le contexte de la mission."
+    },
+    "gestes": [
+      {"prof": "Affiche les prix au tableau et lit les trois règles avec la classe.", "eleves": "Reformulent les règles avec leurs mots.", "relance": "« Qu'est-ce qui est obligatoire ? Qu'est-ce qui est au choix ? »"},
+      {"prof": "Circule, laisse manipuler la monnaie factice, ne donne pas la solution.", "eleves": "Composent un goûter, posent l'addition, vérifient avec les pièces.", "relance": "« Comment es-tu sûr de ne pas dépasser 12 € ? Montre-moi. »"},
+      {"prof": "Fait venir deux binômes avec des solutions différentes, puis pose la question du gâteau.", "eleves": "Comparent, valident les calculs, cherchent si le gâteau est possible.", "relance": "« Pourquoi y a-t-il plusieurs bonnes réponses ? Que faudrait-il enlever pour avoir le gâteau ? »"},
+      {"prof": "Écrit la phrase à retenir avec la classe.", "eleves": "Copient et donnent un exemple de leur vie.", "relance": "« Quand est-ce que tu as dû choisir parce que tu ne pouvais pas tout avoir ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Additionner tous les produits sans tenir compte des règles.", "reponse": "Faire relire la consigne et cocher chaque règle respectée sur sa proposition."},
+      {"erreur": "Confondre le total et ce qui reste.", "reponse": "Faire manipuler : poser 12 € en monnaie factice, « payer », compter ce qui reste dans la main."},
+      {"erreur": "Penser qu'il n'existe qu'une seule bonne réponse.", "reponse": "Comparer deux solutions justes au tableau : plusieurs choix peuvent respecter un budget."}
+    ],
+    "evaluer": {
+      "discipline": ["Le total de chaque goûter est juste.", "Le reste est calculé correctement."],
+      "decision": ["Le goûter respecte les trois règles et ne dépasse pas 12 €.", "L'élève explique pourquoi le gâteau est impossible."]
+    }
+  },
+  "rendre-la-monnaie": {
+    "levier": {
+      "dire": "« Ouvrons la boutique de la classe ! Un élève est le marchand, un autre le client. Le marchand doit rendre la monnaie sans se tromper, et le client doit vérifier. »",
+      "eviter": "Ne pas faire un discours sur la méfiance envers les commerçants. Le but est de calculer un complément ; la vérification est un réflexe, pas un soupçon."
+    },
+    "gestes": [
+      {"prof": "Installe la boutique avec la monnaie factice et joue une première scène avec un élève.", "eleves": "Observent, puis jouent à leur tour en binômes.", "relance": "« Comment le client sait-il qu'on lui a rendu la bonne somme ? »"},
+      {"prof": "Montre au tableau la méthode « compter en avançant » de 8,40 € à 10 €, avec une droite graduée.", "eleves": "Reproduisent la méthode sur l'ardoise.", "relance": "« Quel est le premier bond le plus pratique ? »"},
+      {"prof": "Propose les trois achats ; accepte les deux méthodes (complément et soustraction).", "eleves": "Calculent puis vérifient avec les pièces.", "relance": "« Ta méthode et celle de ton voisin donnent-elles le même résultat ? »"},
+      {"prof": "Joue le vendeur qui se trompe de 10 centimes.", "eleves": "Repèrent l'erreur et disent comment la signaler.", "relance": "« Que dis-tu, poliment, avant de partir ? »"},
+      {"prof": "Écrit la phrase à retenir.", "eleves": "Copient la règle.", "relance": "« Pourquoi vérifier tout de suite et pas une fois rentré chez soi ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Soustraire les centimes « à l'envers » (10 − 8,40 = 2,60).", "reponse": "Revenir à la manipulation et à la droite graduée : on avance de 8,40 jusqu'à 10."},
+      {"erreur": "Oublier que 1 € = 100 centimes.", "reponse": "Échanger concrètement une pièce de 1 € contre des pièces de centimes."},
+      {"erreur": "Ne pas oser signaler une erreur de rendu.", "reponse": "Jouer la scène et faire formuler une phrase polie : « Excusez-moi, je crois qu'il manque 10 centimes. »"}
+    ],
+    "evaluer": {
+      "discipline": ["Les trois rendus de monnaie sont justes.", "L'élève sait expliquer sa méthode."],
+      "decision": ["L'élève repère l'erreur du vendeur.", "Il formule une réaction adaptée."]
+    }
+  },
+  "prix-au-kilo": {
+    "levier": {
+      "dire": "« Trois paquets de pâtes. Levez la main : lequel est le moins cher ? » Laisser voter, noter le résultat, puis : « Vérifions avec les mathématiques. »",
+      "eviter": "Ne pas commencer par « il faut toujours comparer les prix au kilo ». C'est la conclusion des élèves, pas le point de départ."
+    },
+    "gestes": [
+      {"prof": "Montre les trois paquets, fait voter, note le vote au tableau sans commenter.", "eleves": "Votent et justifient leur premier choix.", "relance": "« Sur quoi t'es-tu appuyé pour choisir ? »"},
+      {"prof": "Laisse les premières réponses apparaître, même fausses.", "eleves": "Défendent souvent le paquet au plus petit prix.", "relance": "« Les paquets contiennent-ils la même quantité ? »"},
+      {"prof": "Guide vers une quantité commune (1 kg) sans imposer la méthode.", "eleves": "Calculent le prix au kilo par doublement, passage à l'unité ou tableau.", "relance": "« Combien coûteraient 250 g du paquet B ? Et 1 kg ? »"},
+      {"prof": "Pose la contrainte « je n'ai que 2 € ».", "eleves": "Débattent : moins cher au kilo ou achetable maintenant ?", "relance": "« Le meilleur prix est-il toujours le meilleur choix ? »"},
+      {"prof": "Montre une vraie étiquette de magasin avec le prix au kilo.", "eleves": "Repèrent l'information et notent la règle.", "relance": "« Où le magasin écrit-il ce prix ? Pourquoi en petit, à votre avis ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Choisir le paquet au plus petit prix affiché.", "reponse": "Faire comparer les quantités : un paquet plus petit est souvent moins cher… pour moins de produit."},
+      {"erreur": "Diviser le prix par 750 et perdre l'unité.", "reponse": "Faire écrire l'unité à chaque étape (€ pour 750 g, € pour 250 g, € pour 1 kg)."},
+      {"erreur": "Penser que le moins cher au kilo est toujours le bon choix.", "reponse": "Utiliser la contrainte des 2 € : le budget et le besoin comptent aussi."}
+    ],
+    "evaluer": {
+      "discipline": ["Les trois prix au kilo sont justes, avec l'unité.", "Le classement est correct."],
+      "decision": ["L'élève identifie le seul paquet achetable avec 2 €.", "Il nuance le choix selon le besoin et le budget."]
+    }
+  },
+  "tirelire-objectif": {
+    "levier": {
+      "dire": "« Lina a un projet : un ballon à 30 €. Elle vous demande de l'aider à savoir quand elle pourra l'acheter. »",
+      "eviter": "Ne pas faire parler les élèves de leur propre argent de poche : certains n'en ont pas. Le personnage fictif protège tout le monde."
+    },
+    "gestes": [
+      {"prof": "Présente Lina et son projet avec une image du ballon.", "eleves": "Repèrent les données utiles.", "relance": "« Que sait-on ? Que cherche-t-on ? »"},
+      {"prof": "Propose un tableau semaine par semaine à compléter.", "eleves": "Remplissent le tableau, repèrent la régularité (+3).", "relance": "« Peut-on trouver la réponse sans remplir toutes les lignes ? »"},
+      {"prof": "Introduit les bonbons : 1 € dépensé chaque semaine.", "eleves": "Refont le calcul avec 2 € par semaine.", "relance": "« Qu'est-ce qui change dans ton tableau ? »"},
+      {"prof": "Anime un court débat : un petit plaisir chaque semaine, est-ce grave ?", "eleves": "Argumentent : il n'y a pas de bonne réponse unique, mais un choix à faire en connaissance de cause.", "relance": "« Lina a-t-elle tort de manger des bonbons ? Que doit-elle savoir pour choisir ? »"},
+      {"prof": "Écrit la règle à retenir.", "eleves": "Copient la règle.", "relance": "« Combien de semaines coûte 1 € par semaine, ici ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Oublier les 6 € déjà dans la tirelire.", "reponse": "Faire partir le tableau de la semaine 0 avec 6 €."},
+      {"erreur": "Calculer 30 ÷ 3 = 10 semaines.", "reponse": "Faire vérifier : au bout de 10 semaines, combien Lina a-t-elle vraiment ?"},
+      {"erreur": "Juger que dépenser est « mal ».", "reponse": "Recentrer : le but n'est pas d'interdire mais de mesurer le prix d'un choix."}
+    ],
+    "evaluer": {
+      "discipline": ["Le tableau est juste et la régularité repérée.", "Les deux durées (8 et 12 semaines) sont trouvées."],
+      "decision": ["L'élève explique l'effet des petites dépenses répétées.", "Il propose un choix justifié pour Lina."]
+    }
+  },
+  "publicite-besoin-envie": {
+    "levier": {
+      "dire": "« Voici deux affiches. Vous êtes des détectives de l'image : quel est le but secret de chacune ? Trouvez des indices. »",
+      "eviter": "Ne pas condamner la publicité ou les marques que les élèves aiment. On apprend à lire une image, pas à juger les goûts."
+    },
+    "gestes": [
+      {"prof": "Projette les deux affiches sans rien dire pendant une minute.", "eleves": "Observent et notent leur première impression.", "relance": "« Laquelle as-tu regardée en premier ? Pourquoi ? »"},
+      {"prof": "Distribue la grille d'indices : couleurs, mots, personnages, promesse, urgence.", "eleves": "Remplissent la grille en groupes.", "relance": "« Ce mot veut-il te donner une information ou une émotion ? »"},
+      {"prof": "Fait présenter les groupes et construit un tableau comparatif.", "eleves": "Classent : informer ou faire acheter, avec deux indices.", "relance": "« Peut-on vérifier ce que promet l'affiche A ? »"},
+      {"prof": "Propose le tri besoins / envies.", "eleves": "Classent et discutent les cas limites.", "relance": "« Des chaussures, c'est un besoin. La troisième paire à la mode ? »"},
+      {"prof": "Écrit la question à se poser avant d'acheter.", "eleves": "Copient la règle.", "relance": "« Quelle publicité t'a déjà donné envie d'un objet ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser qu'une affiche avec un prix réduit informe.", "reponse": "Montrer que la réduction en gros et l'urgence servent à faire décider vite."},
+      {"erreur": "Classer « envie » comme « mauvais ».", "reponse": "Préciser : une envie n'est pas interdite, il faut juste savoir la reconnaître."},
+      {"erreur": "Croire la promesse (« la boisson des champions »).", "reponse": "Demander comment on pourrait la vérifier : impossible, donc c'est un argument d'émotion."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève relève au moins trois indices visuels ou textuels.", "Il justifie l'intention de chaque affiche."],
+      "decision": ["Le tri besoins / envies est cohérent.", "L'élève formule la question à se poser avant d'acheter."]
+    }
+  }
+}
