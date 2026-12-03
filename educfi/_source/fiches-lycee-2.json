@@ -1,0 +1,1081 @@
+[
+  {
+    "slug": "chaine-miracle-ponzi",
+    "titre": "La chaîne miracle : peut-elle durer ?",
+    "question": "« Verse 100 €, recrute 3 amis, et tu récupères 300 € ! » Est-ce que tout le monde peut gagner ?",
+    "niveau": "Lycée général et technologique", "classe": "Première", "discipline": "Mathématiques", "famille": "Mathématiques",
+    "duree": "55 min", "module": "arnaques", "domaine": "Risque et rendement",
+    "en_discipline": "Suites géométriques : terme général, somme des termes, croissance exponentielle.",
+    "sur_argent": "Reconnaître une pyramide financière : elle ne crée aucune richesse, elle ne fait que transférer l'argent des derniers entrants vers les premiers. Elle s'effondre toujours.",
+    "deroule": [
+      "Situation (5 min) : le message reçu.",
+      "Modélisation (20 min) : nombre de membres par niveau.",
+      "Calculs (20 min) : jusqu'où peut aller la chaîne ? Qui perd ?",
+      "Bilan (10 min)."
+    ],
+    "eleve": {
+      "situation": "Message fictif : « Verse 100 € à la personne qui t'a invité. Recrute 3 personnes qui te versent chacune 100 €. Tu triples ta mise ! » Le fondateur est le niveau 0 ; chaque membre recrute 3 personnes.",
+      "consignes": [
+        "On note uₙ le nombre de membres au niveau n. Exprime uₙ en fonction de n.",
+        "Calcule u₂₀ et u₂₁. Compare à la population mondiale (environ 8 milliards).",
+        "Exprime le nombre total de membres Sₙ des niveaux 0 à n.",
+        "Les membres du dernier niveau ne trouvent personne à recruter. Quelle part de tous les membres perd sa mise ?",
+        "Que conclure sur ce type de proposition ?"
+      ]
+    },
+    "corrige": [
+      "uₙ = 3ⁿ (suite géométrique de premier terme 1 et de raison 3).",
+      "u₂₀ = 3 486 784 401 ; u₂₁ = 10 460 353 203 : au niveau 21, il faudrait plus de 10 milliards de personnes, plus que la population mondiale.",
+      "Sₙ = 1 + 3 + … + 3ⁿ = (3ⁿ⁺¹ − 1) / 2.",
+      "Part du dernier niveau : 3ⁿ / Sₙ, qui tend vers 2/3. Environ deux membres sur trois perdent leur mise.",
+      "La chaîne s'arrête forcément ; la majorité perd. C'est une arnaque, interdite en France."
+    ],
+    "retenir": "Une pyramide financière ne crée aucune richesse : les premiers gagnent l'argent des derniers, et la grande majorité perd. Elle s'effondre toujours.",
+    "simplifier": "Remplir un tableau de valeurs de uₙ jusqu'à n = 10 avec la calculatrice.",
+    "approfondir": "Programmer en Python le calcul du niveau où la chaîne dépasse la population mondiale.",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"},
+      {"titre": "Suites arithmétiques et géométriques", "source": "Académie de Rennes, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/20392"}
+    ],
+    "aefe": "Sans changement ; les pyramides financières circulent dans tous les pays.",
+    "levier": {
+      "dire": "« Ce message circule sur une messagerie. Avec une suite géométrique, vous allez démontrer qu'il est impossible que tout le monde gagne. »",
+      "eviter": "Ne pas demander si des élèves ou leurs proches ont participé à ce type de chaîne."
+    },
+    "gestes": [
+      {"prof": "Projette le message et recueille les avis.", "eleves": "Certains trouvent l'offre intéressante.", "relance": "« D'où vient l'argent que vous recevez ? »"},
+      {"prof": "Fait modéliser par une suite.", "eleves": "Identifient la raison et le terme général.", "relance": "« Combien de personnes au niveau 5 ? »"},
+      {"prof": "Fait calculer u₂₁ et Sₙ.", "eleves": "Comparent à la population mondiale, calculent la part de perdants.", "relance": "« Qui gagne vraiment ? »"},
+      {"prof": "Fait formuler la conclusion.", "eleves": "Rédigent un avertissement argumenté.", "relance": "« Comment reconnaître une pyramide déguisée ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Écrire uₙ = 3n (croissance linéaire).", "reponse": "Calculer les premiers termes à la main : 1, 3, 9, 27…"},
+      {"erreur": "Oublier le niveau 0 dans la somme.", "reponse": "Vérifier la formule sur n = 1 : 1 + 3 = 4."},
+      {"erreur": "Penser que les premiers membres prouvent que ça marche.", "reponse": "Montrer que leur gain vient des pertes des suivants."}
+    ],
+    "evaluer": {
+      "discipline": ["Le terme général et la somme sont justes.", "L'élève interprète la croissance exponentielle."],
+      "decision": ["Il calcule la part de perdants.", "Il conclut au caractère frauduleux du système."]
+    }
+  },
+  {
+    "slug": "isoler-sa-chambre",
+    "titre": "Isoler un mur : un investissement rentable ?",
+    "question": "Isoler un mur coûte 900 €. Combien d'années faut-il pour que les économies de chauffage remboursent les travaux ?",
+    "niveau": "Lycée général et technologique", "classe": "Terminale (spécialité physique-chimie)", "discipline": "Physique-chimie", "famille": "Physique-chimie et SVT",
+    "duree": "55 min", "module": "epargne", "domaine": "Planification et gestion",
+    "en_discipline": "Transferts thermiques : flux thermique, résistance thermique R = e / λ, résistances en série.",
+    "sur_argent": "Un investissement coûte aujourd'hui et rapporte plus tard : on calcule le temps de retour sur investissement.",
+    "deroule": [
+      "Situation (5 min).",
+      "Calcul des flux thermiques (25 min).",
+      "Énergie et économie annuelle (15 min).",
+      "Retour sur investissement et discussion (10 min)."
+    ],
+    "eleve": {
+      "situation": "Mur extérieur d'une chambre (données fictives et simplifiées).",
+      "donnees": [
+        "Surface du mur : S = 10 m². Écart de température intérieur – extérieur moyen en hiver : ΔT = 15 °C.",
+        "Résistance thermique surfacique du mur non isolé : 0,5 m²·K/W.",
+        "Isolant : laine de verre, épaisseur e = 0,10 m, conductivité λ = 0,04 W/(m·K).",
+        "Durée de chauffage : 150 jours, soit 3 600 heures. Prix de l'énergie : 0,20 €/kWh. Coût des travaux : 900 €."
+      ],
+      "consignes": [
+        "Calcule le flux thermique Φ = S × ΔT / R à travers le mur non isolé.",
+        "Calcule la résistance de l'isolant, puis la résistance totale du mur isolé (résistances en série) et le nouveau flux.",
+        "Calcule l'énergie économisée sur une saison de chauffage et l'économie en euros.",
+        "Au bout de combien d'années les travaux sont-ils remboursés ?"
+      ]
+    },
+    "corrige": [
+      "Sans isolant : Φ = 10 × 15 / 0,5 = 300 W.",
+      "R isolant = 0,10 / 0,04 = 2,5 m²·K/W ; R total = 0,5 + 2,5 = 3,0 m²·K/W ; Φ = 10 × 15 / 3,0 = 50 W.",
+      "Puissance économisée : 250 W ; énergie : 250 W × 3 600 h = 900 kWh ; économie : 900 × 0,20 = 180 € par an.",
+      "Retour sur investissement : 900 / 180 = 5 ans. Ensuite, l'économie est un gain, chaque année."
+    ],
+    "retenir": "Un investissement se juge sur le temps nécessaire pour le rembourser grâce aux économies qu'il produit.",
+    "simplifier": "Donner les flux avant et après ; calculer seulement l'économie et le temps de retour.",
+    "approfondir": "Refaire le calcul avec une hausse du prix de l'énergie de 5 % par an ; discuter des aides publiques à la rénovation.",
+    "ressources": [
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"},
+      {"titre": "Réduire sa « consommation » en énergie", "source": "Académie de Besançon, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/11205"}
+    ],
+    "aefe": "Adapter le climat (écart de température, durée de chauffage ou de climatisation) et le prix de l'énergie au pays d'accueil.",
+    "levier": {
+      "dire": "« Vous apprenez à calculer un flux thermique. Un artisan propose d'isoler un mur pour 900 €. Votre calcul va dire s'il a raison de parler d'“investissement rentable”. »",
+      "eviter": "Ne pas faire parler du logement des élèves ni de leurs factures."
+    },
+    "gestes": [
+      {"prof": "Présente le devis de l'artisan.", "eleves": "Formulent la question à résoudre.", "relance": "« Que faut-il calculer pour savoir si c'est rentable ? »"},
+      {"prof": "Guide les calculs de résistances et de flux.", "eleves": "Calculent Φ avant et après.", "relance": "« Pourquoi additionne-t-on les résistances ? »"},
+      {"prof": "Fait passer de la puissance à l'énergie puis aux euros.", "eleves": "Calculent 900 kWh et 180 €.", "relance": "« Attention aux unités : W, h, kWh. »"},
+      {"prof": "Lance la discussion sur la rentabilité.", "eleves": "Calculent le retour et discutent.", "relance": "« Et si le prix de l'énergie augmente ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Additionner les conductivités au lieu des résistances.", "reponse": "Rappeler que les couches successives s'ajoutent comme des résistances en série."},
+      {"erreur": "Oublier de convertir les Wh en kWh.", "reponse": "Écrire les unités à chaque étape."},
+      {"erreur": "Confondre puissance et énergie.", "reponse": "Rappeler E = P × t."}
+    ],
+    "evaluer": {
+      "discipline": ["Les résistances et flux sont justes.", "Les unités sont maîtrisées."],
+      "decision": ["L'économie annuelle et le temps de retour sont justes.", "L'élève interprète la notion d'investissement."]
+    }
+  },
+  {
+    "slug": "voiture-electrique-credit",
+    "titre": "Une voiture électrique à crédit",
+    "question": "Les économies d'énergie d'une voiture électrique suffisent-elles à payer le crédit de son surcoût ?",
+    "niveau": "Lycée général et technologique", "classe": "Première (enseignement scientifique)", "discipline": "Enseignement scientifique", "famille": "Physique-chimie et SVT",
+    "duree": "55 min", "module": "credit", "domaine": "Planification et gestion",
+    "en_discipline": "Énergie : conversions, rendement, comparaison de consommations ; exploitation de données chiffrées.",
+    "sur_argent": "Comparer une mensualité de crédit et les économies mensuelles ; raisonner sur le coût total et la durée.",
+    "deroule": [
+      "Situation (5 min).",
+      "Énergie et rendement (15 min).",
+      "Coûts d'usage (15 min).",
+      "Crédit et décision (20 min)."
+    ],
+    "eleve": {
+      "situation": "Une famille hésite entre deux voitures (données fictives). Elle roule 12 000 km par an.",
+      "donnees": [
+        "Voiture thermique : 6 L d'essence pour 100 km ; essence à 1,80 €/L.",
+        "Voiture électrique : 16 kWh pour 100 km ; électricité à 0,25 €/kWh. Elle coûte 6 000 € de plus.",
+        "Crédit pour le surcoût : 48 mensualités de 135 €.",
+        "Rendement typique : environ 35 % pour un moteur thermique, environ 90 % pour un moteur électrique."
+      ],
+      "consignes": [
+        "Explique avec la notion de rendement pourquoi la voiture électrique consomme moins d'énergie.",
+        "Calcule le coût de l'énergie pour 100 km, puis pour un an, pour chaque voiture.",
+        "Calcule l'économie mensuelle. Couvre-t-elle la mensualité du crédit ?",
+        "Calcule le coût total du crédit. Au bout de combien d'années l'économie rembourse-t-elle le surcoût, crédit compris ?"
+      ]
+    },
+    "corrige": [
+      "Le moteur thermique perd la majeure partie de l'énergie en chaleur ; le moteur électrique convertit environ 90 % de l'énergie en mouvement.",
+      "Thermique : 6 × 1,80 = 10,80 € pour 100 km, soit 1 296 € par an. Électrique : 16 × 0,25 = 4,00 € pour 100 km, soit 480 € par an.",
+      "Économie : 816 € par an, soit 68 € par mois : elle ne couvre que la moitié de la mensualité de 135 €.",
+      "Coût du crédit : 48 × 135 = 6 480 € (480 € d'intérêts). 6 480 / 816 ≈ 7,9 ans pour rentrer dans ses frais."
+    ],
+    "retenir": "Pour juger un achat à crédit, je compare la mensualité à ce que l'achat me fait économiser chaque mois, et je calcule le coût total.",
+    "simplifier": "Donner les coûts annuels ; calculer seulement l'économie mensuelle et la comparer à la mensualité.",
+    "approfondir": "Ajouter l'entretien, les aides à l'achat et l'impact carbone ; refaire le bilan.",
+    "ressources": [
+      {"titre": "Faire un crédit à la consommation", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/financer-un-projet/bien-de-consommation"},
+      {"titre": "Stockage de l'énergie électrique : la batterie plomb 12 V", "source": "Académie de Limoges, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/23382"}
+    ],
+    "aefe": "Adapter les prix de l'essence et de l'électricité, très variables d'un pays à l'autre.",
+    "levier": {
+      "dire": "« Les publicités disent que la voiture électrique “se rembourse toute seule”. Vous avez les données et les lois de l'énergie : vérifiez. »",
+      "eviter": "Ne pas prendre parti pour ou contre la voiture électrique. On vérifie une affirmation avec des données."
+    },
+    "gestes": [
+      {"prof": "Présente l'affirmation publicitaire.", "eleves": "Formulent une hypothèse.", "relance": "« Que faut-il comparer ? »"},
+      {"prof": "Explique le rendement.", "eleves": "Expliquent la différence de consommation.", "relance": "« Où va l'énergie perdue d'un moteur thermique ? »"},
+      {"prof": "Fait calculer les coûts d'usage.", "eleves": "Calculent par 100 km et par an.", "relance": "« Vos résultats sont-ils cohérents ? »"},
+      {"prof": "Introduit le crédit.", "eleves": "Comparent économie et mensualité.", "relance": "« La publicité dit-elle vrai ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Comparer 6 L et 16 kWh directement.", "reponse": "Ramener tout en euros."},
+      {"erreur": "Oublier les intérêts du crédit.", "reponse": "Calculer 48 × 135 et comparer à 6 000 €."},
+      {"erreur": "Comparer une économie annuelle à une mensualité.", "reponse": "Ramener les deux à la même période."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève explique le rendement.", "Les coûts d'énergie sont justes."],
+      "decision": ["Il compare correctement économie et mensualité.", "Il calcule le coût total et le délai de retour."]
+    }
+  },
+  {
+    "slug": "complements-alimentaires",
+    "titre": "Les compléments alimentaires « miracles »",
+    "question": "« Cliniquement prouvé : −40 % de fatigue ! » Que vaut vraiment l'étude citée par la publicité ?",
+    "niveau": "Lycée général et technologique", "classe": "Seconde", "discipline": "SVT", "famille": "Physique-chimie et SVT",
+    "duree": "55 min", "module": "arnaques", "domaine": "Paysage financier",
+    "en_discipline": "Démarche scientifique : échantillon, groupe témoin, placebo, corrélation et causalité, conflit d'intérêts.",
+    "sur_argent": "Ne pas payer pour une promesse de santé appuyée sur une étude faible ; vérifier qui a financé l'étude.",
+    "deroule": [
+      "Publicité (5 min).",
+      "Analyse de l'étude (25 min).",
+      "Comparaison avec une étude rigoureuse (15 min).",
+      "Bilan (10 min)."
+    ],
+    "eleve": {
+      "situation": "Publicité fictive : « VitaBoost, 39,90 € la cure d'un mois. Cliniquement prouvé : −40 % de fatigue ! »",
+      "donnees": [
+        "L'étude : 20 personnes prennent VitaBoost pendant un mois. Elles notent leur fatigue de 1 à 10 au début et à la fin. La note moyenne passe de 6 à 3,6.",
+        "Pas de groupe témoin. Les participants savent ce qu'ils prennent. L'étude est financée par la marque."
+      ],
+      "consignes": [
+        "Vérifie le calcul de la baisse de 40 %.",
+        "Relève trois faiblesses de l'étude.",
+        "Pourquoi la fatigue pourrait-elle baisser même si VitaBoost n'a aucun effet ?",
+        "Décris une étude qui permettrait de conclure. Que conseilles-tu à quelqu'un de fatigué ?"
+      ]
+    },
+    "corrige": [
+      "(6 − 3,6) / 6 = 0,4 : la baisse est bien de 40 %.",
+      "Faiblesses : échantillon très petit, pas de groupe témoin, pas d'aveugle (effet placebo), financement par la marque.",
+      "La fatigue varie naturellement (vacances, sommeil, saison) ; croire à un effet suffit à se sentir mieux (effet placebo).",
+      "Étude rigoureuse : grand échantillon tiré au sort, groupe placebo, double aveugle, financement indépendant. Conseil : consulter un médecin plutôt que de payer une cure."
+    ],
+    "retenir": "« Cliniquement prouvé » ne suffit pas. Je regarde la taille de l'étude, la présence d'un groupe témoin et qui l'a financée avant de payer.",
+    "simplifier": "Grille de critères d'une étude fiable à cocher.",
+    "approfondir": "Lire un résumé d'étude scientifique réelle et appliquer la grille.",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"}
+    ],
+    "aefe": "Sans changement ; observer les publicités locales pour des produits comparables.",
+    "levier": {
+      "dire": "« Cette publicité cite une étude scientifique. Vous êtes le comité de relecture d'une revue : publiez-vous cette étude ? »",
+      "eviter": "Ne pas évoquer l'état de santé des élèves ou leurs habitudes. Ne pas donner de conseil médical."
+    },
+    "gestes": [
+      {"prof": "Projette la publicité.", "eleves": "Réagissent ; certains sont convaincus par le chiffre.", "relance": "« Qu'est-ce qui rend ce chiffre convaincant ? »"},
+      {"prof": "Distribue le résumé de l'étude.", "eleves": "Vérifient le calcul et cherchent les faiblesses.", "relance": "« À quoi compare-t-on ces 20 personnes ? »"},
+      {"prof": "Présente le protocole en double aveugle.", "eleves": "Comparent les deux études.", "relance": "« Pourquoi personne ne doit-il savoir qui prend quoi ? »"},
+      {"prof": "Fait rédiger un avis de relecteur.", "eleves": "Rédigent un avis argumenté.", "relance": "« Quelle question poser devant toute publicité scientifique ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que le chiffre exact prouve l'effet.", "reponse": "Montrer qu'un calcul juste sur une étude faible ne prouve rien."},
+      {"erreur": "Confondre corrélation et causalité.", "reponse": "Donner un exemple : la fatigue baisse aussi en vacances."},
+      {"erreur": "Rejeter toute étude financée par une entreprise.", "reponse": "Nuancer : il faut alors des vérifications indépendantes."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie les critères d'une étude fiable.", "Il distingue corrélation et causalité."],
+      "decision": ["Il vérifie le calcul.", "Il formule un conseil argumenté avant achat."]
+    }
+  },
+  {
+    "slug": "compte-a-l-etranger",
+    "titre": "Ouvrir un compte à l'étranger",
+    "question": "Je pars étudier un an à l'étranger : comment ouvrir un compte sur place, et quelles questions poser au guichet ?",
+    "niveau": "Lycée général et technologique", "classe": "Première – Terminale", "discipline": "Langues vivantes", "famille": "Langues vivantes",
+    "duree": "55 min", "module": "compte", "domaine": "Paysage financier",
+    "en_discipline": "Interaction orale dans une situation administrative ; compréhension d'un document officiel (formulaire, conditions tarifaires).",
+    "sur_argent": "Préparer les documents, comprendre les frais, distinguer carte de débit et carte de crédit, poser les bonnes questions.",
+    "deroule": [
+      "Mise en situation (5 min).",
+      "Compréhension du document tarifaire (15 min).",
+      "Préparation du dialogue (15 min).",
+      "Jeu de rôle au guichet (20 min)."
+    ],
+    "eleve": {
+      "situation": "Tu pars un an dans une université étrangère. La banque locale te remet ses conditions (document fictif en langue cible).",
+      "donnees": [
+        "Documents demandés : pièce d'identité, justificatif de domicile, attestation d'inscription à l'université.",
+        "Frais de tenue de compte : 5 par mois, gratuits pour les étudiants.",
+        "Carte de débit incluse ; carte de crédit sur demande, avec intérêts si le solde n'est pas remboursé chaque mois.",
+        "Virement depuis l'étranger : frais de 10 par virement."
+      ],
+      "consignes": [
+        "Relève dans le document les frais et les conditions.",
+        "Quelle différence entre carte de débit et carte de crédit ?",
+        "Prépare cinq questions à poser au guichet, en langue cible.",
+        "Joue la scène avec un camarade qui joue le conseiller."
+      ]
+    },
+    "corrige": [
+      "Le compte est gratuit avec le statut étudiant ; chaque virement depuis la France coûte 10.",
+      "Carte de débit : l'argent est pris directement sur le compte. Carte de crédit : la banque avance l'argent ; si on ne rembourse pas tout, on paie des intérêts.",
+      "Questions possibles : frais mensuels, frais des virements, plafond de la carte, application mobile, procédure en cas de perte de la carte.",
+      "Conseil : regrouper les virements pour limiter les frais, préférer la carte de débit."
+    ],
+    "retenir": "Avant d'ouvrir un compte, je lis les frais et je pose mes questions. La carte de débit protège mieux d'un endettement que la carte de crédit.",
+    "simplifier": "Questions fournies ; dialogue à compléter.",
+    "approfondir": "Comparer deux banques du pays visé à partir de leurs sites, en langue cible.",
+    "ressources": [
+      {"titre": "Payer et transférer à l'étranger", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/payer-et-transferer-etranger"},
+      {"titre": "Je suis étudiant : financement, aides et bons plans", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/etudiant-financement-aides-bons-plans"}
+    ],
+    "aefe": "Pour les élèves du réseau, la situation est concrète : utiliser une vraie banque du pays d'accueil.",
+    "levier": {
+      "dire": "« Dans deux ans, certains d'entre vous étudieront à l'étranger. Le premier rendez-vous important ? La banque. Entraînons-nous. »",
+      "eviter": "Ne pas faire parler des comptes des familles. La situation est future et fictive."
+    },
+    "gestes": [
+      {"prof": "Présente la situation et le vocabulaire bancaire.", "eleves": "Repèrent le lexique.", "relance": "« How do you say “frais de tenue de compte” ? »"},
+      {"prof": "Distribue le document tarifaire.", "eleves": "Relèvent frais et conditions.", "relance": "« What happens if you don't pay back your credit card? »"},
+      {"prof": "Accompagne la préparation des questions.", "eleves": "Rédigent cinq questions.", "relance": "« Is your question polite and precise? »"},
+      {"prof": "Organise les jeux de rôle.", "eleves": "Jouent la scène.", "relance": "« Did you get all the information you needed? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Confondre « debit card » et « credit card ».", "reponse": "Faire un schéma : d'où vient l'argent dans chaque cas ?"},
+      {"erreur": "Oublier les frais de virement.", "reponse": "Faire calculer le coût de dix virements dans l'année."},
+      {"erreur": "Questions trop générales.", "reponse": "Exiger un chiffre ou une condition dans chaque question."}
+    ],
+    "evaluer": {
+      "discipline": ["L'interaction est compréhensible et polie.", "Le document est compris."],
+      "decision": ["L'élève distingue carte de débit et carte de crédit.", "Il pose des questions utiles sur les frais."]
+    }
+  },
+  {
+    "slug": "dette-etudiante",
+    "titre": "La dette étudiante aux États-Unis",
+    "question": "Emprunter 30 000 $ pour ses études : combien cela coûte-t-il vraiment, et pendant combien de temps ?",
+    "niveau": "Lycée général et technologique", "classe": "Terminale (LLCER, LVA)", "discipline": "Langues vivantes", "famille": "Langues vivantes",
+    "duree": "1 h 30", "module": "credit", "domaine": "Planification et gestion",
+    "en_discipline": "Comprendre un reportage ou un article en langue étrangère ; débattre en langue cible ; axe culturel sur l'éducation et le monde du travail.",
+    "sur_argent": "Comprendre le coût total d'un emprunt de longue durée et son poids sur les années suivantes.",
+    "deroule": [
+      "Document (25 min) : témoignage fictif d'une jeune diplômée.",
+      "Calcul (20 min) : coût total du prêt.",
+      "Préparation du débat (20 min).",
+      "Débat en langue cible (25 min)."
+    ],
+    "eleve": {
+      "situation": "Témoignage fictif : « I borrowed 30,000 dollars for college. I've been paying back for four years and I still owe a lot. » Exemple de prêt fictif : 30 000 $ à 5,5 % par an, remboursés en 10 ans.",
+      "donnees": [
+        "Mensualité pour ce prêt : environ 326 $ par mois pendant 120 mois."
+      ],
+      "consignes": [
+        "Résume le témoignage en langue cible : situation, difficultés, sentiments.",
+        "Calcule le total remboursé et le coût des intérêts.",
+        "Compare avec le système de ton pays (frais d'inscription, bourses).",
+        "Débat en langue cible : « Should higher education be free? »"
+      ]
+    },
+    "corrige": [
+      "Total remboursé : environ 326 × 120 ≈ 39 070 $ ; intérêts : environ 9 070 $.",
+      "Pendant 10 ans, une partie du salaire sert à rembourser : moins d'épargne, projets reportés (logement, famille).",
+      "En France, les frais d'inscription à l'université publique sont faibles et des bourses existent : l'endettement étudiant y est beaucoup plus rare.",
+      "Le débat est évalué sur la langue et la qualité des arguments, pas sur la position."
+    ],
+    "retenir": "Un emprunt long coûte cher en intérêts et pèse sur les années suivantes. Avant d'emprunter, je calcule le coût total et la mensualité.",
+    "simplifier": "Calcul fourni ; résumé guidé par des questions.",
+    "approfondir": "Comparer le coût des études dans trois pays et présenter un exposé en langue cible.",
+    "ressources": [
+      {"titre": "Je suis étudiant : financement, aides et bons plans", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/etudiant-financement-aides-bons-plans"},
+      {"titre": "Apprendre à débattre devant un public", "source": "Académie de Poitiers, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/17284"}
+    ],
+    "aefe": "Comparer avec le système du pays d'accueil : très riche pour les élèves du réseau qui envisagent des études à l'étranger.",
+    "levier": {
+      "dire": "« Elle a 26 ans, un diplôme, un emploi… et une dette de plusieurs dizaines de milliers de dollars. Écoutons son histoire. »",
+      "eviter": "Ne pas demander aux élèves comment leurs familles financeront leurs études."
+    },
+    "gestes": [
+      {"prof": "Fait écouter ou lire le témoignage.", "eleves": "Repèrent les informations clés.", "relance": "« How does she feel about her debt? »"},
+      {"prof": "Fait calculer le coût du prêt.", "eleves": "Calculent total et intérêts.", "relance": "« Is this amount surprising? »"},
+      {"prof": "Fait comparer avec le système de leur pays.", "eleves": "Préparent des arguments.", "relance": "« What are the advantages of each system? »"},
+      {"prof": "Anime le débat.", "eleves": "Débattent en langue cible.", "relance": "« Can you answer your opponent's argument? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser qu'on rembourse seulement 30 000 $.", "reponse": "Calculer 326 × 120."},
+      {"erreur": "Calcul des intérêts : 30 000 × 5,5 % × 10.", "reponse": "Expliquer que les intérêts portent sur ce qui reste dû, qui diminue chaque mois."},
+      {"erreur": "Débat qui se limite à des opinions.", "reponse": "Exiger un fait ou un chiffre par argument."}
+    ],
+    "evaluer": {
+      "discipline": ["Le témoignage est compris et résumé.", "L'argumentation en langue cible est claire."],
+      "decision": ["Le coût total est juste.", "L'élève explique le poids d'un emprunt long."]
+    }
+  },
+  {
+    "slug": "spot-the-scam",
+    "titre": "Spot the scam",
+    "question": "Ce courriel en anglais m'annonce que j'ai gagné 5 000 £. Comment savoir que c'est une arnaque ?",
+    "niveau": "Lycée général et technologique", "classe": "Seconde", "discipline": "Langues vivantes", "famille": "Langues vivantes",
+    "duree": "55 min", "module": "arnaques", "domaine": "Paysage financier",
+    "en_discipline": "Compréhension écrite d'un document authentique ; repérer le registre, les erreurs de langue, les intentions.",
+    "sur_argent": "Reconnaître l'arnaque à l'avance de frais : on ne paie jamais pour recevoir un gain.",
+    "deroule": [
+      "Lecture (10 min).",
+      "Repérage des indices (20 min).",
+      "Comparaison avec un courriel authentique (15 min).",
+      "Production (10 min) : un message d'alerte en langue cible."
+    ],
+    "eleve": {
+      "situation": "Courriel fictif : « Dear Winner, Congratulation! You have been selected as the winner of £5,000 in our International Online Lottery. To receive you prize, you must pay a £50 processing fee within 24 hours by gift card. Send your bank details to claims@lottery-intl-win.biz »",
+      "consignes": [
+        "Relève les informations : gain, condition, délai, moyen de paiement.",
+        "Repère quatre indices d'arnaque, dont au moins une erreur de langue.",
+        "Pourquoi demander un paiement par carte cadeau ?",
+        "Écris en anglais un court message pour prévenir un ami."
+      ]
+    },
+    "corrige": [
+      "Gain : 5 000 £ ; condition : payer 50 £ de frais ; délai : 24 heures ; paiement par carte cadeau.",
+      "Indices : on n'a jamais joué ; il faut payer pour recevoir ; urgence ; formule impersonnelle « Dear Winner » ; erreurs (« Congratulation », « you prize ») ; adresse douteuse ; demande de coordonnées bancaires.",
+      "Les cartes cadeaux sont impossibles à tracer et à annuler.",
+      "Exemple : « Don't answer this email! It's a scam: real lotteries never ask you to pay to get your prize. »"
+    ],
+    "retenir": "On ne paie jamais pour recevoir un gain. Urgence, paiement par carte cadeau et demande de coordonnées bancaires sont des signaux d'arnaque.",
+    "simplifier": "Indices à cocher dans une liste.",
+    "approfondir": "Analyser un autre type d'arnaque en anglais (faux héritage, fausse offre d'emploi).",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"}
+    ],
+    "aefe": "Transposer dans la langue du pays d'accueil avec un exemple d'arnaque locale.",
+    "levier": {
+      "dire": "« Les arnaqueurs écrivent souvent en anglais… et souvent mal. Aujourd'hui, votre anglais va vous protéger. »",
+      "eviter": "Ne pas se moquer des personnes qui se font piéger : ces messages sont conçus pour tromper."
+    },
+    "gestes": [
+      {"prof": "Distribue le courriel.", "eleves": "Lisent et réagissent.", "relance": "« What is the email asking you to do? »"},
+      {"prof": "Guide le repérage des indices.", "eleves": "Surlignent indices et erreurs.", "relance": "« Can you find the grammar mistakes? »"},
+      {"prof": "Projette un courriel authentique d'une vraie entreprise.", "eleves": "Comparent.", "relance": "« What makes this one trustworthy? »"},
+      {"prof": "Fait rédiger le message d'alerte.", "eleves": "Écrivent et lisent leur message.", "relance": "« Is your warning clear and convincing? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que 50 £ est un petit risque.", "reponse": "Expliquer que l'arnaqueur demandera ensuite d'autres frais et les coordonnées bancaires."},
+      {"erreur": "Ne pas voir les erreurs de langue.", "reponse": "Faire relire lentement chaque phrase."},
+      {"erreur": "Penser qu'un courriel sans faute est forcément vrai.", "reponse": "Rappeler que les arnaques s'améliorent : les autres indices restent valables."}
+    ],
+    "evaluer": {
+      "discipline": ["Le document est compris.", "Le message d'alerte est correct en langue cible."],
+      "decision": ["L'élève repère au moins quatre indices.", "Il énonce la règle : on ne paie pas pour recevoir un gain."]
+    }
+  },
+  {
+    "slug": "score-de-credit",
+    "titre": "Un algorithme décide-t-il si j'ai droit à un prêt ?",
+    "question": "Comment un algorithme note-t-il une demande de crédit, et est-ce juste ?",
+    "niveau": "Lycée général et technologique", "classe": "Seconde", "discipline": "SNT", "famille": "Technologie, SNT et NSI",
+    "duree": "55 min", "module": "credit", "domaine": "Paysage financier",
+    "en_discipline": "Thème « Les données structurées et leur traitement » : table de données, critères, tri, algorithme de décision, biais.",
+    "sur_argent": "Comprendre que la capacité de remboursement est au cœur d'une décision de crédit ; connaître ses droits face à une décision automatisée.",
+    "deroule": [
+      "Situation (5 min).",
+      "Application de l'algorithme (20 min).",
+      "Analyse critique (20 min) : quels critères sont justes ?",
+      "Droits et bilan (10 min)."
+    ],
+    "eleve": {
+      "situation": "Une banque fictive note les demandes de prêt de 2 000 € avec un algorithme simple.",
+      "tableau": {"entetes": ["Demandeur", "Revenus mensuels", "Dépenses mensuelles", "Ancienneté dans l'emploi", "Retards de paiement passés", "Quartier"], "lignes": [["Alex", "2 000 €", "1 300 €", "3 ans", "Non", "Centre"], ["Bilal", "1 800 €", "1 500 €", "5 ans", "Non", "Périphérie"], ["Chloé", "2 500 €", "1 600 €", "1 an", "Oui", "Centre"], ["Dina", "1 700 €", "1 100 €", "4 ans", "Non", "Périphérie"]]},
+      "consignes": [
+        "Règles : +2 points si revenus − dépenses > 500 € ; +1 si ancienneté ≥ 2 ans ; −2 en cas de retards ; −1 si quartier « Périphérie ». Prêt accordé si score ≥ 2. Calcule chaque score.",
+        "Quels demandeurs obtiennent le prêt ?",
+        "Quel critère te semble injuste ? Pourquoi ?",
+        "Que se passe-t-il pour Dina si on supprime ce critère ?"
+      ]
+    },
+    "corrige": [
+      "Alex : reste 700 € → +2 ; 3 ans → +1 ; total 3 → accordé.",
+      "Bilal : reste 300 € → 0 ; 5 ans → +1 ; −1 (quartier) ; total 0 → refusé.",
+      "Chloé : reste 900 € → +2 ; 1 an → 0 ; retards → −2 ; total 0 → refusé.",
+      "Dina : reste 600 € → +2 ; 4 ans → +1 ; −1 (quartier) ; total 2 → accordé.",
+      "Le critère du quartier ne mesure pas la capacité de remboursement et peut discriminer. Sans lui, Dina a 3 points et Bilal 1 point (toujours refusé, à cause de son reste à vivre)."
+    ],
+    "retenir": "Un crédit est accordé selon la capacité à rembourser. Un algorithme peut contenir des critères injustes ; le RGPD permet de demander qu'un humain réexamine une décision entièrement automatisée.",
+    "simplifier": "Tableau de calcul pré-rempli pour deux demandeurs.",
+    "approfondir": "Programmer l'algorithme en Python sur une table de données plus grande et tester l'effet de chaque critère.",
+    "ressources": [
+      {"titre": "Faire un crédit à la consommation", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/financer-un-projet/bien-de-consommation"},
+      {"titre": "Réseaux sociaux : aspects économiques et controverses", "source": "Académie de Nantes", "url": "https://pedagogie.ac-nantes.fr/les-disciplines-du-second-degre/enseignements-informatiques/snt/xxx-modele-pour-snt-reseau-sociaux-4"}
+    ],
+    "aefe": "Le RGPD s'applique dans l'Union européenne ; hors UE, rechercher la protection des données du pays d'accueil.",
+    "levier": {
+      "dire": "« Dans quelques années, une machine pourrait décider si vous avez droit à un prêt. Aujourd'hui, c'est vous qui faites tourner l'algorithme… puis qui le jugez. »",
+      "eviter": "Ne pas utiliser de données réelles d'élèves ou de familles. Les demandeurs sont fictifs."
+    },
+    "gestes": [
+      {"prof": "Présente la table de données et les règles.", "eleves": "Identifient les descripteurs.", "relance": "« Quelle donnée mesure vraiment la capacité à rembourser ? »"},
+      {"prof": "Fait appliquer l'algorithme.", "eleves": "Calculent les scores.", "relance": "« Vos résultats sont-ils identiques à ceux de vos voisins ? »"},
+      {"prof": "Lance l'analyse critique.", "eleves": "Repèrent le critère du quartier.", "relance": "« Le quartier dit-il quelque chose sur une personne ? »"},
+      {"prof": "Présente le droit à l'intervention humaine.", "eleves": "Rédigent une synthèse.", "relance": "« Qui est responsable d'une décision prise par un algorithme ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Oublier un critère négatif.", "reponse": "Faire remplir une colonne par critère."},
+      {"erreur": "Penser qu'un algorithme est neutre.", "reponse": "Montrer que les règles sont choisies par des humains."},
+      {"erreur": "Confondre revenus et reste à vivre.", "reponse": "Calculer revenus − dépenses pour chaque demandeur."}
+    ],
+    "evaluer": {
+      "discipline": ["Les scores sont justes.", "L'élève identifie un biais et l'explique."],
+      "decision": ["Il relie crédit et capacité de remboursement.", "Il connaît son droit face à une décision automatisée."]
+    }
+  },
+  {
+    "slug": "prix-place-de-concert",
+    "titre": "Pourquoi ce prix pour une place de concert ?",
+    "question": "Pourquoi les places d'un concert très demandé coûtent-elles si cher, et pourquoi apparaît un marché noir quand elles sont bon marché ?",
+    "niveau": "Lycée général et technologique", "classe": "Seconde", "discipline": "SES", "famille": "Économie, gestion et SES",
+    "duree": "55 min", "module": "budget", "domaine": "Argent et transactions",
+    "en_discipline": "Comment un marché concurrentiel fonctionne-t-il ? Offre, demande, prix d'équilibre, pénurie.",
+    "sur_argent": "Comprendre la formation d'un prix pour mieux décider d'un achat et se méfier de la revente non officielle.",
+    "deroule": [
+      "Situation (5 min).",
+      "Construction des courbes (20 min).",
+      "Prix d'équilibre et pénurie (20 min).",
+      "Application (10 min) : le marché noir."
+    ],
+    "eleve": {
+      "situation": "Une salle de 1 000 places (offre fixe). Demande fictive selon le prix.",
+      "tableau": {"entetes": ["Prix de la place", "Nombre de personnes qui veulent acheter"], "lignes": [["20 €", "1 500"], ["30 €", "1 200"], ["40 €", "1 000"], ["50 €", "800"], ["60 €", "600"]]},
+      "consignes": [
+        "Trace la courbe de demande et la droite d'offre.",
+        "Quel est le prix d'équilibre ?",
+        "L'organisateur fixe le prix à 30 €. Que se passe-t-il ?",
+        "Pourquoi certaines personnes revendent-elles des places plus cher ? Quels risques pour l'acheteur ?"
+      ]
+    },
+    "corrige": [
+      "L'offre est verticale à 1 000 places ; la demande décroît avec le prix.",
+      "Prix d'équilibre : 40 € (1 000 places demandées pour 1 000 offertes).",
+      "À 30 €, 1 200 personnes veulent une place pour 1 000 places : pénurie de 200 places.",
+      "Des acheteurs revendent plus cher à ceux qui n'ont pas eu de place. Risques : faux billets, prix très élevés, revente parfois interdite (en France, la revente habituelle de billets sans autorisation est interdite)."
+    ],
+    "retenir": "Un prix dépend de l'offre et de la demande. Quand il est fixé trop bas, il y a pénurie et un marché parallèle apparaît : j'achète sur les circuits officiels.",
+    "simplifier": "Courbes fournies ; lecture du prix d'équilibre.",
+    "approfondir": "Étudier la tarification dynamique (prix qui changent selon la demande) et ses effets.",
+    "ressources": [
+      {"titre": "Exercice interactif sur la formation des prix sur un marché", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/22133"},
+      {"titre": "Représentation graphique d'un marché", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/18774"}
+    ],
+    "aefe": "Utiliser un événement du pays d'accueil ; rechercher les règles locales de revente de billets.",
+    "levier": {
+      "dire": "« Les places de votre artiste préféré sont parties en 5 minutes, puis revendues 3 fois plus cher. Le modèle de l'offre et de la demande explique tout. »",
+      "eviter": "Ne pas critiquer les goûts musicaux ni les dépenses de loisirs des élèves."
+    },
+    "gestes": [
+      {"prof": "Présente la situation.", "eleves": "Racontent ce qu'ils savent des ventes de billets.", "relance": "« Pourquoi les places partent-elles si vite ? »"},
+      {"prof": "Fait tracer les courbes.", "eleves": "Tracent et lisent l'équilibre.", "relance": "« Pourquoi l'offre est-elle une droite verticale ? »"},
+      {"prof": "Pose le prix de 30 €.", "eleves": "Calculent la pénurie.", "relance": "« Qui obtient les places, alors ? »"},
+      {"prof": "Aborde le marché noir.", "eleves": "Expliquent et listent les risques.", "relance": "« Qui gagne et qui perd dans la revente ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Inverser les axes.", "reponse": "Rappeler la convention : prix en ordonnée, quantité en abscisse."},
+      {"erreur": "Penser que l'organisateur fixe le prix « juste ».", "reponse": "Comparer le prix fixé et le prix d'équilibre."},
+      {"erreur": "Croire que la revente est sans risque.", "reponse": "Évoquer faux billets et billets nominatifs."}
+    ],
+    "evaluer": {
+      "discipline": ["Les courbes et l'équilibre sont justes.", "L'élève explique la pénurie."],
+      "decision": ["Il identifie les risques de la revente non officielle.", "Il relie prix et décision d'achat."]
+    }
+  },
+  {
+    "slug": "pourquoi-epargner-menages",
+    "titre": "Pourquoi les ménages épargnent-ils ?",
+    "question": "Deux ménages ne mettent pas de côté la même part de leur revenu. Pourquoi ?",
+    "niveau": "Lycée général et technologique", "classe": "Première (spécialité SES)", "discipline": "SES", "famille": "Économie, gestion et SES",
+    "duree": "55 min", "module": "epargne", "domaine": "Planification et gestion",
+    "en_discipline": "Revenu disponible, consommation, épargne, taux d'épargne ; les motifs d'épargne.",
+    "sur_argent": "Comprendre les raisons d'épargner (précaution, projet, transmission) et mesurer son propre effort d'épargne.",
+    "deroule": [
+      "Calculs (15 min) : taux d'épargne de trois ménages.",
+      "Motifs (15 min).",
+      "Facteurs (15 min) : revenu, incertitude, taux d'intérêt.",
+      "Bilan (10 min)."
+    ],
+    "eleve": {
+      "situation": "Trois ménages fictifs (montants mensuels).",
+      "tableau": {"entetes": ["Ménage", "Revenu disponible", "Consommation"], "lignes": [["A, jeune couple", "1 500 €", "1 425 €"], ["B, famille", "3 000 €", "2 700 €"], ["C, couple aisé", "4 000 €", "3 000 €"]]},
+      "consignes": [
+        "Calcule l'épargne et le taux d'épargne de chaque ménage.",
+        "Quel lien observes-tu entre revenu et taux d'épargne ?",
+        "Associe chaque ménage à un motif d'épargne probable : précaution, projet, transmission.",
+        "Pourquoi les ménages épargnent-ils souvent davantage quand l'avenir est incertain ?"
+      ]
+    },
+    "corrige": [
+      "A : 75 € ; 5 %. B : 300 € ; 10 %. C : 1 000 € ; 25 %.",
+      "Plus le revenu est élevé, plus la part épargnée l'est souvent : les besoins de base sont couverts.",
+      "A : précaution ; B : projet (logement, études) ; C : projet et transmission.",
+      "Par précaution : peur du chômage ou d'une crise, on garde de l'argent de côté."
+    ],
+    "retenir": "Le taux d'épargne est la part du revenu disponible qui n'est pas consommée. On épargne par précaution, pour un projet ou pour transmettre.",
+    "simplifier": "Calculs guidés pour deux ménages.",
+    "approfondir": "Analyser des données de l'Insee sur l'évolution du taux d'épargne des ménages.",
+    "ressources": [
+      {"titre": "L'épargne des ménages", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/lepargne-des-menages"},
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"}
+    ],
+    "aefe": "Comparer avec les données du pays d'accueil.",
+    "levier": {
+      "dire": "« Trois ménages, trois façons d'épargner. Votre calculatrice et les outils des SES vont expliquer leurs différences. »",
+      "eviter": "Ne pas demander aux élèves le revenu ou l'épargne de leur famille."
+    },
+    "gestes": [
+      {"prof": "Distribue les données et rappelle les définitions.", "eleves": "Calculent épargne et taux.", "relance": "« Qu'est-ce que le revenu disponible ? »"},
+      {"prof": "Fait associer motifs et ménages.", "eleves": "Argumentent leurs choix.", "relance": "« Pourquoi le jeune couple épargne-t-il ? »"},
+      {"prof": "Présente les facteurs de l'épargne.", "eleves": "Relient facteurs et comportements.", "relance": "« Que font les ménages quand le chômage augmente ? »"},
+      {"prof": "Fait rédiger la synthèse.", "eleves": "Rédigent un paragraphe argumenté.", "relance": "« Un taux d'épargne élevé est-il toujours une bonne nouvelle pour l'économie ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Calculer le taux d'épargne sur la consommation.", "reponse": "Rappeler la formule : épargne / revenu disponible."},
+      {"erreur": "Penser que les ménages modestes n'épargnent pas par choix.", "reponse": "Expliquer la contrainte des dépenses de base."},
+      {"erreur": "Confondre épargne et placement.", "reponse": "Distinguer : épargner, c'est ne pas consommer ; placer, c'est choisir où mettre cette épargne."}
+    ],
+    "evaluer": {
+      "discipline": ["Les taux d'épargne sont justes.", "L'élève mobilise les motifs et les facteurs de l'épargne."],
+      "decision": ["Il explique l'intérêt d'une épargne de précaution.", "Il relie revenu et capacité d'épargne."]
+    }
+  },
+  {
+    "slug": "creation-monetaire",
+    "titre": "Quand la banque prête, d'où vient l'argent ?",
+    "question": "Quand ma banque m'accorde un prêt de 10 000 €, prend-elle l'argent d'autres clients ?",
+    "niveau": "Lycée général et technologique", "classe": "Première (spécialité SES)", "discipline": "SES", "famille": "Économie, gestion et SES",
+    "duree": "55 min", "module": "credit", "domaine": "Paysage financier",
+    "en_discipline": "Comment la monnaie est-elle créée ? Création monétaire par le crédit, destruction lors du remboursement, rôle de la banque centrale.",
+    "sur_argent": "Comprendre qu'un crédit est une dette qui crée de la monnaie, et qu'il faudra la rembourser avec des intérêts.",
+    "deroule": [
+      "Question de départ (5 min).",
+      "Bilans simplifiés (25 min).",
+      "Remboursement (15 min).",
+      "Bilan (10 min) : rôle de la banque centrale."
+    ],
+    "eleve": {
+      "situation": "Lou obtient un prêt de 10 000 € pour acheter une voiture d'occasion. Sa banque crédite son compte.",
+      "consignes": [
+        "Complète le bilan simplifié de la banque : à l'actif, la créance sur Lou ; au passif, le dépôt de Lou.",
+        "La quantité de monnaie dans l'économie a-t-elle augmenté ? De combien ?",
+        "Lou rembourse 1 000 € de capital. Que devient cette monnaie ?",
+        "Pourquoi les banques ne peuvent-elles pas prêter sans limite ?"
+      ]
+    },
+    "corrige": [
+      "Actif : crédit à Lou, 10 000 €. Passif : dépôt de Lou, 10 000 €.",
+      "Oui : 10 000 € de monnaie nouvelle sont créés, sans que personne n'en soit privé.",
+      "Le remboursement du capital détruit la monnaie correspondante ; les intérêts, eux, rémunèrent la banque.",
+      "Limites : la banque doit évaluer le risque de non-remboursement, respecter des règles prudentielles et se refinancer auprès de la banque centrale, qui influence le coût du crédit par ses taux directeurs."
+    ],
+    "retenir": "Les crédits font la monnaie : la banque crée de la monnaie en prêtant. Pour l'emprunteur, c'est une dette à rembourser avec intérêts.",
+    "simplifier": "Bilans à compléter avec des étiquettes.",
+    "approfondir": "Étudier les taux directeurs de la Banque centrale européenne et leur effet sur les crédits.",
+    "ressources": [
+      {"titre": "Comment est créée la monnaie ?", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/comment-est-creee-la-monnaie"},
+      {"titre": "Jeu d'évasion sur la monnaie et le financement", "source": "Académie de Strasbourg, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/22018"}
+    ],
+    "aefe": "Hors zone euro, présenter la banque centrale du pays d'accueil.",
+    "levier": {
+      "dire": "« La plupart des gens pensent que la banque prête l'argent des autres clients. Vous allez découvrir que ce n'est pas tout à fait comme ça. »",
+      "eviter": "Ne pas présenter la création monétaire comme une « magie » ou un « complot ». C'est un mécanisme encadré."
+    },
+    "gestes": [
+      {"prof": "Pose la question et recueille les hypothèses.", "eleves": "Proposent : l'argent des autres clients, les réserves.", "relance": "« Si c'était le cas, les autres clients auraient-ils moins ? »"},
+      {"prof": "Construit le bilan au tableau.", "eleves": "Complètent leur bilan.", "relance": "« Qui possède le dépôt ? Qui doit la créance ? »"},
+      {"prof": "Fait simuler le remboursement.", "eleves": "Mettent à jour le bilan.", "relance": "« Où est passée la monnaie remboursée ? »"},
+      {"prof": "Présente les limites et la banque centrale.", "eleves": "Rédigent la synthèse.", "relance": "« Que se passerait-il si les banques prêtaient trop ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que la banque prête uniquement l'épargne existante.", "reponse": "Revenir au bilan : le dépôt naît du crédit."},
+      {"erreur": "Inverser actif et passif.", "reponse": "Actif : ce que la banque possède (la créance) ; passif : ce qu'elle doit (le dépôt)."},
+      {"erreur": "Croire que le remboursement disparaît chez la banque comme un gain.", "reponse": "Distinguer capital (détruit) et intérêts (revenu de la banque)."}
+    ],
+    "evaluer": {
+      "discipline": ["Les bilans sont justes.", "L'élève explique création et destruction monétaires."],
+      "decision": ["Il explique qu'un crédit est une dette.", "Il cite des limites au crédit."]
+    }
+  },
+  {
+    "slug": "paiements-commercant",
+    "titre": "Quels paiements accepter dans ma boutique ?",
+    "question": "Carte, espèces, paiement mobile : que coûte chaque moyen de paiement au commerçant ?",
+    "niveau": "Voie professionnelle", "classe": "Bac pro métiers du commerce et de la vente", "discipline": "Enseignements professionnels", "famille": "Économie, gestion et SES",
+    "duree": "55 min", "module": "paiement", "domaine": "Argent et transactions",
+    "en_discipline": "Encaisser un client, gérer la caisse, conseiller sur les moyens de paiement.",
+    "sur_argent": "Chaque moyen de paiement a un coût et des risques, pour le client comme pour le commerçant.",
+    "deroule": [
+      "Situation (5 min).",
+      "Calcul des frais (20 min).",
+      "Risques et avantages (15 min).",
+      "Décision et affichage (15 min)."
+    ],
+    "eleve": {
+      "situation": "Une petite boutique fictive : 300 ventes par mois, panier moyen de 20 €.",
+      "donnees": [
+        "Paiement par carte ou par téléphone : frais de 0,3 % du montant + 0,10 € par paiement ; location du terminal : 20 € par mois.",
+        "Espèces : temps de comptage, risque de vol et d'erreur, dépôt à la banque facturé 15 € par mois.",
+        "En France, un commerçant peut fixer un montant minimum pour le paiement par carte, à condition de l'afficher clairement."
+      ],
+      "consignes": [
+        "Calcule les frais d'un paiement par carte de 20 €.",
+        "Si toutes les ventes du mois se font par carte, combien la carte coûte-t-elle au commerçant (terminal compris) ?",
+        "Cite deux avantages et deux risques des espèces pour le commerçant.",
+        "Rédige l'affichage de la boutique sur les moyens de paiement acceptés."
+      ]
+    },
+    "corrige": [
+      "Frais pour 20 € : 20 × 0,3 % + 0,10 = 0,06 + 0,10 = 0,16 €.",
+      "300 × 0,16 = 48 € + 20 € de terminal = 68 € par mois, soit environ 1,1 % du chiffre d'affaires (6 000 €).",
+      "Espèces : pas de frais par paiement, argent disponible tout de suite ; risques de vol, d'erreur de caisse, de faux billets.",
+      "Affichage clair : moyens acceptés et montant minimum éventuel pour la carte."
+    ],
+    "retenir": "Un paiement n'est jamais gratuit pour le commerçant : il choisit les moyens acceptés en connaissant leurs coûts et les affiche clairement.",
+    "simplifier": "Calcul guidé du coût d'un seul paiement.",
+    "approfondir": "Comparer deux offres de terminal de paiement réelles.",
+    "ressources": [
+      {"titre": "Les moyens de paiement", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-moyens-de-paiements"},
+      {"titre": "Utiliser le jeu en CAP pour mémoriser – Course au shopping", "source": "Académie de Nantes", "url": "https://pedagogie.ac-nantes.fr/les-disciplines-du-second-degre/mathematiques-sciences/enseignement/utiliser-le-jeu-en-cap-pour-memoriser"}
+    ],
+    "aefe": "Les règles d'acceptation et les usages (paiement mobile, espèces) varient selon les pays.",
+    "levier": {
+      "dire": "« Dans votre futur métier, vous encaisserez des clients tous les jours. Savez-vous ce que coûte chaque paiement à votre patron ? »",
+      "eviter": "Ne pas parler des moyens de paiement utilisés par les familles des élèves."
+    },
+    "gestes": [
+      {"prof": "Présente la boutique et ses chiffres.", "eleves": "Repèrent les données.", "relance": "« Quels moyens de paiement voyez-vous en stage ? »"},
+      {"prof": "Fait calculer les frais.", "eleves": "Calculent par paiement et par mois.", "relance": "« Ces frais sont-ils élevés pour la boutique ? »"},
+      {"prof": "Fait lister avantages et risques.", "eleves": "Complètent un tableau.", "relance": "« Que se passe-t-il en cas d'erreur de caisse ? »"},
+      {"prof": "Fait rédiger l'affichage.", "eleves": "Rédigent et comparent.", "relance": "« Le client comprend-il tout de suite ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Calculer 0,3 % comme 0,3 €.", "reponse": "Faire calculer 0,3 % de 100 € d'abord."},
+      {"erreur": "Oublier la location du terminal.", "reponse": "Lister tous les coûts fixes et variables."},
+      {"erreur": "Penser que les espèces ne coûtent rien.", "reponse": "Évoquer temps, sécurité et dépôt."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève maîtrise les étapes de l'encaissement.", "L'affichage est clair et conforme."],
+      "decision": ["Les calculs de frais sont justes.", "Il compare les moyens de paiement."]
+    }
+  },
+  {
+    "slug": "demarchage-retractation",
+    "titre": "Le démarchage abusif",
+    "question": "J'ai signé un contrat avec un vendeur venu chez moi. Puis-je changer d'avis ?",
+    "niveau": "Voie professionnelle", "classe": "Bac professionnel", "discipline": "Économie-droit", "famille": "Économie, gestion et SES",
+    "duree": "55 min", "module": "arnaques", "domaine": "Paysage financier",
+    "en_discipline": "Le contrat de consommation : formation du contrat, obligations d'information, droit de rétractation.",
+    "sur_argent": "Connaître son droit de rétractation de 14 jours et les règles qui protègent contre le démarchage abusif.",
+    "deroule": [
+      "Cas (10 min).",
+      "Analyse juridique (20 min).",
+      "Rédaction (15 min) : la lettre de rétractation.",
+      "Bilan (10 min)."
+    ],
+    "eleve": {
+      "situation": "Le 3 mars, un vendeur sonne chez M. Martin et lui fait signer, après deux heures de discussion, un contrat de 4 000 € pour changer ses fenêtres. Le vendeur demande un chèque d'acompte immédiat. Le soir, M. Martin regrette (cas fictif).",
+      "donnees": [
+        "Pour un contrat conclu à domicile ou à distance, le consommateur dispose en France de 14 jours pour se rétracter, sans justification ni pénalité.",
+        "Pour un contrat conclu à domicile, le vendeur ne peut recevoir aucun paiement avant 7 jours.",
+        "Le vendeur doit remettre un formulaire de rétractation."
+      ],
+      "consignes": [
+        "M. Martin peut-il se rétracter ? Jusqu'à quelle date ?",
+        "Le vendeur avait-il le droit de demander un chèque immédiatement ?",
+        "Relève les techniques de pression du vendeur.",
+        "Rédige la lettre de rétractation de M. Martin."
+      ]
+    },
+    "corrige": [
+      "Oui : le délai de 14 jours court à partir de la signature ; il peut se rétracter jusqu'au 17 mars.",
+      "Non : aucun paiement ne peut être reçu avant 7 jours après la signature à domicile.",
+      "Pressions : durée de la visite, urgence, demande d'acompte immédiat.",
+      "La lettre, envoyée en recommandé avec accusé de réception, indique l'identité, la date du contrat et la volonté de se rétracter."
+    ],
+    "retenir": "Pour un contrat signé à domicile ou à distance, j'ai 14 jours pour changer d'avis. Je ne paie rien sous la pression.",
+    "simplifier": "Lettre à trous ; calcul de date guidé.",
+    "approfondir": "Étudier les exceptions au droit de rétractation (produits sur mesure, denrées périssables…).",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"},
+      {"titre": "Se faire aider", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/se-faire-aider"}
+    ],
+    "aefe": "Le droit de rétractation de 14 jours vaut dans l'Union européenne ; hors UE, rechercher la règle locale.",
+    "levier": {
+      "dire": "« M. Martin a signé un contrat à 4 000 €. Vous êtes son conseiller juridique : peut-il s'en sortir ? »",
+      "eviter": "Ne pas demander si des familles ont été démarchées."
+    },
+    "gestes": [
+      {"prof": "Présente le cas.", "eleves": "Réagissent et formulent la question juridique.", "relance": "« Quelle est la question de droit ? »"},
+      {"prof": "Distribue les règles.", "eleves": "Appliquent les règles au cas.", "relance": "« À partir de quand compte-t-on les 14 jours ? »"},
+      {"prof": "Accompagne la rédaction.", "eleves": "Rédigent la lettre.", "relance": "« Pourquoi un recommandé ? »"},
+      {"prof": "Fait formuler les bons réflexes.", "eleves": "Écrivent la règle.", "relance": "« Que faire si un vendeur insiste chez vous ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Calculer 14 jours ouvrés.", "reponse": "Préciser : 14 jours calendaires."},
+      {"erreur": "Penser qu'il faut justifier la rétractation.", "reponse": "Relire la règle : aucune justification."},
+      {"erreur": "Lettre sans date du contrat.", "reponse": "Exiger les mentions indispensables."}
+    ],
+    "evaluer": {
+      "discipline": ["La règle est correctement appliquée au cas.", "La lettre comporte les mentions indispensables."],
+      "decision": ["L'élève calcule la date limite.", "Il repère les pressions et l'interdiction du paiement immédiat."]
+    }
+  },
+  {
+    "slug": "premier-compte-premiere-carte",
+    "titre": "Mon premier compte et ma première carte",
+    "question": "Deux banques me proposent un compte et une carte : laquelle me coûtera le moins cher, et quelle carte choisir ?",
+    "niveau": "Voie professionnelle", "classe": "Seconde professionnelle", "discipline": "Prévention santé environnement", "famille": "Prévention santé environnement",
+    "duree": "55 min", "module": "compte", "domaine": "Argent et transactions",
+    "en_discipline": "Gérer ses ressources ; comparer des offres ; devenir un consommateur averti.",
+    "sur_argent": "Comparer le coût annuel d'un compte ; choisir une carte adaptée (carte à autorisation systématique pour mieux maîtriser ses dépenses).",
+    "deroule": [
+      "Situation (5 min).",
+      "Comparaison des offres (20 min).",
+      "Les types de cartes (15 min).",
+      "Choix argumenté (15 min)."
+    ],
+    "eleve": {
+      "situation": "Mathis, 16 ans, commence son apprentissage et doit ouvrir un compte pour recevoir sa rémunération. Offres fictives.",
+      "tableau": {"entetes": ["", "Banque en ligne", "Banque avec agence"], "lignes": [["Tenue de compte", "0 €", "2,50 € par mois"], ["Carte", "Gratuite si au moins un paiement par mois, sinon 5 € par mois", "40 € par an"], ["Conseiller", "Par téléphone et application", "En agence"]]},
+      "consignes": [
+        "Calcule le coût annuel de chaque offre si Mathis utilise sa carte chaque mois.",
+        "Même question s'il ne l'utilise pas pendant 4 mois de l'année.",
+        "Une carte à autorisation systématique vérifie le solde avant chaque paiement. Pourquoi est-ce utile pour un jeune ?",
+        "Quelle offre conseilles-tu à Mathis ? Quels autres critères que le prix ?"
+      ]
+    },
+    "corrige": [
+      "Usage chaque mois : banque en ligne 0 € ; banque avec agence 2,50 × 12 + 40 = 70 €.",
+      "4 mois sans utilisation : banque en ligne 4 × 5 = 20 € ; banque avec agence : toujours 70 €.",
+      "La carte refuse le paiement si le solde est insuffisant : pas de découvert, dépenses mieux maîtrisées.",
+      "Le choix dépend aussi du besoin de rencontrer un conseiller, de l'aisance avec les applications, des services inclus."
+    ],
+    "retenir": "Je compare le coût annuel d'un compte selon mon usage. Une carte à autorisation systématique m'aide à ne pas dépenser plus que ce que j'ai.",
+    "simplifier": "Calcul guidé pour une seule hypothèse d'usage.",
+    "approfondir": "Lire une vraie plaquette tarifaire et repérer les frais en cas d'incident.",
+    "ressources": [
+      {"titre": "Je gère mon budget et mon compte bancaire", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/je-gere-mon-budget-et-mon-compte-bancaire"},
+      {"titre": "MicMac à R€nac (jeu)", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/comptes-moyens-de-paiement/decouvrez-le-jeu-deducation-financiere-micmac-reunac"}
+    ],
+    "aefe": "Utiliser des offres de banques du pays d'accueil.",
+    "levier": {
+      "dire": "« Mathis commence son apprentissage lundi. Il doit choisir une banque ce week-end. Aidez-le à ne pas se tromper. »",
+      "eviter": "Ne pas demander quelle banque ont les élèves ou leurs familles."
+    },
+    "gestes": [
+      {"prof": "Présente Mathis et son besoin.", "eleves": "Listent ce dont il a besoin.", "relance": "« Pourquoi un apprenti a-t-il besoin d'un compte ? »"},
+      {"prof": "Fait calculer les coûts annuels.", "eleves": "Calculent selon deux usages.", "relance": "« La banque en ligne est-elle toujours gratuite ? »"},
+      {"prof": "Présente les types de cartes.", "eleves": "Expliquent l'autorisation systématique.", "relance": "« Quand cette carte refuse-t-elle un paiement ? »"},
+      {"prof": "Fait rédiger un conseil.", "eleves": "Argumentent.", "relance": "« Quel autre critère compte pour toi ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Oublier la condition de gratuité de la carte.", "reponse": "Faire relire la ligne « carte » de la banque en ligne."},
+      {"erreur": "Comparer des coûts mensuels et annuels.", "reponse": "Tout ramener à l'année."},
+      {"erreur": "Choisir uniquement sur le prix.", "reponse": "Évoquer le besoin d'accompagnement."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève compare les offres de façon méthodique.", "Il justifie son choix avec plusieurs critères."],
+      "decision": ["Les coûts annuels sont justes.", "Il explique l'intérêt de la carte à autorisation systématique."]
+    }
+  },
+  {
+    "slug": "epargne-de-precaution",
+    "titre": "L'épargne de précaution",
+    "question": "Combien faut-il mettre de côté pour faire face à un coup dur, et en combien de temps ?",
+    "niveau": "Voie professionnelle", "classe": "CAP", "discipline": "Prévention santé environnement", "famille": "Prévention santé environnement",
+    "duree": "55 min", "module": "epargne", "domaine": "Planification et gestion",
+    "en_discipline": "Gérer son budget ; prévenir les risques de la vie quotidienne.",
+    "sur_argent": "Constituer une réserve pour les imprévus, la garder disponible, la reconstituer après usage.",
+    "deroule": [
+      "Situation (5 min) : les imprévus de Kenzo.",
+      "Budget et capacité d'épargne (15 min).",
+      "Objectif de réserve (20 min).",
+      "Bilan (15 min)."
+    ],
+    "eleve": {
+      "situation": "Kenzo, apprenti, gagne 900 € par mois et dépense 750 € (données fictives). Il n'a aucune économie.",
+      "donnees": [
+        "Imprévus possibles : téléphone cassé (200 €), réparation de scooter (350 €), dépenses de santé non remboursées.",
+        "Repère souvent cité : avoir de côté l'équivalent de 3 mois de dépenses. C'est un repère, pas une règle."
+      ],
+      "consignes": [
+        "Combien Kenzo peut-il mettre de côté chaque mois au maximum ?",
+        "Calcule l'objectif de réserve selon le repère des 3 mois.",
+        "S'il épargne 100 € par mois, combien de temps lui faut-il ?",
+        "Où garder cette réserve pour qu'elle soit disponible rapidement ? Que faire après l'avoir utilisée ?"
+      ]
+    },
+    "corrige": [
+      "Maximum : 900 − 750 = 150 € par mois.",
+      "Objectif : 3 × 750 = 2 250 €.",
+      "À 100 € par mois : 2 250 / 100 = 22,5, soit 23 mois. Un premier palier de 500 € est atteint en 5 mois.",
+      "Sur un compte d'épargne disponible à tout moment (par exemple un livret) ; après usage, on recommence à la reconstituer."
+    ],
+    "retenir": "Une épargne de précaution me protège des imprévus. Je la construis petit à petit et je la garde disponible.",
+    "simplifier": "Objectif fixé à 500 € ; calcul du nombre de mois.",
+    "approfondir": "Construire son propre budget fictif d'apprenti et un plan d'épargne.",
+    "ressources": [
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"},
+      {"titre": "Mon premier emploi et mes premières rentrées d'argent", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/premier-emploi-premieres-rentrees-argent"}
+    ],
+    "aefe": "Adapter les montants et les produits d'épargne au pays d'accueil.",
+    "levier": {
+      "dire": "« Le téléphone de Kenzo vient de tomber. 200 € de réparation, et il n'a rien de côté. Comment éviter que ça recommence ? »",
+      "eviter": "Ne pas demander aux élèves leurs revenus d'apprentissage ou leurs économies."
+    },
+    "gestes": [
+      {"prof": "Présente Kenzo et ses imprévus.", "eleves": "Listent les imprévus possibles.", "relance": "« Quels imprévus peuvent arriver à un apprenti ? »"},
+      {"prof": "Fait calculer la capacité d'épargne.", "eleves": "Calculent 150 €.", "relance": "« Kenzo peut-il tout épargner ? »"},
+      {"prof": "Fait calculer l'objectif et le délai.", "eleves": "Calculent 2 250 € et 23 mois.", "relance": "« Un premier palier plus proche serait-il motivant ? »"},
+      {"prof": "Fait formuler les bons réflexes.", "eleves": "Écrivent la règle.", "relance": "« Pourquoi ne pas garder cette réserve sur son compte courant ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Calculer 3 mois de revenus au lieu de 3 mois de dépenses.", "reponse": "Relire le repère : il porte sur les dépenses."},
+      {"erreur": "Arrondir 22,5 à 22 mois.", "reponse": "Vérifier : 22 × 100 = 2 200 €, il manque 50 €."},
+      {"erreur": "Prendre le repère comme une obligation.", "reponse": "Insister : c'est un repère adapté à chacun."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève calcule un budget et une capacité d'épargne.", "Il identifie des imprévus réalistes."],
+      "decision": ["L'objectif et le délai sont justes.", "Il sait où garder une épargne de précaution."]
+    }
+  },
+  {
+    "slug": "surendettement",
+    "titre": "Le surendettement : repérer les signaux",
+    "question": "Quand plusieurs crédits deviennent trop lourds, comment s'en rendre compte et où trouver de l'aide ?",
+    "niveau": "Voie professionnelle", "classe": "Terminale professionnelle", "discipline": "Prévention santé environnement", "famille": "Prévention santé environnement",
+    "duree": "55 min", "module": "credit", "domaine": "Paysage financier",
+    "en_discipline": "Gérer ses ressources ; connaître les dispositifs d'accompagnement et d'accès aux droits.",
+    "sur_argent": "Calculer un taux d'endettement, repérer les signaux d'alerte, connaître la procédure gratuite de surendettement de la Banque de France.",
+    "deroule": [
+      "Cas (10 min).",
+      "Calculs (15 min).",
+      "Signaux d'alerte (15 min).",
+      "Où trouver de l'aide (15 min)."
+    ],
+    "eleve": {
+      "situation": "Sofia (cas fictif) gagne 1 400 € par mois. Elle rembourse un crédit auto (280 €), un crédit pour un canapé (150 €) et un crédit renouvelable (120 €). Son loyer est de 550 €.",
+      "donnees": [
+        "Repère utilisé par les banques pour les crédits immobiliers : au-delà d'environ 35 % des revenus consacrés aux remboursements, la situation devient risquée.",
+        "En France, une personne surendettée peut déposer gratuitement un dossier auprès de la Banque de France ; une commission cherche des solutions avec les créanciers."
+      ],
+      "consignes": [
+        "Calcule le total des mensualités de crédit et le taux d'endettement de Sofia.",
+        "Combien lui reste-t-il pour vivre après crédits et loyer ?",
+        "Sofia envisage un nouveau crédit pour rembourser les autres. Bonne idée ?",
+        "Liste trois signaux d'alerte et trois interlocuteurs possibles."
+      ]
+    },
+    "corrige": [
+      "Mensualités : 280 + 150 + 120 = 550 € ; taux d'endettement : 550 / 1 400 ≈ 39 %.",
+      "Reste : 1 400 − 550 − 550 = 300 € pour se nourrir, se déplacer, se chauffer : c'est très peu.",
+      "Un nouveau crédit pour rembourser les autres aggrave souvent la situation (coût supplémentaire).",
+      "Signaux : utiliser un crédit pour payer des dépenses courantes, retards de paiement, découvert permanent. Interlocuteurs : conseiller bancaire, travailleur social, point conseil budget, Banque de France (dossier gratuit)."
+    ],
+    "retenir": "Si mes remboursements dépassent une part trop grande de mes revenus, j'agis tôt. Le dossier de surendettement à la Banque de France est gratuit.",
+    "simplifier": "Calculs guidés ; liste d'interlocuteurs à associer aux situations.",
+    "approfondir": "Étudier les étapes de la procédure de surendettement sur le site de la Banque de France.",
+    "ressources": [
+      {"titre": "Le surendettement", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/le-surendettement"},
+      {"titre": "Se faire aider", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/se-faire-aider"}
+    ],
+    "aefe": "La procédure de surendettement est française ; rechercher le dispositif d'aide du pays d'accueil.",
+    "levier": {
+      "dire": "« Sofia a tout fait “normalement” : une voiture, un canapé, une carte de magasin. Pourtant, elle n'y arrive plus. Analysons sa situation comme des professionnels du social. »",
+      "eviter": "Ne jamais évoquer la situation de familles réelles. Si un élève se reconnaît, l'orienter discrètement vers l'assistante sociale de l'établissement."
+    },
+    "gestes": [
+      {"prof": "Présente le cas de Sofia.", "eleves": "Repèrent les données.", "relance": "« Chacun de ces crédits était-il raisonnable seul ? »"},
+      {"prof": "Fait calculer taux d'endettement et reste à vivre.", "eleves": "Calculent 39 % et 300 €.", "relance": "« Peut-on vivre avec 300 € par mois ? »"},
+      {"prof": "Fait lister les signaux d'alerte.", "eleves": "Proposent des signaux.", "relance": "« Quel est le premier signe à ne pas ignorer ? »"},
+      {"prof": "Présente les aides.", "eleves": "Associent situations et interlocuteurs.", "relance": "« Pourquoi les gens attendent-ils souvent trop longtemps ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Inclure le loyer dans le taux d'endettement.", "reponse": "Distinguer crédits et charges courantes."},
+      {"erreur": "Penser que la procédure est payante.", "reponse": "Rappeler qu'elle est gratuite."},
+      {"erreur": "Croire qu'un nouveau crédit règle le problème.", "reponse": "Calculer le coût supplémentaire."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève connaît les dispositifs d'aide.", "Il identifie des signaux d'alerte."],
+      "decision": ["Le taux d'endettement et le reste à vivre sont justes.", "Il propose une démarche adaptée."]
+    }
+  },
+  {
+    "slug": "payer-ses-factures",
+    "titre": "Payer ses factures",
+    "question": "Prélèvement, virement, mensualisation : comment payer ses factures sans oubli ni mauvaise surprise ?",
+    "niveau": "Voie professionnelle", "classe": "Première professionnelle", "discipline": "Prévention santé environnement", "famille": "Prévention santé environnement",
+    "duree": "55 min", "module": "paiement", "domaine": "Argent et transactions",
+    "en_discipline": "Gérer ses charges courantes ; organiser son budget dans le temps.",
+    "sur_argent": "Choisir un mode de paiement des factures, lisser ses dépenses, éviter les frais d'incident.",
+    "deroule": [
+      "Situation (5 min).",
+      "Comparer les modes de paiement (20 min).",
+      "Calendrier (15 min).",
+      "Bilan (15 min)."
+    ],
+    "eleve": {
+      "situation": "Inès vit seule et doit payer son électricité. Deux possibilités (données fictives).",
+      "donnees": [
+        "Option 1 : une facture tous les deux mois, payée par virement ; en hiver, une facture de 190 €, en été une facture de 70 €. Total sur l'année : 780 €.",
+        "Option 2 : mensualisation par prélèvement automatique, 65 € par mois, régularisation en fin d'année.",
+        "En cas de prélèvement rejeté faute de provision, la banque facture des frais (fictifs : 20 €)."
+      ],
+      "consignes": [
+        "Vérifie que la mensualisation correspond au coût annuel.",
+        "Quels sont les avantages et les risques du prélèvement automatique ?",
+        "Construis un calendrier des charges d'Inès : loyer le 5, électricité le 10, téléphone le 15, salaire le 1er.",
+        "Que faire si une facture est plus élevée que prévu ?"
+      ]
+    },
+    "corrige": [
+      "65 × 12 = 780 € : la mensualisation lisse la dépense sur l'année.",
+      "Avantages : pas d'oubli, dépenses régulières. Risques : prélèvement rejeté si le compte n'est pas approvisionné (frais), il faut surveiller ses relevés.",
+      "Le calendrier montre que toutes les charges passent après le salaire : il faut garder l'argent jusqu'au 15.",
+      "Contacter le fournisseur pour demander un échéancier ; vérifier le relevé du compteur."
+    ],
+    "retenir": "Mensualiser et organiser un calendrier des charges évite les oublis et les frais d'incident. Je surveille mes prélèvements.",
+    "simplifier": "Calendrier pré-rempli à compléter.",
+    "approfondir": "Lire un mandat de prélèvement SEPA et repérer les droits du payeur.",
+    "ressources": [
+      {"titre": "J'ai mon premier logement", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/premier-logement"},
+      {"titre": "Je gère mon budget et mon compte bancaire", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/je-gere-mon-budget-et-mon-compte-bancaire"}
+    ],
+    "aefe": "Adapter aux modes de paiement des factures du pays d'accueil.",
+    "levier": {
+      "dire": "« Inès a reçu une facture d'électricité de 190 € en janvier. Elle ne l'avait pas prévue. Comment s'organiser pour que ça n'arrive plus ? »",
+      "eviter": "Ne pas faire parler des factures des familles."
+    },
+    "gestes": [
+      {"prof": "Présente la situation d'Inès.", "eleves": "Repèrent le problème.", "relance": "« Pourquoi la facture est-elle plus élevée en hiver ? »"},
+      {"prof": "Fait comparer les deux options.", "eleves": "Calculent et listent avantages et risques.", "relance": "« Que se passe-t-il si le compte est vide le 10 ? »"},
+      {"prof": "Fait construire le calendrier.", "eleves": "Placent salaire et charges.", "relance": "« Combien doit-il rester sur le compte jusqu'au 15 ? »"},
+      {"prof": "Fait formuler les bons réflexes.", "eleves": "Écrivent la règle.", "relance": "« Qui contacter en cas de difficulté ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que la mensualisation coûte plus cher.", "reponse": "Calculer 65 × 12."},
+      {"erreur": "Ignorer la régularisation de fin d'année.", "reponse": "Expliquer qu'elle ajuste selon la consommation réelle."},
+      {"erreur": "Oublier de surveiller les prélèvements.", "reponse": "Lier avec la fiche sur le relevé de compte."}
+    ],
+    "evaluer": {
+      "discipline": ["Le calendrier des charges est cohérent.", "L'élève connaît les modes de paiement des factures."],
+      "decision": ["Il compare les options avec justesse.", "Il propose une démarche en cas de difficulté."]
+    }
+  },
+  {
+    "slug": "faux-conseiller-bancaire",
+    "titre": "L'appel du faux conseiller bancaire",
+    "question": "« Bonjour, service des fraudes de votre banque. » Comment reconnaître un faux conseiller au téléphone ?",
+    "niveau": "Voie professionnelle", "classe": "Seconde professionnelle", "discipline": "Prévention santé environnement", "famille": "Prévention santé environnement",
+    "duree": "55 min", "module": "arnaques", "domaine": "Paysage financier",
+    "en_discipline": "Prévenir les risques ; adopter des comportements de sécurité dans la vie quotidienne.",
+    "sur_argent": "Reconnaître l'arnaque au faux conseiller ; savoir que sa banque ne demande jamais ses codes ni de valider une opération par téléphone.",
+    "deroule": [
+      "Écoute (10 min) : un appel fictif.",
+      "Analyse (15 min) : les techniques de l'escroc.",
+      "Jeu de rôle (20 min).",
+      "Bons réflexes (10 min)."
+    ],
+    "eleve": {
+      "situation": "Appel fictif : le numéro affiché est celui de la banque de Yanis. « Ici le service des fraudes. Un paiement suspect de 800 € est en cours. Pour l'annuler, validez l'opération qui va s'afficher dans votre application et donnez-moi le code reçu par SMS. Vite, sinon l'argent sera perdu. »",
+      "consignes": [
+        "Relève les techniques utilisées par l'escroc (urgence, peur, autorité…).",
+        "Pourquoi le numéro affiché ne prouve-t-il rien ?",
+        "Que se passe-t-il si Yanis valide l'opération et donne le code ?",
+        "Que doit faire Yanis ? Joue la scène avec un camarade."
+      ]
+    },
+    "corrige": [
+      "Techniques : peur (paiement suspect), urgence, autorité (service des fraudes), vocabulaire bancaire.",
+      "Un numéro peut être usurpé : l'escroc fait afficher le numéro de la banque.",
+      "En validant, Yanis autorise lui-même le paiement vers l'escroc ; le code permet de le confirmer.",
+      "Réflexes : raccrocher, ne rien valider, ne donner aucun code, rappeler sa banque au numéro indiqué au dos de sa carte ou dans l'application."
+    ],
+    "retenir": "Ma banque ne me demandera jamais mes codes ni de valider une opération par téléphone. Au moindre doute, je raccroche et je rappelle moi-même ma banque.",
+    "simplifier": "Techniques à associer à des extraits de l'appel.",
+    "approfondir": "Réaliser une courte vidéo de prévention pour les autres classes.",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"},
+      {"titre": "Gérer un litige avec ma banque", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/gerer-litige-banque"}
+    ],
+    "aefe": "Cette arnaque existe dans de nombreux pays ; adapter avec l'organisme de signalement local.",
+    "levier": {
+      "dire": "« Votre téléphone sonne. C'est le numéro de votre banque. On vous dit que votre argent est en danger. Que faites-vous ? Vous avez 10 secondes. »",
+      "eviter": "Ne pas faire raconter les arnaques subies par les familles ; si un élève en parle, l'écouter et l'orienter vers un adulte."
+    },
+    "gestes": [
+      {"prof": "Fait écouter ou lit l'appel.", "eleves": "Réagissent à chaud.", "relance": "« Qu'auriez-vous fait ? »"},
+      {"prof": "Guide l'analyse des techniques.", "eleves": "Relèvent et nomment les techniques.", "relance": "« Pourquoi l'escroc parle-t-il si vite ? »"},
+      {"prof": "Organise le jeu de rôle.", "eleves": "Jouent l'escroc et Yanis.", "relance": "« Comment mettre fin à l'appel poliment mais fermement ? »"},
+      {"prof": "Fait formuler les réflexes.", "eleves": "Rédigent une affiche de prévention.", "relance": "« Quel est le réflexe numéro un ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Faire confiance au numéro affiché.", "reponse": "Expliquer l'usurpation de numéro."},
+      {"erreur": "Penser que valider dans l'application annule une opération.", "reponse": "Expliquer que valider, c'est autoriser."},
+      {"erreur": "Rappeler le numéro donné par l'interlocuteur.", "reponse": "Utiliser uniquement le numéro au dos de sa carte."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie les techniques de manipulation.", "Il adopte une conduite sûre dans le jeu de rôle."],
+      "decision": ["Il énonce la règle de la banque.", "Il cite la bonne démarche après l'appel."]
+    }
+  }
+]

@@ -1,0 +1,841 @@
+[
+  {
+    "slug": "week-end-150-euros",
+    "titre": "Un week-end avec 150 €",
+    "question": "Avec 150 €, comment organiser un week-end dans une ville étrangère ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "Langues vivantes", "famille": "Langues vivantes",
+    "duree": "1 h 30", "module": "budget", "domaine": "Planification et gestion",
+    "en_discipline": "Comprendre des documents authentiques (horaires, tarifs, offres d'hébergement) ; présenter un projet à l'oral en continu.",
+    "sur_argent": "Construire un budget de voyage, comparer des offres, garder une marge pour les imprévus.",
+    "deroule": [
+      "Mise en situation (10 min) : le projet de week-end.",
+      "Compréhension des documents (30 min) : transport, hébergement, visites.",
+      "Construction du budget (25 min).",
+      "Présentation orale en langue cible (25 min)."
+    ],
+    "eleve": {
+      "situation": "Toi et un ami partez deux nuits dans une ville étrangère. Ton budget : 150 € pour toi. Documents fictifs en langue cible.",
+      "tableau": {"entetes": ["Poste", "Option 1", "Option 2"], "lignes": [["Train aller-retour", "45 €", "Bus : 30 € (trajet 3 h de plus)"], ["Hébergement, 2 nuits", "Auberge de jeunesse : 28 € la nuit", "Hôtel : 55 € la nuit"], ["Visite", "Musée : 12 €", "Visite guidée : 20 €"], ["Repas", "Environ 9 € le repas", "Restaurant : environ 18 € le repas"]]},
+      "consignes": [
+        "Lis les documents et relève les prix et les conditions.",
+        "Construis un budget pour 4 repas qui ne dépasse pas 150 €.",
+        "Garde-t-il une marge ? Que se passe-t-il si tu choisis l'hôtel ?",
+        "Présente ton week-end en langue cible en une minute : choix, prix, raisons."
+      ]
+    },
+    "corrige": [
+      "Exemple : train 45 + auberge 56 + musée 12 + 4 repas à 9 € (36) = 149 €. Marge : 1 €, très faible.",
+      "Avec le bus : 30 + 56 + 12 + 36 = 134 €, marge de 16 €, mais 3 heures de trajet en plus.",
+      "Avec l'hôtel : 45 + 110 = 155 € avant même les visites et les repas : impossible."
+    ],
+    "retenir": "Pour un voyage, je liste toutes les dépenses, je compare les options et je garde une marge pour les imprévus.",
+    "simplifier": "Budget à compléter avec les options déjà choisies ; présentation lue.",
+    "approfondir": "Ajouter un imprévu (le musée est fermé, il faut prendre un taxi à 15 €) et adapter le budget en langue cible.",
+    "ressources": [
+      {"titre": "Budget vacances", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/preparer-vacances"},
+      {"titre": "Travailler en plan de vol ou de travail pour visiter des villes", "source": "Académie de Poitiers, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/20796"}
+    ],
+    "aefe": "Choisir une ville proche du pays d'accueil et des documents réels, en monnaie locale.",
+    "levier": {
+      "dire": "« Imaginez : vous avez 18 ans et 150 € pour un week-end à l'étranger. Toutes les informations sont dans la langue du pays. À vous de jouer. »",
+      "eviter": "Ne pas demander qui part en vacances ni où. Le projet est fictif."
+    },
+    "gestes": [
+      {"prof": "Présente le projet et le lexique du voyage.", "eleves": "Repèrent le vocabulaire utile.", "relance": "« How do you say “auberge de jeunesse” ? »"},
+      {"prof": "Distribue les documents par groupes.", "eleves": "Relèvent prix et conditions en langue cible.", "relance": "« Is breakfast included? »"},
+      {"prof": "Fait construire le budget.", "eleves": "Additionnent, comparent les options.", "relance": "« What if something goes wrong? »"},
+      {"prof": "Organise les présentations d'une minute.", "eleves": "Présentent leur choix et le justifient.", "relance": "« Why did you choose the bus? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Compter une seule nuit d'hébergement.", "reponse": "Faire relire : deux nuits, donc deux fois le prix."},
+      {"erreur": "Oublier les repas.", "reponse": "Faire lister toutes les dépenses d'une journée avant de calculer."},
+      {"erreur": "Ne pas garder de marge.", "reponse": "Introduire l'imprévu du taxi."}
+    ],
+    "evaluer": {
+      "discipline": ["Les documents sont compris (prix, conditions).", "La présentation orale est compréhensible et justifiée."],
+      "decision": ["Le budget est juste et respecte 150 €.", "L'élève compare les options et évoque la marge."]
+    }
+  },
+  {
+    "slug": "epargner-sejour-linguistique",
+    "titre": "Économiser pour un séjour linguistique",
+    "question": "Comment réunir 900 € pour partir en séjour linguistique l'été prochain ?",
+    "niveau": "Cycle 4", "classe": "3e", "discipline": "Langues vivantes", "famille": "Langues vivantes",
+    "duree": "55 min", "module": "epargne", "domaine": "Planification et gestion",
+    "en_discipline": "Écrire un courriel à un correspondant : exprimer un projet, utiliser le futur et le conditionnel, donner des chiffres.",
+    "sur_argent": "Établir un plan d'épargne : un objectif, plusieurs sources, un montant mensuel, une date.",
+    "deroule": [
+      "Mise en situation (5 min) : le séjour de Samuel.",
+      "Calcul du plan d'épargne (15 min).",
+      "Rédaction du courriel en langue cible (25 min).",
+      "Échange et correction (10 min)."
+    ],
+    "eleve": {
+      "situation": "Samuel veut partir trois semaines chez son correspondant l'été prochain. Le séjour coûte 900 € (fictif). Il reste 10 mois.",
+      "donnees": [
+        "Ses parents peuvent donner 400 €.",
+        "Un petit travail d'été (baby-sitting) l'été d'avant lui a rapporté 300 €, déjà mis de côté.",
+        "Il peut économiser une partie de son argent de poche chaque mois."
+      ],
+      "consignes": [
+        "Combien manque-t-il ? Combien Samuel doit-il économiser chaque mois ?",
+        "Écris à ton correspondant en langue cible : ton projet, comment tu vas le financer, la date.",
+        "Utilise au moins trois verbes au futur et une phrase au conditionnel.",
+        "Que pourrait faire Samuel s'il n'arrive pas à économiser assez ?"
+      ]
+    },
+    "corrige": [
+      "Il manque 900 − 400 − 300 = 200 € ; sur 10 mois : 20 € par mois.",
+      "Le courriel présente l'objectif, les trois sources de financement et le calendrier.",
+      "Pistes : séjour plus court, recherche d'une aide (bourse, association, établissement), décaler d'un an."
+    ],
+    "retenir": "Un projet se finance avec un objectif chiffré, des sources identifiées et un montant à mettre de côté chaque mois.",
+    "simplifier": "Calcul guidé ; courriel à trous en langue cible.",
+    "approfondir": "Comparer le coût d'un séjour linguistique et d'un échange scolaire, et argumenter en langue cible.",
+    "ressources": [
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"}
+    ],
+    "aefe": "Le correspondant peut être un élève d'un autre établissement du réseau : l'échange devient réel.",
+    "levier": {
+      "dire": "« Votre correspondant vous invite cet été. Vous lui écrivez pour lui dire que vous viendrez… et comment vous allez y arriver. »",
+      "eviter": "Ne pas faire calculer leur propre argent de poche. Samuel est un personnage."
+    },
+    "gestes": [
+      {"prof": "Présente Samuel et son projet.", "eleves": "Repèrent les données.", "relance": "« Quelles sont ses trois sources d'argent ? »"},
+      {"prof": "Fait calculer le plan d'épargne.", "eleves": "Trouvent 200 € et 20 € par mois.", "relance": "« Est-ce réaliste ? »"},
+      {"prof": "Accompagne la rédaction, rappelle le futur et le conditionnel.", "eleves": "Écrivent le courriel.", "relance": "« How will you save the money? »"},
+      {"prof": "Fait échanger les courriels.", "eleves": "Répondent comme le correspondant.", "relance": "« What would you answer to Samuel? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Diviser 900 par 10 sans retirer les autres sources.", "reponse": "Faire calculer d'abord ce qui manque."},
+      {"erreur": "Courriel sans chiffres.", "reponse": "Exiger le montant, la durée et la date en langue cible."},
+      {"erreur": "Confondre futur et conditionnel.", "reponse": "Opposer « I will save » et « I would come if… »."}
+    ],
+    "evaluer": {
+      "discipline": ["Le courriel est structuré et emploie les temps demandés.", "La langue est compréhensible."],
+      "decision": ["Le plan d'épargne est juste.", "L'élève propose une solution si l'objectif n'est pas atteint."]
+    }
+  },
+  {
+    "slug": "budget-participatif",
+    "titre": "Le budget participatif du collège",
+    "question": "Le collège nous confie 1 000 € : comment choisir ensemble les projets à financer ?",
+    "niveau": "Cycle 4", "classe": "5e – 3e", "discipline": "Enseignement moral et civique", "famille": "Histoire-géographie et EMC",
+    "duree": "1 h 30", "module": "budget", "domaine": "Paysage financier",
+    "en_discipline": "Délibérer, argumenter, respecter des règles de vote ; comprendre l'intérêt général.",
+    "sur_argent": "Un budget limité oblige à choisir ; on arbitre entre des besoins selon des critères partagés.",
+    "deroule": [
+      "Présentation des projets (15 min).",
+      "Calculs des combinaisons possibles (20 min).",
+      "Délibération en conseil (35 min) : critères et arguments.",
+      "Vote et bilan (20 min)."
+    ],
+    "eleve": {
+      "situation": "Le conseil de vie collégienne dispose de 1 000 € (fictif). Cinq projets ont été proposés.",
+      "tableau": {"entetes": ["Projet", "Coût"], "lignes": [["Bancs dans la cour", "450 €"], ["Livres pour le CDI", "300 €"], ["Filets de but neufs", "250 €"], ["Potager pédagogique", "380 €"], ["Fontaine à eau", "600 €"]]},
+      "consignes": [
+        "Le total des projets dépasse-t-il 1 000 € ? De combien ?",
+        "Trouve trois combinaisons de projets qui ne dépassent pas 1 000 €.",
+        "Proposez trois critères pour choisir (nombre d'élèves concernés, utilité, durée…).",
+        "Délibérez, puis votez selon la règle annoncée. Rédigez le compte rendu."
+      ]
+    },
+    "corrige": [
+      "Total : 450 + 300 + 250 + 380 + 600 = 1 980 €, soit 980 € de trop.",
+      "Combinaisons possibles : bancs + livres + filets = 1 000 € ; potager + fontaine = 980 € ; fontaine + livres = 900 € ; bancs + potager = 830 €.",
+      "Le choix final dépend des critères votés : la qualité de la délibération compte plus que le résultat."
+    ],
+    "retenir": "Avec un budget limité, il faut choisir. Un choix collectif juste repose sur des critères discutés et des règles connues de tous.",
+    "simplifier": "Trois projets seulement ; une combinaison à trouver.",
+    "approfondir": "Comparer avec le budget participatif d'une vraie commune : qui propose, qui vote, comment ?",
+    "ressources": [
+      {"titre": "Les inégalités de revenus (pour aller plus loin sur les choix collectifs)", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-inegalites-de-revenus"}
+    ],
+    "aefe": "Peut être mené avec le vrai budget du CVC ou du foyer de l'établissement.",
+    "levier": {
+      "dire": "« 1 000 €, cinq projets, et ça ne rentre pas. Vous êtes le conseil : c'est à vous de décider, démocratiquement. »",
+      "eviter": "Ne pas imposer le projet « raisonnable » de l'adulte. Le professeur garantit les règles, pas le résultat."
+    },
+    "gestes": [
+      {"prof": "Présente les projets et la règle de vote.", "eleves": "Posent des questions sur chaque projet.", "relance": "« Qui profite de chaque projet ? »"},
+      {"prof": "Fait calculer total et combinaisons.", "eleves": "Cherchent les combinaisons possibles.", "relance": "« Peut-on tout financer ? »"},
+      {"prof": "Anime la délibération en distribuant la parole.", "eleves": "Proposent des critères et argumentent.", "relance": "« Ton argument sert-il l'intérêt de tous ou d'un groupe ? »"},
+      {"prof": "Organise le vote et le compte rendu.", "eleves": "Votent et rédigent la décision.", "relance": "« Ceux qui ont perdu le vote acceptent-ils la décision ? Pourquoi ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Choisir le projet le plus cher parce qu'il est « le plus important ».", "reponse": "Revenir aux critères : utilité et nombre d'élèves concernés."},
+      {"erreur": "Additionner sans vérifier le plafond.", "reponse": "Faire écrire chaque combinaison avec son total."},
+      {"erreur": "Confondre vote et délibération.", "reponse": "Imposer un temps d'arguments avant tout vote."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève argumente en respectant la parole des autres.", "Le compte rendu présente la décision et les règles."],
+      "decision": ["Les combinaisons respectent le budget.", "Le choix final s'appuie sur des critères explicités."]
+    }
+  },
+  {
+    "slug": "crise-1929-banques",
+    "titre": "1929 : la ruée vers les guichets",
+    "question": "Pourquoi, au début des années 1930, des milliers d'épargnants font-ils la queue devant leur banque ? Et mon épargne est-elle protégée aujourd'hui ?",
+    "niveau": "Cycle 4", "classe": "3e", "discipline": "Histoire-géographie", "famille": "Histoire-géographie et EMC",
+    "duree": "55 min", "module": "epargne", "domaine": "Paysage financier",
+    "en_discipline": "Analyser des documents historiques (photographie, chiffres) sur la crise des années 1930 ; relier passé et présent.",
+    "sur_argent": "La confiance est au cœur de la banque ; aujourd'hui, des règles protègent les dépôts des épargnants.",
+    "deroule": [
+      "Document d'accroche (10 min) : une file d'épargnants devant une banque américaine.",
+      "Analyse (20 min) : krach, panique, faillites bancaires.",
+      "Aujourd'hui (15 min) : la garantie des dépôts.",
+      "Bilan (10 min)."
+    ],
+    "eleve": {
+      "situation": "Au début des années 1930, aux États-Unis, beaucoup de déposants craignent de perdre leur argent et veulent tous le retirer en même temps.",
+      "donnees": [
+        "Après le krach d'octobre 1929, environ 9 000 banques américaines font faillite entre 1930 et 1933.",
+        "À l'époque, si une banque fait faillite, les déposants peuvent perdre leurs économies.",
+        "Aujourd'hui, dans l'Union européenne, les dépôts sont garantis jusqu'à 100 000 € par personne et par banque (en France, par le Fonds de garantie des dépôts et de résolution)."
+      ],
+      "consignes": [
+        "Décris la photographie : qui, où, que font ces personnes ?",
+        "Pourquoi les retraits massifs peuvent-ils provoquer la faillite d'une banque qui allait bien ?",
+        "Quelles conséquences pour les familles ?",
+        "Qu'est-ce qui protège l'épargne aujourd'hui ? En quoi cela change-t-il le comportement des épargnants ?"
+      ]
+    },
+    "corrige": [
+      "La banque ne garde pas tout l'argent dans ses coffres : elle en prête une grande partie. Si tous les déposants veulent leur argent en même temps, elle ne peut pas payer.",
+      "Les familles perdent leurs économies, consomment moins : la crise s'aggrave.",
+      "La garantie des dépôts rassure : les épargnants n'ont plus de raison de se précipiter, ce qui évite les paniques."
+    ],
+    "retenir": "Une banque repose sur la confiance. Aujourd'hui, en Europe, les dépôts sont garantis jusqu'à 100 000 € par personne et par banque.",
+    "simplifier": "Analyse guidée de la photographie seule, puis la question de la garantie.",
+    "approfondir": "Simuler en classe une « panique bancaire » avec des jetons pour comprendre le mécanisme.",
+    "ressources": [
+      {"titre": "Les crises bancaires", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-crises-bancaires"},
+      {"titre": "L'épargne des ménages", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/lepargne-des-menages"}
+    ],
+    "aefe": "La garantie de 100 000 € vaut dans l'Union européenne. Hors UE, rechercher le système de garantie du pays d'accueil.",
+    "levier": {
+      "dire": "« Regardez cette photo de 1931. Ces gens ne manifestent pas : ils veulent récupérer leur argent. Pourquoi tous en même temps ? »",
+      "eviter": "Ne pas inquiéter les élèves sur les banques d'aujourd'hui. Le but est de comprendre le mécanisme et la protection actuelle."
+    },
+    "gestes": [
+      {"prof": "Projette la photographie et fait décrire.", "eleves": "Décrivent la foule, les tenues, l'attente.", "relance": "« Que ressentent ces personnes, à votre avis ? »"},
+      {"prof": "Explique le lien entre krach, peur et retraits.", "eleves": "Construisent un schéma en chaîne.", "relance": "« Si tout le monde retire en même temps, que se passe-t-il ? »"},
+      {"prof": "Présente la garantie des dépôts.", "eleves": "Comparent hier et aujourd'hui.", "relance": "« Pourquoi cette garantie évite-t-elle les paniques ? »"},
+      {"prof": "Fait écrire la synthèse.", "eleves": "Rédigent la trace écrite.", "relance": "« Quel autre mécanisme repose sur la confiance ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que la banque garde tout l'argent dans un coffre.", "reponse": "Expliquer simplement qu'elle prête une partie des dépôts."},
+      {"erreur": "Croire que la crise de 1929 ne concerne que la Bourse.", "reponse": "Montrer l'effet sur les banques et les familles."},
+      {"erreur": "Penser que l'épargne n'est jamais protégée.", "reponse": "Présenter la garantie des dépôts actuelle."}
+    ],
+    "evaluer": {
+      "discipline": ["Le document est décrit et contextualisé.", "Le mécanisme de la panique bancaire est expliqué."],
+      "decision": ["L'élève sait que les dépôts sont garantis et jusqu'à quel montant.", "Il explique le rôle de la confiance."]
+    }
+  },
+  {
+    "slug": "qui-a-finance-les-usines",
+    "titre": "Qui a financé les usines ?",
+    "question": "Au XIXe siècle, comment un industriel trouve-t-il l'argent pour construire son usine avant de gagner le moindre franc ?",
+    "niveau": "Cycle 4", "classe": "4e", "discipline": "Histoire-géographie", "famille": "Histoire-géographie et EMC",
+    "duree": "55 min", "module": "credit", "domaine": "Planification et gestion",
+    "en_discipline": "L'âge industriel en France : industrialisation, naissance des grandes banques de dépôt, rôle du crédit.",
+    "sur_argent": "Distinguer le crédit qui finance un investissement (qui rapporte) du crédit à la consommation ; un emprunt doit être remboursé avec les revenus futurs.",
+    "deroule": [
+      "Question de départ (5 min) : sans argent, comment construire une usine ?",
+      "Documents (20 min) : la création des grandes banques (Crédit lyonnais en 1863, Société générale en 1864).",
+      "Calcul simple (15 min) : le prêt de l'industriel Morel.",
+      "Bilan (15 min) : investir ou consommer ?"
+    ],
+    "eleve": {
+      "situation": "L'industriel Morel (personnage fictif) veut construire une filature en 1870. Il emprunte 100 000 francs à une banque, à rembourser en 10 ans avec des intérêts.",
+      "donnees": [
+        "Remboursement prévu : 13 000 francs par an pendant 10 ans.",
+        "Bénéfice prévu de la filature : 20 000 francs par an."
+      ],
+      "consignes": [
+        "Pourquoi l'industriel a-t-il besoin d'un prêt ?",
+        "Combien remboursera-t-il au total ? Combien coûte le prêt ?",
+        "Le bénéfice permet-il de rembourser ? Que lui reste-t-il chaque année ?",
+        "Que se passe-t-il si la filature ne gagne que 10 000 francs par an ?"
+      ]
+    },
+    "corrige": [
+      "Il faut payer bâtiment, machines et salaires avant de vendre : c'est un investissement.",
+      "Total remboursé : 13 000 × 10 = 130 000 francs ; coût du prêt : 30 000 francs.",
+      "20 000 − 13 000 = 7 000 francs par an restent à l'industriel.",
+      "Avec 10 000 francs de bénéfice, il ne peut pas rembourser 13 000 francs : risque de faillite."
+    ],
+    "retenir": "Un crédit permet d'investir avant de gagner de l'argent, mais il doit être remboursé avec les revenus futurs. Si les revenus sont plus faibles que prévu, c'est la difficulté.",
+    "simplifier": "Calculs guidés ; documents simplifiés.",
+    "approfondir": "Comparer avec un jeune qui emprunte pour acheter l'outillage de son métier : investissement ou consommation ?",
+    "ressources": [
+      {"titre": "Le financement des entreprises", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/le-financement-des-entreprises"},
+      {"titre": "Comment est créée la monnaie ?", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/comment-est-creee-la-monnaie"}
+    ],
+    "aefe": "Rechercher comment l'industrialisation du pays d'accueil a été financée.",
+    "levier": {
+      "dire": "« Une usine coûte une fortune avant de produire quoi que ce soit. Alors, avec quel argent les industriels du XIXe siècle l'ont-ils construite ? »",
+      "eviter": "Ne pas dériver vers un cours d'économie. On reste sur l'histoire de l'industrialisation."
+    },
+    "gestes": [
+      {"prof": "Pose la question de départ et note les hypothèses.", "eleves": "Proposent épargne personnelle, héritage, banque.", "relance": "« Un ouvrier pourrait-il économiser assez ? »"},
+      {"prof": "Présente les documents sur les banques.", "eleves": "Relèvent dates et rôle des banques.", "relance": "« D'où vient l'argent que la banque prête ? »"},
+      {"prof": "Fait faire les calculs du prêt de Morel.", "eleves": "Calculent total, coût et reste.", "relance": "« Morel a-t-il eu raison d'emprunter ? »"},
+      {"prof": "Pose le scénario pessimiste.", "eleves": "Concluent sur le risque.", "relance": "« Qui perd si Morel ne rembourse pas ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que la banque donne l'argent.", "reponse": "Rappeler : prêter, c'est attendre un remboursement avec intérêts."},
+      {"erreur": "Oublier le coût du prêt.", "reponse": "Comparer 100 000 empruntés et 130 000 remboursés."},
+      {"erreur": "Confondre bénéfice et chiffre d'affaires.", "reponse": "Préciser : le bénéfice est ce qui reste après les dépenses."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève situe et explique le rôle des banques dans l'industrialisation.", "Il utilise les dates et le vocabulaire."],
+      "decision": ["Les calculs du prêt sont justes.", "Il explique le risque d'un emprunt quand les revenus baissent."]
+    }
+  },
+  {
+    "slug": "du-troc-a-la-monnaie",
+    "titre": "Du troc à la pièce",
+    "question": "Pourquoi les hommes ont-ils inventé la monnaie, alors qu'ils pouvaient échanger directement ?",
+    "niveau": "Cycle 3", "classe": "6e", "discipline": "Histoire-géographie", "famille": "Histoire-géographie et EMC",
+    "duree": "55 min", "module": "paiement", "domaine": "Argent et transactions",
+    "en_discipline": "Les échanges dans le monde méditerranéen antique ; les premières monnaies frappées (Lydie, VIIe siècle av. J.-C.) ; analyser un objet historique.",
+    "sur_argent": "Comprendre les fonctions de la monnaie : faciliter les échanges, mesurer la valeur, mettre de côté.",
+    "deroule": [
+      "Jeu du troc (20 min).",
+      "Analyse (10 min) : pourquoi le troc est difficile.",
+      "Document (15 min) : une pièce lydienne ou grecque.",
+      "Trace écrite (10 min) : les trois fonctions de la monnaie."
+    ],
+    "eleve": {
+      "situation": "Chaque élève reçoit une carte « production » (blé, poisson, huile, poterie, laine) et une carte « besoin ». Il doit obtenir ce dont il a besoin par le troc.",
+      "consignes": [
+        "Essaie d'obtenir ce dont tu as besoin en échangeant. Note les difficultés.",
+        "Le potier veut du poisson, mais le pêcheur ne veut pas de poterie. Que peut-il faire ?",
+        "Observe la photographie de la pièce : matière, dessin, inscription. Que garantit-elle ?",
+        "Recopie et complète : la monnaie sert à… (trois fonctions)."
+      ]
+    },
+    "corrige": [
+      "Difficultés : il faut trouver quelqu'un qui a ce que je veux ET qui veut ce que j'ai ; certaines marchandises s'abîment ; on ne sait pas combien de poissons vaut une poterie.",
+      "Le potier doit faire plusieurs échanges successifs, ou trouver un objet que tout le monde accepte.",
+      "La pièce est en métal précieux, marquée d'un symbole de l'autorité qui garantit son poids et sa valeur.",
+      "La monnaie sert à échanger, à mesurer la valeur des choses et à épargner (on peut la garder)."
+    ],
+    "retenir": "La monnaie a été inventée parce qu'elle facilite les échanges. Elle sert à payer, à comparer les prix et à mettre de côté.",
+    "simplifier": "Jeu avec trois produits seulement ; trace écrite à compléter.",
+    "approfondir": "Comparer la pièce antique, le billet et le paiement par téléphone : qu'est-ce qui a changé, qu'est-ce qui reste ?",
+    "ressources": [
+      {"titre": "ABC de l'économie", "source": "Banque de France", "url": "https://abc-economie.banque-france.fr/"},
+      {"titre": "Jeu d'évasion sur la monnaie et le financement (lycée, pour l'enseignant)", "source": "Académie de Strasbourg, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/22018"}
+    ],
+    "aefe": "Étudier une monnaie ancienne du pays d'accueil (musée local, collection numismatique).",
+    "levier": {
+      "dire": "« Aujourd'hui, l'argent n'existe pas. Vous êtes des habitants d'un village de la Méditerranée antique. Essayez d'obtenir ce dont vous avez besoin. »",
+      "eviter": "Ne pas donner la réponse avant le jeu : les élèves doivent vivre les difficultés du troc."
+    },
+    "gestes": [
+      {"prof": "Distribue les cartes et lance le jeu.", "eleves": "Circulent et négocient.", "relance": "« Pourquoi n'arrives-tu pas à échanger ? »"},
+      {"prof": "Fait lister les difficultés au tableau.", "eleves": "Expliquent ce qui bloquait.", "relance": "« Qu'aurait-il fallu pour que tous les échanges soient possibles ? »"},
+      {"prof": "Projette la pièce antique.", "eleves": "Décrivent et interprètent.", "relance": "« Pourquoi tout le monde accepte-t-il cette pièce ? »"},
+      {"prof": "Construit la trace écrite.", "eleves": "Complètent les trois fonctions.", "relance": "« Dans quelle situation utilises-tu chaque fonction ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que la monnaie a toujours existé.", "reponse": "Situer sur la frise : le troc puis les premières pièces vers le VIIe siècle av. J.-C."},
+      {"erreur": "Ne retenir que la fonction « payer ».", "reponse": "Revenir au jeu : comment comparer la valeur d'un poisson et d'une poterie ?"},
+      {"erreur": "Confondre valeur et prix.", "reponse": "Expliquer simplement que le prix est la valeur exprimée en monnaie."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève situe l'apparition de la monnaie.", "Il décrit et interprète la pièce."],
+      "decision": ["Il explique les limites du troc.", "Il cite les trois fonctions de la monnaie."]
+    }
+  },
+  {
+    "slug": "systeme-de-law",
+    "titre": "1720 : la fortune qui s'envole",
+    "question": "Comment des milliers de Français ont-ils cru devenir riches rapidement… et tout perdu en quelques mois ?",
+    "niveau": "Cycle 4", "classe": "4e", "discipline": "Histoire-géographie", "famille": "Histoire-géographie et EMC",
+    "duree": "55 min", "module": "arnaques", "domaine": "Risque et rendement",
+    "en_discipline": "Le XVIIIe siècle : la Régence, les échanges coloniaux, l'expérience de John Law ; analyser des documents.",
+    "sur_argent": "Reconnaître une bulle spéculative : un prix qui monte parce que tout le monde espère revendre plus cher. Une promesse de gain rapide cache un risque.",
+    "deroule": [
+      "Récit (10 min) : John Law, la banque, la Compagnie du Mississippi.",
+      "Documents (20 min) : le prix de l'action, la rue Quincampoix.",
+      "Comprendre la bulle (15 min).",
+      "Hier et aujourd'hui (10 min)."
+    ],
+    "eleve": {
+      "situation": "En 1716, l'Écossais John Law crée à Paris une banque qui émet des billets. Sa Compagnie du Mississippi promet des richesses venues d'Amérique. Tout le monde veut acheter ses actions.",
+      "donnees": [
+        "Une action émise à 500 livres en 1719 s'échange près de 10 000 livres à la fin de l'année 1719.",
+        "Rue Quincampoix, à Paris, une foule achète et revend des actions du matin au soir.",
+        "En 1720, les acheteurs veulent récupérer leur argent en or : le système s'effondre et Law s'enfuit."
+      ],
+      "consignes": [
+        "Par combien le prix de l'action a-t-il été multiplié ?",
+        "Pourquoi les gens achètent-ils une action aussi chère ?",
+        "Que se passe-t-il quand tout le monde veut vendre en même temps ?",
+        "Quelles promesses de gain rapide existent aujourd'hui ? Quels points communs avec 1720 ?"
+      ]
+    },
+    "corrige": [
+      "10 000 ÷ 500 = 20 : le prix a été multiplié par 20.",
+      "Ils n'achètent pas pour les richesses réelles de la compagnie, mais parce qu'ils espèrent revendre plus cher à quelqu'un d'autre.",
+      "Le prix s'effondre : ceux qui ont acheté cher perdent presque tout.",
+      "Aujourd'hui : certaines cryptomonnaies ou « formations » promettant de devenir riche. Points communs : euphorie collective, promesse de gain rapide, peu d'information sur ce qu'on achète."
+    ],
+    "retenir": "Quand un prix monte seulement parce que tout le monde espère revendre plus cher, c'est une bulle. Elle finit par éclater.",
+    "simplifier": "Récit illustré et trois questions de compréhension.",
+    "approfondir": "Comparer avec la « tulipomanie » aux Pays-Bas au XVIIe siècle.",
+    "ressources": [
+      {"titre": "Les crises bancaires", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-crises-bancaires"},
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"}
+    ],
+    "aefe": "Rechercher une bulle ou une crise financière de l'histoire du pays d'accueil.",
+    "levier": {
+      "dire": "« Paris, 1719. Une rue entière ne parle que d'une chose : comment devenir riche en quelques jours. Vous y croiriez, vous ? »",
+      "eviter": "Ne pas faire de lien direct avec des produits financiers actuels nommés. On étudie un mécanisme historique."
+    },
+    "gestes": [
+      {"prof": "Raconte l'histoire de Law de façon vivante.", "eleves": "Notent les étapes clés.", "relance": "« Pourquoi le Régent fait-il confiance à Law ? »"},
+      {"prof": "Distribue les documents.", "eleves": "Calculent la hausse, décrivent la rue Quincampoix.", "relance": "« Ces gens achètent-ils quelque chose qu'ils connaissent ? »"},
+      {"prof": "Explique la bulle avec un schéma.", "eleves": "Complètent le schéma : confiance, hausse, panique, effondrement.", "relance": "« Qui gagne dans une bulle ? Qui perd ? »"},
+      {"prof": "Fait comparer avec aujourd'hui.", "eleves": "Proposent des exemples et des points communs.", "relance": "« Quelle question poser avant d'acheter quelque chose qui “monte” ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que tout le monde a perdu.", "reponse": "Préciser que les premiers vendeurs ont gagné, ce qui attirait d'autres acheteurs."},
+      {"erreur": "Croire que Law était seulement un voleur.", "reponse": "Nuancer : son projet était aussi une réforme financière, qui a échoué."},
+      {"erreur": "Calculer 10 000 − 500 au lieu du coefficient.", "reponse": "Demander « combien de fois plus cher ? »."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève situe l'épisode et ses acteurs.", "Il exploite les documents."],
+      "decision": ["Il explique le mécanisme d'une bulle.", "Il fait un lien argumenté avec une promesse actuelle de gain rapide."]
+    }
+  },
+  {
+    "slug": "placement-de-produit",
+    "titre": "Placement de produit ou conseil d'ami ?",
+    "question": "Quand une influenceuse que j'aime recommande un produit, est-elle payée pour le faire ?",
+    "niveau": "Cycle 4", "classe": "5e – 4e", "discipline": "Éducation aux médias et à l'information", "famille": "Documentation et EMI",
+    "duree": "55 min", "module": "budget", "domaine": "Paysage financier",
+    "en_discipline": "Identifier l'émetteur et l'intention d'un message ; repérer la publicité dans les contenus des réseaux sociaux.",
+    "sur_argent": "Reconnaître une publicité déguisée pour décider d'un achat en connaissance de cause.",
+    "deroule": [
+      "Observation (10 min) : quatre publications fictives.",
+      "Tri et indices (20 min) : publicité ou avis personnel ?",
+      "La règle (10 min) : la mention obligatoire.",
+      "Production (15 min) : réécrire une publication honnête."
+    ],
+    "eleve": {
+      "situation": "Voici quatre publications fictives d'influenceurs.",
+      "donnees": [
+        "A : « Mes écouteurs préférés 😍 code LEA20 pour −20 % » — sans autre mention.",
+        "B : « Collaboration commerciale avec SportMax : je teste leurs nouvelles chaussures. »",
+        "C : « J'ai acheté ce livre avec mon argent, je vous le conseille. »",
+        "D : « Ce soin a changé ma peau en 3 jours !! Lien en bio. » — avec la mention « Publicité » en petit."
+      ],
+      "consignes": [
+        "Pour chaque publication, l'auteur est-il probablement payé ? Relève des indices.",
+        "À quoi sert un code de réduction pour l'influenceur ?",
+        "En France, la loi oblige à afficher clairement « Publicité » ou « Collaboration commerciale ». Quelles publications la respectent ?",
+        "Réécris la publication A pour qu'elle soit honnête."
+      ]
+    },
+    "corrige": [
+      "A : probablement payé (code promo personnel), mais rien n'est indiqué : non conforme.",
+      "B : payé, et c'est clairement indiqué : conforme.",
+      "C : avis personnel déclaré (on ne peut pas tout vérifier).",
+      "D : payée ; la mention existe mais la promesse « en 3 jours » est invérifiable.",
+      "Le code de réduction permet à la marque de savoir combien de ventes l'influenceur a générées : il est souvent rémunéré à la commission."
+    ],
+    "retenir": "Une recommandation peut être une publicité. Je cherche la mention « Publicité » ou « Collaboration commerciale » et je me demande qui gagne de l'argent si j'achète.",
+    "simplifier": "Deux publications seulement, avec les indices surlignés.",
+    "approfondir": "Analyser les publications réelles d'un influenceur choisi par la classe (sans le juger) et compter les contenus sponsorisés.",
+    "ressources": [
+      {"titre": "Acheter en ligne", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/acheter-en-ligne"},
+      {"titre": "Comprendre et réaliser une affiche de publicité", "source": "Académie de Poitiers, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/16923"}
+    ],
+    "aefe": "La règle de la mention obligatoire est française. Rechercher la règle du pays d'accueil ou de l'Union européenne.",
+    "levier": {
+      "dire": "« Vous suivez des influenceurs. Aujourd'hui, vous allez apprendre à voir ce qu'ils ne disent pas toujours : qui les paie. »",
+      "eviter": "Ne pas critiquer les influenceurs suivis par les élèves. On apprend à lire un message, pas à mépriser ce qu'ils aiment."
+    },
+    "gestes": [
+      {"prof": "Projette les quatre publications.", "eleves": "Donnent une première impression.", "relance": "« Laquelle te donnerait le plus envie d'acheter ? »"},
+      {"prof": "Lance le tri par groupes.", "eleves": "Classent et relèvent des indices.", "relance": "« Pourquoi un code de réduction est-il un indice ? »"},
+      {"prof": "Présente la règle de la mention obligatoire.", "eleves": "Vérifient chaque publication.", "relance": "« Pourquoi la loi impose-t-elle cette mention ? »"},
+      {"prof": "Fait réécrire la publication A.", "eleves": "Écrivent une version honnête.", "relance": "« Ta version reste-t-elle attirante ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser qu'un influenceur sincère ne peut pas être payé.", "reponse": "Expliquer qu'on peut aimer un produit ET être payé : la loi demande de le dire."},
+      {"erreur": "Croire que la mention « Publicité » rend la promesse vraie.", "reponse": "Revenir à la publication D : la mention n'empêche pas l'exagération."},
+      {"erreur": "Tout considérer comme de la publicité.", "reponse": "Garder la nuance de la publication C."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie l'émetteur et l'intention de chaque publication.", "Il cite la règle de la mention obligatoire."],
+      "decision": ["Il repère au moins deux indices de publicité.", "Sa réécriture est honnête et complète."]
+    }
+  },
+  {
+    "slug": "comparateur-banques",
+    "titre": "Un comparateur est-il neutre ?",
+    "question": "Un site compare les banques en ligne et en recommande une. Puis-je lui faire confiance ?",
+    "niveau": "Cycle 4", "classe": "3e", "discipline": "Éducation aux médias et à l'information", "famille": "Documentation et EMI",
+    "duree": "55 min", "module": "compte", "domaine": "Paysage financier",
+    "en_discipline": "Évaluer la fiabilité d'une source : auteur, financement, mentions légales, date, croisement des sources.",
+    "sur_argent": "Choisir une banque ou un service en croisant les sources, sans se fier à un seul classement.",
+    "deroule": [
+      "Observation (10 min) : la page fictive « Top 3 des banques pour les jeunes ».",
+      "Enquête (25 min) : qui a écrit, qui finance, comment le classement est fait.",
+      "Croisement (10 min) : une source institutionnelle.",
+      "Bilan (10 min) : une grille de vérification."
+    ],
+    "eleve": {
+      "situation": "Page fictive : « Top 3 des meilleures banques pour les 15-25 ans ! » La banque n° 1 a un gros bouton « Ouvrir mon compte maintenant – 80 € offerts ».",
+      "donnees": [
+        "En bas de page, en petit : « Ce site peut percevoir une rémunération des établissements présentés. »",
+        "Aucun auteur n'est indiqué. Aucun critère de classement n'est expliqué. Date de mise à jour : il y a trois ans."
+      ],
+      "consignes": [
+        "Qui a écrit cette page ? Comment le site gagne-t-il de l'argent ?",
+        "Quels éléments devraient te faire douter du classement ?",
+        "Où trouver une information neutre sur le choix d'un compte ?",
+        "Rédige une grille de quatre questions à se poser devant un comparateur."
+      ]
+    },
+    "corrige": [
+      "Auteur inconnu ; le site est probablement payé quand un visiteur ouvre un compte via le bouton (affiliation).",
+      "Doutes : rémunération par les banques, aucun critère, pas d'auteur, information ancienne, cadeau mis en avant.",
+      "Information neutre : sites publics et institutionnels (Mes questions d'argent de la Banque de France), associations de consommateurs.",
+      "Grille : Qui écrit ? Qui paie ? Quels critères ? De quand date l'information ?"
+    ],
+    "retenir": "Un classement peut être payé. Avant de choisir, je cherche qui a écrit, qui finance et je compare avec une source neutre.",
+    "simplifier": "Grille de vérification fournie ; l'élève coche ce qu'il trouve.",
+    "approfondir": "Comparer deux comparateurs réels sur le même produit et expliquer les différences de classement.",
+    "ressources": [
+      {"titre": "Je gère mon budget et mon compte bancaire", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/je-gere-mon-budget-et-mon-compte-bancaire"},
+      {"titre": "Les GAFAM (SNT et documentation)", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/18406"}
+    ],
+    "aefe": "Trouver la source publique ou associative équivalente dans le pays d'accueil.",
+    "levier": {
+      "dire": "« Vous cherchez la meilleure banque. Le premier résultat est un classement. Vous êtes enquêteurs : ce classement est-il honnête ? »",
+      "eviter": "Ne pas recommander une banque réelle ni en critiquer une. La page et les banques sont fictives."
+    },
+    "gestes": [
+      {"prof": "Projette la page fictive.", "eleves": "Donnent leur première impression.", "relance": "« Qu'est-ce qui attire l'œil en premier ? »"},
+      {"prof": "Lance l'enquête par groupes.", "eleves": "Cherchent auteur, financement, critères, date.", "relance": "« Que veut dire la phrase en petit en bas de page ? »"},
+      {"prof": "Montre une source institutionnelle.", "eleves": "Comparent le ton et le contenu.", "relance": "« Cette page veut-elle te vendre quelque chose ? »"},
+      {"prof": "Fait construire la grille.", "eleves": "Rédigent les quatre questions.", "relance": "« Ta grille marche-t-elle pour un comparateur de téléphones ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Faire confiance au premier résultat.", "reponse": "Expliquer que l'ordre des résultats et les classements peuvent être payés."},
+      {"erreur": "Être attiré par la prime de 80 €.", "reponse": "Faire chercher les frais réels sur un an : la prime peut cacher des coûts."},
+      {"erreur": "Rejeter toute source commerciale.", "reponse": "Nuancer : une source payée peut être utile si on la croise avec d'autres."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie auteur, financement, date et critères.", "Sa grille est réutilisable."],
+      "decision": ["Il propose une source neutre.", "Il explique pourquoi croiser les sources avant de choisir."]
+    }
+  },
+  {
+    "slug": "rumeur-livret-a",
+    "titre": "« Le livret A va être supprimé ! »",
+    "question": "Une vidéo affirme que l'épargne des Français va être confisquée. Comment vérifier avant de paniquer ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "Éducation aux médias et à l'information", "famille": "Documentation et EMI",
+    "duree": "55 min", "module": "epargne", "domaine": "Paysage financier",
+    "en_discipline": "Vérifier une information : source, date, auteur, croisement avec des sources fiables ; reconnaître une infox.",
+    "sur_argent": "Ne pas prendre de décision financière sous le coup d'une rumeur ; savoir où trouver une information fiable sur l'épargne.",
+    "deroule": [
+      "Visionnage (5 min) : description de la vidéo virale fictive.",
+      "Analyse (20 min) : qui, quand, quelles preuves ?",
+      "Vérification (20 min) : chercher l'information dans des sources fiables.",
+      "Bilan (10 min) : les bons réflexes."
+    ],
+    "eleve": {
+      "situation": "Vidéo fictive partagée 500 000 fois : un homme face caméra, musique inquiétante, titre « URGENT : le gouvernement va bloquer vos livrets A ! Retirez tout avant lundi ! ». Aucune date, aucune source.",
+      "donnees": [
+        "Le livret A est un compte d'épargne réglementé : son capital est garanti et son taux est fixé par les pouvoirs publics.",
+        "Une information officielle sur l'épargne se trouve sur les sites publics (service-public.fr, Banque de France) et dans la presse reconnue."
+      ],
+      "consignes": [
+        "Relève les procédés qui cherchent à faire peur.",
+        "Qui est l'auteur ? Quelle est la date ? Quelles preuves donne-t-il ?",
+        "Où chercherais-tu pour vérifier ? Qu'y trouves-tu ?",
+        "Pourquoi « retirez tout avant lundi » est-il un signal d'alerte ?"
+      ]
+    },
+    "corrige": [
+      "Procédés : « URGENT », musique, majuscules, délai très court, aucune source.",
+      "Auteur inconnu, pas de date, pas de preuve : l'information n'est pas vérifiable.",
+      "Vérification : sites publics et presse reconnue ; aucune annonce de ce type.",
+      "L'urgence empêche de réfléchir ; elle peut aussi servir à orienter vers une arnaque (« placez votre argent chez nous »)."
+    ],
+    "retenir": "Face à une information alarmante sur mon argent, je ne décide rien dans l'urgence. Je vérifie la source, la date et je croise avec des sites officiels.",
+    "simplifier": "Grille de vérification guidée ; sources à consulter fournies.",
+    "approfondir": "Rédiger une publication de « démenti » claire et sourcée pour les réseaux du collège.",
+    "ressources": [
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"},
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"}
+    ],
+    "aefe": "Adapter avec un produit d'épargne connu dans le pays d'accueil et les sources officielles locales.",
+    "levier": {
+      "dire": "« Cette vidéo a été vue 500 000 fois en deux jours. Elle demande de vider ses comptes avant lundi. Vous avez une heure pour la vérifier. »",
+      "eviter": "Ne pas demander qui a un livret A dans la famille. La vidéo est fictive."
+    },
+    "gestes": [
+      {"prof": "Décrit ou projette la vidéo fictive.", "eleves": "Réagissent spontanément.", "relance": "« Qu'avez-vous ressenti ? Qu'auriez-vous fait ? »"},
+      {"prof": "Lance l'analyse avec la grille.", "eleves": "Relèvent procédés, auteur, date, preuves.", "relance": "« Pourquoi une musique inquiétante ? »"},
+      {"prof": "Guide la recherche dans des sources fiables.", "eleves": "Cherchent et comparent.", "relance": "« Cette source est-elle plus fiable ? Pourquoi ? »"},
+      {"prof": "Fait formuler les bons réflexes.", "eleves": "Écrivent la règle.", "relance": "« Qui pourrait avoir intérêt à vous faire peur ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Croire une information parce qu'elle est très partagée.", "reponse": "Expliquer que le nombre de partages ne prouve rien."},
+      {"erreur": "Chercher la vérification sur d'autres vidéos du même type.", "reponse": "Distinguer source primaire et reprise ; privilégier les sites officiels."},
+      {"erreur": "Penser que l'épargne n'est jamais protégée.", "reponse": "Rappeler la garantie du livret A et la garantie des dépôts."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève applique les critères de vérification.", "Il identifie des sources fiables."],
+      "decision": ["Il explique pourquoi ne pas agir dans l'urgence.", "Il formule les bons réflexes."]
+    }
+  },
+  {
+    "slug": "mini-credit-en-un-clic",
+    "titre": "Le mini-crédit en un clic",
+    "question": "Une vidéo propose « 300 € sur votre compte en 5 minutes ». Qu'est-ce qu'elle ne montre pas ?",
+    "niveau": "Cycle 4", "classe": "3e", "discipline": "Éducation aux médias et à l'information", "famille": "Documentation et EMI",
+    "duree": "55 min", "module": "credit", "domaine": "Paysage financier",
+    "en_discipline": "Analyser un document audiovisuel : images, sons, rythme, texte à l'écran, mentions légales.",
+    "sur_argent": "Reconnaître un crédit derrière une offre « facile », retrouver son coût et se demander si on pourra rembourser.",
+    "deroule": [
+      "Visionnage (5 min) : la vidéo fictive décrite plan par plan.",
+      "Analyse audiovisuelle (20 min).",
+      "Les mentions obligatoires (15 min).",
+      "Production (15 min) : un plan de vidéo honnête."
+    ],
+    "eleve": {
+      "situation": "Vidéo fictive de 15 secondes : une jeune femme rit, reçoit une notification « 300 € reçus ! », musique entraînante, texte « 300 € en 5 min, sans justificatif ». En bas de l'écran, pendant 2 secondes, en petit : « Crédit de 300 € sur 3 mois. Coût total : 24 €. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. »",
+      "consignes": [
+        "Décris les images, la musique et le texte. Quelle émotion la vidéo cherche-t-elle à provoquer ?",
+        "Combien de temps restent les mentions légales ? Pourquoi ?",
+        "Calcule le montant total à rembourser et chaque mensualité.",
+        "Écris le plan d'une vidéo de 15 secondes qui présente honnêtement cette offre."
+      ]
+    },
+    "corrige": [
+      "Images de joie, musique entraînante, rapidité : la vidéo associe le crédit au plaisir et à la facilité.",
+      "Les mentions sont lisibles 2 secondes, en petit : elles sont présentes mais difficiles à lire.",
+      "Total : 300 + 24 = 324 € ; 324 ÷ 3 = 108 € par mois.",
+      "Une vidéo honnête montre le montant, la durée, le coût total et la mention, lisibles."
+    ],
+    "retenir": "« En un clic » ne veut pas dire « gratuit ». Je cherche le coût total et je me demande si je pourrai rembourser chaque mois.",
+    "simplifier": "Analyse guidée des images ; calcul fourni à vérifier.",
+    "approfondir": "Comparer avec une publicité réelle de crédit et vérifier la présence des mentions.",
+    "ressources": [
+      {"titre": "Faire un crédit à la consommation", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/financer-un-projet/bien-de-consommation"},
+      {"titre": "La Minute Cash !", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/webserie-la-minute-cash"}
+    ],
+    "aefe": "Rechercher les règles de publicité pour le crédit dans le pays d'accueil.",
+    "levier": {
+      "dire": "« Une vidéo de 15 secondes, des dizaines de choix de réalisation. Démontons-la plan par plan, comme des monteurs. »",
+      "eviter": "Ne pas dire « le crédit est dangereux ». On analyse la façon dont il est présenté."
+    },
+    "gestes": [
+      {"prof": "Décrit ou projette la vidéo, deux fois.", "eleves": "Notent leurs impressions.", "relance": "« Qu'avez-vous retenu ? Avez-vous lu le texte en bas ? »"},
+      {"prof": "Guide l'analyse des plans, du son et du texte.", "eleves": "Remplissent une grille d'analyse.", "relance": "« Pourquoi une notification de téléphone ? »"},
+      {"prof": "Fait relire les mentions et calculer.", "eleves": "Calculent total et mensualité.", "relance": "« 108 € par mois pour un jeune, est-ce peu ? »"},
+      {"prof": "Lance le plan de vidéo honnête.", "eleves": "Écrivent un plan en trois images.", "relance": "« Ta vidéo donne-t-elle toutes les informations ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Ne pas voir les mentions légales.", "reponse": "Faire un arrêt sur image et agrandir."},
+      {"erreur": "Penser que 24 €, c'est peu.", "reponse": "Comparer : 24 € pour emprunter 300 € pendant 3 mois."},
+      {"erreur": "Plan de vidéo qui supprime l'offre.", "reponse": "Préciser que l'objectif est d'informer honnêtement, pas d'interdire."}
+    ],
+    "evaluer": {
+      "discipline": ["L'analyse décrit images, son et texte avec le vocabulaire adapté.", "Le plan de vidéo est cohérent."],
+      "decision": ["Le coût total et la mensualité sont justes.", "L'élève reconnaît le crédit derrière l'offre."]
+    }
+  },
+  {
+    "slug": "achats-integres-gemmes",
+    "titre": "Le vrai prix des gemmes",
+    "question": "Ce costume coûte 1 200 gemmes dans mon jeu. Combien d'euros vais-je vraiment dépenser ?",
+    "niveau": "Cycle 4", "classe": "5e – 3e", "discipline": "Éducation aux médias et à l'information", "famille": "Documentation et EMI",
+    "duree": "55 min", "module": "paiement", "domaine": "Argent et transactions",
+    "en_discipline": "Comprendre le modèle économique d'un service numérique « gratuit » ; repérer le design persuasif.",
+    "sur_argent": "Une monnaie virtuelle cache le prix réel ; convertir en euros avant d'acheter, repérer les paquets qui obligent à dépenser plus.",
+    "deroule": [
+      "Question de départ (5 min) : comment un jeu gratuit gagne-t-il de l'argent ?",
+      "Calcul (20 min) : convertir les gemmes en euros.",
+      "Analyse (20 min) : les techniques qui poussent à acheter.",
+      "Bilan (10 min) : mes règles d'achat."
+    ],
+    "eleve": {
+      "situation": "Dans un jeu fictif, un costume coûte 1 200 gemmes. La boutique vend des paquets de gemmes.",
+      "tableau": {"entetes": ["Paquet", "Prix"], "lignes": [["500 gemmes", "4,99 €"], ["1 100 gemmes", "9,99 €"], ["2 500 gemmes", "19,99 €"]]},
+      "consignes": [
+        "Peut-on acheter exactement 1 200 gemmes ? Quelle est la façon la moins chère d'en avoir au moins 1 200 ?",
+        "Combien de gemmes restent inutilisées ? Pourquoi le jeu fait-il cela ?",
+        "Calcule le prix d'une gemme dans chaque paquet. Que remarques-tu ?",
+        "Relève trois techniques du jeu pour pousser à acheter (minuteur, offre limitée, récompense…)."
+      ]
+    },
+    "corrige": [
+      "Impossible d'acheter exactement 1 200. Options : 3 × 500 = 1 500 gemmes pour 14,97 € ; 1 100 + 500 = 1 600 gemmes pour 14,98 €. La moins chère : 3 paquets de 500, 14,97 €.",
+      "Il reste 300 gemmes : elles incitent à racheter plus tard pour les utiliser.",
+      "Prix d'une gemme : 0,998 centime (500) ; environ 0,908 centime (1 100) ; environ 0,800 centime (2 500). Les gros paquets paraissent avantageux pour pousser à dépenser plus.",
+      "Techniques : offres à durée limitée, minuteurs, récompenses quotidiennes, monnaie virtuelle qui masque les euros."
+    ],
+    "retenir": "Avant d'acheter dans un jeu, je convertis en euros, je vérifie combien je vais vraiment payer et je me fixe une limite.",
+    "simplifier": "Un seul paquet et une seule conversion ; techniques à repérer dans une liste.",
+    "approfondir": "Concevoir une boutique de jeu honnête : prix affichés en euros, paquets à la taille des objets.",
+    "ressources": [
+      {"titre": "Acheter en ligne", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/acheter-en-ligne"},
+      {"titre": "Jeu d'évasion sur l'identité numérique", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/17821"}
+    ],
+    "aefe": "Convertir en monnaie locale : les prix des boutiques en ligne varient selon les pays.",
+    "levier": {
+      "dire": "« Les jeux gratuits gagnent des milliards. Aujourd'hui, vous découvrez comment, avec une calculatrice. »",
+      "eviter": "Ne pas culpabiliser les joueurs ni interdire les jeux. On apprend à voir le vrai prix."
+    },
+    "gestes": [
+      {"prof": "Pose la question du modèle économique.", "eleves": "Proposent publicité, achats intégrés, données.", "relance": "« Si c'est gratuit, qui paie ? »"},
+      {"prof": "Distribue la boutique fictive.", "eleves": "Cherchent la combinaison la moins chère.", "relance": "« Pourquoi ne peut-on pas acheter exactement 1 200 gemmes ? »"},
+      {"prof": "Fait relever les techniques de persuasion.", "eleves": "Repèrent et nomment les techniques.", "relance": "« Pourquoi un minuteur sur une offre ? »"},
+      {"prof": "Fait écrire des règles personnelles.", "eleves": "Rédigent trois règles.", "relance": "« Quelle limite te fixerais-tu ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que le gros paquet est toujours le bon choix.", "reponse": "Comparer le prix total payé et les gemmes réellement utiles."},
+      {"erreur": "Oublier les gemmes restantes.", "reponse": "Faire calculer ce qui reste et ce que ça pousse à faire."},
+      {"erreur": "Erreur de division pour le prix d'une gemme.", "reponse": "Convertir en centimes avant de diviser."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève explique le modèle économique du jeu.", "Il repère au moins trois techniques de persuasion."],
+      "decision": ["Le calcul du prix réel est juste.", "Il formule des règles d'achat personnelles."]
+    }
+  },
+  {
+    "slug": "algorithme-du-solde",
+    "titre": "Programmer le calcul d'un solde",
+    "question": "Comment une application bancaire calcule-t-elle mon solde et m'alerte-t-elle avant que je sois à découvert ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "Technologie", "famille": "Technologie, SNT et NSI",
+    "duree": "1 h 30", "module": "compte", "domaine": "Argent et transactions",
+    "en_discipline": "Écrire un programme avec variables, boucle et condition ; tester un programme avec un jeu de données.",
+    "sur_argent": "Suivre son solde, anticiper un découvert, utiliser les alertes comme outil de gestion.",
+    "deroule": [
+      "Analyse du besoin (15 min) : que doit faire l'application ?",
+      "Algorithme (25 min) : en langage naturel puis en blocs.",
+      "Programmation et test (35 min).",
+      "Bilan (15 min) : utilité des alertes."
+    ],
+    "eleve": {
+      "situation": "On veut programmer (en Scratch, MakeCode ou Python) une mini-application qui calcule un solde à partir d'une liste d'opérations fictives et affiche une alerte si le solde passe sous un seuil.",
+      "donnees": [
+        "Solde de départ : 50 €.",
+        "Opérations : −12, +20, −35, −8, −18.",
+        "Seuil d'alerte choisi : 10 €."
+      ],
+      "consignes": [
+        "Écris l'algorithme en langage naturel : variables, boucle sur les opérations, condition.",
+        "Programme-le et teste-le avec les données.",
+        "Après quelle opération l'alerte se déclenche-t-elle ? Quel est le solde final ?",
+        "Ajoute une fonction : refuser une opération si elle rend le solde négatif."
+      ]
+    },
+    "corrige": [
+      "Algorithme : solde ← 50 ; pour chaque opération : solde ← solde + opération ; si solde < 10, afficher « Alerte ».",
+      "Soldes successifs : 38 ; 58 ; 23 ; 15 ; −3.",
+      "L'alerte se déclenche après la dernière opération (solde −3 €, inférieur à 10). Solde final : −3 €.",
+      "Avec la nouvelle fonction, l'opération de −18 € est refusée : le solde reste à 15 €."
+    ],
+    "retenir": "Suivre son solde opération par opération et régler une alerte permet d'éviter le découvert.",
+    "simplifier": "Programme à compléter (blocs déjà placés).",
+    "approfondir": "Ajouter une alerte « dépense inhabituelle » quand une opération dépasse 30 €.",
+    "ressources": [
+      {"titre": "Je gère mon budget et mon compte bancaire", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/je-gere-mon-budget-et-mon-compte-bancaire"}
+    ],
+    "aefe": "Sans changement ; les montants peuvent être en monnaie locale.",
+    "levier": {
+      "dire": "« Les applications bancaires vous envoient des alertes. Aujourd'hui, c'est vous qui programmez l'alerte. »",
+      "eviter": "Ne pas utiliser les vraies données bancaires de quiconque. Les opérations sont fictives."
+    },
+    "gestes": [
+      {"prof": "Fait formuler le cahier des charges de l'application.", "eleves": "Listent entrées, traitements, sorties.", "relance": "« Quelles informations l'application doit-elle connaître ? »"},
+      {"prof": "Guide l'algorithme en langage naturel.", "eleves": "Écrivent l'algorithme.", "relance": "« Où place-t-on la condition : dans la boucle ou après ? »"},
+      {"prof": "Accompagne la programmation et le test.", "eleves": "Programment et vérifient avec un tableau de suivi.", "relance": "« Ton programme affiche-t-il le bon solde à chaque étape ? »"},
+      {"prof": "Discute l'utilité réelle des alertes.", "eleves": "Proposent d'autres alertes utiles.", "relance": "« Quelle alerte aimerais-tu avoir sur ton téléphone ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Tester la condition une seule fois, après la boucle.", "reponse": "Faire dérouler le programme pas à pas dans un tableau."},
+      {"erreur": "Réinitialiser le solde à chaque tour.", "reponse": "Placer l'initialisation avant la boucle."},
+      {"erreur": "Confondre « < » et « <= ».", "reponse": "Tester avec un solde exactement égal au seuil."}
+    ],
+    "evaluer": {
+      "discipline": ["Le programme fonctionne avec le jeu de données.", "La boucle et la condition sont correctement utilisées."],
+      "decision": ["L'élève identifie le moment de l'alerte et le solde final.", "Il explique l'intérêt d'une alerte pour gérer son compte."]
+    }
+  },
+  {
+    "slug": "tirelire-connectee",
+    "titre": "La tirelire connectée",
+    "question": "Comment programmer une tirelire qui me montre où j'en suis de mon objectif d'épargne ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "Technologie", "famille": "Technologie, SNT et NSI",
+    "duree": "2 × 55 min", "module": "epargne", "domaine": "Planification et gestion",
+    "en_discipline": "Concevoir un objet connecté simple : entrées (boutons), traitement (variables), sorties (affichage) ; programmer une carte micro:bit.",
+    "sur_argent": "Se fixer un objectif d'épargne, suivre sa progression, être encouragé à atteindre l'objectif.",
+    "deroule": [
+      "Cahier des charges (20 min).",
+      "Algorithme (20 min).",
+      "Programmation et tests sur micro:bit (50 min).",
+      "Présentation et amélioration (20 min)."
+    ],
+    "eleve": {
+      "situation": "Tu conçois une tirelire connectée avec une carte micro:bit. Objectif d'épargne : 30 €.",
+      "donnees": [
+        "Bouton A : ajoute 1 €. Bouton B : ajoute 2 €.",
+        "Secouer la carte affiche le montant épargné.",
+        "Quand l'objectif est atteint, la carte affiche un symbole et joue un son."
+      ],
+      "consignes": [
+        "Rédige le cahier des charges : fonctions, entrées, sorties.",
+        "Écris l'algorithme (variables, événements, condition).",
+        "Programme la carte avec MakeCode et teste chaque fonction.",
+        "Ajoute une fonction : afficher le pourcentage de l'objectif atteint."
+      ]
+    },
+    "corrige": [
+      "Variables : epargne (0 au départ), objectif (30).",
+      "Quand A est pressé : epargne ← epargne + 1. Quand B est pressé : epargne ← epargne + 2.",
+      "Quand la carte est secouée : afficher epargne.",
+      "Après chaque ajout : si epargne ≥ objectif, afficher un symbole et jouer un son.",
+      "Pourcentage : epargne × 100 ÷ objectif (par exemple, 12 € → 40 %)."
+    ],
+    "retenir": "Un objectif chiffré et un suivi régulier aident à épargner. Voir sa progression encourage à continuer.",
+    "simplifier": "Programme de départ fourni ; l'élève ajoute la condition de fin.",
+    "approfondir": "Ajouter un bouton A+B qui retire de l'argent et interdire un montant négatif.",
+    "ressources": [
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"},
+      {"titre": "Budgetomania (jeu besoins, envies et épargne)", "source": "Groupe EducFi AEFE", "url": "../../budgetomania/"}
+    ],
+    "aefe": "Sans changement ; l'unité peut être la monnaie locale.",
+    "levier": {
+      "dire": "« Votre client est un enfant de 10 ans qui veut économiser pour un jeu. Concevez-lui une tirelire qui l'encourage. »",
+      "eviter": "Ne pas demander aux élèves combien ils épargnent. Le client est fictif."
+    },
+    "gestes": [
+      {"prof": "Présente le client et son besoin.", "eleves": "Rédigent le cahier des charges.", "relance": "« Qu'est-ce qui motiverait un enfant à continuer ? »"},
+      {"prof": "Guide l'écriture de l'algorithme.", "eleves": "Identifient variables et événements.", "relance": "« Où faut-il tester si l'objectif est atteint ? »"},
+      {"prof": "Accompagne la programmation sur micro:bit.", "eleves": "Programment et testent chaque fonction.", "relance": "« Que se passe-t-il si on dépasse 30 € ? »"},
+      {"prof": "Organise les présentations.", "eleves": "Présentent et proposent une amélioration.", "relance": "« Quelle fonction ajouterais-tu pour un adolescent ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Utiliser « = » au lieu de « ≥ » pour l'objectif.", "reponse": "Tester un passage de 29 à 31 € avec le bouton B."},
+      {"erreur": "Déclarer la variable dans l'événement.", "reponse": "Initialiser au démarrage, une seule fois."},
+      {"erreur": "Pourcentage calculé à l'envers.", "reponse": "Vérifier avec 15 € : on doit obtenir 50 %."}
+    ],
+    "evaluer": {
+      "discipline": ["Le programme répond au cahier des charges.", "Variables, événements et condition sont corrects."],
+      "decision": ["L'objectif et la progression sont affichés.", "L'élève explique pourquoi le suivi aide à épargner."]
+    }
+  }
+]

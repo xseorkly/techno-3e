@@ -32,7 +32,7 @@ NIVEAU_INFO = {
 }
 FAMILLES = ["Mathématiques", "Français", "Langues vivantes", "Histoire-géographie et EMC",
             "Physique-chimie et SVT", "Technologie, SNT et NSI", "Documentation et EMI",
-            "Économie, gestion et SES", "Prévention santé environnement", "Arts"]
+            "Économie, gestion et SES", "Prévention santé environnement", "Arts", "EPS"]
 
 ICONS = {
     "budget": '<rect x="3" y="6.5" width="18" height="13" rx="3"/><path d="M16 11.5h5v4h-5a2 2 0 0 1 0-4z"/><path d="M6 6.5l9-3.5 2 3.5"/>',
@@ -66,14 +66,19 @@ NAV = [("index", "Accueil"), ("demarche", "La démarche"), ("strategies", "Strat
 
 def load_fiches():
     fiches = []
-    for name in ["fiches-ecole.json", "fiches-college.json", "fiches-lycee.json"]:
+    for name in ["fiches-ecole.json", "fiches-college.json", "fiches-lycee.json",
+                 "fiches-college-2.json", "fiches-college-3.json", "fiches-arts-eps.json", "fiches-lycee-2.json"]:
         fiches += json.loads((SRC / name).read_text(encoding="utf-8"))
     peda = {}
     for name in ["pedagogie-ecole.json", "pedagogie-college.json", "pedagogie-lycee.json"]:
         peda.update(json.loads((SRC / name).read_text(encoding="utf-8")))
-    fiches.sort(key=lambda f: NIVEAUX.index(f["niveau"]))
+    fiches.sort(key=lambda f: (NIVEAUX.index(f["niveau"]), FAMILLES.index(f["famille"])))
+    slugs = [f["slug"] for f in fiches]
+    assert len(slugs) == len(set(slugs)), "slug en double"
     for f in fiches:
-        f.update(peda[f["slug"]])
+        f.update(peda.get(f["slug"], {}))
+        for k in ["levier", "gestes", "erreurs", "evaluer", "eleve", "corrige", "ressources", "aefe"]:
+            assert k in f, (f["slug"], k)
         assert len(f["gestes"]) == len(f["deroule"]), f["slug"]
         assert f["module"] in MODULES, f["slug"]
         assert f["famille"] in FAMILLES, f["slug"]
