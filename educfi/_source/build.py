@@ -15,7 +15,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent
 E = html.escape
-CSS_VERSION = "4"  # à augmenter à chaque modification de style.css (force le rechargement)
+CSS_VERSION = "5"  # à augmenter à chaque modification de style.css (force le rechargement)
 
 MODULES = {
     "budget": ("Budget", "Prévoir ses ressources et ses dépenses, distinguer besoins et envies, comparer les prix et le coût total d'un achat."),
@@ -46,6 +46,10 @@ ICONS = {
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
     "link": '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+    "stop": '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
+    "warn": '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/>',
+    "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
     "bulb": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
 }
 
@@ -56,7 +60,7 @@ def icon(name, cls="ico"):
 
 UMAMI = '<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script>'
 FONTS = '<link rel="preconnect" href="https://fonts.bunny.net"><link rel="stylesheet" href="https://fonts.bunny.net/css?family=baloo-2:600,700,800|atkinson-hyperlegible:400,400i,700&display=swap">'
-NAV = [("index", "Accueil"), ("demarche", "La démarche"), ("fiches", "Fiches séances"),
+NAV = [("index", "Accueil"), ("demarche", "La démarche"), ("strategies", "Stratégies"), ("fiches", "Fiches séances"),
        ("passeport", "Passeport 4e"), ("ressources", "Ressources"), ("organiser", "Organiser")]
 
 
@@ -64,8 +68,13 @@ def load_fiches():
     fiches = []
     for name in ["fiches-ecole.json", "fiches-college.json", "fiches-lycee.json"]:
         fiches += json.loads((SRC / name).read_text(encoding="utf-8"))
+    peda = {}
+    for name in ["pedagogie-ecole.json", "pedagogie-college.json", "pedagogie-lycee.json"]:
+        peda.update(json.loads((SRC / name).read_text(encoding="utf-8")))
     fiches.sort(key=lambda f: NIVEAUX.index(f["niveau"]))
     for f in fiches:
+        f.update(peda[f["slug"]])
+        assert len(f["gestes"]) == len(f["deroule"]), f["slug"]
         assert f["module"] in MODULES, f["slug"]
         assert f["famille"] in FAMILLES, f["slug"]
     return fiches
@@ -127,6 +136,16 @@ def steps(items):
     return '<ol class="steps">' + "".join(f"<li>{E(i)}</li>" for i in items) + "</ol>"
 
 
+def steps_detail(deroule, gestes):
+    out = '<ol class="steps steps-detail">'
+    for d, g in zip(deroule, gestes):
+        out += (f'<li><p class="step-name">{E(d)}</p><div class="step-grid">'
+                f'<div><b>Le professeur</b>{E(g["prof"])}</div>'
+                f'<div><b>Les élèves</b>{E(g["eleves"])}</div>'
+                f'<div class="relance"><b>Question de relance</b>{E(g["relance"])}</div></div></li>')
+    return out + "</ol>"
+
+
 def lst(items, cls="", ordered=False):
     t = "ol" if ordered else "ul"
     c = f' class="{cls}"' if cls else ""
@@ -146,6 +165,7 @@ def fiche_page(f, prev, nxt):
         eleve += "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in row) + "</tr>" for row in t["lignes"]) + "</tbody></table></div>"
     eleve += "<h3>Consignes</h3>" + lst(el["consignes"], "consignes", ordered=True)
     res = "".join(f'<li><a href="{E(r["url"])}"{ext(r["url"])}>{icon("link", "ico-s")}<span>{E(r["titre"])}<small>{E(r["source"])}</small></span></a></li>' for r in f["ressources"])
+    errs = "".join(f'<div class="err"><p class="err-q">{E(x["erreur"])}</p><p class="err-a">{E(x["reponse"])}</p></div>' for x in f["erreurs"])
     pager = '<nav class="pager" aria-label="Autres fiches">'
     pager += f'<a class="prev" href="{prev["slug"]}.html"><small>Fiche précédente</small>{E(prev["titre"])}</a>' if prev else "<span></span>"
     pager += f'<a class="next" href="{nxt["slug"]}.html"><small>Fiche suivante</small>{E(nxt["titre"])}</a>' if nxt else "<span></span>"
@@ -166,9 +186,14 @@ def fiche_page(f, prev, nxt):
     <section class="learn learn-disc"><h2>{icon('book', 'ico-s')}En {E(disc)}, l'élève apprend à…</h2><p>{E(f['en_discipline'])}</p></section>
     <section class="learn learn-money"><h2>{icon(f['module'], 'ico-s')}Sur l'argent, il comprend que…</h2><p>{E(f['sur_argent'])}</p></section>
   </div>
-  <section class="block"><h2>Déroulé de la séance</h2>{steps(f['deroule'])}</section>
+  <section class="levier"><h2>{icon('mic', 'ico-s')}Le levier : comment lancer la séance</h2>
+    <div class="levier-grid"><div class="say"><b>À dire aux élèves</b><p>{E(f['levier']['dire'])}</p></div><div class="avoid"><b>{icon('stop', 'ico-s')}À éviter</b><p>{E(f['levier']['eviter'])}</p></div></div>
+  </section>
+  <section class="block"><h2>Déroulé : ce que fait le professeur à chaque étape</h2>{steps_detail(f['deroule'], f['gestes'])}</section>
   <section id="eleve" class="paper"><h2>Document élève</h2><p class="print-only">{E(f['titre'])} – {E(f['classe'])}</p>{eleve}</section>
   <details class="answer"><summary>Afficher le corrigé</summary>{lst(f['corrige'], 'check')}</details>
+  <section class="block"><h2>{icon('warn', 'ico-s')}Erreurs fréquentes et comment réagir</h2><div class="errs">{errs}</div></section>
+  <section class="block"><h2>{icon('target', 'ico-s')}Évaluer</h2><div class="duo eval"><div><h3>Dans la discipline</h3>{lst(f['evaluer']['discipline'], 'check')}</div><div><h3>Sur la décision financière</h3>{lst(f['evaluer']['decision'], 'check')}</div></div></section>
   <section class="memo">{icon('bulb', 'ico-m')}<div><h2>À retenir</h2><p>{E(f['retenir'])}</p></div></section>
   <div class="duo">
     <section class="block small"><h2>Pour simplifier</h2><p>{E(f['simplifier'])}</p></section>
@@ -235,6 +260,15 @@ def index_page(fiches):
 </section>
 
 <section class="sec">
+  <h2>Faire de l'éducation financière sans en faire un cours</h2>
+  <div class="trio">
+    <a class="note n-mint linkbox" href="strategies.html"><h3>La posture</h3><p>Partir de votre objectif, faire décider, ne jamais faire la morale.</p></a>
+    <a class="note n-sky linkbox" href="strategies.html"><h3>Transformer ma séance</h3><p>Cinq questions pour transformer une séance que vous faites déjà.</p></a>
+    <a class="note n-lilac linkbox" href="strategies.html"><h3>Huit leviers</h3><p>Situation-problème, jeu de rôle, document trompeur, défi sous contrainte…</p></a>
+  </div>
+</section>
+
+<section class="sec">
   <h2>Trois fiches pour commencer</h2>
   <div class="cards">{une}</div>
 </section>
@@ -244,7 +278,7 @@ def index_page(fiches):
   <ul class="features">
     <li>{icon('book')}<span><b>Une notion de votre programme</b>L'argent est le contexte, pas un cours en plus.</span></li>
     <li>{icon('check')}<span><b>Une vraie décision</b>L'élève choisit et justifie à partir de ses calculs ou de son analyse.</span></li>
-    <li>{icon('print')}<span><b>Prête à imprimer</b>Déroulé, document élève, corrigé, différenciation.</span></li>
+    <li>{icon('print')}<span><b>Pas à pas</b>La phrase pour lancer la séance, les gestes du professeur, les erreurs d'élèves, l'évaluation.</span></li>
     <li>{icon('globe')}<span><b>Adaptable à l'étranger</b>Monnaie, prix et règles du pays d'accueil : chaque fiche dit quoi changer.</span></li>
   </ul>
 </section>"""
@@ -296,9 +330,100 @@ def demarche_page():
 <li>{chk}<span><b>Neutralité</b>Aucun produit, aucune marque réelle mise en avant, aucun conseil de placement.</span></li>
 <li>{chk}<span><b>Règles françaises signalées</b>Droit au compte, TVA, numéro de signalement… Chaque fiche dit quoi adapter à l'étranger.</span></li>
 </ul>
-<p><a class="btn btn-sun" href="fiches.html">Voir les fiches séances</a></p>
+<div class="cta"><a class="btn btn-sun" href="strategies.html">Voir les stratégies pédagogiques</a><a class="btn btn-light" href="fiches.html">Voir les fiches séances</a></div>
 </section>"""
     return page("La démarche", "demarche", body)
+
+
+def strategies_page():
+    leviers = [
+        ("La situation-problème", "Un personnage fictif doit prendre une décision. Les élèves l'aident avec les outils de la discipline.",
+         "Pour lancer un chapitre ou donner du sens à une notion abstraite.",
+         "Mathématiques : Lina économise pour un ballon. SVT : composer un repas équilibré avec un budget donné.", "tirelire-objectif", "Combien de semaines pour mon ballon ?"),
+        ("Le vote avant, le vote après", "Les élèves votent d'instinct, font le travail disciplinaire, puis revotent. L'écart montre ce qu'ils ont appris.",
+         "Quand l'intuition des élèves est fausse : prix affiché, coût d'usage, pourcentages.",
+         "Technologie : quel téléphone coûte le moins cher sur quatre ans ? Mathématiques : quel paquet est le moins cher au kilo ?", "smartphone-quatre-ans", "Le téléphone le moins cher à garder"),
+        ("Le jeu de rôle", "Les élèves jouent vendeur et client, conseiller et usager. La décision se prend dans l'échange.",
+         "En langues vivantes, en cycle 2, en voie professionnelle : pour faire parler et vérifier.",
+         "Langues vivantes : acheter un souvenir à l'étranger. Cycle 2 : la boutique de la classe et le rendu de monnaie.", "payer-a-l-etranger", "Payer en voyage scolaire"),
+        ("Le document trompeur", "Les élèves analysent une publicité, un SMS, une offre « gratuite ». Ils cherchent ce que le document cache.",
+         "En français, EMI, arts plastiques, SNT : l'analyse de documents est déjà au programme.",
+         "Français : une publicité « payez plus tard ». Arts plastiques : les codes visuels d'une affiche. SNT : une fausse page de paiement.", "payer-plus-tard", "« Achetez maintenant, payez plus tard »"),
+        ("Le défi sous contrainte", "Réaliser une production avec un budget limité. Le coût devient une contrainte du cahier des charges.",
+         "En technologie, en arts, en EPS, dans tout projet qui utilise du matériel.",
+         "Technologie : un prototype à 25 €. Arts plastiques : une œuvre avec une réserve limitée de matériaux. EPS : organiser un tournoi avec un budget.", "prototype-25-euros", "Le prototype à 25 €"),
+        ("L'enquête comparative", "Comparer des offres ou des objets sur une base commune (même quantité, même durée, même service).",
+         "Quand la notion disciplinaire permet de ramener des données à une même unité.",
+         "Physique-chimie : deux lampes, E = P × t. Mathématiques : prix au kilo, taux de change.", "cout-appareil-electrique", "Combien coûte une lampe allumée ?"),
+        ("Le débat réglé", "Une question sans réponse unique, des arguments appuyés sur des faits et des règles.",
+         "En EMC, en SES, en français : quand la décision dépend aussi de valeurs.",
+         "EMC : avoir un compte bancaire, est-ce un droit ? SES : faut-il épargner ou dépenser quand les prix montent ?", "droit-au-compte", "Avoir un compte bancaire : un droit ?"),
+        ("La simulation", "Le tableur, le hasard ou la frise montrent l'effet du temps et du risque, impossible à percevoir autrement.",
+         "En mathématiques, en SNT, en économie-gestion.",
+         "Mathématiques : épargner chaque mois avec un tableur ; espérance d'un placement. Gestion : plan de trésorerie.", "risque-et-rendement", "Épargne : rendement ou sécurité ?"),
+    ]
+    lev = "".join(f"""<article class="lever"><h3>{E(t)}</h3><p>{E(pr)}</p><p class="when"><b>Quand l'utiliser :</b> {E(q)}</p><p class="ex"><b>Exemples :</b> {E(ex)}</p><a class="lever-link" href="fiches/{slug}.html">Voir la fiche : {E(ft)}</a></article>""" for t, pr, q, ex, slug, ft in leviers)
+    body = f"""<section class="page-head">
+<h1>Stratégies pédagogiques</h1>
+<p class="lead">Faire de l'éducation financière sans faire de cours d'éducation financière : vous enseignez votre discipline, et l'argent devient le terrain où les élèves l'utilisent pour décider.</p>
+</section>
+
+<section class="sec">
+<h2>La posture : faire de l'EDUCFI sans le dire</h2>
+<ol class="path">
+<li><b>Partez de votre objectif</b><span>Vous préparez une séance de proportionnalité, d'argumentation ou d'énergie. L'argent n'est jamais le point de départ, c'est le contexte.</span></li>
+<li><b>Faites décider, ne faites pas la morale</b><span>Pas de « il ne faut pas acheter à crédit ». Plutôt : « Qu'est-ce que tu choisis, et pourquoi ? » La règle vient des élèves, après le calcul.</span></li>
+<li><b>Protégez les familles</b><span>Personnages et montants fictifs. Jamais « chez vous, combien… ? ». Si un élève évoque sa situation, écoutez sans relancer.</span></li>
+<li><b>Terminez par une phrase à retenir</b><span>Une règle courte, réutilisable dans la vie : « Avant d'acheter, je calcule ce que l'objet me coûtera pendant toute sa durée d'utilisation. »</span></li>
+</ol>
+<p class="aside">À la fin de la séance, vous pouvez dire aux élèves qu'ils ont aussi travaillé une compétence utile pour gérer leur argent. Au collège, notez-le : la séance compte pour un module du passeport EDUCFI.</p>
+</section>
+
+<section class="sec">
+<h2>Transformer une séance que vous faites déjà</h2>
+<div class="five">
+<div><b>1</b><span>Quel est mon objectif disciplinaire ? <em>Je ne le change pas.</em></span></div>
+<div><b>2</b><span>Dans la vie d'un élève de cet âge, où cette notion aide-t-elle à décider quelque chose qui coûte ?</span></div>
+<div><b>3</b><span>Quelle question l'élève pourrait-il se poser lui-même, avec ses mots ?</span></div>
+<div><b>4</b><span>Quelles données fictives dois-je fournir (prix, durées, taux) ?</span></div>
+<div><b>5</b><span>Quelle décision l'élève prend-il à la fin, et comment la justifie-t-il ?</span></div>
+</div>
+<h3 class="sub">Trois exemples avant / après</h3>
+<div class="ba-list">
+<div class="ba"><span class="pill-s">Mathématiques, 4e</span><p class="before"><b>Avant</b>Calculer 15 % de 80.</p><p class="after"><b>Après</b>« Sur un article à 80 €, le magasin propose −15 % ou 10 € de remise. Laquelle choisir ? » Même calcul, plus une décision : 12 € contre 10 €.</p></div>
+<div class="ba"><span class="pill-s">SVT, cycle 4</span><p class="before"><b>Avant</b>Composer un repas équilibré.</p><p class="after"><b>Après</b>« Composer un repas équilibré pour 4 € par personne, avec ces prix. » Les besoins nutritionnels restent l'objectif ; le budget oblige à choisir.</p></div>
+<div class="ba"><span class="pill-s">Français, 3e</span><p class="before"><b>Avant</b>Analyser un texte argumentatif.</p><p class="after"><b>Après</b>Analyser une publicité « payez plus tard », puis la réécrire honnêtement. Les procédés de persuasion sont les mêmes ; les élèves découvrent un crédit déguisé.</p></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>La boîte à leviers</h2>
+<p>Huit façons de faire entrer une question d'argent dans votre cours. Chacune renvoie à une fiche qui l'utilise.</p>
+<div class="levers">{lev}</div>
+</section>
+
+<section class="sec">
+<h2>Un projet interdisciplinaire : organiser la sortie de fin d'année</h2>
+<p class="lead">Cinq disciplines, une vraie décision collective : choisir entre deux destinations et présenter un budget au chef d'établissement. Pour une classe de 5e ou de 4e, sur deux à trois semaines.</p>
+<div class="scroll"><table>
+<thead><tr><th>Données fictives</th><th>Destination A : musée et parc</th><th>Destination B : ville voisine</th></tr></thead>
+<tbody>
+<tr><td>Transport (28 élèves, 3 accompagnateurs)</td><td>Car : 600 €</td><td>Train : 12 € par personne aller-retour</td></tr>
+<tr><td>Entrée (gratuite pour les accompagnateurs)</td><td>8 € par élève</td><td>5 € par élève</td></tr>
+<tr><td>Pique-nique fourni par la cantine</td><td>4 € par personne</td><td>4 € par personne</td></tr>
+<tr><td>Durée du trajet</td><td>1 h 15 par trajet</td><td>2 h par trajet</td></tr>
+<tr><td>Aide du foyer socio-éducatif</td><td>300 €</td><td>300 €</td></tr>
+</tbody></table></div>
+<ol class="steps steps-detail">
+<li><p class="step-name">Mathématiques (2 h) : calculer les deux budgets et le coût par élève.</p><div class="step-grid"><div><b>Attendu</b>A : 600 + 224 + 124 = 948 €, soit 23,14 € par élève après l'aide. B : 372 + 140 + 124 = 636 €, soit 12 € par élève après l'aide.</div><div><b>Levier</b>Le vote avant, le vote après : quelle sortie est la moins chère ?</div></div></li>
+<li><p class="step-name">Histoire-géographie (1 h) : situer les deux lieux, comparer distances et durées, présenter l'intérêt de chacun.</p><div class="step-grid"><div><b>Attendu</b>Une carte commentée et un argument par destination.</div><div><b>Levier</b>L'enquête comparative.</div></div></li>
+<li><p class="step-name">EMC (1 h) : débattre des critères de choix. Comment faire pour qu'aucun élève ne renonce à la sortie pour une raison d'argent ?</p><div class="step-grid"><div><b>Attendu</b>Une liste de critères classés (coût, intérêt, temps de trajet, accessibilité) et une décision votée.</div><div><b>Levier</b>Le débat réglé.</div></div></li>
+<li><p class="step-name">Technologie ou SNT (1 h) : construire le comparateur dans un tableur partagé, avec des formules.</p><div class="step-grid"><div><b>Attendu</b>Un tableur qui recalcule tout si un prix change.</div><div><b>Levier</b>La simulation : « Et si le car coûtait 700 € ? »</div></div></li>
+<li><p class="step-name">Français (2 h) : rédiger la lettre aux familles qui présente la sortie et son coût.</p><div class="step-grid"><div><b>Attendu</b>Une lettre claire, qui informe sans pression et mentionne les aides possibles.</div><div><b>Levier</b>Le document trompeur, à l'envers : écrire un document honnête.</div></div></li>
+</ol>
+<div class="sun-box"><div><h2>Restitution</h2><p>Les élèves présentent leur choix au chef d'établissement ou au conseil de vie collégienne : budget, arguments, lettre aux familles. Au collège, le projet couvre le module « Budget » du passeport EDUCFI.</p></div></div>
+</section>"""
+    return page("Stratégies pédagogiques", "strategies", body)
 
 
 def fiches_page(fiches):
@@ -474,6 +599,7 @@ def main():
     pages = {
         "index.html": index_page(fiches),
         "demarche.html": demarche_page(),
+        "strategies.html": strategies_page(),
         "fiches.html": fiches_page(fiches),
         "passeport.html": passeport_page(fiches),
         "ressources.html": ressources_page(),

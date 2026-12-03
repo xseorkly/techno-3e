@@ -1,0 +1,156 @@
+{
+  "inflation-pouvoir-achat": {
+    "levier": {
+      "dire": "« Les journaux titrent : “Les salaires augmentent de 2 %”. Bonne nouvelle ? Avec les coefficients multiplicateurs, vous allez pouvoir répondre mieux que beaucoup d'adultes. »",
+      "eviter": "Ne pas entrer dans un débat politique sur les salaires. On travaille la lecture correcte d'une évolution."
+    },
+    "gestes": [
+      {"prof": "Pose la question et recueille les avis.", "eleves": "Donnent un avis spontané.", "relance": "« Qu'est-ce qu'il faudrait savoir pour répondre ? »"},
+      {"prof": "Fait calculer sur le budget de Sarah.", "eleves": "Calculent nouveau salaire, nouvelles dépenses, reste.", "relance": "« Le salaire a augmenté : pourquoi le reste diminue-t-il ? »"},
+      {"prof": "Introduit le rapport 1,02 ÷ 1,05.", "eleves": "Calculent et interprètent le résultat.", "relance": "« Pourquoi pas simplement 2 % − 5 % ? »"},
+      {"prof": "Propose le piège +5 % puis −5 %.", "eleves": "Calculent et constatent que le prix ne revient pas au départ.", "relance": "« Où avez-vous déjà vu ce piège dans les soldes ? »"},
+      {"prof": "Fait rédiger la synthèse.", "eleves": "Écrivent la règle sur les évolutions successives.", "relance": "« Quelle question poserais-tu face à un titre de presse en pourcentage ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Soustraire les pourcentages (2 − 5 = −3 %).", "reponse": "Comparer avec le calcul exact : environ −2,9 %, et expliquer pourquoi on multiplie."},
+      {"erreur": "Penser que +5 % puis −5 % ramène au prix de départ.", "reponse": "Calculer sur 100 € : 105 €, puis 99,75 €."},
+      {"erreur": "Confondre hausse du salaire en euros et hausse du pouvoir d'achat.", "reponse": "Revenir au reste après les dépenses : 300 € puis 270 €."}
+    ],
+    "evaluer": {
+      "discipline": ["Les coefficients multiplicateurs sont utilisés correctement.", "Le taux d'évolution global est interprété."],
+      "decision": ["L'élève conclut à une baisse du pouvoir d'achat, chiffrée.", "Il repère le piège des évolutions successives."]
+    }
+  },
+  "page-de-paiement": {
+    "levier": {
+      "dire": "« Trois liens, une seule vraie page de paiement. Vous allez apprendre à lire une URL comme un informaticien pour ne jamais vous faire piéger. »",
+      "eviter": "Ne pas faire peur avec des chiffres sur la fraude. On apprend une compétence technique qui protège."
+    },
+    "gestes": [
+      {"prof": "Rappelle la structure d'une URL au tableau.", "eleves": "Découpent une URL connue : protocole, domaine, chemin.", "relance": "« Où se termine le nom de domaine ? »"},
+      {"prof": "Distribue les trois liens.", "eleves": "Identifient protocole et domaine de chacun.", "relance": "« Lisez lettre par lettre le lien 3. Que voyez-vous ? »"},
+      {"prof": "Explique ce que garantit HTTPS.", "eleves": "Distinguent chiffrement et honnêteté du site.", "relance": "« Un site d'arnaque peut-il avoir un cadenas ? »"},
+      {"prof": "Présente l'authentification forte.", "eleves": "Expliquent pourquoi elle bloque le fraudeur.", "relance": "« Que faire si votre banque vous demande de valider un paiement que vous n'avez pas fait ? »"},
+      {"prof": "Fait écrire la règle de lecture d'une URL.", "eleves": "Copient la règle.", "relance": "« Vérifiez l'adresse du site de l'ENT : quel est son domaine ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Lire le début de l'URL au lieu du domaine réel.", "reponse": "Faire repérer le premier « / » seul et lire les deux derniers éléments avant."},
+      {"erreur": "Croire que le cadenas garantit un site honnête.", "reponse": "Expliquer : le cadenas chiffre la communication, il ne vérifie pas l'honnêteté du site."},
+      {"erreur": "Ne pas voir « rn » à la place de « m ».", "reponse": "Agrandir le lien et faire épeler."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie correctement protocole et domaine des trois liens.", "Il explique le rôle de HTTPS."],
+      "decision": ["Il désigne le seul lien sûr et justifie.", "Il explique l'intérêt de la validation dans l'application bancaire."]
+    }
+  },
+  "risque-et-rendement": {
+    "levier": {
+      "dire": "« Kenza a 1 000 € et deux options. Les probabilités vont lui dire ce qu'elle peut espérer… et ce qu'elle peut perdre. »",
+      "eviter": "Ne jamais citer de produit financier réel ni recommander un placement. Les placements sont des modèles mathématiques."
+    },
+    "gestes": [
+      {"prof": "Présente les deux placements et fait choisir à main levée.", "eleves": "Choisissent et justifient.", "relance": "« Qu'est-ce qui vous attire dans B ? Qu'est-ce qui vous inquiète ? »"},
+      {"prof": "Fait écrire la loi et calculer l'espérance.", "eleves": "Construisent le tableau de loi, calculent 1 025 €.", "relance": "« Kenza aura-t-elle un jour exactement 1 025 € ? »"},
+      {"prof": "Fait regarder le pire cas.", "eleves": "Identifient la perte possible de 100 €.", "relance": "« Que représente l'espérance, s'il n'y a qu'une seule année ? »"},
+      {"prof": "Introduit le placement mixte.", "eleves": "Calculent et comparent risque et espérance.", "relance": "« Qu'a-t-on gagné et perdu en mélangeant ? »"},
+      {"prof": "Pose la contrainte de l'inscription dans un an.", "eleves": "Argumentent le choix raisonnable.", "relance": "« Le bon choix est-il le même pour quelqu'un qui n'aura pas besoin de cet argent avant dix ans ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Interpréter l'espérance comme un gain garanti.", "reponse": "Rappeler que sur une seule année, Kenza aura 1 150 € ou 900 €, jamais 1 025 €."},
+      {"erreur": "Penser que diversifier supprime le risque.", "reponse": "Montrer que le placement mixte peut encore perdre 40 €."},
+      {"erreur": "Choisir uniquement selon l'espérance.", "reponse": "Introduire l'horizon et le besoin d'argent."}
+    ],
+    "evaluer": {
+      "discipline": ["La loi de probabilité et l'espérance sont justes.", "Le placement mixte est correctement calculé."],
+      "decision": ["L'élève distingue rendement espéré et risque de perte.", "Son choix tient compte de l'horizon de Kenza."]
+    }
+  },
+  "seuil-de-rentabilite": {
+    "levier": {
+      "dire": "« Une mini-entreprise vend 30 carnets et fait du bénéfice. Pourtant, fin septembre, elle ne peut plus payer son fournisseur. Comment est-ce possible ? »",
+      "eviter": "Ne pas commencer par les définitions. Le paradoxe fait naître le besoin de distinguer résultat et trésorerie."
+    },
+    "gestes": [
+      {"prof": "Présente la mini-entreprise et le paradoxe.", "eleves": "Proposent des explications.", "relance": "« Gagner de l'argent et avoir de l'argent, est-ce la même chose ? »"},
+      {"prof": "Fait calculer la marge et le seuil.", "eleves": "Trouvent 6 € et 20 carnets.", "relance": "« Que se passe-t-il au 21e carnet ? »"},
+      {"prof": "Fait calculer le résultat pour 30 ventes.", "eleves": "Trouvent 60 €.", "relance": "« L'activité est-elle rentable ? »"},
+      {"prof": "Fait construire la trésorerie de septembre.", "eleves": "Trouvent −240 € fin septembre.", "relance": "« Quelles solutions pour passer septembre ? »"},
+      {"prof": "Fait formuler la distinction.", "eleves": "Rédigent la synthèse résultat / trésorerie.", "relance": "« Quel exemple de la vie personnelle illustre ce décalage ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Calculer le seuil en divisant les charges fixes par le prix de vente.", "reponse": "Revenir à la marge : chaque carnet ne rapporte que 6 € pour couvrir les charges fixes."},
+      {"erreur": "Confondre résultat et argent en caisse.", "reponse": "Tracer une frise : ventes en septembre, encaissements en octobre."},
+      {"erreur": "Oublier les coûts variables dans la trésorerie.", "reponse": "Lister toutes les sorties d'argent de septembre."}
+    ],
+    "evaluer": {
+      "discipline": ["Marge, seuil et résultat sont justes.", "La distinction résultat / trésorerie est expliquée."],
+      "decision": ["Le besoin de trésorerie est chiffré.", "L'élève propose au moins deux solutions de financement réalistes."]
+    }
+  },
+  "remise-et-tva": {
+    "levier": {
+      "dire": "« Avant votre stage, vous allez acheter du matériel. Le défi : trouver l'erreur sur le ticket avant le vendeur. »",
+      "eviter": "Ne pas parler des moyens financiers des élèves. Les achats sont fictifs."
+    },
+    "gestes": [
+      {"prof": "Rappelle HT, TVA, TTC avec un ticket réel (anonymisé).", "eleves": "Repèrent les trois lignes sur le ticket.", "relance": "« Qui paie la TVA ? À qui va-t-elle ? »"},
+      {"prof": "Fait calculer les achats 1 et 3.", "eleves": "Calculent TTC, remise, prix final.", "relance": "« Peut-on appliquer la remise avant la TVA ? Le résultat change-t-il ? »"},
+      {"prof": "Présente le ticket de l'achat 2.", "eleves": "Trouvent l'erreur de 1,80 €.", "relance": "« Quelle remise a été appliquée par erreur ? »"},
+      {"prof": "Fait comparer « le 3e offert » et « −25 % ».", "eleves": "Calculent le pourcentage équivalent.", "relance": "« Si tu n'as besoin que d'un tee-shirt, quelle offre est la meilleure ? »"},
+      {"prof": "Fait écrire la règle.", "eleves": "Copient la règle.", "relance": "« Dans ton futur métier, devras-tu calculer des remises ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Ajouter 20 € au lieu de 20 % pour la TVA.", "reponse": "Faire calculer 20 % de 50 € puis l'ajouter, et comparer avec 50 × 1,20."},
+      {"erreur": "Penser que « 3e offert » égale −33 % sur chaque article acheté seul.", "reponse": "Préciser que la remise n'existe que si on achète les trois."},
+      {"erreur": "Ne pas oser contester un ticket.", "reponse": "Jouer la scène à la caisse avec une phrase polie."}
+    ],
+    "evaluer": {
+      "discipline": ["Les calculs de TVA et de remise sont justes.", "Le pourcentage équivalent est calculé."],
+      "decision": ["L'élève repère l'erreur du ticket et sait la signaler.", "Il choisit l'offre selon son besoin réel."]
+    }
+  },
+  "premier-logement": {
+    "levier": {
+      "dire": "« Amine vient de signer son premier contrat de travail. Il a trouvé un studio. Vous êtes son conseiller : peut-il se le permettre ? »",
+      "eviter": "Ne pas demander aux élèves leur situation familiale ou leurs projets de logement. Amine est fictif ; les élèves en parlent s'ils le souhaitent."
+    },
+    "gestes": [
+      {"prof": "Présente Amine et sa situation.", "eleves": "Listent les dépenses d'un logement.", "relance": "« Quelles dépenses Amine risque-t-il d'oublier ? »"},
+      {"prof": "Fait calculer le budget mensuel.", "eleves": "Trouvent 1 000 € de dépenses et 150 € de reste.", "relance": "« 150 €, est-ce une marge confortable ? »"},
+      {"prof": "Pose la question du coût d'entrée.", "eleves": "Calculent 980 € d'avance.", "relance": "« Comment Amine peut-il réunir cette somme ? »"},
+      {"prof": "Introduit la réparation de 180 €.", "eleves": "Constatent le manque et proposent des ajustements.", "relance": "« Quelle dépense peut-on réduire sans mettre Amine en difficulté ? »"},
+      {"prof": "Fait identifier les interlocuteurs.", "eleves": "Listent qui peut aider et pour quoi.", "relance": "« Qui contacterais-tu en premier ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Oublier le dépôt de garantie dans le coût d'entrée.", "reponse": "Faire lister ce qu'il faut payer le jour de la signature."},
+      {"erreur": "Proposer de supprimer l'assurance pour économiser.", "reponse": "Expliquer que l'assurance habitation protège contre une dépense bien plus grande."},
+      {"erreur": "Penser qu'il faut se débrouiller seul.", "reponse": "Valoriser le fait de demander de l'aide tôt."}
+    ],
+    "evaluer": {
+      "discipline": ["Le budget mensuel et le coût d'entrée sont justes.", "L'élève organise les données dans un tableau."],
+      "decision": ["Les adaptations proposées sont réalistes.", "L'élève identifie au moins deux interlocuteurs."]
+    }
+  },
+  "bulletin-de-salaire": {
+    "levier": {
+      "dire": "« Jade a signé pour 1 800 € par mois. Sur son compte, elle reçoit 1 375,92 €. Erreur de l'employeur ? Menez l'enquête sur son bulletin de salaire. »",
+      "eviter": "Ne pas demander aux élèves les salaires de leurs parents ni de stage. Le bulletin est fictif."
+    },
+    "gestes": [
+      {"prof": "Présente l'énigme de Jade.", "eleves": "Proposent des explications.", "relance": "« Où est passée la différence ? »"},
+      {"prof": "Projette le bulletin simplifié.", "eleves": "Repèrent brut, cotisations, net, impôt.", "relance": "« Quelle ligne correspond à l'argent reçu ? »"},
+      {"prof": "Fait compléter les calculs.", "eleves": "Calculent cotisations, net avant impôt, impôt, net versé.", "relance": "« Quel pourcentage du brut Jade reçoit-elle ? »"},
+      {"prof": "Fait chercher à quoi servent les cotisations.", "eleves": "Listent santé, retraite, chômage.", "relance": "« Qu'arriverait-il à Jade malade si elle ne cotisait pas ? »"},
+      {"prof": "Fait formuler la différence cotisation / impôt.", "eleves": "Rédigent la synthèse.", "relance": "« Quand tu négocies un salaire, parles-tu en brut ou en net ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que l'employeur garde la différence.", "reponse": "Montrer que les cotisations financent la protection sociale de Jade."},
+      {"erreur": "Calculer l'impôt sur le brut.", "reponse": "Repérer sur le bulletin que l'impôt s'applique au net avant impôt."},
+      {"erreur": "Confondre cotisation et impôt.", "reponse": "Faire associer chacun à ce qu'il finance et à qui en bénéficie."}
+    ],
+    "evaluer": {
+      "discipline": ["Le bulletin est complété sans erreur.", "L'élève distingue cotisation et impôt."],
+      "decision": ["Il calcule la part du brut réellement reçue.", "Il sait quel montant regarder pour construire son budget."]
+    }
+  }
+}
