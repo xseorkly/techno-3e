@@ -1,0 +1,646 @@
+[
+  {
+    "slug": "oeuvre-dix-euros",
+    "titre": "Une œuvre avec 10 € de matériel",
+    "question": "Comment créer une œuvre forte avec seulement 10 € de matériel ?",
+    "niveau": "Cycle 4", "classe": "5e", "discipline": "Arts plastiques", "famille": "Arts",
+    "duree": "3 × 55 min", "module": "budget", "domaine": "Planification et gestion",
+    "en_discipline": "La matérialité de l'œuvre : choisir, détourner et réemployer des matériaux ; justifier ses choix plastiques.",
+    "sur_argent": "Une contrainte de budget peut devenir une ressource créative ; on arbitre, on réemploie, on ne gaspille pas.",
+    "deroule": [
+      "Incitation (20 min) : « Faire beaucoup avec peu » et références d'artistes qui travaillent avec des matériaux pauvres ou récupérés.",
+      "Projet et devis (35 min) : choisir ses matériaux dans le catalogue fictif.",
+      "Réalisation (2 séances).",
+      "Présentation (20 min) : œuvre, devis, choix."
+    ],
+    "eleve": {
+      "situation": "Tu disposes de 10 € (fictifs) pour acheter tes matériaux. Les matériaux de récupération apportés de chez soi ou trouvés au collège sont gratuits.",
+      "tableau": {"entetes": ["Matériau", "Prix"], "lignes": [["Feuille de carton épais", "1,50 €"], ["Tube de peinture", "2,50 €"], ["Pelote de laine", "2 €"], ["Bâton de colle", "1 €"], ["Rouleau de fil de fer", "3 €"], ["Paquet de papier de couleur", "2 €"]]},
+      "consignes": [
+        "Écris ton intention : que veux-tu exprimer ?",
+        "Établis ton devis : matériaux achetés, matériaux récupérés, total.",
+        "Réalise ton œuvre.",
+        "Présente-la : en quoi la contrainte a-t-elle modifié tes choix ?"
+      ]
+    },
+    "corrige": [
+      "Exemple de devis : carton 1,50 + 2 tubes de peinture 5 + colle 1 = 7,50 €, et des bouchons et emballages récupérés. Reste : 2,50 €.",
+      "Il n'y a pas d'œuvre « juste » : on évalue la cohérence entre intention, choix des matériaux et réalisation.",
+      "La contrainte pousse à détourner des objets du quotidien, ce qui enrichit souvent le travail."
+    ],
+    "retenir": "Un budget limité oblige à choisir et peut stimuler la créativité. Réemployer, c'est économiser et créer.",
+    "simplifier": "Devis pré-rempli à compléter ; intention donnée par l'enseignant.",
+    "approfondir": "Comparer le coût de son œuvre avec le prix d'une œuvre d'art d'un artiste connu : qu'est-ce qui fait la valeur d'une œuvre ?",
+    "ressources": [
+      {"titre": "Comment faire des économies ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/faire-des-economies"}
+    ],
+    "aefe": "Utiliser les matériaux et les prix d'un magasin local ; intégrer des matériaux traditionnels du pays d'accueil.",
+    "levier": {
+      "dire": "« Des artistes ont créé des chefs-d'œuvre avec presque rien. À votre tour : 10 € et votre imagination. »",
+      "eviter": "Ne pas demander aux élèves d'apporter du matériel acheté par les familles. La récupération est la règle."
+    },
+    "gestes": [
+      {"prof": "Présente des œuvres réalisées avec des matériaux pauvres ou récupérés.", "eleves": "Observent et commentent.", "relance": "« Pourquoi l'artiste a-t-il choisi ce matériau ? »"},
+      {"prof": "Distribue le catalogue et accompagne les devis.", "eleves": "Choisissent et calculent.", "relance": "« Que peux-tu récupérer au lieu d'acheter ? »"},
+      {"prof": "Accompagne la réalisation.", "eleves": "Créent, ajustent, réemploient.", "relance": "« Ton matériau sert-il ton intention ? »"},
+      {"prof": "Organise la présentation.", "eleves": "Présentent œuvre et devis.", "relance": "« Qu'aurais-tu fait avec 100 € ? Mieux, ou seulement autrement ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Dépenser tout le budget avant d'avoir un projet.", "reponse": "Exiger l'intention écrite avant le devis."},
+      {"erreur": "Penser qu'une œuvre chère est forcément meilleure.", "reponse": "Comparer des œuvres réalisées avec des matériaux pauvres."},
+      {"erreur": "Erreur dans le total du devis.", "reponse": "Faire vérifier le devis par un camarade."}
+    ],
+    "evaluer": {
+      "discipline": ["L'œuvre est cohérente avec l'intention.", "L'élève justifie ses choix de matériaux."],
+      "decision": ["Le devis est juste et respecte 10 €.", "L'élève explique l'effet de la contrainte sur ses choix."]
+    }
+  },
+  {
+    "slug": "streaming-artiste",
+    "titre": "Combien gagne un artiste quand j'écoute un titre ?",
+    "question": "Quand j'écoute une chanson en streaming, combien d'argent arrive vraiment à l'artiste ?",
+    "niveau": "Cycle 4", "classe": "3e", "discipline": "Éducation musicale", "famille": "Arts",
+    "duree": "55 min", "module": "compte", "domaine": "Paysage financier",
+    "en_discipline": "La musique dans la société : métiers de la musique, droits d'auteur, chaîne de production et de diffusion.",
+    "sur_argent": "Comprendre d'où viennent les revenus d'un artiste et comment l'argent d'un abonnement est réparti.",
+    "deroule": [
+      "Écoute (10 min) : un titre et sa fiche de crédits (auteur, compositeur, interprète, producteur).",
+      "Les métiers (15 min) : qui a travaillé sur ce titre ?",
+      "Calculs (20 min) : répartition fictive des revenus.",
+      "Débat (10 min) : est-ce juste ?"
+    ],
+    "eleve": {
+      "situation": "Données fictives et simplifiées : pour chaque écoute, la plateforme reverse 0,004 € aux ayants droit. Cette somme est répartie ainsi.",
+      "tableau": {"entetes": ["Ayant droit", "Part"], "lignes": [["Producteur (label)", "55 %"], ["Auteur et compositeur", "20 %"], ["Artiste interprète", "15 %"], ["Autres (éditeur, distributeur)", "10 %"]]},
+      "consignes": [
+        "Combien les ayants droit reçoivent-ils pour 1 million d'écoutes ?",
+        "Combien reçoit l'artiste interprète pour 1 million d'écoutes ?",
+        "Combien d'écoutes faut-il à l'interprète pour gagner 1 000 € ?",
+        "Quels autres revenus un musicien peut-il avoir (concerts, droits, merchandising) ?"
+      ]
+    },
+    "corrige": [
+      "1 000 000 × 0,004 = 4 000 €.",
+      "Interprète : 4 000 × 15 % = 600 €.",
+      "Pour 1 000 € : 1 000 ÷ (0,004 × 0,15) = 1 000 ÷ 0,0006 ≈ 1 666 667 écoutes.",
+      "Autres revenus : concerts, droits d'auteur à la radio et à la télévision, ventes d'objets, musique de film ou de publicité."
+    ],
+    "retenir": "Un artiste a plusieurs sources de revenus. Le streaming rapporte peu par écoute : il faut des millions d'écoutes pour en vivre.",
+    "simplifier": "Calculer seulement la part de l'interprète pour 1 million d'écoutes.",
+    "approfondir": "Comparer avec l'achat d'un disque ou d'un billet de concert : quelle part revient à l'artiste ?",
+    "ressources": [
+      {"titre": "Mon premier emploi et mes premières rentrées d'argent", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/premier-emploi-premieres-rentrees-argent"}
+    ],
+    "aefe": "Étudier un artiste du pays d'accueil et les plateformes utilisées localement.",
+    "levier": {
+      "dire": "« Votre titre préféré a été écouté des millions de fois. Selon vous, l'artiste est-il millionnaire ? Faisons les comptes. »",
+      "eviter": "Ne pas juger les plateformes ou les pratiques d'écoute des élèves. On comprend une répartition."
+    },
+    "gestes": [
+      {"prof": "Fait écouter un extrait et projette les crédits.", "eleves": "Repèrent les différents métiers.", "relance": "« Combien de personnes ont travaillé sur ce titre ? »"},
+      {"prof": "Explique le rôle de chaque ayant droit.", "eleves": "Associent métiers et parts.", "relance": "« Pourquoi le producteur reçoit-il la plus grande part ? »"},
+      {"prof": "Fait réaliser les calculs.", "eleves": "Calculent les revenus.", "relance": "« Ce résultat vous surprend-il ? »"},
+      {"prof": "Anime le débat.", "eleves": "Argumentent sur la juste rémunération.", "relance": "« Comment soutenir un artiste que vous aimez ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Appliquer 15 % au prix de l'abonnement.", "reponse": "Revenir à la donnée : 0,004 € par écoute."},
+      {"erreur": "Erreur de puissance de 10 avec 0,004.", "reponse": "Faire calculer pour 1 000 écoutes, puis multiplier."},
+      {"erreur": "Croire que l'artiste reçoit tout.", "reponse": "Revenir à la fiche de crédits et aux métiers."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève identifie les métiers de la chaîne musicale.", "Il argumente dans le débat."],
+      "decision": ["Les calculs sont justes.", "Il cite plusieurs sources de revenus d'un artiste."]
+    }
+  },
+  {
+    "slug": "oeuvre-placement",
+    "titre": "Une œuvre d'art est-elle un placement ?",
+    "question": "Acheter une œuvre pour la revendre plus cher, est-ce une bonne façon de faire fructifier son argent ?",
+    "niveau": "Lycée général et technologique", "classe": "Première – Terminale", "discipline": "Arts plastiques et histoire des arts", "famille": "Arts",
+    "duree": "55 min", "module": "epargne", "domaine": "Risque et rendement",
+    "en_discipline": "L'œuvre, l'artiste et le marché de l'art : reconnaissance, cote, rôle des galeries, des collectionneurs et des musées.",
+    "sur_argent": "Distinguer valeur artistique et valeur marchande ; un bien dont le prix peut beaucoup varier est un placement risqué et difficile à revendre.",
+    "deroule": [
+      "Question de départ (10 min).",
+      "Documents (20 min) : des artistes reconnus tard, des cotes qui montent et qui retombent.",
+      "Analyse (15 min) : risque, liquidité, frais.",
+      "Débat (10 min) : acheter une œuvre, pourquoi ?"
+    ],
+    "eleve": {
+      "situation": "Exemples fictifs de cotes d'artistes sur dix ans.",
+      "tableau": {"entetes": ["Artiste", "Prix d'achat", "Prix 10 ans plus tard"], "lignes": [["Artiste A, devenu célèbre", "2 000 €", "40 000 €"], ["Artiste B, passé de mode", "15 000 €", "3 000 €"], ["Artiste C, cote stable", "5 000 €", "5 500 €"]]},
+      "consignes": [
+        "Calcule le gain ou la perte de chaque achat.",
+        "Pouvait-on savoir à l'avance quel artiste deviendrait célèbre ?",
+        "Une galerie prend une commission de 20 % à la revente. Que reste-t-il pour l'artiste C ?",
+        "Pour quelles raisons, autres que l'argent, achète-t-on une œuvre ?"
+      ]
+    },
+    "corrige": [
+      "A : +38 000 € ; B : −12 000 € ; C : +500 €.",
+      "Non : la reconnaissance d'un artiste dépend de nombreux facteurs imprévisibles (critiques, expositions, mode).",
+      "C : 5 500 − 20 % = 4 400 €, moins que le prix d'achat : perte de 600 €.",
+      "On achète une œuvre pour l'aimer, la regarder, soutenir un artiste ; le gain éventuel est incertain."
+    ],
+    "retenir": "Une œuvre a une valeur artistique avant tout. Comme placement, elle est risquée, difficile à revendre et coûte des frais.",
+    "simplifier": "Comparer seulement A et B.",
+    "approfondir": "Étudier un artiste reconnu tardivement et expliquer comment sa cote s'est construite.",
+    "ressources": [
+      {"titre": "Quelques notions d'épargne avant d'investir", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/notions-epargne-avant-investir"}
+    ],
+    "aefe": "Étudier un artiste du pays d'accueil et le rôle des institutions culturelles locales.",
+    "levier": {
+      "dire": "« Certains tableaux valent des millions. Est-ce que vous achèteriez une œuvre aujourd'hui pour devenir riche demain ? »",
+      "eviter": "Ne pas donner de conseil d'investissement. On étudie le marché de l'art comme fait culturel."
+    },
+    "gestes": [
+      {"prof": "Pose la question et recueille les avis.", "eleves": "Réagissent.", "relance": "« Qui décide qu'une œuvre vaut cher ? »"},
+      {"prof": "Distribue les documents et les données.", "eleves": "Calculent gains et pertes.", "relance": "« Quel est le pire scénario ? »"},
+      {"prof": "Introduit la commission et la difficulté de revendre.", "eleves": "Recalculent pour C.", "relance": "« Combien de temps faut-il pour vendre une œuvre ? »"},
+      {"prof": "Anime le débat.", "eleves": "Argumentent sur les raisons d'acheter une œuvre.", "relance": "« Une œuvre qui perd sa valeur marchande perd-elle sa valeur artistique ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Généraliser à partir de l'artiste A.", "reponse": "Comparer avec B : on ne cite que les réussites."},
+      {"erreur": "Oublier les frais de revente.", "reponse": "Calculer le cas C avec commission."},
+      {"erreur": "Confondre valeur artistique et prix.", "reponse": "Citer des œuvres majeures longtemps ignorées par le marché."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève explique les acteurs du marché de l'art.", "Il distingue valeur artistique et valeur marchande."],
+      "decision": ["Les calculs sont justes, frais compris.", "Il identifie le risque et la difficulté de revente."]
+    }
+  },
+  {
+    "slug": "financer-projet-artistique",
+    "titre": "Financer un projet artistique",
+    "question": "Notre classe veut enregistrer un album ou monter une exposition. Comment trouver l'argent : don, prêt ou prévente ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "Éducation musicale et arts plastiques", "famille": "Arts",
+    "duree": "2 × 55 min", "module": "credit", "domaine": "Planification et gestion",
+    "en_discipline": "Conduire un projet artistique collectif : planifier, répartir les rôles, présenter le projet à un public.",
+    "sur_argent": "Distinguer les modes de financement : un don n'est pas remboursé, un prêt doit l'être, une prévente engage à livrer.",
+    "deroule": [
+      "Présentation du projet (20 min) : un enregistrement de la chorale.",
+      "Budget du projet (25 min).",
+      "Comparer trois financements (25 min).",
+      "Présentation de la campagne (40 min)."
+    ],
+    "eleve": {
+      "situation": "La chorale veut enregistrer un album. Coût fictif : studio 1 200 €, pressage de 200 CD 600 €, affiches 150 €.",
+      "donnees": [
+        "Financement participatif : objectif 2 000 € ; la plateforme prend 8 % des sommes collectées.",
+        "Prêt du foyer socio-éducatif : 1 950 € à rembourser en un an.",
+        "Prévente : 200 CD à 10 € avant l'enregistrement."
+      ],
+      "consignes": [
+        "Calcule le coût total du projet.",
+        "Si l'objectif de 2 000 € est atteint, combien la chorale reçoit-elle après commission ? Est-ce suffisant ?",
+        "Que doit-on rendre ou livrer dans chacun des trois cas ?",
+        "Quel financement choisissez-vous ? Préparez la présentation de votre projet aux donateurs."
+      ]
+    },
+    "corrige": [
+      "Coût total : 1 200 + 600 + 150 = 1 950 €.",
+      "2 000 − 8 % = 1 840 € : il manque 110 €. Il faudrait viser environ 2 120 € (1 950 ÷ 0,92 ≈ 2 119,57 €).",
+      "Don : rien à rembourser (sauf les contreparties promises). Prêt : rembourser 1 950 €. Prévente : livrer 200 CD, soit 2 000 € encaissés.",
+      "Le choix dépend du risque : le prêt doit être remboursé même si l'album se vend mal."
+    ],
+    "retenir": "Avant de financer un projet, je sais ce que je devrai rendre : rien (don), de l'argent (prêt) ou un produit (prévente).",
+    "simplifier": "Comparer seulement don et prêt.",
+    "approfondir": "Construire la page de financement participatif du projet avec ses contreparties.",
+    "ressources": [
+      {"titre": "Faire un crédit à la consommation", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/financer-un-projet/bien-de-consommation"},
+      {"titre": "#Aventure Entrepreneur", "source": "Banque de France", "url": "https://www.mesquestionsdentrepreneur.fr/creer-entreprise/mes-besoins-de-formation/aventure-entrepreneur"}
+    ],
+    "aefe": "Le projet peut être réel avec le foyer ou l'association des parents de l'établissement.",
+    "levier": {
+      "dire": "« Notre chorale va enregistrer un album. Il ne manque qu'une chose : 1 950 €. Vous êtes la production. »",
+      "eviter": "Ne pas solliciter les familles pour financer le projet dans le cadre de l'exercice."
+    },
+    "gestes": [
+      {"prof": "Présente le projet artistique.", "eleves": "Listent les étapes et les dépenses.", "relance": "« Qu'est-ce qui coûte, dans un enregistrement ? »"},
+      {"prof": "Fait calculer le budget.", "eleves": "Calculent le total.", "relance": "« Avez-vous prévu une marge ? »"},
+      {"prof": "Présente les trois financements.", "eleves": "Comparent ce qu'il faut rendre.", "relance": "« Que se passe-t-il si l'album se vend mal ? »"},
+      {"prof": "Organise la présentation aux « donateurs ».", "eleves": "Présentent projet et financement.", "relance": "« Pourquoi quelqu'un donnerait-il pour votre projet ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Oublier la commission de la plateforme.", "reponse": "Faire calculer ce qui arrive réellement."},
+      {"erreur": "Confondre don et prêt.", "reponse": "Demander : « Doit-on rendre l'argent ? »"},
+      {"erreur": "Calculer l'objectif avec +8 % au lieu de diviser par 0,92.", "reponse": "Vérifier : 1 950 × 1,08 − 8 % suffit-il ?"}
+    ],
+    "evaluer": {
+      "discipline": ["Le projet artistique est présenté de façon claire et convaincante.", "Les rôles sont répartis."],
+      "decision": ["Le budget et l'effet de la commission sont justes.", "L'élève distingue don, prêt et prévente."]
+    }
+  },
+  {
+    "slug": "billets-en-euros",
+    "titre": "Les billets en euros sont des images",
+    "question": "Que représentent les billets en euros, et comment leur dessin les protège-t-il des faussaires ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "Arts plastiques", "famille": "Arts",
+    "duree": "2 × 55 min", "module": "paiement", "domaine": "Argent et transactions",
+    "en_discipline": "L'image et sa fonction : symboles, codes graphiques, design ; concevoir une image qui transmet un message.",
+    "sur_argent": "Reconnaître un billet authentique : toucher, regarder, incliner ; savoir que la monnaie a une valeur parce qu'on peut lui faire confiance.",
+    "deroule": [
+      "Observation (25 min) : les billets en euros et leurs motifs.",
+      "Les signes de sécurité (20 min).",
+      "Création (50 min) : le billet de la classe.",
+      "Présentation (15 min)."
+    ],
+    "eleve": {
+      "situation": "Les billets en euros représentent des portes et fenêtres au recto et des ponts au verso, dans différents styles architecturaux européens. Ces monuments sont imaginaires : ils n'appartiennent à aucun pays.",
+      "donnees": [
+        "Méthode de la Banque centrale européenne pour vérifier un billet : toucher (impression en relief), regarder (filigrane, fil de sécurité), incliner (hologramme, nombre qui change de couleur)."
+      ],
+      "consignes": [
+        "Observe deux billets : quels styles architecturaux reconnais-tu ?",
+        "Pourquoi avoir choisi des portes, des fenêtres et des ponts plutôt que des personnages célèbres ?",
+        "Vérifie un billet en appliquant « toucher, regarder, incliner ».",
+        "Conçois le billet d'une monnaie imaginaire de la classe : un symbole, une valeur, au moins deux idées de signes de sécurité."
+      ]
+    },
+    "corrige": [
+      "Styles : antique, roman, gothique, Renaissance, baroque et rococo, architecture de fer et de verre, architecture moderne du XXe siècle.",
+      "Portes et fenêtres : ouverture et coopération ; ponts : liens entre les peuples. Des monuments imaginaires évitent de privilégier un pays.",
+      "Les signes de sécurité sont difficiles à reproduire avec une imprimante.",
+      "Le billet créé est évalué sur la cohérence du symbole, la lisibilité de la valeur et l'idée des signes de sécurité."
+    ],
+    "retenir": "Un billet est une image pensée pour transmettre un message et être difficile à copier. Je sais vérifier un billet : toucher, regarder, incliner.",
+    "simplifier": "Observation d'un seul billet ; création sur un gabarit.",
+    "approfondir": "Comparer avec les billets du pays d'accueil ou d'anciennes monnaies (francs) : quelles images, quel message ?",
+    "ressources": [
+      {"titre": "Les moyens de paiement", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-moyens-de-paiements"},
+      {"titre": "Les Gardiens de la Monnaie (jeu)", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/les-gardiens-de-la-monnaie-un-jeu-pedagogique-pour-comprendre-les-enjeux-monetaires"}
+    ],
+    "aefe": "Excellent pour le réseau : comparer les billets en euros avec ceux du pays d'accueil.",
+    "levier": {
+      "dire": "« Vous en avez eu entre les mains des centaines de fois. Mais avez-vous déjà regardé un billet comme une œuvre ? »",
+      "eviter": "Ne pas demander aux élèves d'apporter de vrais billets. L'enseignant apporte les siens ou projette des images."
+    },
+    "gestes": [
+      {"prof": "Projette des billets en grand.", "eleves": "Décrivent et identifient les styles.", "relance": "« Ce pont existe-t-il vraiment ? »"},
+      {"prof": "Montre la méthode toucher, regarder, incliner.", "eleves": "Vérifient un billet.", "relance": "« Quel signe serait le plus difficile à copier ? »"},
+      {"prof": "Lance la création du billet de classe.", "eleves": "Conçoivent leur billet.", "relance": "« Que dit ton symbole de notre classe ? »"},
+      {"prof": "Organise la présentation.", "eleves": "Présentent et justifient.", "relance": "« Ton billet inspirerait-il confiance ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que les monuments sont réels.", "reponse": "Expliquer le choix de monuments imaginaires."},
+      {"erreur": "Créer un billet avec un vrai visage de personne célèbre.", "reponse": "Rappeler la consigne d'un symbole et la question des droits."},
+      {"erreur": "Croire qu'une bonne photocopie peut tromper.", "reponse": "Montrer ce qu'une photocopie ne reproduit pas : relief, hologramme."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève analyse les codes graphiques d'un billet.", "Son billet est cohérent et lisible."],
+      "decision": ["Il applique la méthode de vérification.", "Il explique le lien entre confiance et valeur de la monnaie."]
+    }
+  },
+  {
+    "slug": "vrai-faux-contrefacon",
+    "titre": "Vrai, faux ou contrefaçon ?",
+    "question": "Comment un faussaire a-t-il trompé des experts, et comment éviter d'acheter une contrefaçon en ligne ?",
+    "niveau": "Cycle 4", "classe": "3e", "discipline": "Histoire des arts", "famille": "Arts",
+    "duree": "55 min", "module": "arnaques", "domaine": "Paysage financier",
+    "en_discipline": "Authenticité d'une œuvre, expertise, attribution ; analyser une œuvre et son contexte.",
+    "sur_argent": "Repérer une contrefaçon : prix trop bas, vendeur inconnu, absence de garanties ; savoir que l'achat de contrefaçons est interdit.",
+    "deroule": [
+      "Récit (15 min) : l'affaire Van Meegeren, faussaire de Vermeer.",
+      "Analyse (15 min) : comment a-t-il trompé les experts ?",
+      "Aujourd'hui (15 min) : contrefaçons vendues en ligne.",
+      "Bilan (10 min)."
+    ],
+    "eleve": {
+      "situation": "Dans les années 1930 et 1940, le peintre néerlandais Han van Meegeren a vendu de faux tableaux de Vermeer, acceptés par des experts et des musées.",
+      "donnees": [
+        "Annonce fictive : « Sac de grande marque, 49 € au lieu de 1 200 €, livraison depuis l'étranger, paiement par virement uniquement. »",
+        "En France, acheter et détenir une contrefaçon est interdit ; les douanes peuvent la saisir."
+      ],
+      "consignes": [
+        "Pourquoi des experts ont-ils cru à ces faux tableaux ?",
+        "Comment les faux ont-ils été découverts ?",
+        "Relève quatre indices de contrefaçon dans l'annonce.",
+        "Que risque l'acheteur ? Et qui perd quand on achète une contrefaçon ?"
+      ]
+    },
+    "corrige": [
+      "Les experts voulaient découvrir un Vermeer inconnu ; Van Meegeren imitait le style et utilisait de vieilles toiles.",
+      "Accusé d'avoir vendu un trésor national, il a avoué et peint un faux devant témoins ; des analyses scientifiques l'ont confirmé.",
+      "Indices : prix très bas, livraison de l'étranger, virement uniquement (pas de protection), vendeur non identifié.",
+      "L'acheteur risque une saisie, une amende et un produit de mauvaise qualité ; les créateurs et les ouvriers des vraies entreprises sont lésés."
+    ],
+    "retenir": "Un prix trop beau pour être vrai cache souvent une contrefaçon. Je vérifie le vendeur et je paie avec un moyen qui me protège.",
+    "simplifier": "Récit illustré et repérage guidé des indices.",
+    "approfondir": "Rechercher comment les musées vérifient l'authenticité d'une œuvre aujourd'hui.",
+    "ressources": [
+      {"titre": "Acheter en ligne", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/acheter-en-ligne"},
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"}
+    ],
+    "aefe": "La règle sur la contrefaçon est française ; rechercher la règle du pays d'accueil.",
+    "levier": {
+      "dire": "« Cet homme a trompé les plus grands experts du monde. Vous allez apprendre ses méthodes… pour ne jamais vous faire avoir. »",
+      "eviter": "Ne pas pointer les élèves qui portent des articles de marque, vrais ou faux."
+    },
+    "gestes": [
+      {"prof": "Raconte l'affaire Van Meegeren.", "eleves": "Notent les étapes.", "relance": "« Pourquoi les experts avaient-ils envie d'y croire ? »"},
+      {"prof": "Montre un vrai Vermeer et un faux.", "eleves": "Comparent.", "relance": "« Voyez-vous la différence ? »"},
+      {"prof": "Projette l'annonce de contrefaçon.", "eleves": "Relèvent les indices.", "relance": "« Pourquoi le vendeur n'accepte-t-il que le virement ? »"},
+      {"prof": "Fait formuler la règle.", "eleves": "Écrivent les bons réflexes.", "relance": "« Qui est perdant dans une contrefaçon ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser qu'acheter une contrefaçon n'est pas interdit.", "reponse": "Rappeler que l'acheteur aussi est en infraction en France."},
+      {"erreur": "Croire qu'un expert ne se trompe jamais.", "reponse": "Revenir à l'affaire : le désir de croire influence le jugement."},
+      {"erreur": "Faire confiance aux photos du produit.", "reponse": "Expliquer que les photos peuvent être copiées du site officiel."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève raconte et analyse l'affaire.", "Il explique la notion d'authenticité."],
+      "decision": ["Il repère au moins quatre indices de contrefaçon.", "Il explique les risques pour l'acheteur."]
+    }
+  },
+  {
+    "slug": "tournoi-de-classe",
+    "titre": "Organiser le tournoi de la classe",
+    "question": "Avec 120 €, comment organiser un tournoi où tout le monde joue et s'amuse ?",
+    "niveau": "Cycle 4", "classe": "5e – 4e", "discipline": "EPS", "famille": "EPS",
+    "duree": "2 × 55 min", "module": "budget", "domaine": "Planification et gestion",
+    "en_discipline": "Endosser des rôles sociaux (organisateur, arbitre, trésorier) ; organiser une rencontre sportive.",
+    "sur_argent": "Préparer un budget d'événement, faire des choix, rendre des comptes.",
+    "deroule": [
+      "Répartition des rôles (15 min).",
+      "Budget (25 min) : choisir les dépenses.",
+      "Tournoi (1 séance).",
+      "Bilan (15 min) : le trésorier rend des comptes."
+    ],
+    "eleve": {
+      "situation": "Budget fictif du tournoi : 120 € donnés par l'association sportive.",
+      "tableau": {"entetes": ["Dépense", "Prix"], "lignes": [["Lot de 10 chasubles", "35 €"], ["3 sifflets", "9 €"], ["Ballons (lot de 3)", "30 €"], ["Goûter pour 28 élèves", "42 €"], ["Médailles (lot de 30)", "45 €"], ["Coupe", "25 €"]]},
+      "consignes": [
+        "Le total de toutes les dépenses dépasse-t-il 120 € ?",
+        "En groupe, proposez une liste de dépenses à 120 € maximum. Justifiez vos choix.",
+        "Le trésorier présente le budget et la marge.",
+        "Après le tournoi : le budget a-t-il été respecté ? Qu'auriez-vous fait autrement ?"
+      ]
+    },
+    "corrige": [
+      "Total : 35 + 9 + 30 + 42 + 45 + 25 = 186 €, soit 66 € de trop.",
+      "Exemple : chasubles 35 + sifflets 9 + goûter 42 + coupe 25 = 111 €, marge 9 €.",
+      "Autre choix : chasubles 35 + sifflets 9 + médailles 45 + ballons 30 = 119 €, sans goûter.",
+      "Les arbitrages dépendent des priorités votées (jouer, se récompenser, partager un moment)."
+    ],
+    "retenir": "Organiser un événement, c'est faire des choix dans un budget et rendre des comptes à ceux qui l'ont financé.",
+    "simplifier": "Quatre dépenses seulement ; choix entre deux options.",
+    "approfondir": "Organiser un vrai tournoi inter-classes avec l'association sportive et son budget réel.",
+    "ressources": [
+      {"titre": "Mes questions d'argent : le jeu", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/mes-questions-d-argent-le-jeu"}
+    ],
+    "aefe": "Adapter les prix au pays d'accueil ; associer l'association sportive de l'établissement.",
+    "levier": {
+      "dire": "« Le prochain tournoi, c'est vous qui l'organisez : arbitres, organisateurs, et un trésorier qui gère 120 €. »",
+      "eviter": "Ne pas demander de participation financière aux élèves pour le tournoi."
+    },
+    "gestes": [
+      {"prof": "Répartit les rôles et présente le budget.", "eleves": "Prennent leur rôle.", "relance": "« Qu'est-ce qui est indispensable pour jouer ? »"},
+      {"prof": "Accompagne les choix budgétaires.", "eleves": "Débattent et calculent.", "relance": "« Peut-on avoir à la fois goûter et médailles ? »"},
+      {"prof": "Encadre le tournoi.", "eleves": "Jouent, arbitrent, organisent.", "relance": "« Chacun a-t-il pu jouer ? »"},
+      {"prof": "Organise le bilan du trésorier.", "eleves": "Présentent dépenses et marge.", "relance": "« Qu'auriez-vous changé ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Vouloir tout acheter.", "reponse": "Faire calculer le total : 186 € pour 120 € disponibles."},
+      {"erreur": "Oublier l'indispensable (chasubles, sifflets).", "reponse": "Commencer par ce qui permet de jouer."},
+      {"erreur": "Trésorier qui ne garde pas de trace.", "reponse": "Fournir un tableau de suivi des dépenses."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève tient son rôle social pendant le tournoi.", "Le tournoi se déroule selon les règles."],
+      "decision": ["Le budget respecte 120 €.", "Les choix sont justifiés et présentés."]
+    }
+  },
+  {
+    "slug": "chaussures-de-course",
+    "titre": "Des chaussures à 40 € ou à 120 € ?",
+    "question": "Pour courir, faut-il acheter les chaussures les plus chères ?",
+    "niveau": "Lycée général et technologique", "classe": "Seconde", "discipline": "EPS", "famille": "EPS",
+    "duree": "55 min", "module": "budget", "domaine": "Planification et gestion",
+    "en_discipline": "Course de demi-fond : planifier son entraînement, connaître ses besoins, choisir son équipement.",
+    "sur_argent": "Comparer le coût par utilisation (par kilomètre) et choisir selon ses besoins réels.",
+    "deroule": [
+      "Question de départ (5 min).",
+      "Besoins du coureur (15 min) : volume d'entraînement, terrain, amorti.",
+      "Calcul du coût par kilomètre (20 min).",
+      "Choix argumenté (15 min)."
+    ],
+    "eleve": {
+      "situation": "Deux paires de chaussures de course (données fictives).",
+      "tableau": {"entetes": ["Paire", "Prix", "Durée de vie estimée"], "lignes": [["Paire A, entrée de gamme", "40 €", "300 km"], ["Paire B, haut de gamme", "120 €", "700 km"]]},
+      "consignes": [
+        "Calcule le coût par kilomètre de chaque paire.",
+        "Léo court 10 km par semaine pendant l'année scolaire (36 semaines). Combien de paires de chaque modèle lui faut-il ? Combien dépense-t-il ?",
+        "Nina prépare un semi-marathon et court 40 km par semaine. Même question.",
+        "Le prix est-il le seul critère ? Quels autres critères comptent pour un coureur ?"
+      ]
+    },
+    "corrige": [
+      "A : 40 ÷ 300 ≈ 0,13 €/km ; B : 120 ÷ 700 ≈ 0,17 €/km. La paire A est moins chère au kilomètre.",
+      "Léo : 360 km → 2 paires A (80 €) ou 1 paire B (120 €). La paire A suffit.",
+      "Nina : 1 440 km → 5 paires A (200 €) ou 3 paires B (360 €). La paire A coûte moins, mais Nina peut avoir besoin de plus d'amorti et de confort.",
+      "Autres critères : adaptation au pied, amorti, terrain, prévention des blessures."
+    ],
+    "retenir": "Le plus cher n'est pas toujours le meilleur choix : je calcule le coût par utilisation et je choisis selon mes besoins réels.",
+    "simplifier": "Calcul du coût par kilomètre seulement.",
+    "approfondir": "Établir son propre plan d'entraînement et en déduire son besoin en équipement.",
+    "ressources": [
+      {"titre": "Comment faire des économies ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/faire-des-economies"}
+    ],
+    "aefe": "Adapter les prix au pays d'accueil.",
+    "levier": {
+      "dire": "« Avant de planifier votre entraînement de demi-fond, une question de coureur : de quelles chaussures avez-vous vraiment besoin ? »",
+      "eviter": "Ne pas commenter les chaussures que portent les élèves."
+    },
+    "gestes": [
+      {"prof": "Pose la question et fait voter.", "eleves": "Votent, souvent pour la paire chère.", "relance": "« Pourquoi la plus chère serait-elle meilleure ? »"},
+      {"prof": "Fait lister les besoins d'un coureur.", "eleves": "Relient besoins et volume d'entraînement.", "relance": "« Un coureur débutant a-t-il les mêmes besoins qu'un marathonien ? »"},
+      {"prof": "Fait calculer les coûts.", "eleves": "Calculent coût par km et budget annuel.", "relance": "« Le résultat vous surprend-il ? »"},
+      {"prof": "Fait rédiger un choix argumenté.", "eleves": "Choisissent pour Léo et Nina.", "relance": "« Et pour vous ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Comparer seulement les prix.", "reponse": "Introduire la durée de vie et le coût par kilomètre."},
+      {"erreur": "Arrondir le nombre de paires vers le bas.", "reponse": "Rappeler qu'on ne peut pas acheter une demi-paire."},
+      {"erreur": "Oublier les critères de santé.", "reponse": "Évoquer la prévention des blessures."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève relie volume d'entraînement et besoins d'équipement.", "Il connaît des critères de choix d'une chaussure de course."],
+      "decision": ["Les calculs sont justes.", "Le choix pour Léo et Nina est argumenté."]
+    }
+  },
+  {
+    "slug": "sejour-sportif-association",
+    "titre": "Financer le séjour de l'association sportive",
+    "question": "Comment l'association sportive peut-elle réunir 3 000 € pour un séjour sportif en fin d'année ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "EPS", "famille": "EPS",
+    "duree": "2 × 55 min", "module": "epargne", "domaine": "Planification et gestion",
+    "en_discipline": "S'engager dans un projet collectif de l'association sportive : prendre des responsabilités, organiser.",
+    "sur_argent": "Construire un plan d'épargne collective : objectif, sources, calendrier, suivi.",
+    "deroule": [
+      "Présentation du projet (15 min).",
+      "Plan de financement (35 min).",
+      "Calendrier et suivi (35 min).",
+      "Présentation au bureau de l'association sportive (25 min)."
+    ],
+    "eleve": {
+      "situation": "Séjour fictif de 25 élèves : coût total 3 000 €. Il reste 8 mois.",
+      "donnees": [
+        "Subvention de l'association sportive : 1 200 €.",
+        "Participation des familles : à déterminer, la plus faible possible, avec une aide pour les familles qui en ont besoin.",
+        "Actions possibles : vente de gâteaux (bénéfice d'environ 80 € par vente), tombola (environ 300 €), tournoi payant (environ 150 €)."
+      ],
+      "consignes": [
+        "Combien reste-t-il à financer après la subvention ?",
+        "Proposez un plan d'actions sur 8 mois pour réduire la participation des familles.",
+        "Calculez la participation par élève avec votre plan.",
+        "Construisez un tableau de suivi mois par mois."
+      ]
+    },
+    "corrige": [
+      "Reste : 3 000 − 1 200 = 1 800 €.",
+      "Exemple : 6 ventes de gâteaux (480 €) + tombola (300 €) + tournoi (150 €) = 930 €.",
+      "Reste : 1 800 − 930 = 870 €, soit 870 ÷ 25 = 34,80 € par élève.",
+      "Le tableau de suivi compare chaque mois ce qui était prévu et ce qui a été collecté."
+    ],
+    "retenir": "Un projet collectif se finance avec un objectif, plusieurs sources, un calendrier et un suivi régulier.",
+    "simplifier": "Deux actions seulement ; calcul guidé.",
+    "approfondir": "Mener le projet réel avec le bureau de l'association sportive.",
+    "ressources": [
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"}
+    ],
+    "aefe": "Peut s'appuyer sur un vrai projet de l'association sportive de l'établissement.",
+    "levier": {
+      "dire": "« Le séjour de fin d'année aura lieu si vous trouvez comment le financer. Vous êtes le bureau de l'association sportive. »",
+      "eviter": "Ne jamais évoquer publiquement la situation financière d'une famille. L'aide aux familles se traite discrètement, par l'adulte."
+    },
+    "gestes": [
+      {"prof": "Présente le projet et les données.", "eleves": "Repèrent ce qui reste à financer.", "relance": "« Qui paie quoi ? »"},
+      {"prof": "Accompagne le plan d'actions.", "eleves": "Proposent et chiffrent les actions.", "relance": "« Combien de ventes de gâteaux pouvez-vous vraiment organiser ? »"},
+      {"prof": "Fait construire le calendrier.", "eleves": "Répartissent les actions sur 8 mois.", "relance": "« Que faire si une action rapporte moins que prévu ? »"},
+      {"prof": "Organise la présentation.", "eleves": "Présentent le plan au bureau.", "relance": "« Votre plan est-il réaliste ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Surestimer les recettes des actions.", "reponse": "Prévoir une hypothèse basse."},
+      {"erreur": "Oublier la subvention.", "reponse": "Commencer par calculer ce qui reste à financer."},
+      {"erreur": "Pas de suivi.", "reponse": "Imposer le tableau mois par mois."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève prend des responsabilités dans le projet.", "La présentation est claire."],
+      "decision": ["Les calculs sont justes.", "Le plan comprend objectif, sources, calendrier et suivi."]
+    }
+  },
+  {
+    "slug": "salle-de-sport-abonnement",
+    "titre": "Salle de sport : à la séance ou à l'abonnement ?",
+    "question": "Un abonnement d'un an à 29 € par mois ou des séances à 8 € : lequel choisir ?",
+    "niveau": "Lycée général et technologique", "classe": "Première – Terminale", "discipline": "EPS", "famille": "EPS",
+    "duree": "55 min", "module": "credit", "domaine": "Planification et gestion",
+    "en_discipline": "Construire un projet d'entraînement personnel ; connaître sa motivation et la régularité de sa pratique.",
+    "sur_argent": "Un abonnement avec engagement est une dette sur douze mois : on paie même si on arrête. On choisit selon sa pratique réelle.",
+    "deroule": [
+      "Projet d'entraînement (15 min) : combien de séances par semaine ?",
+      "Calculs (15 min) : comparer les deux formules.",
+      "Le piège de l'engagement (15 min).",
+      "Choix argumenté (10 min)."
+    ],
+    "eleve": {
+      "situation": "Deux formules fictives d'une salle de sport.",
+      "tableau": {"entetes": ["Formule", "Prix", "Conditions"], "lignes": [["À la séance", "8 € la séance", "Sans engagement"], ["Abonnement", "29 € par mois", "Engagement de 12 mois"]]},
+      "consignes": [
+        "À partir de combien de séances par mois l'abonnement est-il plus avantageux ?",
+        "Combien coûte l'abonnement sur un an ?",
+        "Sam s'abonne en septembre, va 8 fois par mois, puis arrête en novembre. Combien paie-t-il ? Combien lui a coûté chaque séance ?",
+        "Quelle formule conseilles-tu à quelqu'un qui débute ?"
+      ]
+    },
+    "corrige": [
+      "29 ÷ 8 ≈ 3,6 : à partir de 4 séances par mois, l'abonnement est plus avantageux.",
+      "Sur un an : 29 × 12 = 348 €.",
+      "Sam paie 348 € pour environ 16 séances (septembre et octobre) : environ 21,75 € par séance, bien plus que 8 €.",
+      "Pour débuter : la séance ou un abonnement sans engagement, le temps de vérifier sa régularité."
+    ],
+    "retenir": "Un engagement de 12 mois se paie même si j'arrête. Je choisis selon ma pratique réelle, pas selon mes bonnes résolutions.",
+    "simplifier": "Calculer seulement le seuil de rentabilité.",
+    "approfondir": "Comparer avec une formule « sans engagement » à 35 € par mois.",
+    "ressources": [
+      {"titre": "Faire un crédit à la consommation", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/financer-un-projet/bien-de-consommation"},
+      {"titre": "Comment faire des économies ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/faire-des-economies"}
+    ],
+    "aefe": "Adapter les prix et les conditions d'engagement au pays d'accueil.",
+    "levier": {
+      "dire": "« Pour votre projet d'entraînement, vous envisagez une salle de sport. Avant de signer, faisons comme un coach : réalistes. »",
+      "eviter": "Ne pas juger la condition physique ou les habitudes sportives des élèves."
+    },
+    "gestes": [
+      {"prof": "Fait estimer la fréquence d'entraînement réaliste.", "eleves": "Notent leur projet personnel.", "relance": "« Combien de séances par semaine, vraiment, en hiver ? »"},
+      {"prof": "Fait comparer les formules.", "eleves": "Calculent le seuil.", "relance": "« 3,6 séances : que veut dire ce nombre ? »"},
+      {"prof": "Présente le cas de Sam.", "eleves": "Calculent le coût réel par séance.", "relance": "« Pourquoi les salles proposent-elles des engagements ? »"},
+      {"prof": "Fait rédiger un conseil.", "eleves": "Argumentent.", "relance": "« Quelle question poser avant de signer ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Comparer 8 € et 29 € directement.", "reponse": "Ramener à un mois de pratique."},
+      {"erreur": "Oublier que l'engagement court sur 12 mois.", "reponse": "Faire calculer le cas de Sam."},
+      {"erreur": "Surestimer sa régularité.", "reponse": "Discuter de la motivation qui baisse après quelques semaines."}
+    ],
+    "evaluer": {
+      "discipline": ["Le projet d'entraînement est réaliste et justifié.", "L'élève relie régularité et choix de pratique."],
+      "decision": ["Le seuil et le cas de Sam sont justes.", "Il explique l'effet de l'engagement."]
+    }
+  },
+  {
+    "slug": "paris-sportifs",
+    "titre": "Paris sportifs : qui gagne vraiment ?",
+    "question": "Si je parie sur tous les résultats d'un match, puis-je être sûr de gagner ?",
+    "niveau": "Lycée général et technologique", "classe": "Terminale ; voie professionnelle", "discipline": "EPS et mathématiques", "famille": "EPS",
+    "duree": "55 min", "module": "arnaques", "domaine": "Risque et rendement",
+    "en_discipline": "Sport et société : les enjeux économiques du sport, prévention des conduites à risque ; en mathématiques, probabilités et espérance.",
+    "sur_argent": "Comprendre que l'opérateur de paris gagne toujours en moyenne ; les paris sont interdits aux mineurs et peuvent conduire à l'addiction.",
+    "deroule": [
+      "Question de départ (5 min) : la publicité pour les paris.",
+      "Les cotes (20 min) : ce qu'elles cachent.",
+      "Simulation (20 min) : parier sur tout.",
+      "Prévention (10 min)."
+    ],
+    "eleve": {
+      "situation": "Cotes fictives d'un match de football. Une cote de 1,80 signifie que 10 € misés rapportent 18 € si le pari est gagné.",
+      "tableau": {"entetes": ["Résultat", "Cote"], "lignes": [["Victoire de l'équipe A", "1,80"], ["Match nul", "3,40"], ["Victoire de l'équipe B", "4,50"]]},
+      "consignes": [
+        "Calcule 1 ÷ cote pour chaque résultat, puis la somme des trois. Que remarques-tu ?",
+        "Tu mises de façon à recevoir 100 € quel que soit le résultat : 100 ÷ 1,80 sur A, 100 ÷ 3,40 sur le nul, 100 ÷ 4,50 sur B. Combien mises-tu au total ? Gagnes-tu ?",
+        "Qui gagne à coup sûr dans ce système ?",
+        "Pourquoi les paris sont-ils interdits aux mineurs ? À qui s'adresser en cas de difficulté ?"
+      ]
+    },
+    "corrige": [
+      "1 ÷ 1,80 ≈ 0,556 ; 1 ÷ 3,40 ≈ 0,294 ; 1 ÷ 4,50 ≈ 0,222. Somme ≈ 1,072 : elle dépasse 1 ; la différence est la marge de l'opérateur.",
+      "Mises : 55,56 + 29,41 + 22,22 ≈ 107,19 € pour recevoir 100 € : perte d'environ 7,19 €.",
+      "L'opérateur gagne en moyenne sur l'ensemble des parieurs : les cotes sont calculées pour cela.",
+      "Interdits aux mineurs car le risque d'addiction est fort chez les jeunes. Aide gratuite : Joueurs Info Service ; en parler à un adulte."
+    ],
+    "retenir": "Dans les paris, les cotes sont calculées pour que l'opérateur gagne en moyenne. Plus on joue, plus on perd. Les paris sont interdits aux mineurs.",
+    "simplifier": "Calculer seulement la mise totale pour recevoir 100 €.",
+    "approfondir": "Simuler 100 paris avec un tableur et observer l'évolution du capital.",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"},
+      {"titre": "Se faire aider", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/se-faire-aider"}
+    ],
+    "aefe": "Les règles sur les paris et les dispositifs d'aide varient selon les pays : rechercher ceux du pays d'accueil.",
+    "levier": {
+      "dire": "« Les publicités de paris sont partout pendant les matchs. Prenez votre calculatrice : vous allez découvrir pourquoi l'opérateur ne perd jamais. »",
+      "eviter": "Ne pas demander qui parie. Si un élève évoque une difficulté, l'orienter discrètement vers un adulte de confiance."
+    },
+    "gestes": [
+      {"prof": "Décrit une publicité de paris et ses promesses.", "eleves": "Relèvent les messages.", "relance": "« Que promet la publicité ? »"},
+      {"prof": "Explique la cote et fait calculer les inverses.", "eleves": "Calculent et additionnent.", "relance": "« Si tout était équitable, quelle serait la somme ? »"},
+      {"prof": "Lance la simulation « parier sur tout ».", "eleves": "Calculent mises et perte.", "relance": "« Peut-on battre ce système à long terme ? »"},
+      {"prof": "Aborde la prévention.", "eleves": "Repèrent les signaux d'alerte et les aides.", "relance": "« Que dirais-tu à un ami qui parie de plus en plus ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser qu'en pariant sur tout on gagne forcément.", "reponse": "Faire le calcul : 107 € misés pour 100 € reçus."},
+      {"erreur": "Croire qu'une série de gains prouve un talent.", "reponse": "Expliquer le hasard et l'espérance négative."},
+      {"erreur": "Confondre cote et probabilité réelle.", "reponse": "Montrer que la somme dépasse 1 : les cotes intègrent la marge."}
+    ],
+    "evaluer": {
+      "discipline": ["L'élève explique les enjeux économiques des paris dans le sport.", "Il connaît les aides et l'interdiction aux mineurs."],
+      "decision": ["Les calculs sont justes.", "Il explique pourquoi l'opérateur gagne en moyenne."]
+    }
+  }
+]

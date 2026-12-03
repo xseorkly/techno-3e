@@ -1,0 +1,472 @@
+[
+  {
+    "slug": "quelle-carte-bancaire",
+    "titre": "Quelle carte bancaire choisir ?",
+    "question": "Une carte à 24 € par an, ou une carte à 12 € par an plus 1,50 € par retrait : laquelle me coûtera le moins cher ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "Mathématiques", "famille": "Mathématiques",
+    "duree": "55 min", "module": "paiement", "domaine": "Argent et transactions",
+    "en_discipline": "Modéliser une situation par une fonction constante et une fonction affine ; résoudre une inéquation ; lire un graphique.",
+    "sur_argent": "Le prix d'un service bancaire dépend de son usage : la bonne offre est celle qui correspond à ses habitudes.",
+    "deroule": [
+      "Situation déclenchante (5 min) : deux offres de carte affichées au tableau.",
+      "Modélisation (20 min) : écrire les deux fonctions et les représenter.",
+      "Lecture et calcul (15 min) : à partir de combien de retraits l'offre change-t-elle ?",
+      "Application (15 min) : conseiller Inès et Malo."
+    ],
+    "eleve": {
+      "situation": "Une banque propose deux cartes (données fictives). Les retraits concernés sont ceux faits dans les distributeurs d'autres banques.",
+      "tableau": {"entetes": ["Carte", "Cotisation annuelle", "Frais par retrait"], "lignes": [["A", "24 €", "0 €"], ["B", "12 €", "1,50 €"]]},
+      "consignes": [
+        "On note x le nombre de retraits dans l'année. Écris le coût annuel f(x) de la carte A et g(x) de la carte B.",
+        "Représente f et g dans un même repère pour x de 0 à 15.",
+        "Résous g(x) < f(x). Interprète le résultat.",
+        "Inès fait 5 retraits par an, Malo en fait 12. Quelle carte conseilles-tu à chacun ?"
+      ]
+    },
+    "corrige": [
+      "f(x) = 24 (fonction constante) ; g(x) = 12 + 1,5x (fonction affine).",
+      "g(x) < f(x) ⇔ 12 + 1,5x < 24 ⇔ x < 8. La carte B est moins chère pour moins de 8 retraits par an ; à 8 retraits, les deux coûtent 24 €.",
+      "Inès : g(5) = 19,50 € < 24 € → carte B.",
+      "Malo : g(12) = 30 € > 24 € → carte A."
+    ],
+    "retenir": "Le bon choix dépend de mon usage : avant de choisir une offre, j'estime combien de fois je vais utiliser le service.",
+    "simplifier": "Remplir un tableau de valeurs pour 0, 4, 8, 12 retraits au lieu d'écrire les fonctions.",
+    "approfondir": "Ajouter une carte C à 0 € de cotisation et 2 € par retrait. Trouver les intervalles où chaque carte est la meilleure.",
+    "ressources": [
+      {"titre": "Les moyens de paiement", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-moyens-de-paiements"},
+      {"titre": "Je gère mon budget et mon compte bancaire", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/je-gere-mon-budget-et-mon-compte-bancaire"}
+    ],
+    "aefe": "Utiliser les frais réels d'une banque du pays d'accueil, en monnaie locale.",
+    "levier": {
+      "dire": "« Deux offres, deux formules. Je vous parie que la moins chère n'est pas la même pour tout le monde. Les fonctions vont le prouver. »",
+      "eviter": "Ne pas demander quelle banque ou quelle carte ont les familles. Les offres sont fictives."
+    },
+    "gestes": [
+      {"prof": "Affiche les deux offres et fait voter pour la moins chère.", "eleves": "Votent, souvent pour B (« 12 € c'est moins que 24 € »).", "relance": "« Moins chère pour qui ? Dans quel cas ? »"},
+      {"prof": "Guide l'écriture des fonctions, puis le tracé.", "eleves": "Écrivent f et g, tracent les deux droites.", "relance": "« Pourquoi f est-elle une droite horizontale ? »"},
+      {"prof": "Fait repérer le point d'intersection puis résoudre l'inéquation.", "eleves": "Lisent 8, puis le démontrent par le calcul.", "relance": "« Que se passe-t-il exactement à 8 retraits ? »"},
+      {"prof": "Présente Inès et Malo.", "eleves": "Calculent et rédigent un conseil.", "relance": "« Quelle question poserais-tu à quelqu'un avant de lui conseiller une carte ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Écrire g(x) = 13,5x (additionner cotisation et frais avant de multiplier).", "reponse": "Faire calculer g(0) : sans retrait, on paie quand même 12 €."},
+      {"erreur": "Conclure « B est toujours moins chère ».", "reponse": "Faire calculer g(12) et comparer à 24."},
+      {"erreur": "Inverser le sens de l'inéquation.", "reponse": "Vérifier sur une valeur test (x = 5) dans les deux fonctions."}
+    ],
+    "evaluer": {
+      "discipline": ["Les deux fonctions sont justes et bien représentées.", "L'inéquation est résolue et interprétée."],
+      "decision": ["Le conseil à Inès et à Malo est juste.", "L'élève relie le choix à l'usage."]
+    }
+  },
+  {
+    "slug": "piece-de-un-euro",
+    "titre": "La pièce suspecte",
+    "question": "Cette pièce de 1 € est-elle vraie ? Comment le prouver avec une mesure ?",
+    "niveau": "Cycle 4", "classe": "5e – 4e", "discipline": "Physique-chimie", "famille": "Physique-chimie et SVT",
+    "duree": "55 min", "module": "paiement", "domaine": "Argent et transactions",
+    "en_discipline": "Mesurer une masse et un volume (par déplacement d'eau), calculer une masse volumique, identifier un matériau.",
+    "sur_argent": "La monnaie est protégée contre la contrefaçon par sa matière et ses signes de sécurité ; on peut vérifier, et une fausse pièce n'a aucune valeur.",
+    "deroule": [
+      "Situation déclenchante (5 min) : un commerçant a reçu une pièce qui lui semble « trop légère ».",
+      "Rappel (10 min) : masse, volume, masse volumique ρ = m / V.",
+      "Exploitation des mesures (25 min) : calculs et comparaison.",
+      "Conclusion et autres indices (15 min)."
+    ],
+    "eleve": {
+      "situation": "Un commerçant compare 10 pièces de 1 € authentiques et 10 pièces suspectes de même taille. Mesures fictives.",
+      "tableau": {"entetes": ["Lot", "Masse des 10 pièces", "Volume d'eau déplacé"], "lignes": [["Pièces authentiques", "75 g", "8,8 mL"], ["Pièces suspectes", "62 g", "8,8 mL"]]},
+      "consignes": [
+        "Pourquoi mesure-t-on 10 pièces plutôt qu'une seule ?",
+        "Calcule la masse volumique de chaque lot en g/cm³ (1 mL = 1 cm³).",
+        "Les pièces suspectes sont-elles faites du même matériau ? Justifie.",
+        "Cite deux autres indices qui permettent de reconnaître une vraie pièce de 1 €."
+      ]
+    },
+    "corrige": [
+      "Le volume d'une seule pièce est trop petit pour être mesuré précisément : on en mesure 10 et on divise.",
+      "Authentiques : ρ = 75 ÷ 8,8 ≈ 8,5 g/cm³. Suspectes : ρ = 62 ÷ 8,8 ≈ 7,0 g/cm³.",
+      "Les masses volumiques sont différentes : les pièces suspectes ne sont pas faites des mêmes alliages. Ce sont probablement des fausses pièces.",
+      "Autres indices : la pièce est bimétallique (cœur et couronne de couleurs différentes), une vraie pièce de 1 € pèse 7,5 g, le dessin et la tranche sont nets."
+    ],
+    "retenir": "La matière d'une pièce fait partie de sa sécurité. En cas de doute sur une pièce ou un billet, on le signale au lieu de le faire circuler.",
+    "simplifier": "Donner la formule et un exemple de calcul ; travailler sur le seul lot authentique, puis comparer.",
+    "approfondir": "Mesurer réellement 10 pièces de 1 € en classe et comparer avec les valeurs de la fiche ; discuter des incertitudes.",
+    "ressources": [
+      {"titre": "Les moyens de paiement", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-moyens-de-paiements"},
+      {"titre": "ABC de l'économie", "source": "Banque de France", "url": "https://abc-economie.banque-france.fr/"}
+    ],
+    "aefe": "Faire la même mesure avec une pièce de la monnaie locale et comparer les matériaux.",
+    "levier": {
+      "dire": "« Un commerçant a un doute sur une pièce. Vous êtes le laboratoire de la police scientifique : prouvez-lui, mesures à l'appui, si elle est vraie ou fausse. »",
+      "eviter": "Ne pas laisser entendre qu'utiliser une fausse pièce serait un jeu. Le message : on vérifie et on signale."
+    },
+    "gestes": [
+      {"prof": "Présente l'enquête et montre une vraie pièce de 1 €.", "eleves": "Observent : deux couleurs, dessin, tranche.", "relance": "« Quels indices un faussaire aurait-il du mal à copier ? »"},
+      {"prof": "Rappelle masse volumique et unités.", "eleves": "Reformulent ρ = m / V.", "relance": "« Deux objets de même taille peuvent-ils avoir des masses différentes ? »"},
+      {"prof": "Distribue le tableau de mesures.", "eleves": "Calculent les deux masses volumiques.", "relance": "« Vos résultats sont-ils proches de ceux de vos voisins ? »"},
+      {"prof": "Fait rédiger la conclusion de l'expertise.", "eleves": "Rédigent un court rapport pour le commerçant.", "relance": "« Que doit faire le commerçant de ces pièces ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Diviser le volume par la masse.", "reponse": "Revenir à l'unité : des g/cm³, donc des grammes divisés par des cm³."},
+      {"erreur": "Oublier que 1 mL = 1 cm³.", "reponse": "Montrer un cube de 1 cm de côté rempli d'eau."},
+      {"erreur": "Conclure à partir de la masse seule.", "reponse": "Souligner que les volumes sont égaux : c'est ce qui permet de comparer les masses."}
+    ],
+    "evaluer": {
+      "discipline": ["Les masses volumiques sont calculées avec la bonne unité.", "La conclusion s'appuie sur la comparaison des matériaux."],
+      "decision": ["L'élève cite au moins deux indices d'authenticité.", "Il propose la bonne conduite face à une pièce suspecte."]
+    }
+  },
+  {
+    "slug": "bracelet-energetique",
+    "titre": "Le bracelet « énergétique » à 49 €",
+    "question": "Un bracelet à 49 € promet d'améliorer mon équilibre. Comment savoir si c'est vrai avant de l'acheter ?",
+    "niveau": "Cycle 4", "classe": "4e – 3e", "discipline": "Physique-chimie et SVT", "famille": "Physique-chimie et SVT",
+    "duree": "55 min", "module": "arnaques", "domaine": "Paysage financier",
+    "en_discipline": "Construire un protocole expérimental : une seule variable, un groupe témoin, plusieurs essais, test à l'aveugle.",
+    "sur_argent": "Une promesse commerciale n'est pas une preuve. Avant de payer, on cherche si l'effet a été testé honnêtement.",
+    "deroule": [
+      "Situation déclenchante (10 min) : la publicité et la « démonstration » du vendeur.",
+      "Critique de la démonstration (15 min) : qu'est-ce qui ne prouve rien ?",
+      "Conception d'un protocole (20 min).",
+      "Bilan (10 min) : la démarche scientifique comme protection."
+    ],
+    "eleve": {
+      "situation": "Publicité fictive : « Bracelet BioÉquilibre, 49 €. Améliore votre équilibre de 50 % ! Testé par nos clients. »",
+      "donnees": [
+        "Démonstration du vendeur : il fait tenir un client sur un pied sans bracelet, puis avec le bracelet. Le client tient plus longtemps la deuxième fois.",
+        "Le vendeur ne dit pas combien de personnes ont été testées ni comment."
+      ],
+      "consignes": [
+        "Pourquoi le client tient-il peut-être plus longtemps la deuxième fois, même sans effet du bracelet ?",
+        "Que signifie « testé par nos clients » ? Est-ce une preuve ?",
+        "Propose un protocole qui permettrait de vraiment tester le bracelet.",
+        "Que conseilles-tu à quelqu'un qui hésite à l'acheter ?"
+      ]
+    },
+    "corrige": [
+      "Le client s'est entraîné au premier essai ; il sait ce qu'on attend de lui et veut faire plaisir au vendeur.",
+      "Ce sont des avis, pas un test : aucun nombre, aucun groupe de comparaison.",
+      "Protocole : de nombreuses personnes, la moitié avec le vrai bracelet, l'autre avec un faux identique ; personne ne sait qui a quoi (aveugle) ; plusieurs essais dans un ordre tiré au sort ; on compare les moyennes.",
+      "Conseil : ne pas payer pour une promesse non testée ; chercher des études indépendantes."
+    ],
+    "retenir": "Une démonstration n'est pas une preuve. Je ne paie pas pour une promesse qui n'a pas été testée honnêtement.",
+    "simplifier": "Donner trois protocoles possibles et faire choisir le meilleur.",
+    "approfondir": "Réaliser le test en classe avec un bracelet quelconque et un faux, à l'aveugle, puis analyser les résultats.",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"}
+    ],
+    "aefe": "Sans changement : la démarche scientifique est la même partout.",
+    "levier": {
+      "dire": "« Ce vendeur affirme que son bracelet marche. Vous êtes des scientifiques : votre métier, c'est de vérifier. Comment feriez-vous ? »",
+      "eviter": "Ne pas se moquer des personnes qui croient à ces produits. On critique une démonstration, pas des personnes."
+    },
+    "gestes": [
+      {"prof": "Joue le vendeur et réalise la « démonstration » avec un élève volontaire.", "eleves": "Observent ; beaucoup sont convaincus.", "relance": "« Êtes-vous convaincus ? Qu'est-ce qui vous a convaincus ? »"},
+      {"prof": "Fait lister ce qui fausse la démonstration.", "eleves": "Repèrent entraînement, attente du résultat, un seul essai.", "relance": "« Et si on refaisait l'essai sans bracelet une troisième fois ? »"},
+      {"prof": "Lance la conception du protocole par groupes.", "eleves": "Rédigent un protocole avec groupe témoin.", "relance": "« Comment empêcher la personne de savoir si son bracelet est vrai ? »"},
+      {"prof": "Fait formuler la règle.", "eleves": "Écrivent la règle et un autre exemple de promesse à vérifier.", "relance": "« Quelle autre publicité promet un effet sans preuve ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser qu'un seul essai réussi suffit.", "reponse": "Refaire l'essai plusieurs fois en classe : les résultats varient."},
+      {"erreur": "Oublier le groupe témoin.", "reponse": "Demander : « Plus longtemps que quoi ? Comparé à qui ? »"},
+      {"erreur": "Faire confiance aux avis de clients.", "reponse": "Rappeler que les avis peuvent être choisis, payés ou faux."}
+    ],
+    "evaluer": {
+      "discipline": ["Le protocole comprend un groupe témoin et plusieurs essais.", "L'élève explique pourquoi la démonstration ne prouve rien."],
+      "decision": ["Le conseil final est argumenté.", "L'élève relie preuve et décision d'achat."]
+    }
+  },
+  {
+    "slug": "repas-equilibre-quatre-euros",
+    "titre": "Un repas équilibré pour 4 €",
+    "question": "Peut-on composer un repas équilibré pour 4 € par personne ?",
+    "niveau": "Cycle 4", "classe": "5e – 4e", "discipline": "SVT", "famille": "Physique-chimie et SVT",
+    "duree": "55 min", "module": "budget", "domaine": "Planification et gestion",
+    "en_discipline": "Besoins de l'organisme, groupes d'aliments, équilibre d'un repas.",
+    "sur_argent": "Bien manger n'est pas forcément cher : on choisit selon ses besoins, pas selon le prix ou l'emballage.",
+    "deroule": [
+      "Rappel (10 min) : les groupes d'aliments et la composition d'un repas équilibré.",
+      "Recherche par groupes (20 min) : composer un repas sous 4 €.",
+      "Mise en commun (15 min) : comparer équilibre et coût.",
+      "Trace écrite (10 min)."
+    ],
+    "eleve": {
+      "situation": "Tu prépares le déjeuner d'une personne. Prix fictifs par portion.",
+      "tableau": {"entetes": ["Aliment", "Prix par portion"], "lignes": [["Riz", "0,30 €"], ["Pâtes", "0,25 €"], ["Lentilles", "0,40 €"], ["Pain", "0,30 €"], ["Poulet", "1,60 €"], ["Deux œufs", "0,60 €"], ["Poisson", "2,20 €"], ["Carottes", "0,40 €"], ["Salade", "0,50 €"], ["Pomme", "0,40 €"], ["Yaourt", "0,35 €"], ["Fromage", "0,60 €"], ["Jus de fruits", "0,80 €"], ["Pâtisserie", "1,20 €"]]},
+      "consignes": [
+        "Compose un repas qui contient un féculent, une source de protéines, un légume, un produit laitier et un fruit.",
+        "Calcule son coût. Est-il sous 4 € ?",
+        "Compose un second repas aussi équilibré mais moins cher.",
+        "Un repas plus cher est-il toujours plus équilibré ? Justifie avec tes exemples."
+      ]
+    },
+    "corrige": [
+      "Exemple : riz 0,30 + poulet 1,60 + carottes 0,40 + fromage 0,60 + pomme 0,40 + pain 0,30 = 3,60 €.",
+      "Moins cher : lentilles 0,40 + deux œufs 0,60 + carottes 0,40 + yaourt 0,35 + pomme 0,40 + pain 0,30 = 2,45 €.",
+      "Non : un repas avec poisson, jus et pâtisserie coûte plus cher sans être plus équilibré (la pâtisserie et le jus apportent surtout du sucre)."
+    ],
+    "retenir": "Un repas équilibré se compose de groupes d'aliments, pas de produits chers. Je choisis d'abord selon mes besoins.",
+    "simplifier": "Donner un repas presque complet ; l'élève ajoute l'aliment manquant et calcule le total.",
+    "approfondir": "Construire le menu équilibré d'une semaine pour une famille de quatre avec un budget donné.",
+    "ressources": [
+      {"titre": "Comment faire des économies ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/faire-des-economies"}
+    ],
+    "aefe": "Utiliser les aliments et les prix d'un marché local : la cuisine du pays offre souvent des repas équilibrés peu coûteux.",
+    "levier": {
+      "dire": "« La cantine vous confie le menu de jeudi : il doit être équilibré et coûter moins de 4 € par élève. Au travail, diététiciens ! »",
+      "eviter": "Ne jamais commenter ce que mangent les élèves chez eux ni le budget alimentaire des familles."
+    },
+    "gestes": [
+      {"prof": "Rappelle les groupes d'aliments avec un schéma.", "eleves": "Classent quelques aliments du tableau.", "relance": "« Dans quel groupe mets-tu les lentilles ? »"},
+      {"prof": "Lance la recherche par groupes.", "eleves": "Composent et calculent.", "relance": "« Ton repas a-t-il un aliment de chaque groupe ? »"},
+      {"prof": "Affiche quelques repas au tableau, du moins cher au plus cher.", "eleves": "Comparent équilibre et prix.", "relance": "« Le repas le plus cher est-il le mieux équilibré ? »"},
+      {"prof": "Fait écrire la règle.", "eleves": "Copient la règle.", "relance": "« Quelle source de protéines peu chère connais-tu ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Classer le jus de fruits comme un fruit équivalent.", "reponse": "Comparer : le jus contient surtout le sucre du fruit, peu de fibres."},
+      {"erreur": "Croire que la viande est la seule source de protéines.", "reponse": "Montrer les œufs, les légumineuses, les produits laitiers."},
+      {"erreur": "Additions de décimaux fausses.", "reponse": "Faire poser l'addition en colonnes, virgules alignées."}
+    ],
+    "evaluer": {
+      "discipline": ["Le repas contient les cinq groupes demandés.", "L'élève justifie l'équilibre."],
+      "decision": ["Le coût est juste et respecte le budget.", "L'élève nuance le lien entre prix et qualité."]
+    }
+  },
+  {
+    "slug": "harpagon-avare",
+    "titre": "Harpagon : garder ou dépenser ?",
+    "question": "Économiser, est-ce la même chose qu'être avare ?",
+    "niveau": "Cycle 4", "classe": "5e – 4e", "discipline": "Français", "famille": "Français",
+    "duree": "1 h 30", "module": "budget", "domaine": "Planification et gestion",
+    "en_discipline": "Lire une scène de théâtre classique, analyser le comique de caractère, construire une argumentation.",
+    "sur_argent": "Distinguer épargner pour un projet et accumuler par peur ; l'argent est un moyen, pas un but.",
+    "deroule": [
+      "Lecture expressive (20 min) : le monologue d'Harpagon, *L'Avare*, acte IV, scène 7.",
+      "Analyse (30 min) : ponctuation, répétitions, exagération : pourquoi rit-on ?",
+      "Débat (25 min) : économiser ou être avare ?",
+      "Écrit (15 min) : un conseil à Harpagon."
+    ],
+    "eleve": {
+      "situation": "Dans *L'Avare* de Molière, Harpagon découvre qu'on lui a volé sa cassette pleine d'or. Il crie « Au voleur ! » et perd la tête.",
+      "donnees": [
+        "Texte : *L'Avare*, acte IV, scène 7 (texte du domaine public, à distribuer).",
+        "Personnage 1 : Inès met de côté chaque mois pour s'offrir un voyage avec ses amis.",
+        "Personnage 2 : Harpagon refuse de nourrir correctement sa maison et cache son or dans son jardin."
+      ],
+      "consignes": [
+        "Relève dans le monologue trois procédés qui rendent Harpagon comique.",
+        "Que représente l'argent pour Harpagon ? Justifie avec deux citations.",
+        "Inès et Harpagon économisent tous les deux. Quelle est la différence ?",
+        "Écris un conseil de cinq lignes à Harpagon, en argumentant."
+      ]
+    },
+    "corrige": [
+      "Procédés : phrases exclamatives et interrogatives en cascade, répétitions, dialogue avec lui-même (il s'attrape le bras), exagération (il veut faire pendre tout le monde).",
+      "L'argent est pour Harpagon sa vie même : il le considère comme un être cher et dit qu'il ne peut plus vivre sans lui.",
+      "Inès épargne pour un projet et garde l'argent comme un moyen ; Harpagon accumule par peur et sacrifie tout le reste.",
+      "Un bon conseil argumente : l'argent sert à vivre, à partager, à réaliser des projets ; l'épargne est utile si elle a un but."
+    ],
+    "retenir": "Épargner, c'est mettre de côté pour un projet ou un imprévu. L'argent est un moyen, pas un but.",
+    "simplifier": "Lire une version abrégée du monologue et analyser seulement la ponctuation.",
+    "approfondir": "Comparer Harpagon avec un autre avare de la littérature (Grandet chez Balzac) en lecture cursive.",
+    "ressources": [
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"}
+    ],
+    "aefe": "Chercher un personnage d'avare dans la littérature ou les contes du pays d'accueil et le comparer à Harpagon.",
+    "levier": {
+      "dire": "« Molière a créé le plus célèbre avare du théâtre. Aujourd'hui, vous allez comprendre pourquoi on rit de lui depuis 350 ans. »",
+      "eviter": "Ne pas faire du texte une leçon de morale sur l'argent. On analyse le comique ; la réflexion vient du débat."
+    },
+    "gestes": [
+      {"prof": "Fait lire le monologue par un ou deux élèves, avec le ton.", "eleves": "Lisent et réagissent.", "relance": "« Qu'est-ce qui vous a fait rire ? »"},
+      {"prof": "Guide l'analyse des procédés comiques.", "eleves": "Relèvent et nomment les procédés.", "relance": "« Pourquoi tant de points d'exclamation ? »"},
+      {"prof": "Présente Inès et Harpagon et anime le débat.", "eleves": "Argumentent pour distinguer épargne et avarice.", "relance": "« À partir de quand garder son argent devient-il un problème ? »"},
+      {"prof": "Fait rédiger le conseil.", "eleves": "Écrivent un paragraphe argumenté.", "relance": "« Ton conseil convaincrait-il Harpagon ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Conclure qu'économiser, c'est être avare.", "reponse": "Comparer Inès et Harpagon : le but et les sacrifices ne sont pas les mêmes."},
+      {"erreur": "Paraphraser au lieu d'analyser.", "reponse": "Demander pour chaque relevé : « Quel effet ce procédé produit-il ? »"},
+      {"erreur": "Juger Harpagon sans citer le texte.", "reponse": "Exiger deux citations pour chaque affirmation."}
+    ],
+    "evaluer": {
+      "discipline": ["Trois procédés comiques sont relevés et expliqués.", "Le conseil est argumenté et correctement écrit."],
+      "decision": ["L'élève distingue épargne et avarice.", "Il exprime que l'argent est un moyen."]
+    }
+  },
+  {
+    "slug": "ecrire-a-sa-banque",
+    "titre": "Écrire à sa banque",
+    "question": "Un prélèvement que je ne reconnais pas apparaît sur mon relevé. Comment l'écrire à ma banque pour être pris au sérieux ?",
+    "niveau": "Cycle 4", "classe": "3e", "discipline": "Français", "famille": "Français",
+    "duree": "55 min", "module": "compte", "domaine": "Paysage financier",
+    "en_discipline": "Écrire une lettre formelle : destinataire, objet, exposé des faits, demande, formule de politesse.",
+    "sur_argent": "Surveiller son relevé, contester une opération non autorisée par écrit et vite, garder une trace.",
+    "deroule": [
+      "Situation (5 min) : le relevé de Léa et la ligne inconnue.",
+      "Codes de la lettre formelle (15 min).",
+      "Rédaction (25 min).",
+      "Relecture croisée (10 min)."
+    ],
+    "eleve": {
+      "situation": "Léa, 18 ans, découvre sur son relevé (fictif) un prélèvement de 9,99 € intitulé « STREAMPLUS », qu'elle ne connaît pas. Elle n'a jamais souscrit à ce service.",
+      "donnees": [
+        "En France, la loi laisse jusqu'à 13 mois pour contester une opération de paiement que l'on n'a pas autorisée. Mieux vaut le faire tout de suite.",
+        "Une lettre (ou un message par la messagerie sécurisée de la banque) laisse une trace écrite."
+      ],
+      "consignes": [
+        "Rédige la lettre de Léa à sa banque.",
+        "Ta lettre doit contenir : coordonnées, objet, date, rappel des faits précis, demande claire, formule de politesse.",
+        "Quels documents Léa doit-elle garder ?",
+        "Relis la lettre d'un camarade avec la grille fournie."
+      ]
+    },
+    "corrige": [
+      "Objet : « Contestation d'un prélèvement non autorisé ». Faits : date, montant (9,99 €), intitulé (« STREAMPLUS »), « je n'ai jamais souscrit à ce service ».",
+      "Demande : remboursement du prélèvement et blocage des prélèvements futurs de ce créancier.",
+      "Ton : neutre et poli, phrases courtes, aucune accusation.",
+      "Documents à garder : le relevé, une copie de la lettre, la réponse de la banque."
+    ],
+    "retenir": "Je surveille mes relevés. Si une opération m'est inconnue, je la conteste vite et par écrit, et je garde une copie.",
+    "simplifier": "Fournir une lettre à trous à compléter.",
+    "approfondir": "Comparer la lettre avec un message envoyé par la messagerie de l'application bancaire : qu'est-ce qui change ?",
+    "ressources": [
+      {"titre": "Gérer un litige avec ma banque", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/gerer-litige-banque"}
+    ],
+    "aefe": "Le délai de 13 mois est français. Rechercher la règle du pays d'accueil ; la lettre peut être écrite dans la langue du pays en lien avec le professeur de langue.",
+    "levier": {
+      "dire": "« Une lettre bien écrite peut vous faire récupérer de l'argent. Aujourd'hui, vous écrivez la lettre la plus utile de l'année. »",
+      "eviter": "Ne pas demander aux élèves de regarder les relevés de leurs parents. Le relevé est fictif."
+    },
+    "gestes": [
+      {"prof": "Projette le relevé et fait repérer la ligne suspecte.", "eleves": "Trouvent le prélèvement et l'expliquent.", "relance": "« Que peut-il s'être passé ? »"},
+      {"prof": "Construit avec la classe la structure d'une lettre formelle.", "eleves": "Listent les éléments indispensables.", "relance": "« Pourquoi écrire l'objet en haut ? »"},
+      {"prof": "Accompagne la rédaction.", "eleves": "Rédigent individuellement.", "relance": "« Ta demande est-elle claire en une phrase ? »"},
+      {"prof": "Distribue la grille de relecture.", "eleves": "Relisent et annotent la lettre d'un camarade.", "relance": "« La banque saurait-elle exactement quoi faire en lisant cette lettre ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Ton agressif ou familier.", "reponse": "Faire comparer deux versions : laquelle donne envie d'aider ?"},
+      {"erreur": "Faits imprécis (« un truc bizarre »).", "reponse": "Exiger date, montant, intitulé exact."},
+      {"erreur": "Oublier la demande.", "reponse": "Faire surligner la phrase qui dit ce que Léa attend."}
+    ],
+    "evaluer": {
+      "discipline": ["La lettre respecte les codes de l'écrit formel.", "La langue est correcte et le ton adapté."],
+      "decision": ["Les faits et la demande sont précis.", "L'élève sait quelles traces garder."]
+    }
+  },
+  {
+    "slug": "cigale-et-fourmi",
+    "titre": "La Cigale et la Fourmi : prévoir ou profiter ?",
+    "question": "La Fourmi a-t-elle raison de ne rien prêter à la Cigale ?",
+    "niveau": "Cycle 3", "classe": "6e", "discipline": "Français", "famille": "Français",
+    "duree": "1 h 30", "module": "epargne", "domaine": "Planification et gestion",
+    "en_discipline": "Lire et comprendre une fable, identifier la morale explicite et implicite, argumenter, écrire une suite.",
+    "sur_argent": "Prévoir pour les jours difficiles ; comprendre qu'un prêt suppose de pouvoir rembourser ; ne pas confondre prudence et égoïsme.",
+    "deroule": [
+      "Lecture et compréhension (25 min).",
+      "La morale (20 min) : que veut dire La Fontaine ?",
+      "Débat (25 min) : la Fourmi a-t-elle raison ?",
+      "Écriture (20 min) : une suite où la Cigale prépare l'hiver suivant."
+    ],
+    "eleve": {
+      "situation": "Lire *La Cigale et la Fourmi*, première fable du livre I de Jean de La Fontaine (texte du domaine public).",
+      "consignes": [
+        "Que fait la Cigale pendant l'été ? Que fait la Fourmi ?",
+        "Que demande la Cigale ? Que promet-elle ? Que répond la Fourmi ?",
+        "Que signifie « La Fourmi n'est pas prêteuse » ?",
+        "La Fourmi a-t-elle raison ? Donne un argument pour et un argument contre.",
+        "Écris la suite : l'été suivant, la Cigale s'organise pour l'hiver. Comment ?"
+      ]
+    },
+    "corrige": [
+      "La Cigale chante tout l'été ; la Fourmi fait des provisions.",
+      "La Cigale demande à emprunter du grain et promet de le rendre avec intérêts (« Intérêt et principal ») avant l'août.",
+      "La Fourmi refuse de prêter, par prudence ou par manque de générosité.",
+      "Pour : la Cigale n'a rien prévu et pourrait ne pas rembourser. Contre : la Fourmi pourrait aider sans se mettre en danger.",
+      "Une bonne suite montre une Cigale qui chante ET met de côté une partie de ce qu'elle trouve."
+    ],
+    "retenir": "Prévoir, c'est mettre de côté une partie de ce qu'on a pour les moments difficiles, sans renoncer à tout.",
+    "simplifier": "Lecture accompagnée et questions de compréhension à choix multiples.",
+    "approfondir": "Lire des réécritures modernes de la fable et comparer les morales.",
+    "ressources": [
+      {"titre": "Mon cahier financier – 11-15 ans (collection)", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/mes-questions-d%E2%80%99argent-mon-cahier-financier"},
+      {"titre": "Budgetomania (jeu besoins, envies et épargne)", "source": "Groupe EducFi AEFE", "url": "../../budgetomania/"}
+    ],
+    "aefe": "Chercher une fable ou un proverbe du pays d'accueil sur la prévoyance et le comparer.",
+    "levier": {
+      "dire": "« Vous connaissez cette fable depuis l'école. Mais avez-vous remarqué que la Cigale propose de rembourser avec des intérêts ? Relisons-la comme des enquêteurs. »",
+      "eviter": "Ne pas présenter la Cigale comme une paresseuse à condamner. Le débat doit rester ouvert."
+    },
+    "gestes": [
+      {"prof": "Fait lire la fable à voix haute, explique le vocabulaire (« quelque grain », « principal »).", "eleves": "Répondent aux questions de compréhension.", "relance": "« Que veut dire “intérêt et principal” ? »"},
+      {"prof": "Guide la recherche de la morale.", "eleves": "Formulent la morale avec leurs mots.", "relance": "« La Fontaine écrit-il la morale, ou la laisse-t-il deviner ? »"},
+      {"prof": "Organise le débat en deux camps, puis libre.", "eleves": "Argumentent pour et contre la Fourmi.", "relance": "« Peut-on être prudent et généreux en même temps ? »"},
+      {"prof": "Lance l'écriture de la suite.", "eleves": "Écrivent une dizaine de lignes.", "relance": "« Ta Cigale renonce-t-elle à chanter ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Comprendre que la Cigale veut acheter du grain.", "reponse": "Relire : elle veut emprunter et promet de rendre."},
+      {"erreur": "Morale réduite à « il faut travailler ».", "reponse": "Faire remarquer le refus de prêter : la fable parle aussi de prévoyance et de crédit."},
+      {"erreur": "Arguments sans justification.", "reponse": "Imposer la structure « Je pense que… parce que… »."}
+    ],
+    "evaluer": {
+      "discipline": ["La fable est comprise (personnages, demande, réponse).", "La suite est cohérente et correctement écrite."],
+      "decision": ["L'élève explique pourquoi la Fourmi refuse de prêter.", "Sa suite montre une forme de prévoyance."]
+    }
+  },
+  {
+    "slug": "dorante-bourgeois-gentilhomme",
+    "titre": "Dorante, ami ou escroc ?",
+    "question": "Pourquoi M. Jourdain prête-t-il encore de l'argent à quelqu'un qui ne le rembourse jamais ?",
+    "niveau": "Cycle 4", "classe": "4e", "discipline": "Français", "famille": "Français",
+    "duree": "1 h 30", "module": "arnaques", "domaine": "Paysage financier",
+    "en_discipline": "Analyser une scène de comédie : les stratégies de parole, la flatterie, le double langage, l'ironie dramatique.",
+    "sur_argent": "Reconnaître la manipulation par la flatterie et l'amitié pour obtenir de l'argent ; savoir dire non à un prêt.",
+    "deroule": [
+      "Lecture (20 min) : *Le Bourgeois gentilhomme*, acte III, scène 4.",
+      "Analyse (35 min) : comment Dorante obtient-il un nouveau prêt ?",
+      "Transposition (20 min) : la même manipulation aujourd'hui.",
+      "Écrit (15 min) : la réponse que M. Jourdain aurait dû faire."
+    ],
+    "eleve": {
+      "situation": "Dans la comédie de Molière, le comte Dorante doit déjà beaucoup d'argent à M. Jourdain, qui rêve d'être un homme de qualité. Dans cette scène, Dorante vient… emprunter encore (texte du domaine public).",
+      "consignes": [
+        "Relève trois flatteries de Dorante envers M. Jourdain.",
+        "Pourquoi Mme Jourdain n'est-elle pas dupe ? Relève ses répliques ironiques.",
+        "Pourquoi M. Jourdain accepte-t-il de prêter encore ?",
+        "Imagine une situation actuelle où quelqu'un utilise l'amitié ou la flatterie pour obtenir de l'argent.",
+        "Écris la réplique que M. Jourdain aurait pu faire pour refuser poliment."
+      ]
+    },
+    "corrige": [
+      "Flatteries : Dorante parle de M. Jourdain au roi, l'appelle son ami, vante son élégance.",
+      "Mme Jourdain voit que Dorante ne rembourse jamais et le dit en aparté, avec ironie.",
+      "M. Jourdain est flatté d'être l'ami d'un noble : son désir d'être reconnu l'aveugle.",
+      "Exemples actuels : un « ami » en ligne qui demande de l'argent, un influenceur qui flatte ses abonnés pour leur vendre une formation.",
+      "Refus poli : rappeler la dette existante, demander d'abord le remboursement, ne pas céder à la flatterie."
+    ],
+    "retenir": "Quand quelqu'un me flatte et me demande de l'argent, je me méfie. Je ne prête que ce que je peux perdre, à quelqu'un qui a déjà remboursé.",
+    "simplifier": "Lecture accompagnée ; repérage guidé de trois répliques.",
+    "approfondir": "Mettre en scène la scène, puis sa transposition moderne, et comparer les procédés.",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"}
+    ],
+    "aefe": "Sans changement : la scène est universelle ; la transposition peut se faire dans le contexte local.",
+    "levier": {
+      "dire": "« Dorante est l'un des premiers escrocs sympathiques du théâtre. Votre mission : démonter ses techniques, réplique par réplique. »",
+      "eviter": "Ne pas faire raconter des histoires personnelles de prêts entre proches. La transposition reste fictive."
+    },
+    "gestes": [
+      {"prof": "Fait lire la scène en distribuant les rôles.", "eleves": "Lisent et réagissent.", "relance": "« Qui, dans la salle, voit clair dans le jeu de Dorante ? »"},
+      {"prof": "Guide l'analyse des répliques de Dorante et de Mme Jourdain.", "eleves": "Relèvent flatteries et apartés ironiques.", "relance": "« Pourquoi le spectateur rit-il alors que M. Jourdain ne voit rien ? »"},
+      {"prof": "Lance la transposition par groupes.", "eleves": "Inventent une situation actuelle.", "relance": "« Quels mots ton manipulateur utilise-t-il ? »"},
+      {"prof": "Fait écrire la réplique de refus.", "eleves": "Écrivent et lisent leur réplique.", "relance": "« Ta réplique est-elle ferme sans être impolie ? »"}
+    ],
+    "erreurs": [
+      {"erreur": "Penser que Dorante est vraiment l'ami de M. Jourdain.", "reponse": "Faire relire les apartés de Mme Jourdain et chercher ce que Dorante a réellement remboursé."},
+      {"erreur": "Juger M. Jourdain « bête ».", "reponse": "Montrer que la flatterie touche un désir réel ; tout le monde peut s'y laisser prendre."},
+      {"erreur": "Transposition sans manipulation.", "reponse": "Exiger la présence d'une flatterie et d'une demande d'argent."}
+    ],
+    "evaluer": {
+      "discipline": ["Les procédés de manipulation sont relevés et analysés.", "La réplique écrite est correcte et adaptée."],
+      "decision": ["L'élève repère la flatterie comme signal d'alerte.", "Il formule un refus argumenté."]
+    }
+  }
+]

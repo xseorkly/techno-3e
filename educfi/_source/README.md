@@ -16,16 +16,19 @@ educfi/
 ├── gabarit-fiche.md                                  ← gabarit pour proposer une fiche
 ├── situations.html, laboratoires.html, …             ← anciennes adresses, redirigées
 └── _source/
-    ├── fiches-ecole.json     ← fiches cycles 2 et 3
-    ├── fiches-college.json   ← fiches cycle 4
-    ├── fiches-lycee.json     ← fiches lycée et voie professionnelle
+    ├── fiches-ecole.json, fiches-college.json, fiches-lycee.json   ← 25 premières fiches
+    ├── pedagogie-*.json      ← levier, gestes, erreurs, évaluation de ces 25 fiches
+    ├── fiches-college-2.json, fiches-college-3.json               ← nouvelles fiches collège
+    ├── fiches-arts-eps.json  ← fiches arts et EPS
+    ├── fiches-lycee-2.json   ← nouvelles fiches lycée et voie professionnelle
+    │                           (les nouvelles fiches contiennent directement levier, gestes, erreurs, évaluation)
     ├── build.py              ← générateur
     └── archive/              ← données de travail de la première version (matrice de 168 situations, catalogues)
 ```
 
 ## Modifier ou ajouter une fiche
 
-1. Ouvrir le fichier JSON du bon niveau et modifier ou copier une fiche existante.
+1. Ouvrir le fichier JSON du bon niveau et modifier ou copier une fiche existante (de préférence une fiche des nouveaux fichiers, qui contient tout le gabarit).
    Le champ `module` vaut : `budget`, `compte`, `epargne`, `credit`, `paiement` ou `arnaques`.
    Le champ `famille` doit reprendre exactement une des familles listées dans `build.py`.
 2. Depuis le dossier `educfi`, lancer : `python3 _source/build.py`
