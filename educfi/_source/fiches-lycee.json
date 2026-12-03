@@ -1,0 +1,350 @@
+[
+  {
+    "slug": "inflation-pouvoir-achat",
+    "titre": "Mon salaire augmente, suis-je plus riche ?",
+    "question": "Mon revenu augmente de 2 % mais les prix de 5 % : puis-je acheter autant qu'avant ?",
+    "niveau": "Lycée général et technologique",
+    "classe": "Seconde",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "55 min",
+    "module": "budget",
+    "domaine": "Argent et transactions",
+    "en_discipline": "Coefficient multiplicateur, évolutions successives et réciproques, taux d'évolution global.",
+    "sur_argent": "Distinguer une hausse en euros d'une hausse de pouvoir d'achat ; lire correctement une évolution en pourcentage.",
+    "deroule": [
+      "Question de départ (5 min) : avis spontanés.",
+      "Calcul sur un budget fictif (15 min).",
+      "Coefficients multiplicateurs (15 min) : 1,02 ÷ 1,05.",
+      "Le piège des évolutions successives (10 min).",
+      "Trace écrite (10 min)."
+    ],
+    "eleve": {
+      "situation": "Sarah gagne 1 500 € par mois. Ses dépenses de base (logement, alimentation, transport) coûtent 1 200 € par mois. En un an, son salaire augmente de 2 % et les prix de ses dépenses de base de 5 %. Données fictives.",
+      "consignes": [
+        "Calcule le nouveau salaire et le nouveau coût des dépenses de base.",
+        "Combien reste-t-il à Sarah chaque mois, avant et après ?",
+        "Calcule 1,02 ÷ 1,05 et interprète le résultat en pourcentage.",
+        "Un prix augmente de 5 % puis baisse de 5 %. Revient-il à son prix de départ ?"
+      ]
+    },
+    "corrige": [
+      "Salaire : 1 500 × 1,02 = 1 530 €. Dépenses : 1 200 × 1,05 = 1 260 €.",
+      "Reste avant : 300 €. Reste après : 1 530 − 1 260 = 270 €, soit 30 € de moins par mois.",
+      "1,02 ÷ 1,05 ≈ 0,9714 : le pouvoir d'achat baisse d'environ 2,9 %, et non de 3 % comme le suggère une simple soustraction.",
+      "Non : 1,05 × 0,95 = 0,9975. Le prix final est 0,25 % plus bas que le prix de départ."
+    ],
+    "retenir": "Ce qui compte, c'est ce que mon revenu permet d'acheter. Les pourcentages se combinent par multiplication, pas par addition.",
+    "simplifier": "Ne traiter que le budget de Sarah, sans coefficients multiplicateurs.",
+    "approfondir": "Comparer avec l'indice des prix réel publié par l'Insee sur les dernières années.",
+    "ressources": [
+      {"titre": "Inflation : le réel et le ressenti", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/22846"},
+      {"titre": "La mesure du pouvoir d'achat", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/la-mesure-du-pouvoir-dachat"},
+      {"titre": "Calculs de pourcentages", "source": "Académie d'Amiens, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/8402"}
+    ],
+    "aefe": "Utiliser l'inflation officielle du pays d'accueil sur un an ; comparer avec la zone euro."
+  },
+  {
+    "slug": "page-de-paiement",
+    "titre": "Cette page de paiement est-elle authentique ?",
+    "question": "Comment vérifier qu'une page de paiement en ligne est la vraie avant de taper mon numéro de carte ?",
+    "niveau": "Lycée général et technologique",
+    "classe": "Seconde",
+    "discipline": "SNT",
+    "famille": "Technologie, SNT et NSI",
+    "duree": "55 min",
+    "module": "arnaques",
+    "domaine": "Paysage financier",
+    "en_discipline": "Thème « Le Web » : structure d'une URL, nom de domaine, protocole HTTPS et certificat.",
+    "sur_argent": "Payer en ligne en sécurité : vérifier le site, comprendre ce que garantit (ou non) le cadenas, valider avec sa banque.",
+    "deroule": [
+      "Rappel (10 min) : décomposer une URL.",
+      "Analyse de trois adresses (20 min).",
+      "Ce que garantit HTTPS (10 min).",
+      "L'authentification forte (10 min) : validation dans l'application bancaire.",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Tu as reçu trois liens vers « la page de paiement » d'une boutique en ligne dont le vrai site est www.boutique-exemple.fr. Adresses fictives.",
+      "donnees": [
+        "Lien 1 : https://www.boutique-exemple.fr/paiement",
+        "Lien 2 : https://boutique-exemple.fr.paiement-securise.co/carte",
+        "Lien 3 : http://www.boutique-exernple.fr/paiement"
+      ],
+      "consignes": [
+        "Pour chaque lien, identifie le protocole et le nom de domaine.",
+        "Quel lien mène réellement au site de la boutique ? Justifie.",
+        "Le lien 2 commence par https. Est-il sûr pour autant ?",
+        "Observe le lien 3 lettre par lettre. Quel est le piège ?",
+        "Lors d'un vrai paiement, ta banque te demande de valider dans son application. Pourquoi est-ce une protection ?"
+      ]
+    },
+    "corrige": [
+      "Lien 1 : https, domaine boutique-exemple.fr : c'est le vrai site.",
+      "Lien 2 : https, mais le domaine est paiement-securise.co. « boutique-exemple.fr » n'est qu'un sous-domaine trompeur placé devant.",
+      "HTTPS chiffre la communication, mais ne garantit pas que le site est honnête : un faux site peut avoir un certificat.",
+      "Lien 3 : « exernple » (r + n) imite « exemple » (m), et le protocole est http, non chiffré.",
+      "La validation dans l'application (authentification forte) prouve que c'est bien le titulaire qui paie : un fraudeur qui a le numéro de carte ne peut pas valider."
+    ],
+    "retenir": "Je lis le nom de domaine, juste avant le premier « / » seul. Le cadenas protège la communication, pas contre un faux site.",
+    "simplifier": "Deux liens seulement ; nom de domaine surligné.",
+    "approfondir": "Afficher le certificat d'un vrai site dans le navigateur : qui l'a délivré, à quel domaine ?",
+    "ressources": [
+      {"titre": "Acheter en ligne", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/acheter-en-ligne"},
+      {"titre": "Comment les données peuvent-elles être interceptées ?", "source": "Académie de Nancy-Metz, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/24686"},
+      {"titre": "Les GAFAM (SNT et documentation)", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/18406"}
+    ],
+    "aefe": "Utiliser l'adresse d'un vrai site marchand du pays et une version fictive construite par l'enseignant."
+  },
+  {
+    "slug": "risque-et-rendement",
+    "titre": "Épargne : rendement ou sécurité ?",
+    "question": "Comment comparer deux placements quand l'un est sûr et l'autre peut rapporter plus… ou faire perdre ?",
+    "niveau": "Lycée général et technologique",
+    "classe": "Première – Terminale",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "55 min",
+    "module": "epargne",
+    "domaine": "Risque et rendement",
+    "en_discipline": "Variable aléatoire, loi de probabilité, espérance.",
+    "sur_argent": "Distinguer rendement espéré et risque de perte ; comprendre l'intérêt et les limites de la diversification. Aucun conseil de placement.",
+    "deroule": [
+      "Situation (5 min) : deux placements fictifs.",
+      "Loi et espérance (20 min).",
+      "Risque de perte (10 min).",
+      "Diversification (10 min).",
+      "Bilan (10 min)."
+    ],
+    "eleve": {
+      "situation": "Kenza dispose de 1 000 €. Deux placements fictifs sont possibles pour un an.",
+      "donnees": [
+        "Placement A : rapporte 2 % de façon certaine.",
+        "Placement B : rapporte 15 % avec une probabilité 1/2, ou fait perdre 10 % avec une probabilité 1/2.",
+        "Placement mixte : 500 € sur A et 500 € sur B."
+      ],
+      "consignes": [
+        "Donne le capital final avec A.",
+        "Donne la loi du capital final avec B, puis son espérance.",
+        "Quel est le pire cas avec B ? Combien Kenza peut-elle perdre ?",
+        "Mêmes questions pour le placement mixte.",
+        "Kenza aura besoin de 1 000 € dans un an pour payer son inscription. Quel choix est raisonnable ? Argumente."
+      ]
+    },
+    "corrige": [
+      "A : 1 000 × 1,02 = 1 020 €.",
+      "B : 1 150 € ou 900 €, chacun avec une probabilité 1/2. Espérance : (1 150 + 900) ÷ 2 = 1 025 €.",
+      "Pire cas avec B : 900 €, soit 100 € de perte.",
+      "Mixte : A donne 510 € ; B donne 575 € ou 450 €. Total : 1 085 € ou 960 €. Espérance : 1 022,50 €. Pire cas : 40 € de perte.",
+      "Si l'argent doit être disponible à coup sûr dans un an, A est raisonnable : B a une meilleure espérance mais peut faire manquer 100 €."
+    ],
+    "retenir": "Un rendement espéré plus élevé s'accompagne d'un risque de perte. Le bon choix dépend de quand j'aurai besoin de l'argent et de la perte que je peux supporter.",
+    "simplifier": "Calculs guidés, sans le placement mixte.",
+    "approfondir": "Simuler 20 ans du placement B avec un tableur ou Python et observer la dispersion des résultats.",
+    "ressources": [
+      {"titre": "Quelques notions d'épargne avant d'investir", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/notions-epargne-avant-investir"},
+      {"titre": "Ateliers de probabilités : 3e / seconde", "source": "Académie de Normandie, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/24391"},
+      {"titre": "La course aux dés", "source": "Académie de Nantes, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/20325"}
+    ],
+    "aefe": "Sans changement : les données sont fictives et le raisonnement est le même partout."
+  },
+  {
+    "slug": "seuil-de-rentabilite",
+    "titre": "Mon activité gagne-t-elle de l'argent ?",
+    "question": "À partir de combien de ventes mon activité couvre-t-elle ses dépenses ? Et peut-elle manquer d'argent tout en étant rentable ?",
+    "niveau": "Lycée général et technologique",
+    "classe": "Première – Terminale STMG",
+    "discipline": "Sciences de gestion et numérique",
+    "famille": "Économie, gestion et SES",
+    "duree": "55 min",
+    "module": "budget",
+    "domaine": "Planification et gestion",
+    "en_discipline": "Charges fixes et variables, marge sur coût variable, seuil de rentabilité ; distinction résultat et trésorerie.",
+    "sur_argent": "Construire un budget de projet et anticiper le décalage entre ce qu'on gagne et le moment où l'argent arrive.",
+    "deroule": [
+      "Présentation du projet (5 min).",
+      "Marge et seuil (20 min).",
+      "Résultat pour 30 ventes (10 min).",
+      "Trésorerie (15 min) : l'argent arrive un mois plus tard.",
+      "Synthèse (5 min)."
+    ],
+    "eleve": {
+      "situation": "Des élèves créent une mini-entreprise qui vend des carnets personnalisés. Données fictives.",
+      "donnees": [
+        "Charges fixes (matériel, stand) : 120 € par mois.",
+        "Coût variable : 4 € par carnet.",
+        "Prix de vente : 10 € par carnet.",
+        "En septembre, 30 carnets sont vendus, mais les clients (associations) paient en octobre. Toutes les dépenses de septembre sont payées en septembre. La caisse est vide au 1er septembre."
+      ],
+      "consignes": [
+        "Calcule la marge sur coût variable par carnet.",
+        "Calcule le seuil de rentabilité en nombre de carnets.",
+        "Calcule le résultat de septembre.",
+        "Calcule la trésorerie à la fin de septembre. Que doit faire la mini-entreprise ?"
+      ]
+    },
+    "corrige": [
+      "Marge unitaire : 10 − 4 = 6 €.",
+      "Seuil : 120 ÷ 6 = 20 carnets.",
+      "Résultat : 30 × 6 − 120 = 60 €. L'activité est rentable.",
+      "Trésorerie fin septembre : 0 − 120 − 30 × 4 = −240 €. Il faut trouver 240 € (apport, avance, demander un acompte aux clients) en attendant les paiements d'octobre."
+    ],
+    "retenir": "Être rentable ne suffit pas : il faut aussi avoir l'argent au bon moment. Je distingue le résultat de la trésorerie.",
+    "simplifier": "Donner la formule du seuil ; calcul de trésorerie guidé.",
+    "approfondir": "Construire le plan de trésorerie de septembre à décembre dans un tableur.",
+    "ressources": [
+      {"titre": "STMG – GF – Thème 3 – Q3.4 – Séquence (cas Clermont)", "source": "Académie de Montpellier", "url": "https://pedagogie.ac-montpellier.fr/stmg-gf-theme-3-q34-sequence"},
+      {"titre": "Le financement des entreprises", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/le-financement-des-entreprises"},
+      {"titre": "#Aventure Entrepreneur", "source": "Banque de France", "url": "https://www.mesquestionsdentrepreneur.fr/creer-entreprise/mes-besoins-de-formation/aventure-entrepreneur"}
+    ],
+    "aefe": "Peut s'appuyer sur un vrai projet de mini-entreprise ou de vente de l'association sportive de l'établissement."
+  },
+  {
+    "slug": "remise-et-tva",
+    "titre": "Combien vais-je vraiment payer ?",
+    "question": "Avec la TVA et la remise, combien vais-je vraiment payer, et le ticket est-il juste ?",
+    "niveau": "Voie professionnelle",
+    "classe": "CAP",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "45 min",
+    "module": "budget",
+    "domaine": "Argent et transactions",
+    "en_discipline": "Appliquer un pourcentage, calculer un prix TTC, une remise, comparer des offres.",
+    "sur_argent": "Vérifier un prix final et un ticket de caisse ; comparer des promotions présentées différemment.",
+    "deroule": [
+      "Rappel HT, TVA, TTC (10 min).",
+      "Calculs du document (20 min).",
+      "Le ticket faux (5 min).",
+      "Comparer deux promotions (5 min).",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Tu prépares des achats pour ton stage. Données fictives, TVA à 20 %.",
+      "donnees": [
+        "Achat 1 : un outil coûte 50 € HT. Le magasin fait 15 % de remise sur le prix TTC.",
+        "Achat 2 : un sweat à 36 € TTC est affiché « −25 % ». À la caisse, le ticket indique 28,80 €.",
+        "Achat 3 : des tee-shirts à 12 € pièce. Offre : « 2 achetés, le 3e offert »."
+      ],
+      "consignes": [
+        "Achat 1 : calcule le prix TTC, puis le prix après remise.",
+        "Achat 2 : le ticket est-il juste ? Quelle erreur a été faite ?",
+        "Achat 3 : combien paies-tu pour 3 tee-shirts ? À quel pourcentage de remise cela correspond-il ?",
+        "Qu'est-ce qui est le plus intéressant : « 2 achetés, le 3e offert » ou « −25 % sur chaque tee-shirt » ?"
+      ]
+    },
+    "corrige": [
+      "Achat 1 : TTC = 50 × 1,20 = 60 €. Remise : 60 × 15 % = 9 €. Prix payé : 51 €. (On obtient aussi 50 × 0,85 × 1,20 = 51 €.)",
+      "Achat 2 : 36 × 0,75 = 27 €. Le ticket (28,80 €) correspond à une remise de 20 % : il faut le signaler, 1,80 € de trop.",
+      "Achat 3 : on paie 2 × 12 = 24 € au lieu de 36 €, soit 12 € d'économie : 12 ÷ 36 ≈ 33 % de remise.",
+      "« Le 3e offert » (≈ 33 %) est plus intéressant que −25 %, à condition d'avoir besoin de trois tee-shirts."
+    ],
+    "retenir": "Je calcule le prix final moi-même et je vérifie le ticket. Une promotion n'est intéressante que si j'ai besoin de ce que j'achète.",
+    "simplifier": "Remises de 10 % et 50 % seulement ; tableau de calcul guidé.",
+    "approfondir": "Retrouver un prix HT à partir d'un prix TTC (diviser par 1,20).",
+    "ressources": [
+      {"titre": "Utiliser le jeu en CAP pour mémoriser – Course au shopping", "source": "Académie de Nantes", "url": "https://pedagogie.ac-nantes.fr/les-disciplines-du-second-degre/mathematiques-sciences/enseignement/utiliser-le-jeu-en-cap-pour-memoriser"},
+      {"titre": "Comment faire des économies ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/faire-des-economies"}
+    ],
+    "aefe": "Remplacer la TVA française par la taxe du pays d'accueil (taux et nom différents) : bonne occasion de comparer."
+  },
+  {
+    "slug": "premier-logement",
+    "titre": "Mon premier logement",
+    "question": "Comment payer mon premier logement et garder de l'argent pour les imprévus ?",
+    "niveau": "Voie professionnelle",
+    "classe": "Seconde – Terminale bac professionnel",
+    "discipline": "Prévention santé environnement et mathématiques",
+    "famille": "Prévention santé environnement",
+    "duree": "55 min",
+    "module": "budget",
+    "domaine": "Planification et gestion",
+    "en_discipline": "PSE : gérer son budget et ses ressources dans un projet de vie autonome. Mathématiques : organiser des données, calculer un solde.",
+    "sur_argent": "Construire un budget mensuel, prévoir le coût d'entrée dans un logement, faire face à un imprévu, savoir à qui s'adresser.",
+    "deroule": [
+      "Situation (5 min) : le projet d'Amine.",
+      "Budget mensuel (15 min).",
+      "Coût d'entrée dans le logement (10 min).",
+      "L'imprévu (15 min) : propositions d'ajustement.",
+      "Les interlocuteurs (10 min)."
+    ],
+    "eleve": {
+      "situation": "Amine, 19 ans, commence son premier emploi et loue un studio vide. Données fictives.",
+      "tableau": {
+        "entetes": ["Poste", "Montant mensuel"],
+        "lignes": [["Revenus", "1 150 €"], ["Loyer (hors charges)", "450 €"], ["Charges", "80 €"], ["Alimentation", "250 €"], ["Transport", "80 €"], ["Assurance habitation", "20 €"], ["Autres dépenses", "120 €"]]
+      },
+      "consignes": [
+        "Calcule le total des dépenses et ce qui reste chaque mois.",
+        "À l'entrée, Amine doit verser un dépôt de garantie égal à un mois de loyer hors charges, plus le premier mois. Combien lui faut-il d'avance ?",
+        "Au 3e mois, une réparation imprévue coûte 180 €. Que se passe-t-il ?",
+        "Propose deux adaptations réalistes de son budget.",
+        "À qui Amine peut-il s'adresser pour être aidé ?"
+      ]
+    },
+    "corrige": [
+      "Dépenses : 450 + 80 + 250 + 80 + 20 + 120 = 1 000 €. Reste : 150 € par mois.",
+      "Avance nécessaire : 450 (dépôt) + 530 (premier mois loyer et charges) = 980 €.",
+      "Imprévu : 180 − 150 = 30 € manquent ce mois-là, s'il n'a pas d'épargne.",
+      "Exemples : réduire les « autres dépenses » ; mettre de côté chaque mois une partie des 150 € pour se constituer une épargne de précaution ; demander un échelonnement de la réparation.",
+      "Interlocuteurs : sa banque, un conseiller ou un travailleur social ; en France, la CAF pour les aides au logement et la Banque de France pour l'information budgétaire."
+    ],
+    "retenir": "Un budget prévoit aussi les imprévus : je mets de côté chaque mois une petite somme pour les dépenses que je n'avais pas prévues.",
+    "simplifier": "Budget pré-rempli avec trois lignes à calculer.",
+    "approfondir": "Comparer avec un logement en colocation et un studio meublé : avantages, coûts, contraintes.",
+    "ressources": [
+      {"titre": "J'ai mon premier logement", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/premier-logement"},
+      {"titre": "Se faire aider", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/se-faire-aider"}
+    ],
+    "aefe": "Dépôt de garantie, aides et interlocuteurs sont propres à la France : rechercher les règles du pays d'accueil et les comparer."
+  },
+  {
+    "slug": "bulletin-de-salaire",
+    "titre": "Du salaire brut au salaire versé",
+    "question": "Pourquoi l'argent qui arrive sur mon compte est-il inférieur au salaire annoncé ?",
+    "niveau": "Voie professionnelle",
+    "classe": "Seconde – Terminale bac professionnel",
+    "discipline": "Économie-gestion et économie-droit",
+    "famille": "Économie, gestion et SES",
+    "duree": "50 min",
+    "module": "compte",
+    "domaine": "Paysage financier",
+    "en_discipline": "Lire un bulletin de salaire ; distinguer cotisations sociales et impôt ; comprendre le rôle de la protection sociale.",
+    "sur_argent": "Savoir ce que l'on gagne réellement, à quoi servent les prélèvements et vérifier le montant reçu sur son compte.",
+    "deroule": [
+      "Question de départ (5 min) : salaire annoncé et salaire reçu.",
+      "Lecture d'un bulletin simplifié (15 min).",
+      "Calculs (10 min).",
+      "À quoi servent les cotisations ? (15 min)",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Bulletin de salaire simplifié et fictif de Jade, employée en boutique.",
+      "tableau": {
+        "entetes": ["Ligne", "Montant"],
+        "lignes": [["Salaire brut", "1 800,00 €"], ["Cotisations salariales (22 %)", "à calculer"], ["Salaire net avant impôt", "à calculer"], ["Impôt sur le revenu prélevé à la source (taux 2 %)", "à calculer"], ["Net versé sur le compte", "à calculer"]]
+      },
+      "consignes": [
+        "Complète le bulletin.",
+        "Quelle part du salaire brut Jade reçoit-elle sur son compte ?",
+        "Cite trois choses que financent les cotisations sociales.",
+        "Quelle est la différence entre une cotisation et un impôt ?"
+      ]
+    },
+    "corrige": [
+      "Cotisations : 1 800 × 22 % = 396 €. Net avant impôt : 1 404 €.",
+      "Impôt : 1 404 × 2 % = 28,08 €. Net versé : 1 375,92 €.",
+      "Part reçue : 1 375,92 ÷ 1 800 ≈ 76 %.",
+      "Les cotisations financent notamment l'assurance maladie, la retraite et l'assurance chômage.",
+      "Une cotisation ouvre des droits à celui qui la verse (remboursements, retraite) ; l'impôt finance l'ensemble des services publics."
+    ],
+    "retenir": "Le salaire brut n'est pas ce que je reçois. Les cotisations financent ma protection sociale ; l'impôt finance les services publics.",
+    "simplifier": "Bulletin à deux lignes : brut, cotisations, net.",
+    "approfondir": "Lire un vrai modèle de bulletin et repérer les lignes : congés payés, heures supplémentaires.",
+    "ressources": [
+      {"titre": "Mon premier emploi et mes premières rentrées d'argent", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/premier-emploi-premieres-rentrees-argent"},
+      {"titre": "Comprendre mes impôts", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/comprendre-mes-impots"}
+    ],
+    "aefe": "Les taux et les règles changent selon le pays : comparer un bulletin français et un bulletin du pays d'accueil (fictifs)."
+  }
+]

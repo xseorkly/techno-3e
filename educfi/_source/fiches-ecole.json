@@ -1,0 +1,237 @@
+[
+  {
+    "slug": "gouter-12-euros",
+    "titre": "Le goûter à 12 €",
+    "question": "J'ai 12 € pour le goûter de la classe. Qu'est-ce que je peux acheter ?",
+    "niveau": "Cycle 2",
+    "classe": "CE1 – CE2",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "35 min",
+    "module": "budget",
+    "domaine": "Planification et gestion",
+    "en_discipline": "Additionner des prix en euros, comparer un total à une somme donnée, calculer ce qui reste.",
+    "sur_argent": "Avec une somme limitée, on choisit : on ne peut pas tout acheter, et il faut vérifier avant de payer.",
+    "deroule": [
+      "Situation déclenchante (5 min) : « La classe prépare un goûter avec 12 €. Que pouvons-nous acheter ? »",
+      "Recherche par deux (15 min) : composer un goûter qui respecte les trois règles, avec la monnaie factice si besoin.",
+      "Mise en commun (10 min) : comparer les solutions, vérifier les totaux au tableau.",
+      "Trace écrite (5 min) : la phrase à retenir."
+    ],
+    "eleve": {
+      "situation": "La classe a 12 € pour acheter le goûter.",
+      "tableau": {
+        "entetes": ["Produit", "Prix"],
+        "lignes": [["Pain", "3 €"], ["Fruits", "4 €"], ["Jus", "3 €"], ["Gâteau", "5 €"], ["Eau", "1 €"]]
+      },
+      "consignes": [
+        "Le goûter doit contenir du pain, des fruits et une boisson (jus ou eau).",
+        "Calcule le prix total de ton goûter.",
+        "Calcule ce qu'il reste sur les 12 €.",
+        "Peut-on aussi acheter le gâteau ? Explique."
+      ]
+    },
+    "corrige": [
+      "Pain + fruits + jus = 3 + 4 + 3 = 10 €. Il reste 12 − 10 = 2 €.",
+      "Pain + fruits + eau = 3 + 4 + 1 = 8 €. Il reste 12 − 8 = 4 €.",
+      "Le gâteau est impossible : pain + fruits + eau + gâteau = 13 €, c'est plus que 12 €. Il faudrait renoncer à un produit obligatoire."
+    ],
+    "retenir": "Avant d'acheter, je calcule le total et je vérifie qu'il ne dépasse pas l'argent que j'ai.",
+    "simplifier": "Donner 10 € et seulement trois produits ; manipuler les pièces et billets factices.",
+    "approfondir": "Ajouter une quatrième règle : garder au moins 3 € pour une sortie. Quelles solutions restent possibles ?",
+    "ressources": [
+      {"titre": "Cycle 2 et ULIS – La monnaie", "source": "Académie de Normandie", "url": "https://prim14.ac-normandie.fr/cycle-2-et-ulis-la-monnaie"},
+      {"titre": "Mon cahier financier – 6-10 ans", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/jeunes/mon-cahier-financier-pour-les-6-10-ans"}
+    ],
+    "aefe": "Remplacer les euros par la monnaie du pays avec des prix ronds adaptés (par exemple en livres turques ou en couronnes)."
+  },
+  {
+    "slug": "rendre-la-monnaie",
+    "titre": "Combien doit-on me rendre ?",
+    "question": "Je donne un billet de 10 € pour un livre à 8,40 €. Combien doit-on me rendre, et comment le vérifier ?",
+    "niveau": "Cycle 2",
+    "classe": "CE2",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "40 min",
+    "module": "paiement",
+    "domaine": "Argent et transactions",
+    "en_discipline": "Calculer un complément en euros et centimes, en avançant (« compter jusqu'à ») ou par soustraction.",
+    "sur_argent": "Quand je paie en espèces, je vérifie la monnaie rendue. Une erreur, même petite, se signale tout de suite.",
+    "deroule": [
+      "Situation déclenchante (5 min) : jeu de rôle marchand et client avec la monnaie factice.",
+      "Méthode (10 min) : compter en avançant de 8,40 € à 10 € au tableau.",
+      "Entraînement (15 min) : les trois achats du document.",
+      "Le ticket piège (5 min) : repérer l'erreur.",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Tu fais trois achats et tu paies en espèces.",
+      "tableau": {
+        "entetes": ["Achat", "Prix", "Je donne"],
+        "lignes": [["Un livre", "8,40 €", "un billet de 10 €"], ["Des crayons", "2,75 €", "un billet de 5 €"], ["Une peluche", "13,50 €", "un billet de 20 €"]]
+      },
+      "consignes": [
+        "Pour chaque achat, calcule la monnaie que l'on doit te rendre.",
+        "Montre avec les pièces et billets comment on peut te rendre cette somme.",
+        "Pour le livre, le vendeur te rend 1,50 €. Est-ce juste ? Que dis-tu ?"
+      ]
+    },
+    "corrige": [
+      "Livre : 8,40 → 8,50 (10 c) → 9 (50 c) → 10 (1 €). On rend 1,60 €.",
+      "Crayons : 5 − 2,75 = 2,25 €.",
+      "Peluche : 20 − 13,50 = 6,50 €.",
+      "Le ticket piège : il manque 10 centimes (1,60 € − 1,50 €). Je le signale poliment avant de partir."
+    ],
+    "retenir": "Je vérifie toujours la monnaie rendue avant de partir.",
+    "simplifier": "Prix entiers seulement (8 € payé avec 10 €) ; manipulation obligatoire.",
+    "approfondir": "Trouver la façon de rendre la monnaie avec le moins de pièces et de billets possible.",
+    "ressources": [
+      {"titre": "Cycle 2 et ULIS – La monnaie", "source": "Académie de Normandie", "url": "https://prim14.ac-normandie.fr/cycle-2-et-ulis-la-monnaie"},
+      {"titre": "Dispositifs ludo-pédagogiques pour les cycles 2 et 3", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/pour-les-cycles-2-et-3/dispositifs-ludo-pedagogiques-proposes-en-classe"}
+    ],
+    "aefe": "Utiliser les pièces et billets du pays d'accueil : la décomposition change (certaines monnaies n'ont pas de centimes en usage courant)."
+  },
+  {
+    "slug": "prix-au-kilo",
+    "titre": "Le meilleur prix au kilo",
+    "question": "Quel paquet de pâtes coûte le moins cher pour la même quantité ?",
+    "niveau": "Cycle 3",
+    "classe": "CM2 – 6e",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "45 min",
+    "module": "budget",
+    "domaine": "Argent et transactions",
+    "en_discipline": "Proportionnalité : ramener des prix à une même quantité (prix au kilogramme), comparer des décimaux.",
+    "sur_argent": "Le prix affiché ne suffit pas : on compare les prix pour une même quantité, puis on tient compte de son besoin et de son budget.",
+    "deroule": [
+      "Situation déclenchante (5 min) : trois paquets photographiés ou dessinés au tableau. « Lequel est le moins cher ? »",
+      "Premières réponses (5 min) : la plupart désignent le paquet au plus petit prix.",
+      "Recherche (20 min) : calculer le prix d'un kilogramme pour chaque paquet.",
+      "Débat (10 min) : et si je n'ai que 2 € ?",
+      "Trace écrite (5 min) : le prix au kilo est écrit en petit sur les étiquettes des magasins."
+    ],
+    "eleve": {
+      "situation": "Au magasin, trois paquets de pâtes sont proposés.",
+      "tableau": {
+        "entetes": ["Paquet", "Quantité", "Prix"],
+        "lignes": [["A", "500 g", "1,80 €"], ["B", "750 g", "2,40 €"], ["C", "1 kg", "3,50 €"]]
+      },
+      "consignes": [
+        "Calcule le prix d'un kilogramme de pâtes pour chaque paquet.",
+        "Classe les paquets du moins cher au plus cher au kilo.",
+        "Tu n'as que 2 € dans ta poche. Quel paquet peux-tu acheter ?",
+        "Le paquet le moins cher au kilo est-il toujours le meilleur choix ? Explique."
+      ]
+    },
+    "corrige": [
+      "A : 500 g coûtent 1,80 €, donc 1 kg coûte 2 × 1,80 = 3,60 €.",
+      "B : 750 g coûtent 2,40 €, donc 250 g coûtent 0,80 € et 1 kg coûte 4 × 0,80 = 3,20 €.",
+      "C : 3,50 € le kilo.",
+      "Classement : B (3,20 €/kg), puis C (3,50 €/kg), puis A (3,60 €/kg).",
+      "Avec 2 €, seul le paquet A est possible : B et C coûtent plus de 2 €.",
+      "Le moins cher au kilo n'est le meilleur choix que si j'ai l'argent nécessaire et si j'utiliserai toute la quantité."
+    ],
+    "retenir": "Pour comparer des prix, je les ramène à la même quantité. Puis je vérifie que l'achat correspond à mon besoin et à mon budget.",
+    "simplifier": "Comparer seulement A et C (500 g et 1 kg) : doubler suffit.",
+    "approfondir": "Repérer la « réduflation » : un paquet passe de 500 g à 450 g au même prix. De combien son prix au kilo augmente-t-il ?",
+    "ressources": [
+      {"titre": "Travailler la questiologie en activité flash", "source": "Académie de Nantes", "url": "https://pedagogie.ac-nantes.fr/les-disciplines-du-second-degre/mathematiques/enseignement/groupes-de-recherche/traam/2025-2026/travailler-la-questiologie-en-activite-flash"},
+      {"titre": "Shrinkflation", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/22795"},
+      {"titre": "Découvrir la proportionnalité", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/15232"}
+    ],
+    "aefe": "Photographier de vraies étiquettes d'un magasin du pays : le prix au kilo y figure souvent, parfois sous un autre nom ou dans une autre unité."
+  },
+  {
+    "slug": "tirelire-objectif",
+    "titre": "Combien de semaines pour mon ballon ?",
+    "question": "Je veux m'acheter un ballon à 30 €. Combien de temps dois-je économiser ?",
+    "niveau": "Cycle 3",
+    "classe": "CM1 – CM2",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "45 min",
+    "module": "epargne",
+    "domaine": "Planification et gestion",
+    "en_discipline": "Résoudre un problème en plusieurs étapes, organiser des données dans un tableau, repérer une régularité.",
+    "sur_argent": "Épargner, c'est renoncer à une dépense aujourd'hui pour un projet plus tard. Chaque petite dépense retarde le projet.",
+    "deroule": [
+      "Situation déclenchante (5 min) : le projet de Lina.",
+      "Recherche (15 min) : tableau semaine par semaine.",
+      "Variante (10 min) : Lina dépense 1 € par semaine en bonbons.",
+      "Comparaison et débat (10 min) : que vaut 1 € par semaine ?",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Lina veut un ballon à 30 €. Elle a déjà 6 € dans sa tirelire. Chaque semaine, elle reçoit 3 € d'argent de poche et les met de côté.",
+      "consignes": [
+        "Complète un tableau : semaine 0, 1, 2… et l'argent dans la tirelire.",
+        "Au bout de combien de semaines Lina peut-elle acheter le ballon ?",
+        "Lina décide de dépenser 1 € chaque semaine en bonbons. Combien de semaines lui faut-il maintenant ?",
+        "Combien de semaines les bonbons lui font-ils « perdre » ?"
+      ]
+    },
+    "corrige": [
+      "Il manque 30 − 6 = 24 €. À 3 € par semaine : 24 ÷ 3 = 8 semaines.",
+      "Avec les bonbons, elle épargne 3 − 1 = 2 € par semaine : 24 ÷ 2 = 12 semaines.",
+      "Les bonbons retardent le projet de 12 − 8 = 4 semaines."
+    ],
+    "retenir": "Pour atteindre un objectif, je mets de l'argent de côté régulièrement. Les petites dépenses répétées comptent.",
+    "simplifier": "Partir de 0 € et économiser 5 € par semaine pour un objet à 30 €.",
+    "approfondir": "Représenter les deux situations sur un même graphique (semaines en abscisse, montant en ordonnée).",
+    "ressources": [
+      {"titre": "Mon cahier financier – 6-10 ans", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/jeunes/mon-cahier-financier-pour-les-6-10-ans"},
+      {"titre": "Budgetomania (jeu besoins, envies et épargne)", "source": "Groupe EducFi AEFE", "url": "../../budgetomania/"}
+    ],
+    "aefe": "Adapter les montants à l'argent de poche habituel dans le pays et à la monnaie locale."
+  },
+  {
+    "slug": "publicite-besoin-envie",
+    "titre": "Cette affiche veut-elle m'informer ou me faire acheter ?",
+    "question": "Comment une affiche peut-elle me donner envie d'acheter quelque chose dont je n'ai pas besoin ?",
+    "niveau": "Cycle 3",
+    "classe": "CM1 – 6e",
+    "discipline": "Français et arts plastiques",
+    "famille": "Français",
+    "duree": "50 min",
+    "module": "budget",
+    "domaine": "Paysage financier",
+    "en_discipline": "Lire une image et un texte court, repérer l'intention d'un message, justifier sa réponse avec des indices.",
+    "sur_argent": "Distinguer un besoin d'une envie, et reconnaître un message conçu pour pousser à acheter vite.",
+    "deroule": [
+      "Observation (10 min) : les deux affiches, sans commentaire.",
+      "Analyse par groupes (15 min) : grille d'indices (couleurs, mots, promesse, urgence).",
+      "Mise en commun (10 min) : informer ou faire acheter ?",
+      "Tri besoins / envies (10 min).",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Voici deux affiches (fictives).",
+      "donnees": [
+        "Affiche A : un sportif souriant tient une canette rouge et dorée. Texte en très gros : « MÉGABULLES, la boisson des champions ! » En bas : « −50 % AUJOURD'HUI SEULEMENT ».",
+        "Affiche B : un dessin simple d'une bibliothèque. Texte : « Médiathèque du quartier – ouverte le mercredi et le samedi – 3 livres empruntés gratuitement par semaine »."
+      ],
+      "consignes": [
+        "Pour chaque affiche, relève les mots et les images qui attirent ton attention.",
+        "Laquelle cherche surtout à te faire acheter ? Laquelle t'informe ? Justifie avec deux indices.",
+        "Que promet l'affiche A ? Est-ce vérifiable ?",
+        "Classe en « besoin » ou « envie » : de l'eau, une canette de Mégabulles, des chaussures pour l'école, la troisième paire de chaussures à la mode."
+      ]
+    },
+    "corrige": [
+      "Affiche A : elle cherche à faire acheter. Indices : promesse (« des champions »), personnage admiré, couleurs vives, urgence (« aujourd'hui seulement »), réduction en gros.",
+      "Affiche B : elle informe. Indices : horaires, conditions, rien à payer, pas d'urgence.",
+      "La promesse de A n'est pas vérifiable : boire Mégabulles ne rend pas champion.",
+      "Besoins : l'eau, des chaussures pour l'école. Envies : la canette, la troisième paire à la mode."
+    ],
+    "retenir": "Une publicité cherche à me donner envie. Avant d'acheter, je me demande : en ai-je vraiment besoin ?",
+    "simplifier": "Travail oral et collectif sur une seule affiche ; tri besoins et envies avec des images.",
+    "approfondir": "Créer une contre-affiche honnête pour Mégabulles, puis la comparer à l'originale.",
+    "ressources": [
+      {"titre": "Comprendre et réaliser une affiche de publicité", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/16923"},
+      {"titre": "Mon cahier financier – 6-10 ans", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/jeunes/mon-cahier-financier-pour-les-6-10-ans"}
+    ],
+    "aefe": "Travailler aussi une affiche réelle en langue du pays : les procédés publicitaires sont les mêmes, l'activité croise français et langue vivante."
+  }
+]
