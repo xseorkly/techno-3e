@@ -1,0 +1,641 @@
+[
+  {
+    "slug": "prototype-25-euros",
+    "titre": "Le prototype à 25 €",
+    "question": "Comment fabriquer notre objet avec seulement 25 € ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Technologie",
+    "famille": "Technologie, SNT et NSI",
+    "duree": "1 h 30",
+    "module": "budget",
+    "domaine": "Planification et gestion",
+    "en_discipline": "Choisir des solutions techniques qui respectent un cahier des charges ; établir une nomenclature.",
+    "sur_argent": "Un budget est une contrainte comme une autre : on arbitre entre les fonctions et le coût, et on garde une marge.",
+    "deroule": [
+      "Rappel du cahier des charges (10 min) : l'objet doit détecter un obstacle et le signaler.",
+      "Recherche par équipes (30 min) : choisir les composants et calculer le coût.",
+      "Nomenclature (20 min) : tableau composant, fonction, prix.",
+      "Présentation (20 min) : chaque équipe justifie ses choix.",
+      "Bilan (10 min) : qu'avons-nous sacrifié pour tenir le budget ?"
+    ],
+    "eleve": {
+      "situation": "Votre équipe dispose de 25 € pour fabriquer un prototype qui détecte un obstacle et le signale.",
+      "tableau": {
+        "entetes": ["Composant", "Fonction", "Prix"],
+        "lignes": [["Structure", "Support de l'objet", "8 €"], ["Fixations", "Assemblage", "3 €"], ["Capteur de distance", "Détecter l'obstacle", "7 €"], ["Moteur", "Signaler en bougeant", "9 €"], ["LED", "Signaler par la lumière", "2 €"]]
+      },
+      "consignes": [
+        "La structure et les fixations sont obligatoires.",
+        "Choisissez les composants qui permettent de détecter et de signaler.",
+        "Calculez le coût total et la marge restante.",
+        "Peut-on signaler avec le moteur ? Justifiez par un calcul.",
+        "Rédigez la nomenclature de votre prototype."
+      ]
+    },
+    "corrige": [
+      "Obligatoire : structure + fixations = 11 €.",
+      "Détecter impose le capteur : 11 + 7 = 18 €.",
+      "Signaler avec la LED : 18 + 2 = 20 €. Marge : 25 − 20 = 5 €.",
+      "Signaler avec le moteur : 18 + 9 = 27 €, soit 2 € de trop. Solution refusée.",
+      "Solution retenue : structure, fixations, capteur, LED, 20 €. La marge de 5 € couvre une casse ou un composant à remplacer."
+    ],
+    "retenir": "Un projet a un budget. Je choisis les solutions qui remplissent la fonction au coût prévu et je garde une marge pour les imprévus.",
+    "simplifier": "Fournir la nomenclature pré-remplie ; l'élève ne fait que les additions et la vérification.",
+    "approfondir": "Un fournisseur propose le capteur à 5 € mais avec 15 jours de livraison. Coût, délai : que choisir ?",
+    "ressources": [
+      {"titre": "Borne d'arcade – Lancer le projet (séquence 9)", "source": "Académie de Bordeaux", "url": "https://ent2d.ac-bordeaux.fr/disciplines/sti-college/2026/06/19/exemples-de-sequences-3eme/"},
+      {"titre": "Comment faire des économies ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/faire-des-economies"}
+    ],
+    "aefe": "Utiliser les prix réels du fournisseur local de l'établissement, convertis ou non en euros."
+  },
+  {
+    "slug": "smartphone-quatre-ans",
+    "titre": "Le téléphone le moins cher à garder",
+    "question": "Le téléphone le moins cher à l'achat est-il le moins cher à garder ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Technologie",
+    "famille": "Technologie, SNT et NSI",
+    "duree": "55 min",
+    "module": "budget",
+    "domaine": "Planification et gestion",
+    "en_discipline": "Comparer des solutions techniques selon des critères ; lire un indice de réparabilité ; raisonner sur la durée de vie d'un objet.",
+    "sur_argent": "Distinguer prix d'achat et coût total d'usage : un achat se juge sur toute sa durée d'utilisation.",
+    "deroule": [
+      "Situation déclenchante (5 min) : « Votre téléphone est cassé. Lequel racheter ? »",
+      "Lecture des fiches techniques par groupes (15 min).",
+      "Calcul du coût sur 4 ans (15 min).",
+      "Choix argumenté selon un besoin donné (15 min) : photo, stockage, durée.",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Vous devez choisir un téléphone que vous garderez 4 ans. Données fictives.",
+      "tableau": {
+        "entetes": ["Téléphone", "Prix", "Indice de réparabilité", "Ce qui arrivera en 4 ans"],
+        "lignes": [["A", "420 €", "8/10", "Une batterie à changer : 60 €"], ["B", "230 €", "3/10", "Durée de vie estimée 2 ans : il faudra en racheter un"], ["C", "320 €", "6/10", "Un écran à réparer : 80 €"]]
+      },
+      "consignes": [
+        "Calculez ce que coûte chaque téléphone sur 4 ans.",
+        "Lequel est le moins cher à l'achat ? Lequel est le moins cher sur 4 ans ?",
+        "À quoi sert l'indice de réparabilité ?",
+        "Votre besoin : de bonnes photos et beaucoup de stockage. Quel téléphone choisissez-vous ? Justifiez avec au moins deux critères."
+      ]
+    },
+    "corrige": [
+      "A : 420 + 60 = 480 €.",
+      "B : 230 + 230 = 460 €.",
+      "C : 320 + 80 = 400 €.",
+      "B est le moins cher à l'achat, mais C est le moins cher sur 4 ans.",
+      "L'indice de réparabilité indique s'il est facile de réparer l'objet (démontage, pièces, documentation). Un objet réparable dure plus longtemps.",
+      "Le choix final dépend aussi du besoin et de l'impact environnemental : racheter un téléphone (B) consomme des ressources."
+    ],
+    "retenir": "Avant d'acheter un objet, je calcule ce qu'il me coûtera pendant toute sa durée d'utilisation, pas seulement son prix.",
+    "simplifier": "Comparer seulement B et C, avec un tableau de calcul déjà préparé.",
+    "approfondir": "Ajouter un forfait mensuel et l'option « téléphone payé en 24 mensualités de 15 € ». Voir aussi la fiche « Comptant ou en 12 fois ? ».",
+    "ressources": [
+      {"titre": "Dépannage et réparation", "source": "Académie de Lille, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/23309"},
+      {"titre": "Comment faire des économies ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/faire-des-economies"}
+    ],
+    "aefe": "Remplacer les prix par ceux du pays. L'indice de réparabilité est français : s'il n'existe pas localement, le fournir ou faire comparer la disponibilité des pièces."
+  },
+  {
+    "slug": "cout-appareil-electrique",
+    "titre": "Combien coûte une lampe allumée ?",
+    "question": "La lampe la moins chère au magasin est-elle la moins chère à utiliser ?",
+    "niveau": "Cycle 4",
+    "classe": "3e",
+    "discipline": "Physique-chimie",
+    "famille": "Physique-chimie et SVT",
+    "duree": "55 min",
+    "module": "budget",
+    "domaine": "Planification et gestion",
+    "en_discipline": "Relation E = P × t ; conversion des Wh en kWh ; calcul d'une énergie consommée.",
+    "sur_argent": "Un appareil coûte à l'achat puis à l'usage. On compare le coût total et le temps nécessaire pour « rembourser » un surcoût.",
+    "deroule": [
+      "Situation déclenchante (5 min) : deux lampes, une à 3 €, une à 6 €.",
+      "Rappel (10 min) : E = P × t, unités.",
+      "Calculs (25 min) : énergie et coût sur un an.",
+      "Interprétation (10 min) : au bout de combien de jours la LED devient-elle plus avantageuse ?",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Une lampe de bureau est allumée 5 heures par jour, tous les jours de l'année. Prix de l'électricité (fictif) : 0,25 € par kWh.",
+      "tableau": {
+        "entetes": ["Lampe", "Puissance", "Prix d'achat"],
+        "lignes": [["Halogène", "40 W", "3 €"], ["LED", "5 W", "6 €"]]
+      },
+      "consignes": [
+        "Calcule l'énergie consommée par chaque lampe en un an, en Wh puis en kWh.",
+        "Calcule le coût d'utilisation sur un an.",
+        "Quelle lampe coûte le moins cher sur un an, achat compris ?",
+        "La LED coûte 3 € de plus à l'achat. Au bout de combien de jours cette différence est-elle compensée ?"
+      ]
+    },
+    "corrige": [
+      "Halogène : E = 40 W × 5 h × 365 = 73 000 Wh = 73 kWh. Coût : 73 × 0,25 = 18,25 €.",
+      "LED : E = 5 W × 5 h × 365 = 9 125 Wh ≈ 9,13 kWh. Coût : 9,125 × 0,25 ≈ 2,28 €.",
+      "Sur un an, achat compris : halogène 3 + 18,25 = 21,25 € ; LED 6 + 2,28 = 8,28 €.",
+      "Économie par jour : (40 − 5) × 5 = 175 Wh = 0,175 kWh, soit 0,175 × 0,25 ≈ 0,044 €. Surcoût compensé en 3 ÷ 0,04375 ≈ 69 jours, un peu plus de deux mois."
+    ],
+    "retenir": "Pour comparer deux appareils, j'additionne le prix d'achat et le coût de l'énergie consommée pendant leur utilisation.",
+    "simplifier": "Calculer seulement pour une journée, puis multiplier par 30 pour un mois.",
+    "approfondir": "Refaire le calcul avec le tarif réel d'une facture fournie par l'enseignant, ou pour un appareil en veille 20 h par jour.",
+    "ressources": [
+      {"titre": "Réduire sa « consommation » en énergie", "source": "Académie de Besançon, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/11205"},
+      {"titre": "Comment faire des économies ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/faire-des-economies"}
+    ],
+    "aefe": "Utiliser le tarif de l'électricité du pays d'accueil : les écarts entre pays rendent la comparaison encore plus intéressante."
+  },
+  {
+    "slug": "solde-releve-compte",
+    "titre": "Combien me reste-t-il sur mon compte ?",
+    "question": "Après plusieurs achats et un virement, combien d'argent me reste-t-il vraiment sur mon compte ?",
+    "niveau": "Cycle 4",
+    "classe": "5e – 4e",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "45 min",
+    "module": "compte",
+    "domaine": "Argent et transactions",
+    "en_discipline": "Additionner et soustraire des nombres relatifs décimaux ; lire un tableau.",
+    "sur_argent": "Lire un relevé de compte : opérations au débit et au crédit, solde, opération pas encore enregistrée.",
+    "deroule": [
+      "Vocabulaire (10 min) : relevé, débit, crédit, solde.",
+      "Calcul du solde ligne par ligne (15 min).",
+      "Le projet de Noé (10 min) : peut-il acheter les écouteurs ?",
+      "L'opération en attente (5 min).",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Voici le relevé de compte (fictif) de Noé pour le mois de mars. Solde au 1er mars : 85,00 €.",
+      "tableau": {
+        "entetes": ["Date", "Opération", "Débit (−)", "Crédit (+)"],
+        "lignes": [["3 mars", "Carte – cinéma", "9,50 €", ""], ["5 mars", "Virement – argent de poche", "", "30,00 €"], ["8 mars", "Paiement en ligne – jeu", "14,99 €", ""], ["12 mars", "Retrait au distributeur", "20,00 €", ""], ["15 mars", "Virement – remboursement d'un ami", "", "6,50 €"], ["20 mars", "Prélèvement – abonnement musique", "10,99 €", ""]]
+      },
+      "consignes": [
+        "Calcule le solde après chaque opération.",
+        "Quel est le solde au 20 mars ?",
+        "Le 21 mars, Noé veut acheter des écouteurs à 70 €. Est-ce possible ?",
+        "Le 19 mars, Noé a payé 4,80 € à la cafétéria par carte. Cette opération n'apparaît pas encore. Combien d'argent a-t-il réellement ?"
+      ]
+    },
+    "corrige": [
+      "85,00 − 9,50 = 75,50 ; + 30,00 = 105,50 ; − 14,99 = 90,51 ; − 20,00 = 70,51 ; + 6,50 = 77,01 ; − 10,99 = 66,02.",
+      "Solde au 20 mars : 66,02 €. Vérification : 85 + 36,50 − 55,48 = 66,02 €.",
+      "Non : il manque 70 − 66,02 = 3,98 €. Un compte de mineur ne permet en général pas d'être à découvert : le paiement peut être refusé.",
+      "Argent réellement disponible : 66,02 − 4,80 = 61,22 €."
+    ],
+    "retenir": "Le solde affiché n'est pas toujours l'argent disponible : je tiens compte des paiements pas encore enregistrés.",
+    "simplifier": "Quatre opérations seulement, avec des montants entiers.",
+    "approfondir": "Construire le relevé dans un tableur avec une formule de solde, puis ajouter une colonne « opérations en attente ».",
+    "ressources": [
+      {"titre": "Je gère mon budget et mon compte bancaire", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/je-gere-mon-budget-et-mon-compte-bancaire"},
+      {"titre": "Mes questions d'argent – ressources pour le cycle 4", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/enseignants/pour-le-cycle-4"}
+    ],
+    "aefe": "Reproduire la présentation d'un relevé d'une banque du pays (colonnes, vocabulaire) en monnaie locale."
+  },
+  {
+    "slug": "droit-au-compte",
+    "titre": "Avoir un compte bancaire : un droit ?",
+    "question": "Une banque peut-elle refuser de m'ouvrir un compte ? Et que faire si cela arrive ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Enseignement moral et civique",
+    "famille": "Histoire-géographie et EMC",
+    "duree": "50 min",
+    "module": "compte",
+    "domaine": "Paysage financier",
+    "en_discipline": "Identifier un droit, la règle qui le garantit et la démarche pour le faire respecter ; argumenter à partir de situations.",
+    "sur_argent": "Comprendre à quoi sert un compte bancaire et savoir qu'en France, le droit au compte protège chacun.",
+    "deroule": [
+      "Question de départ (5 min) : « À quoi sert un compte bancaire ? » Liste au tableau.",
+      "Apport (10 min) : le droit au compte en France.",
+      "Étude de trois situations par groupes (20 min).",
+      "Mise en commun (10 min).",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "En France, toute personne domiciliée dans le pays a droit à un compte bancaire. Si une banque refuse d'ouvrir un compte, la personne peut s'adresser à la Banque de France, qui désigne une banque obligée d'ouvrir un compte avec des services bancaires de base. Un mineur ouvre un compte avec l'accord de ses représentants légaux.",
+      "donnees": [
+        "Situation 1 : Sami, 17 ans, commence un apprentissage. Son employeur doit lui verser son salaire par virement.",
+        "Situation 2 : Mme R. vient d'emménager en France. Deux banques ont refusé de lui ouvrir un compte.",
+        "Situation 3 : Léo, 14 ans, veut ouvrir un compte en ligne seul, sans le dire à ses parents."
+      ],
+      "consignes": [
+        "Pour chaque situation, explique pourquoi un compte est nécessaire.",
+        "Pour la situation 2, quelle démarche Mme R. peut-elle faire ?",
+        "Pour la situation 3, Léo peut-il ouvrir ce compte seul ? Pourquoi la loi protège-t-elle les mineurs ?",
+        "Rédige en deux phrases ce que garantit le droit au compte."
+      ]
+    },
+    "corrige": [
+      "Un compte permet de recevoir un salaire ou des aides, de payer par carte ou virement, de garder son argent en sécurité.",
+      "Situation 1 : Sami doit avoir un compte, ouvert avec l'accord de ses représentants légaux.",
+      "Situation 2 : Mme R. peut demander l'application du droit au compte à la Banque de France, avec la lettre de refus de la banque.",
+      "Situation 3 : non, il faut l'accord des représentants légaux. La règle protège un mineur contre des engagements qu'il ne pourrait pas assumer seul."
+    ],
+    "retenir": "Un compte bancaire est indispensable dans la vie quotidienne. En France, le droit au compte garantit à chacun de pouvoir en ouvrir un.",
+    "simplifier": "Ne traiter que les situations 1 et 3, à l'oral.",
+    "approfondir": "Comparer avec les règles d'un autre pays et débattre : l'accès à un compte doit-il être un droit ?",
+    "ressources": [
+      {"titre": "Je gère mon budget et mon compte bancaire", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/je-gere-mon-budget-et-mon-compte-bancaire"},
+      {"titre": "Se faire aider", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/se-faire-aider"}
+    ],
+    "aefe": "Le droit au compte est une règle française. Faire rechercher la règle du pays d'accueil et comparer : c'est l'occasion d'un vrai travail d'EMC sur les droits."
+  },
+  {
+    "slug": "epargne-tableur",
+    "titre": "Mon vélo en combien de mois ?",
+    "question": "Combien de mois dois-je économiser pour m'acheter un vélo à 600 € ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "55 min",
+    "module": "epargne",
+    "domaine": "Planification et gestion",
+    "en_discipline": "Utiliser un tableur (formule recopiée), modéliser par une fonction affine, résoudre une équation du premier degré.",
+    "sur_argent": "Épargner régulièrement vers un objectif ; mesurer l'effet du montant mis de côté et d'un apport de départ.",
+    "deroule": [
+      "Situation déclenchante (5 min) : le projet de vélo.",
+      "Tableur (20 min) : construire la feuille et recopier la formule.",
+      "Comparaison des trois scénarios (15 min).",
+      "Modélisation (10 min) : écrire la fonction, résoudre l'équation.",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Inès veut acheter un vélo à 600 €. Elle peut mettre de l'argent de côté chaque mois.",
+      "donnees": [
+        "Scénario 1 : elle part de 0 € et épargne 25 € par mois.",
+        "Scénario 2 : elle part de 0 € et épargne 40 € par mois.",
+        "Scénario 3 : elle reçoit 100 € à son anniversaire, puis épargne 25 € par mois."
+      ],
+      "consignes": [
+        "Dans un tableur, colonne A : les mois (0, 1, 2…) ; colonne B : l'argent épargné. Quelle formule écris-tu en B3 pour le scénario 1 ?",
+        "Pour chaque scénario, trouve le mois où Inès atteint 600 €.",
+        "Écris la fonction qui donne l'épargne du scénario 3 en fonction du nombre de mois x.",
+        "Résous l'équation qui donne le nombre de mois du scénario 3."
+      ]
+    },
+    "corrige": [
+      "Formule en B3 : =B2+25 (avec 0 en B2), recopiée vers le bas.",
+      "Scénario 1 : 600 ÷ 25 = 24 mois.",
+      "Scénario 2 : 600 ÷ 40 = 15 mois.",
+      "Scénario 3 : f(x) = 25x + 100. 25x + 100 = 600, donc 25x = 500 et x = 20 mois.",
+      "L'apport de 100 € fait gagner 4 mois par rapport au scénario 1."
+    ],
+    "retenir": "Plus j'épargne tôt et régulièrement, plus j'atteins vite mon objectif. Un apport de départ raccourcit le délai.",
+    "simplifier": "Travailler sur papier avec un tableau déjà commencé.",
+    "approfondir": "Ajouter un imprévu de 60 € au mois 6, pris sur l'épargne. Combien de mois de plus faut-il ?",
+    "ressources": [
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"},
+      {"titre": "Utilisation d'un tableur (exemple en SVT)", "source": "Académie d'Aix-Marseille, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/21191"}
+    ],
+    "aefe": "Choisir un objectif et des montants réalistes pour les élèves du pays."
+  },
+  {
+    "slug": "epargne-et-inflation",
+    "titre": "Mon épargne perd-elle de la valeur ?",
+    "question": "Si mes économies rapportent 1 % mais que les prix augmentent de 3 %, suis-je plus riche ou plus pauvre ?",
+    "niveau": "Cycle 4",
+    "classe": "3e",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "50 min",
+    "module": "epargne",
+    "domaine": "Argent et transactions",
+    "en_discipline": "Appliquer un pourcentage d'augmentation ; comparer deux évolutions.",
+    "sur_argent": "Comprendre l'inflation : ce qui compte, ce n'est pas la somme d'argent, mais ce qu'elle permet d'acheter (le pouvoir d'achat).",
+    "deroule": [
+      "Question de départ (5 min) : vote à main levée, plus riche ou plus pauvre ?",
+      "Calculs du scénario 1 (15 min).",
+      "Calculs du scénario 2 (10 min).",
+      "Débat (10 min) : pourquoi la somme a augmenté mais pas ce qu'on peut acheter ?",
+      "Trace écrite (10 min) : définir inflation et pouvoir d'achat."
+    ],
+    "eleve": {
+      "situation": "Yanis a 200 € sur un livret d'épargne. Avec cette somme, il pourrait acheter aujourd'hui exactement le panier d'objets qu'il désire. Données fictives.",
+      "donnees": [
+        "Scénario 1 : le livret rapporte 1 % par an. Les prix augmentent de 3 % en un an.",
+        "Scénario 2 : le livret rapporte 3 % par an. Les prix augmentent de 2 % en un an."
+      ],
+      "consignes": [
+        "Scénario 1 : combien Yanis a-t-il au bout d'un an ? Combien coûte le panier ?",
+        "Peut-il encore acheter le panier ? Combien lui manque-t-il ?",
+        "Même questions pour le scénario 2.",
+        "Explique avec tes mots ce qu'est l'inflation."
+      ]
+    },
+    "corrige": [
+      "Scénario 1 : 200 × 1,01 = 202 € ; le panier coûte 200 × 1,03 = 206 €. Il manque 4 €.",
+      "Yanis a plus d'euros, mais il peut acheter moins de choses : son pouvoir d'achat a baissé.",
+      "Scénario 2 : 200 × 1,03 = 206 € ; le panier coûte 200 × 1,02 = 204 €. Il lui reste 2 € après l'achat.",
+      "L'inflation est la hausse générale des prix : avec la même somme, on achète moins."
+    ],
+    "retenir": "Si mon épargne rapporte moins que la hausse des prix, je peux acheter moins de choses avec, même si la somme augmente.",
+    "simplifier": "Utiliser 100 € pour faciliter les calculs de pourcentage.",
+    "approfondir": "Calculer 202 ÷ 206 et interpréter : le pouvoir d'achat baisse d'environ 1,9 %.",
+    "ressources": [
+      {"titre": "La mesure du pouvoir d'achat", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/la-mesure-du-pouvoir-dachat"},
+      {"titre": "Pourquoi épargner ?", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/epargne-et-placements/pourquoi-epargner"}
+    ],
+    "aefe": "Dans certains pays du réseau, l'inflation est très forte : utiliser les chiffres officiels du pays rend la question très concrète pour les élèves."
+  },
+  {
+    "slug": "comptant-ou-douze-fois",
+    "titre": "Comptant ou en 12 fois ?",
+    "question": "Vaut-il mieux payer ma console 500 € comptant ou en 12 mensualités de 45 € ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Mathématiques",
+    "famille": "Mathématiques",
+    "duree": "45 min",
+    "module": "credit",
+    "domaine": "Planification et gestion",
+    "en_discipline": "Calcul numérique, calcul d'un pourcentage, lecture d'un budget mensuel.",
+    "sur_argent": "Un crédit permet d'acheter tout de suite mais coûte plus cher ; il faut vérifier sa capacité à rembourser chaque mois, imprévus compris.",
+    "deroule": [
+      "Situation déclenchante (5 min) : la publicité pour la console.",
+      "Calcul du coût total (10 min).",
+      "Le budget de Tom (15 min) : peut-il rembourser chaque mois ?",
+      "L'imprévu (10 min).",
+      "Trace écrite (5 min) : la mention obligatoire des publicités de crédit."
+    ],
+    "eleve": {
+      "situation": "Une console coûte 500 € comptant. Le magasin propose aussi de la payer en 12 mensualités de 45 €. Tom, 18 ans, a 60 € disponibles chaque mois une fois ses dépenses habituelles payées.",
+      "consignes": [
+        "Combien Tom paiera-t-il au total avec les 12 mensualités ?",
+        "Combien le crédit lui coûte-t-il ? Quel pourcentage du prix cela représente-t-il ?",
+        "Combien restera-t-il à Tom chaque mois s'il rembourse 45 € ?",
+        "Au 3e mois, Tom doit payer une réparation de vélo de 30 €. Que se passe-t-il ?",
+        "Une autre offre propose « 4 fois sans frais » : 4 × 125 €. Qu'en penses-tu ?"
+      ]
+    },
+    "corrige": [
+      "12 × 45 = 540 €.",
+      "Le crédit coûte 540 − 500 = 40 €, soit 40 ÷ 500 = 0,08 = 8 % du prix.",
+      "Il reste 60 − 45 = 15 € par mois.",
+      "Au 3e mois, il manque 30 − 15 = 15 € : Tom ne peut pas faire face sans épargne de côté.",
+      "« 4 fois sans frais » : 4 × 125 = 500 €, pas de surcoût. Mais Tom s'engage à payer 125 € par mois, plus que ses 60 € disponibles : c'est impossible pour lui."
+    ],
+    "retenir": "« Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. » Je compare le coût total et ce qu'il me reste chaque mois.",
+    "simplifier": "Seulement les questions 1 à 3.",
+    "approfondir": "Faire la différence entre ce pourcentage (8 % sur un an) et le TAEG affiché sur les offres de crédit, qui se calcule autrement.",
+    "ressources": [
+      {"titre": "Faire un crédit à la consommation", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/financer-un-projet/bien-de-consommation"},
+      {"titre": "Calculs de pourcentages", "source": "Académie d'Amiens, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/8402"}
+    ],
+    "aefe": "La mention obligatoire citée est française. Rechercher s'il existe une règle comparable dans le pays d'accueil."
+  },
+  {
+    "slug": "payer-plus-tard",
+    "titre": "« Achetez maintenant, payez plus tard »",
+    "question": "Qu'est-ce que cette publicité ne me dit pas quand elle me propose de payer plus tard ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Français",
+    "famille": "Français",
+    "duree": "55 min",
+    "module": "credit",
+    "domaine": "Paysage financier",
+    "en_discipline": "Analyser un texte argumentatif : modes et temps verbaux, implicite, procédés de persuasion ; réécrire un texte.",
+    "sur_argent": "Reconnaître un crédit déguisé, lire les conditions en petits caractères, calculer ce que coûte vraiment le « payer plus tard ».",
+    "deroule": [
+      "Lecture silencieuse (5 min) puis première impression (5 min).",
+      "Analyse de la langue (20 min) : impératifs, adverbes de temps, promesses.",
+      "Les petites lignes (10 min) : ce que coûte l'offre.",
+      "Réécriture (10 min) : une version honnête de l'annonce.",
+      "Bilan (5 min)."
+    ],
+    "eleve": {
+      "situation": "Voici une publicité fictive pour un casque audio à 150 €.",
+      "donnees": [
+        "En gros : « Le casque de vos rêves, MAINTENANT ! Payez plus tard, en 3 fois, en 1 clic. Offre limitée : foncez ! »",
+        "En petits caractères : « Paiement en 3 fois avec des frais de 2,5 % du montant de l'achat. Sous réserve d'acceptation. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. »"
+      ],
+      "consignes": [
+        "Relève les verbes à l'impératif et les mots qui expriment l'urgence. Quel effet cherchent-ils ?",
+        "Quelle information importante n'apparaît que dans les petits caractères ?",
+        "Calcule le prix total réellement payé et le montant de chaque versement.",
+        "Réécris l'annonce en trois phrases honnêtes qui donnent toutes les informations utiles."
+      ]
+    },
+    "corrige": [
+      "Impératifs : « payez », « foncez ». Urgence : « maintenant », « offre limitée », « en 1 clic ». Effet : faire décider vite, sans réfléchir.",
+      "Les petits caractères révèlent des frais et le fait qu'il s'agit d'un crédit.",
+      "Frais : 150 × 2,5 % = 3,75 €. Total : 153,75 €, soit 3 versements de 51,25 €.",
+      "Exemple de réécriture : « Ce casque coûte 150 €. Vous pouvez le payer en 3 fois 51,25 €, soit 153,75 € au total. C'est un crédit : vérifiez que vous pourrez payer chaque mois. »"
+    ],
+    "retenir": "« Payer plus tard », c'est emprunter. Je lis les petits caractères et je calcule le prix total avant de cliquer.",
+    "simplifier": "Fournir la liste des mots à repérer ; calcul guidé.",
+    "approfondir": "Comparer avec une publicité réelle de paiement fractionné et vérifier la présence de la mention obligatoire.",
+    "ressources": [
+      {"titre": "Comprendre et réaliser une affiche de publicité", "source": "Académie de Poitiers, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/16923"},
+      {"titre": "Faire un crédit à la consommation", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/financer-un-projet/bien-de-consommation"}
+    ],
+    "aefe": "Les applications de paiement fractionné existent dans beaucoup de pays : en faire analyser une version en langue locale en lien avec le professeur de langue."
+  },
+  {
+    "slug": "paiement-sans-contact",
+    "titre": "Comment marche le paiement sans contact ?",
+    "question": "Quand je pose ma carte ou mon téléphone sur le terminal, que se passe-t-il, et pourquoi faut-il parfois taper son code ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Technologie",
+    "famille": "Technologie, SNT et NSI",
+    "duree": "55 min",
+    "module": "paiement",
+    "domaine": "Argent et transactions",
+    "en_discipline": "Décrire une chaîne d'information et un réseau ; communication sans fil à courte portée (NFC) ; sécurité des échanges de données.",
+    "sur_argent": "Connaître les moyens de paiement (espèces, carte, virement, téléphone), leurs avantages, leurs risques et les plafonds de sécurité.",
+    "deroule": [
+      "Situation déclenchante (5 min) : les deux paiements d'Inès.",
+      "Schéma de la chaîne (20 min) : qui communique avec qui ?",
+      "Pourquoi un plafond ? (10 min)",
+      "Tableau comparatif des moyens de paiement (15 min).",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Inès paie 4,20 € à la boulangerie en approchant sa carte du terminal. Le soir, elle paie 62 € dans un magasin : le terminal lui demande de taper son code.",
+      "donnees": [
+        "La carte contient une puce et une antenne. La communication sans contact (NFC) ne fonctionne qu'à quelques centimètres.",
+        "Le terminal du commerçant envoie une demande d'autorisation à la banque du client, qui répond oui ou non.",
+        "En France, les banques fixent un plafond par paiement sans contact, souvent 50 €, et demandent le code de temps en temps."
+      ],
+      "consignes": [
+        "Dessine la chaîne : carte, terminal, banque du commerçant, banque du client. Indique le sens des informations.",
+        "Pourquoi la communication est-elle limitée à quelques centimètres ?",
+        "Pourquoi le terminal a-t-il demandé le code pour 62 € ?",
+        "Complète un tableau : espèces, carte, virement, paiement par téléphone. Pour chacun : un avantage, un risque."
+      ]
+    },
+    "corrige": [
+      "Carte → terminal (NFC) → banque du commerçant → banque du client (autorisation) → retour vers le terminal.",
+      "La courte portée limite le risque qu'un appareil lise la carte à distance sans que son propriétaire le sache.",
+      "62 € dépasse le plafond du sans contact : le code prouve que c'est bien la propriétaire de la carte qui paie. Le plafond limite la perte en cas de vol.",
+      "Exemples : espèces (on voit ce qu'on dépense / perte ou vol) ; carte (pratique / dépenses moins visibles, vol) ; virement (traçable / erreur de destinataire, arnaque au faux conseiller) ; téléphone (rapide, protégé par le déverrouillage / batterie, téléphone perdu)."
+    ],
+    "retenir": "Chaque moyen de paiement a ses avantages et ses risques. Le plafond et le code protègent mon argent.",
+    "simplifier": "Schéma à compléter avec des étiquettes à placer.",
+    "approfondir": "Rechercher pourquoi un paiement par téléphone peut être plus sûr qu'une carte (numéro de carte remplacé par un code temporaire).",
+    "ressources": [
+      {"titre": "Les moyens de paiement", "source": "Banque de France", "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-moyens-de-paiements"},
+      {"titre": "Comment les données peuvent-elles être interceptées ?", "source": "Académie de Nancy-Metz, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/24686"}
+    ],
+    "aefe": "Les plafonds et les usages varient beaucoup d'un pays à l'autre (paiement mobile très répandu dans certains pays) : faire enquêter les élèves localement."
+  },
+  {
+    "slug": "payer-a-l-etranger",
+    "titre": "Payer en voyage scolaire",
+    "question": "Ce sweat coûte 25 £. Combien vais-je vraiment payer en euros, et vaut-il mieux payer par carte ou en espèces ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Langues vivantes",
+    "famille": "Langues vivantes",
+    "duree": "55 min",
+    "module": "paiement",
+    "domaine": "Argent et transactions",
+    "en_discipline": "Interagir en langue étrangère dans une situation d'achat : demander un prix, un moyen de paiement, des frais ; comprendre une réponse.",
+    "sur_argent": "Convertir un prix avec un taux de change, repérer les frais d'un paiement à l'étranger, comparer carte et espèces.",
+    "deroule": [
+      "Mise en situation (5 min) : le voyage scolaire à Londres.",
+      "Lexique et dialogue (20 min) : « How much is it? », « Can I pay by card? », « Is there a fee? ».",
+      "Calculs (15 min) : carte ou espèces.",
+      "Jeu de rôle en binômes (10 min).",
+      "Bilan (5 min)."
+    ],
+    "eleve": {
+      "situation": "En voyage scolaire à Londres, tu veux acheter un sweat à 25 £. Données fictives.",
+      "donnees": [
+        "Taux de change : 1 € = 0,85 £.",
+        "Ta banque facture 2 % de frais sur chaque paiement par carte hors de la zone euro.",
+        "Au bureau de change de l'aéroport, on t'a donné 0,80 £ pour 1 €."
+      ],
+      "consignes": [
+        "Prépare le dialogue avec le vendeur en anglais : demander le prix, le moyen de paiement, l'existence de frais.",
+        "Combien coûte le sweat en euros au taux de 0,85 £ ?",
+        "Combien paies-tu en euros par carte, frais compris ?",
+        "Combien t'a coûté en euros l'argent en espèces nécessaire, au taux du bureau de change ?",
+        "Quel moyen de paiement était le plus avantageux ici ?"
+      ]
+    },
+    "corrige": [
+      "Dialogue : « How much is this sweatshirt? » – « It's twenty-five pounds. » – « Can I pay by card? Is there a fee? »",
+      "25 ÷ 0,85 ≈ 29,41 €.",
+      "Par carte : 29,41 × 1,02 ≈ 30,00 €.",
+      "En espèces : 25 ÷ 0,80 = 31,25 €.",
+      "Ici, la carte revient moins cher : le bureau de change appliquait un taux défavorable. Il faut comparer à chaque fois."
+    ],
+    "retenir": "À l'étranger, je vérifie le taux de change et les frais. Le moyen de paiement le plus avantageux n'est pas toujours le même.",
+    "simplifier": "Taux simplifié : 1 € = 1 £ ; seulement les frais de 2 %.",
+    "approfondir": "Le terminal propose de payer « en euros » au lieu de livres, avec son propre taux. Pourquoi faut-il être prudent ?",
+    "ressources": [
+      {"titre": "Payer et transférer à l'étranger", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/payer-et-transferer-etranger"},
+      {"titre": "Travailler en plan de vol ou de travail pour visiter des villes", "source": "Académie de Poitiers, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/20796"},
+      {"titre": "Budget vacances", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/budget/preparer-vacances"}
+    ],
+    "aefe": "Situation idéale pour le réseau : les élèves vivent déjà avec deux monnaies. Remplacer la livre par la monnaie du pays d'accueil et l'anglais par la langue enseignée."
+  },
+  {
+    "slug": "faux-sms",
+    "titre": "Faux SMS et abonnements cachés",
+    "question": "Comment reconnaître un faux SMS qui veut me voler mon argent ?",
+    "niveau": "Cycle 4",
+    "classe": "4e – 3e",
+    "discipline": "Éducation aux médias et à l'information",
+    "famille": "Documentation et EMI",
+    "duree": "55 min",
+    "module": "arnaques",
+    "domaine": "Paysage financier",
+    "en_discipline": "Évaluer la fiabilité d'un message : expéditeur, lien, intention, indices de manipulation.",
+    "sur_argent": "Reconnaître l'hameçonnage et les abonnements cachés ; connaître les bons réflexes et où signaler.",
+    "deroule": [
+      "Tri rapide (10 min) : vrai ou faux message ?",
+      "Grille d'indices (15 min) : urgence, lien, demande d'information, expéditeur.",
+      "L'abonnement caché (15 min) : calculer le vrai coût.",
+      "Les bons réflexes (10 min).",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Voici trois SMS reçus sur un téléphone (fictifs) et une offre d'application.",
+      "donnees": [
+        "SMS 1 : « Votre colis est bloqué. Réglez 1,99 € de frais de livraison ici : http://colis-livr.info/a7 »",
+        "SMS 2 : « ALERTE : votre compte bancaire est suspendu. Cliquez MAINTENANT pour le réactiver : http://banq-secur.net »",
+        "SMS 3 : « Le collège vous informe que la sortie de jeudi est reportée. Plus d'informations sur l'ENT. »",
+        "Offre d'application : « Essai 1 € seulement ! » En petits caractères : « puis 9 € par mois, engagement 12 mois »."
+      ],
+      "consignes": [
+        "Quels SMS sont probablement des arnaques ? Relève trois indices pour chacun.",
+        "Que risques-tu en cliquant sur le lien et en donnant tes informations ?",
+        "Que faut-il faire en cas de doute ?",
+        "Calcule le coût de l'application sur 12 mois."
+      ]
+    },
+    "corrige": [
+      "SMS 1 et 2 : arnaques probables. Indices : urgence, lien inconnu qui n'est pas l'adresse officielle, demande de paiement ou de connexion, menace.",
+      "SMS 3 : pas de lien ni de demande d'argent, renvoie vers l'ENT habituel.",
+      "Risque : la page imite un vrai site et récupère les identifiants ou le numéro de carte.",
+      "Bons réflexes : ne pas cliquer ; passer par l'application ou le site officiel tapé soi-même ; en parler à un adulte ; en France, signaler le SMS en le transférant au 33700.",
+      "Application : 1 € le premier mois puis 11 × 9 = 99 €, soit 100 € sur 12 mois."
+    ],
+    "retenir": "Urgence + lien + demande d'argent ou d'identifiants = danger. Je ne clique pas, je vérifie par moi-même et je signale.",
+    "simplifier": "Deux SMS seulement ; grille d'indices fournie.",
+    "approfondir": "Créer une affiche de prévention pour le collège avec les cinq signaux d'alerte.",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"},
+      {"titre": "Jeu d'évasion sur les données personnelles", "source": "Académie de Nice, Édubase", "url": "https://edubase.eduscol.education.fr/fiche/19700"},
+      {"titre": "Jeu d'évasion sur l'identité numérique", "source": "Édubase", "url": "https://edubase.eduscol.education.fr/fiche/17821"}
+    ],
+    "aefe": "Le 33700 est le numéro de signalement français. Indiquer aux élèves le service équivalent du pays d'accueil."
+  },
+  {
+    "slug": "doubler-son-argent",
+    "titre": "« J'ai transformé 100 € en 2 000 € »",
+    "question": "Une publication promet de multiplier mon argent par 20 en un mois. Comment savoir si c'est une arnaque ?",
+    "niveau": "Cycle 4",
+    "classe": "3e",
+    "discipline": "Français et EMI",
+    "famille": "Documentation et EMI",
+    "duree": "55 min",
+    "module": "arnaques",
+    "domaine": "Risque et rendement",
+    "en_discipline": "Identifier l'auteur et l'intention d'un message ; distinguer fait, opinion et promesse ; repérer les procédés de manipulation.",
+    "sur_argent": "Un gain élevé et rapide « sans risque » n'existe pas. Vérifier qui propose un placement avant de verser de l'argent.",
+    "deroule": [
+      "Lecture de la publication (5 min) et réactions (5 min).",
+      "Analyse par groupes (20 min) : auteur, preuves, promesse, pression.",
+      "Calcul (10 min) : que promet vraiment l'annonce ?",
+      "Bons réflexes (10 min).",
+      "Trace écrite (5 min)."
+    ],
+    "eleve": {
+      "situation": "Publication fictive d'un compte suivi par 80 000 personnes sur un réseau social.",
+      "donnees": [
+        "« J'ai transformé 100 € en 2 000 € en un mois grâce à CryptoMax ! 💸 Garanti sans risque. Plus que 10 places, écris-moi en message privé avant ce soir ! #liberté #argentfacile »"
+      ],
+      "consignes": [
+        "Qui est l'auteur ? Que sait-on vraiment de lui ? Quelles preuves donne-t-il ?",
+        "Relève les mots qui créent l'urgence et ceux qui rassurent.",
+        "Calcule le gain promis en pourcentage.",
+        "Pourquoi l'auteur a-t-il peut-être intérêt à ce que tu investisses ?",
+        "Que faire avant de verser de l'argent à quelqu'un qui propose un placement ?"
+      ]
+    },
+    "corrige": [
+      "Auteur inconnu, aucune preuve vérifiable : une capture d'écran se truque facilement. Le nombre d'abonnés n'est pas une preuve.",
+      "Urgence : « plus que 10 places », « avant ce soir ». Réassurance : « garanti sans risque ».",
+      "Gain : 2 000 − 100 = 1 900 €, soit 1 900 % en un mois. Aucun placement sérieux ne promet cela.",
+      "L'auteur peut être payé pour faire de la publicité, ou chercher à récupérer l'argent des personnes qui le contactent.",
+      "Vérifier si la plateforme est autorisée ; en France, consulter les listes noires de l'AMF ; en parler à un adulte ; ne jamais verser d'argent sous pression."
+    ],
+    "retenir": "Plus un gain promis est élevé et rapide, plus le risque est grand. « Sans risque » et « gain énorme » ne vont jamais ensemble.",
+    "simplifier": "Grille d'analyse guidée en quatre questions.",
+    "approfondir": "Écrire une réponse argumentée à la publication pour prévenir les autres abonnés.",
+    "ressources": [
+      {"titre": "Sachez reconnaître les arnaques", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/arnaques/reconnaitre-arnaques"},
+      {"titre": "Je m'informe sur les placements financiers", "source": "Banque de France", "url": "https://www.mesquestionsdargent.fr/jeunes/s-informer-placements-financiers"}
+    ],
+    "aefe": "Les listes de l'AMF concernent la France. Chercher l'autorité de surveillance financière du pays d'accueil et ses mises en garde."
+  }
+]
