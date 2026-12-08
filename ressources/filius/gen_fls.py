@@ -450,6 +450,10 @@ def build(out):
     itf(t4, "TECHNO-01")["mask"] = M16
     files["p3-ticket4-masque.fls"] = t4
 
+    t5 = college("Collège Lumière — ticket n° 5 : la salle de technologie n'imprime plus", net_t, 1, True, lab_t)
+    t5.cables.remove(("IMP-TECHNO", "SWITCH-TECHNO"))
+    files["p3-ticket5-imprimante-techno.fls"] = t5
+
     for name, net in files.items():
         save(net, os.path.join(out, name))
         print(f"écrit  {name:40s} {len(net.nodes):2d} équipements, {len(net.cables):2d} câbles")
@@ -511,6 +515,9 @@ def check(files):
     expect("p3-ticket4-masque.fls", "TECHNO-01", "192.168.2.10", False)
     expect("p3-ticket4-masque.fls", "TECHNO-02", "192.168.2.10", True)
 
+    expect("p3-ticket5-imprimante-techno.fls", "TECHNO-01", "192.168.1.50", False)
+    expect("p3-ticket5-imprimante-techno.fls", "TECHNO-01", "192.168.1.11", True)
+
     # chaque ticket réparé redonne un réseau complet
     fixes = {
         "p3-ticket1-imprimante-cdi.fls": lambda n: itf(n, "IMP-CDI").update(ip="192.168.2.50"),
@@ -518,6 +525,7 @@ def check(files):
         "p3-ticket3-salle-des-profs.fls": lambda n: [itf(n, h).update(gw="192.168.3.1")
                                                     for h in ("PROF-01", "PROF-02", "IMP-PROF")],
         "p3-ticket4-masque.fls": lambda n: itf(n, "TECHNO-01").update(mask=M24),
+        "p3-ticket5-imprimante-techno.fls": lambda n: n.cable("IMP-TECHNO", "SWITCH-TECHNO"),
     }
     for f, fix in fixes.items():
         fix(files[f])

@@ -11,6 +11,7 @@ Sur chaque poste de ces fichiers, la **Ligne de commande** est déjà installée
 | `p3-ticket2-adresse-en-double.fls` | élèves (mission 7) | TECHNO-02 a l'adresse 192.168.1.10, déjà prise par TECHNO-01 (attendu : 192.168.1.11). |
 | `p3-ticket3-salle-des-profs.fls` | élèves (mission 7) | PROF-01, PROF-02 et IMP-PROF ont la passerelle 192.168.1.1 au lieu de 192.168.3.1. |
 | `p3-ticket4-masque.fls` | élèves (mission 7) | TECHNO-01 a le masque 255.255.0.0 au lieu de 255.255.255.0. |
+| `p3-ticket5-imprimante-techno.fls` | élèves (mission 7) | IMP-TECHNO n'est relié à aucun câble. |
 | `p3-corrige-reseau-college.fls` | professeur | Réseau du collège entièrement configuré (plan d'adressage de la correction). |
 | `p3-corrige-defi-administration.fls` | professeur | Corrigé du défi : 5e interface du routeur et espace administratif 192.168.50.0. |
 
