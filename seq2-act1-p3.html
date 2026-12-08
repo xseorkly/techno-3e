@@ -5,7 +5,7 @@
 <script defer src="assets/mesure.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les chemins de l'information — partie 3 : configurer le réseau avec Filius</title>
+<title>Les chemins de l'information — partie 3 : configurer le réseau du collège avec Filius</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -288,6 +288,113 @@ table.routage th{background:var(--teal-pale);color:var(--teal);font-family:"Arch
 @media print{.barre,.chrono{display:none}}
 </style>
 <link rel="stylesheet" href="assets/site-addons.css">
+<style>
+/* ---------- Partie 3 : compléments ---------- */
+.bloc .corps{min-width:0}
+.assoc{grid-template-columns:minmax(0,1fr)}
+.paire select{max-width:100%;text-overflow:ellipsis}
+.seance{display:flex;align-items:center;gap:12px;margin:44px 0 0;font-family:"Archivo",sans-serif;
+  font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--magenta)}
+.seance::after{content:"";flex:1;height:1px;background:var(--trait)}
+.chrono a.sep{flex:0 0 auto;min-width:0;padding:12px 4px;color:var(--trait);pointer-events:none}
+
+.telech{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);padding:16px 18px;margin:14px 0}
+.telech .vt{font-weight:600;margin:0 0 10px}
+.telech ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.telech li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15.5px}
+.telech li span{flex:1;min-width:200px;color:var(--doux);font-size:14.5px}
+.fls{display:inline-flex;align-items:center;gap:8px;font-family:"Archivo",sans-serif;font-weight:600;font-size:14.5px;
+  background:var(--teal);color:#fff;text-decoration:none;border-radius:8px;padding:8px 14px;flex:none}
+.fls:hover{background:#0b5a58}
+.fls::before{content:"";width:14px;height:14px;flex:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3z M2 14h12v2H2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3z M2 14h12v2H2z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.schema-college{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--trait);border-radius:8px;margin:16px 0 6px}
+.legende{font-size:13.5px;color:var(--doux);margin:0 0 14px;text-align:center}
+
+table.tab{border-collapse:collapse;width:100%;font-size:15px;background:var(--carte)}
+table.tab th,table.tab td{border:1px solid var(--trait);padding:7px 10px;text-align:left;vertical-align:middle}
+table.tab th{background:var(--teal-pale);color:var(--teal);font-family:"Archivo",sans-serif;font-weight:600;font-size:13px}
+table.tab td.nom{font-family:"Archivo",sans-serif;font-weight:600;font-size:14.5px;white-space:nowrap}
+table.tab input,table.tab select,table.tab textarea{width:100%;min-width:0;font:inherit;font-size:15px;padding:7px 8px;
+  border:1px solid var(--trait);border-radius:6px;background:#fff;color:var(--encre)}
+table.tab textarea{min-height:58px;line-height:1.45;padding:7px 8px;font-size:14.5px}
+table.tab input:focus,table.tab select:focus,table.tab textarea:focus{outline:0;border-color:var(--teal);box-shadow:none}
+table.tab tr.zone td{background:#F7FAFA;color:var(--doux);font-size:13px;font-weight:600;letter-spacing:.02em}
+.deroule{overflow-x:auto;margin:10px 0 4px;border-radius:8px}
+td.verif{width:34px;text-align:center;font-size:16px}
+td.verif.ok{color:var(--ok)} td.verif.ko{color:var(--magenta)}
+.retour{font-size:14px;color:var(--doux);margin:8px 0 0;min-height:1.4em}
+.retour b{color:var(--magenta);font-weight:600}
+.retour.tout-bon b{color:var(--ok)}
+
+.regles{background:var(--carte);border:1px solid var(--trait);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;
+  padding:12px 16px;margin:10px 0 14px;font-size:15.5px}
+.regles ul{margin:6px 0 0;padding-left:20px}
+.regles li{margin-bottom:4px}
+
+.ipdemo{display:flex;gap:6px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.ipdemo .oct{min-width:62px;text-align:center}
+.ipdemo .oct b{display:block;font-family:"Archivo",sans-serif;font-size:24px;padding:8px 10px;border-radius:8px;border:2px solid}
+.ipdemo .oct.res b{background:var(--teal-pale);border-color:var(--teal);color:var(--teal)}
+.ipdemo .oct.mac b{background:#FDECF2;border-color:var(--magenta);color:var(--magenta)}
+.ipdemo .oct small{display:block;font-size:12px;color:var(--doux);margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.ipdemo .pt{font-size:24px;font-weight:700;padding-bottom:22px;color:var(--doux)}
+.leg{display:flex;gap:18px;justify-content:center;font-size:13.5px;color:var(--doux);margin:0 0 6px;flex-wrap:wrap}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.labo{background:var(--carte);border:1px solid var(--teal);border-radius:var(--r);padding:16px 18px;margin:14px 0}
+.labo .vt{font-weight:600;margin:0 0 3px}
+.labo .vs{color:var(--doux);font-size:14.5px;margin:0 0 12px}
+.labo .boutons{display:flex;gap:8px;flex-wrap:wrap}
+.labo .boutons button{font:inherit;font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;padding:8px 16px;
+  border:1px solid var(--trait);border-radius:8px;background:#fff;color:var(--encre);cursor:pointer}
+.labo .boutons button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.labo .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.labo .chiffres div{background:var(--papier);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--doux)}
+.labo .chiffres b{display:block;font-family:"Archivo",sans-serif;font-size:19px;color:var(--encre)}
+.labo .phrase{font-size:15px;margin:12px 0 0}
+.labo label.bin{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--doux);margin-top:10px;cursor:pointer}
+
+.aides{display:grid;gap:6px;margin:12px 0 4px}
+.aides details{background:var(--carte);border:1px dashed var(--trait);border-radius:8px}
+.aides summary{cursor:pointer;padding:9px 14px;font-size:14.5px;color:var(--doux);font-family:"Archivo",sans-serif;font-weight:600}
+.aides summary::marker{color:var(--teal)}
+.aides details[open]{border-style:solid;border-color:var(--teal)}
+.aides .in{padding:0 14px 12px;font-size:15px}
+.aides .in ol,.aides .in ul{margin:4px 0 0;padding-left:20px}
+.aides .in li{margin-bottom:4px}
+
+.pred{display:grid;gap:10px}
+.pred .ligne{gap:10px 16px}
+.pred .ligne .cle{min-width:260px;flex:1}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--trait);border-radius:8px;
+  padding:7px 12px;cursor:pointer;font-size:15px;background:#fff}
+.radios label:has(input:checked){border-color:var(--teal);background:var(--teal-pale)}
+.radios input{accent-color:var(--teal);margin:0}
+table.tab .radios label{padding:5px 9px;font-size:14px}
+
+.terminal{background:#14262B;color:#D9F2EE;border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:13.5px;line-height:1.55;white-space:pre-wrap;margin:12px 0}
+.terminal .p{color:#7FD1C7}
+
+.ticket{background:var(--carte);border:1px solid var(--trait);border-top:4px solid var(--magenta);border-radius:var(--r);
+  padding:16px 18px;margin:14px 0}
+.ticket .num{font-family:"Archivo",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--magenta);margin:0}
+.ticket h4{font-family:"Archivo",sans-serif;font-size:17px;margin:2px 0 6px}
+.ticket p.sympt{font-size:15.5px;margin:0 0 12px}
+.ticket .grille.trois .mini textarea{min-height:90px}
+
+.defi{background:linear-gradient(180deg,#FFF8E6,#fff);border:1px solid #E8C770;border-radius:var(--r);padding:18px 20px}
+.defi .badge{display:inline-block;font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;background:#E8B530;color:#3A2A00;border-radius:20px;padding:3px 10px;margin-bottom:6px}
+.corr table{border-collapse:collapse;width:100%;font-size:14.5px;margin:6px 0 16px}
+.corr th,.corr td{border:1px solid var(--trait);padding:6px 9px;text-align:left;vertical-align:top}
+.corr th{background:var(--teal-pale);color:var(--teal);font-family:"Archivo",sans-serif;font-size:13px}
+.corr .fls{margin:4px 8px 8px 0}
+</style>
 
 <style>.pager{max-width:820px;margin:22px auto 120px;padding:0 20px;display:flex;justify-content:space-between;gap:12px}.pager a{flex:1;text-decoration:none;border:1px solid #D2DEDE;border-radius:9px;background:#fff;padding:11px 14px;color:#0E6E6B;font-family:"Archivo",sans-serif;font-weight:600}.pager a:last-child{text-align:right}.pager a:hover{background:#E2EFEE;border-color:#0E6E6B}@media print{.pager{display:none}}</style>
 
@@ -400,10 +507,20 @@ document.getElementById("navfiches").addEventListener("change", function(){
       <img src="img/logo-lfv.png" alt="Lycée français de Vienne" onerror="this.remove()">
       <p class="fil">Technologie · Séquence 2 · Activité 1</p>
     </div>
-    <h1 class="titre">Les chemins de l'information — partie 3 : configurer le réseau avec Filius</h1>
-    <p class="sous">T10 — La circulation de l'information dans un réseau · 55 min</p>
+    <h1 class="titre">Les chemins de l'information — partie 3 : configurer le réseau du collège avec Filius</h1>
+    <p class="sous">T10 — La circulation de l'information dans un réseau · 2 séances de 55 min · en binôme</p>
     <nav class="chrono" id="chrono" aria-label="Étapes de l'activité">
-      <a href="#niveau3"><b>55′</b>Filius</a>
+      <a href="#situation"><b>5′</b>Mission</a>
+      <a href="#m1"><b>5′</b>Besoins</a>
+      <a href="#m2"><b>15′</b>Construire</a>
+      <a href="#m3"><b>15′</b>Adresses</a>
+      <a href="#m4"><b>15′</b>Masque</a>
+      <a class="sep" aria-hidden="true" tabindex="-1">|</a>
+      <a href="#m5"><b>15′</b>Routeur</a>
+      <a href="#m6"><b>15′</b>Tester</a>
+      <a href="#m7"><b>15′</b>Pannes</a>
+      <a href="#bilan"><b>10′</b>Bilan</a>
+      <a href="#defi"><b>+</b>Défi</a>
     </nav>
   </header>
 
@@ -411,8 +528,8 @@ document.getElementById("navfiches").addEventListener("change", function(){
     <div class="champ"><label for="nom">Nom</label><input id="nom" autocomplete="family-name"></div>
     <div class="champ"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"></div>
     <div class="champ"><label for="classe">Classe</label><input id="classe" placeholder="3e A"></div>
-    <div class="champ"><label for="groupe">Groupe</label><input id="groupe"></div>
-    <div class="champ"><label for="role">Rôle dans le groupe</label><input id="role"></div>
+    <div class="champ"><label for="groupe">Binôme avec</label><input id="groupe"></div>
+    <div class="champ"><label for="role">Rôle dans le binôme</label><input id="role" placeholder="pilote / navigateur"></div>
     <div class="champ"><label for="date">Date</label><input id="date" type="date"></div>
   </section>
 
@@ -430,36 +547,96 @@ document.getElementById("navfiches").addEventListener("change", function(){
       <ul>
         <li>N1 — Je sais qu'une information est acheminée entre réseaux grâce à son adresse IP et à des tables de routage, et que la quantité de données transmise par seconde s'appelle le débit</li>
         <li>N2 — et je sais expliquer, avec mes mots, le rôle d'une table de routage, l'effet du débit sur la vitesse de circulation d'une information, et la différence entre une adresse IP privée et une adresse IP publique</li>
-        <li>N3 — et je sais configurer et tester, sur un réseau simulé, les adresses IP et les passerelles permettant à plusieurs réseaux de communiquer entre eux</li>
+        <li><b>N3 — et je sais configurer et tester, sur un réseau simulé, les adresses IP et les passerelles permettant à plusieurs réseaux de communiquer entre eux</b> ← niveau visé</li>
         <li>N4 — et je sais expliquer, adresses IP, tables de routage et débits à l'appui, comment une information est acheminée entre plusieurs réseaux et pourquoi le chemin choisi dépend à la fois du routage et de l'état du trafic</li>
       </ul>
     </div>
   </details>
 
+  <div class="bandeau" style="margin-top:18px">
+    <p>Garde la fiche d'aide ouverte dans un autre onglet : vocabulaire, commandes, réglages Filius et checklist de dépannage.</p>
+    <a href="outils/aide-reseau.html" target="_blank" rel="noopener">Ouvrir la fiche d'aide</a>
+  </div>
 
+  <!-- ===================================================== SÉANCE 1 -->
+  <p class="seance">Séance 1 — construire et comprendre</p>
 
-
-
-
-  <article class="bloc" id="niveau3">
-    <div class="marge"><span class="duree">55′</span></div>
+  <article class="bloc" id="situation">
+    <div class="marge"><span class="duree">5′</span></div>
     <div class="corps">
-      <h2>Activité — niveau 3 : configurer un réseau avec Filius</h2>
-      <p class="amorce">Maintenant que vous connaissez le rôle de l'adresse IP, de la table de routage et du débit, vous allez configurer un réseau simulé avec le logiciel Filius pour observer concrètement comment une information y circule.</p>
-      <p class="consigne">Coche chaque étape au fur et à mesure. Chaque vidéo se lance dans la page.</p>
-      <div class="bandeau">
-        <p>Garde la fiche d'aide ouverte dans un autre onglet : vocabulaire, commandes, réglages Filius et checklist de dépannage.</p>
-        <a href="outils/aide-reseau.html" target="_blank" rel="noopener">Ouvrir la fiche d'aide</a>
+      <h2>Votre mission</h2>
+      <div class="situation">
+        <p>Le collège vient de réaménager quatre espaces : la <b>salle de technologie</b>, le <b>CDI</b>, la <b>salle des professeurs</b> et la <b>salle des serveurs</b>. Les ordinateurs et les imprimantes sont installés, mais rien ne communique encore : les élèves ne peuvent pas imprimer, les professeurs n'atteignent pas le serveur du collège.</p>
+        <p style="margin-top:12px">Le responsable informatique vous confie une mission : <b>concevoir, configurer et tester le futur réseau avec le simulateur Filius</b>, avant l'installation réelle.</p>
+      </div>
+      <p class="amorce" style="margin-top:14px"><b>Problématique.</b> Comment relier et configurer les équipements d'un collège pour qu'ils communiquent dans une même salle, puis d'une salle à l'autre ?</p>
+      <svg class="schema-college" viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma du réseau cible : quatre salles reliées chacune par un switch à un routeur central"><style>.t{font:600 13px Archivo,Arial,sans-serif;fill:#14262B}.p{font:600 10.5px Arial,sans-serif;fill:#14262B}.r{font:12px Arial,sans-serif;fill:#5A6C71}</style><rect x="10" y="10" width="330" height="170" rx="12" fill="#E2EFEE" stroke="#0E6E6B" stroke-width="1.5"/><rect x="420" y="10" width="330" height="170" rx="12" fill="#FDF0DE" stroke="#C9821B" stroke-width="1.5"/><rect x="10" y="250" width="330" height="170" rx="12" fill="#E8ECFA" stroke="#4255A8" stroke-width="1.5"/><rect x="420" y="250" width="330" height="170" rx="12" fill="#FDECF2" stroke="#C2185B" stroke-width="1.5"/><line x1="65.0" y1="72" x2="175.0" y2="151" stroke="#5A6C71" stroke-width="1.6"/><line x1="175.0" y1="72" x2="175.0" y2="151" stroke="#5A6C71" stroke-width="1.6"/><line x1="285.0" y1="72" x2="175.0" y2="151" stroke="#5A6C71" stroke-width="1.6"/><line x1="175.0" y1="164" x2="380" y2="215" stroke="#C2185B" stroke-width="2.4" stroke-dasharray="6 4"/><line x1="475.0" y1="72" x2="585.0" y2="151" stroke="#5A6C71" stroke-width="1.6"/><line x1="585.0" y1="72" x2="585.0" y2="151" stroke="#5A6C71" stroke-width="1.6"/><line x1="695.0" y1="72" x2="585.0" y2="151" stroke="#5A6C71" stroke-width="1.6"/><line x1="585.0" y1="164" x2="380" y2="215" stroke="#C2185B" stroke-width="2.4" stroke-dasharray="6 4"/><line x1="65.0" y1="368" x2="175.0" y2="285" stroke="#5A6C71" stroke-width="1.6"/><line x1="175.0" y1="368" x2="175.0" y2="285" stroke="#5A6C71" stroke-width="1.6"/><line x1="285.0" y1="368" x2="175.0" y2="285" stroke="#5A6C71" stroke-width="1.6"/><line x1="175.0" y1="272" x2="380" y2="215" stroke="#C2185B" stroke-width="2.4" stroke-dasharray="6 4"/><line x1="585.0" y1="368" x2="585.0" y2="285" stroke="#5A6C71" stroke-width="1.6"/><line x1="585.0" y1="272" x2="380" y2="215" stroke="#C2185B" stroke-width="2.4" stroke-dasharray="6 4"/><text class="t" x="24" y="32">Salle de technologie</text><text class="r" x="326" y="32" text-anchor="end">réseau 192.168.10.0</text><rect x="21.0" y="52" width="88" height="40" rx="7" fill="#fff" stroke="#0E6E6B" stroke-width="1.3"/><text class="p" x="65.0" y="70" text-anchor="middle">TECHNO-01</text><text class="r" x="65.0" y="84" text-anchor="middle" style="font-size:10px">ordinateur</text><rect x="131.0" y="52" width="88" height="40" rx="7" fill="#fff" stroke="#0E6E6B" stroke-width="1.3"/><text class="p" x="175.0" y="70" text-anchor="middle">TECHNO-02</text><text class="r" x="175.0" y="84" text-anchor="middle" style="font-size:10px">ordinateur</text><rect x="241.0" y="52" width="88" height="40" rx="7" fill="#FFF8E6" stroke="#0E6E6B" stroke-width="1.3"/><text class="p" x="285.0" y="70" text-anchor="middle">IMP-TECHNO</text><text class="r" x="285.0" y="84" text-anchor="middle" style="font-size:10px">imprimante</text><rect x="123.0" y="138" width="104" height="26" rx="6" fill="#14262B"/><text x="175.0" y="155" text-anchor="middle" style="font:600 11px Arial,sans-serif;fill:#fff">switch</text><text class="t" x="434" y="32">CDI</text><text class="r" x="736" y="32" text-anchor="end">réseau 192.168.20.0</text><rect x="431.0" y="52" width="88" height="40" rx="7" fill="#fff" stroke="#C9821B" stroke-width="1.3"/><text class="p" x="475.0" y="70" text-anchor="middle">CDI-01</text><text class="r" x="475.0" y="84" text-anchor="middle" style="font-size:10px">ordinateur</text><rect x="541.0" y="52" width="88" height="40" rx="7" fill="#fff" stroke="#C9821B" stroke-width="1.3"/><text class="p" x="585.0" y="70" text-anchor="middle">CDI-02</text><text class="r" x="585.0" y="84" text-anchor="middle" style="font-size:10px">ordinateur</text><rect x="651.0" y="52" width="88" height="40" rx="7" fill="#FFF8E6" stroke="#C9821B" stroke-width="1.3"/><text class="p" x="695.0" y="70" text-anchor="middle">IMP-CDI</text><text class="r" x="695.0" y="84" text-anchor="middle" style="font-size:10px">imprimante</text><rect x="533.0" y="138" width="104" height="26" rx="6" fill="#14262B"/><text x="585.0" y="155" text-anchor="middle" style="font:600 11px Arial,sans-serif;fill:#fff">switch</text><text class="t" x="24" y="408">Salle des professeurs</text><text class="r" x="326" y="408" text-anchor="end">réseau 192.168.30.0</text><rect x="21.0" y="348" width="88" height="40" rx="7" fill="#fff" stroke="#4255A8" stroke-width="1.3"/><text class="p" x="65.0" y="366" text-anchor="middle">PROF-01</text><text class="r" x="65.0" y="380" text-anchor="middle" style="font-size:10px">ordinateur</text><rect x="131.0" y="348" width="88" height="40" rx="7" fill="#fff" stroke="#4255A8" stroke-width="1.3"/><text class="p" x="175.0" y="366" text-anchor="middle">PROF-02</text><text class="r" x="175.0" y="380" text-anchor="middle" style="font-size:10px">ordinateur</text><rect x="241.0" y="348" width="88" height="40" rx="7" fill="#FFF8E6" stroke="#4255A8" stroke-width="1.3"/><text class="p" x="285.0" y="366" text-anchor="middle">IMP-PROF</text><text class="r" x="285.0" y="380" text-anchor="middle" style="font-size:10px">imprimante</text><rect x="123.0" y="272" width="104" height="26" rx="6" fill="#14262B"/><text x="175.0" y="289" text-anchor="middle" style="font:600 11px Arial,sans-serif;fill:#fff">switch</text><text class="t" x="434" y="408">Salle des serveurs</text><text class="r" x="736" y="408" text-anchor="end">réseau 192.168.40.0</text><rect x="541.0" y="348" width="88" height="40" rx="7" fill="#fff" stroke="#C2185B" stroke-width="1.3"/><text class="p" x="585.0" y="366" text-anchor="middle">SERVEUR</text><text class="r" x="585.0" y="380" text-anchor="middle" style="font-size:10px">serveur</text><rect x="533.0" y="272" width="104" height="26" rx="6" fill="#14262B"/><text x="585.0" y="289" text-anchor="middle" style="font:600 11px Arial,sans-serif;fill:#fff">switch</text><circle cx="380" cy="215" r="34" fill="#C2185B"/><text x="380" y="213" text-anchor="middle" style="font:700 12px Archivo,Arial,sans-serif;fill:#fff">ROUTEUR</text><text x="380" y="228" text-anchor="middle" style="font:10.5px Arial,sans-serif;fill:#fff">4 interfaces</text></svg>
+      <p class="legende">Le réseau cible : quatre salles, quatre réseaux, un routeur qui les relie.</p>
+
+      <h3>Le cahier des charges</h3>
+      <div class="deroule">
+        <table class="tab">
+          <thead><tr><th>Espace</th><th>Ordinateurs</th><th>Imprimante réseau</th><th>Serveur</th><th>Switch</th><th>Réseau attribué</th></tr></thead>
+          <tbody>
+            <tr><td class="nom">Salle de technologie</td><td>TECHNO-01, TECHNO-02</td><td>IMP-TECHNO</td><td>—</td><td>1</td><td>192.168.10.0</td></tr>
+            <tr><td class="nom">CDI</td><td>CDI-01, CDI-02</td><td>IMP-CDI</td><td>—</td><td>1</td><td>192.168.20.0</td></tr>
+            <tr><td class="nom">Salle des professeurs</td><td>PROF-01, PROF-02</td><td>IMP-PROF</td><td>—</td><td>1</td><td>192.168.30.0</td></tr>
+            <tr><td class="nom">Salle des serveurs</td><td>—</td><td>—</td><td>SERVEUR</td><td>1</td><td>192.168.40.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="consigne" style="margin-top:8px">Un <b>routeur</b> central à 4 interfaces relie les quatre réseaux. Tous les réseaux utilisent le masque <b>255.255.255.0</b>.</p>
+      <p class="consigne"><b>Bon à savoir :</b> Filius ne propose pas d'imprimante. On utilise un ordinateur renommé IMP-… : on vérifie qu'il est joignable sur le réseau, sans simuler l'impression.</p>
+    </div>
+  </article>
+
+  <article class="bloc" id="m1">
+    <div class="marge"><span class="duree">5′</span></div>
+    <div class="corps">
+      <h2>Mission 1 — Analyser les besoins</h2>
+      <p class="consigne">Avant d'ouvrir Filius, associe chaque équipement à son rôle.</p>
+      <div class="assoc">
+        <div class="paire"><span class="nom">Ordinateur</span>
+          <select id="m1-ordi" data-assoc data-terme="Ordinateur" aria-label="Rôle de l'ordinateur"></select></div>
+        <div class="paire"><span class="nom">Serveur</span>
+          <select id="m1-serveur" data-assoc data-terme="Serveur" aria-label="Rôle du serveur"></select></div>
+        <div class="paire"><span class="nom">Switch (commutateur)</span>
+          <select id="m1-switch" data-assoc data-terme="Switch" aria-label="Rôle du switch"></select></div>
+        <div class="paire"><span class="nom">Routeur</span>
+          <select id="m1-routeur" data-assoc data-terme="Routeur" aria-label="Rôle du routeur"></select></div>
+        <div class="paire"><span class="nom">Câble RJ45</span>
+          <select id="m1-cable" data-assoc data-terme="Câble RJ45" aria-label="Rôle du câble"></select></div>
+      </div>
+      <h3>Combien de câbles faudra-t-il ?</h3>
+      <p class="consigne">Compte sur le schéma : chaque ordinateur, imprimante ou serveur est relié au switch de sa salle, et chaque switch est relié au routeur.</p>
+      <div class="ligne"><span class="cle">Nombre de câbles</span><input id="m1-nbcables" type="number" min="0" max="40" inputmode="numeric" aria-label="Nombre de câbles"></div>
+      <h3>Switch ou routeur ?</h3>
+      <p class="consigne">Quelle différence fais-tu entre le switch et le routeur ? Pourquoi un seul switch ne suffit-il pas à faire communiquer les quatre salles, qui ont chacune leur propre réseau ?</p>
+      <textarea id="m1-diff" data-rep placeholder="Le switch relie… alors que le routeur…" aria-label="Différence entre switch et routeur"></textarea>
+    </div>
+  </article>
+
+  <article class="bloc" id="m2">
+    <div class="marge"><span class="duree">15′</span></div>
+    <div class="corps">
+      <h2>Mission 2 — Construire l'architecture dans Filius</h2>
+      <p class="consigne">Ton professeur t'indique ton parcours. Coche chaque étape au fur et à mesure.</p>
+
+      <div class="telech">
+        <p class="vt">Fichiers Filius de la mission</p>
+        <ul>
+          <li><a class="fls" href="ressources/filius/p3-depart-reseau-college.fls" download>Fichier de départ</a><span>Parcours accompagné : tout est placé, nommé et câblé. Il reste à configurer (missions 3 et 5). La « Ligne de commande » est déjà installée sur chaque poste.</span></li>
+          <li><a class="fls" href="https://www.lernsoftware-filius.de/Herunterladen" target="_blank" rel="noopener" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Installer Filius</a><span>Site officiel de Filius, si le logiciel n'est pas installé sur ton poste.</span></li>
+        </ul>
       </div>
 
-      <div class="cartes" id="filius">
-        <div class="cartefiche" data-etape="Lancer Filius et choisir le français">
-          <label class="etape"><input type="checkbox" id="fil-1"><span><b>1.</b> Lancer le logiciel Filius, outil de virtualisation de réseau permettant de créer, configurer et tester des réseaux locaux et étendus. À la première installation, choisis la langue française.</span></label>
+      <div class="cartes" id="etapes-m2">
+        <div class="cartefiche" data-etape="Lancer Filius en français, mode conception">
+          <label class="etape"><input type="checkbox" id="m2-e1"><span><b>1.</b> Lance Filius (en français à la première ouverture). Vérifie que tu es en <b>mode conception</b> : l'icône du marteau est active.</span></label>
           <img class="apercu" src="img/seq2-act1-filius.jpg" alt="L'interface du logiciel Filius." onerror="this.remove()">
         </div>
-
-        <div class="cartefiche" data-etape="Créer l'architecture du réseau">
-          <label class="etape"><input type="checkbox" id="fil-2"><span><b>2.</b> Créer l'architecture simplifiée de la salle de technologie du réseau du collège.</span></label>
+        <div class="cartefiche" data-etape="Construire la salle de technologie">
+          <label class="etape"><input type="checkbox" id="m2-e2"><span><b>2.</b> <b>Parcours autonome :</b> construis la salle de technologie. Glisse 3 ordinateurs et 1 switch, renomme-les TECHNO-01, TECHNO-02, IMP-TECHNO et SWITCH-TECHNO, puis relie chaque poste au switch avec un câble.</span></label>
           <div class="video" data-src="https://www.youtube-nocookie.com/embed/IbsJYp71-jU">
             <p class="vt">Filius : créer l'architecture d'un réseau</p>
             <div class="actions">
@@ -468,47 +645,382 @@ document.getElementById("navfiches").addEventListener("change", function(){
             </div>
           </div>
         </div>
-
-        <div class="cartefiche" data-etape="Configurer les adresses IP">
-          <label class="etape"><input type="checkbox" id="fil-3"><span><b>3.</b> Configurer les adresses IP des ordinateurs des salles de technologie multimédia et classe mobile, ainsi que des serveurs.</span></label>
-          <div class="video" data-src="https://www.youtube-nocookie.com/embed/1blgUDkNktg">
-            <p class="vt">Filius : configurer des adresses IP</p>
-            <div class="actions">
-              <button class="vlire" type="button">Lire la vidéo</button>
-              <a href="https://youtu.be/1blgUDkNktg" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
-            </div>
-          </div>
+        <div class="cartefiche" data-etape="Construire les trois autres salles et le routeur">
+          <label class="etape"><input type="checkbox" id="m2-e3"><span><b>3.</b> Sans tutoriel, construis de la même façon le CDI, la salle des professeurs et la salle des serveurs. Ajoute un <b>routeur à 4 interfaces</b> (Filius demande le nombre à la pose) et relie-le aux 4 switchs.</span></label>
         </div>
-
-        <div class="cartefiche" data-etape="Configurer les passerelles">
-          <label class="etape"><input type="checkbox" id="fil-4"><span><b>4.</b> Configurer les passerelles des ordinateurs et des serveurs, ainsi que celle du routeur.</span></label>
-          <div class="video" data-src="https://www.youtube-nocookie.com/embed/8fQxqCC9mG4">
-            <p class="vt">Filius : configurer les passerelles sur le réseau</p>
-            <div class="actions">
-              <button class="vlire" type="button">Lire la vidéo</button>
-              <a href="https://youtu.be/8fQxqCC9mG4" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="cartefiche" data-etape="Tester la configuration">
-          <label class="etape"><input type="checkbox" id="fil-5"><span><b>5.</b> Tester la configuration et la communication du réseau, en suivant la vidéo jusqu'à 3:10.</span></label>
-          <div class="video" data-src="https://www.youtube-nocookie.com/embed/1FgrXbeeACI">
-            <p class="vt">Filius : tester la configuration du réseau</p>
-            <div class="actions">
-              <button class="vlire" type="button">Lire la vidéo</button>
-              <a href="https://youtu.be/1FgrXbeeACI" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
-            </div>
-          </div>
+        <div class="cartefiche" data-etape="Comparer avec le schéma et enregistrer">
+          <label class="etape"><input type="checkbox" id="m2-e4"><span><b>4.</b> Compare ton réseau au schéma de la mission : 15 équipements, le bon nombre de câbles. <b>Enregistre</b> ton projet (Fichier → Enregistrer) sous le nom <i>reseau-college-NOM1-NOM2.fls</i>.</span></label>
         </div>
       </div>
 
-      <h3>Ce qui a marché, ce qui a bloqué</h3>
-      <p class="consigne">Avant de quitter la salle, note où tu en es : ce que tu as réussi, et le point qui t'a bloqué.</p>
-      <textarea id="bilan-p3" data-rep placeholder="J'ai réussi à…  Je suis bloqué sur…" aria-label="Avant de quitter la salle, note où tu en es : ce que tu as réussi, et le point qui t&#x27;a bloqué."></textarea>
+      <div class="aides" aria-label="Aides">
+        <details><summary>Indice</summary><div class="in">Un câble relie toujours <b>deux</b> équipements. Un ordinateur n'a qu'une seule prise réseau : il ne peut être relié qu'à un seul switch.</div></details>
+        <details><summary>Coup de pouce</summary><div class="in">Pour renommer un équipement : double-clic dessus en mode conception, puis champ <i>Nom</i>. Pour tracer un câble : outil câble dans la colonne de gauche, clic sur le premier équipement, clic sur le second.</div></details>
+        <details><summary>Guidage pas à pas</summary><div class="in"><ol>
+          <li>Colonne de gauche : glisse un <i>Ordinateur</i> sur la zone de travail. Recommence pour avoir 3 ordinateurs.</li>
+          <li>Glisse un <i>Switch</i> sous les ordinateurs.</li>
+          <li>Double-clic sur chaque appareil → change le nom.</li>
+          <li>Prends l'outil <i>Câble</i>, clique sur TECHNO-01 puis sur SWITCH-TECHNO. Fais de même pour les deux autres postes.</li>
+          <li>Pour le routeur : glisse un <i>Routeur</i>, choisis <b>4</b> interfaces, puis relie-le à chaque switch.</li>
+          <li>Toujours bloqué ? Prends le <b>fichier de départ</b> ci-dessus et passe à la mission 3.</li>
+        </ol></div></details>
+      </div>
     </div>
   </article>
 
+  <article class="bloc" id="m3">
+    <div class="marge"><span class="duree">15′</span></div>
+    <div class="corps">
+      <h2>Mission 3 — Attribuer les adresses IP</h2>
+      <p class="consigne">Chaque appareil doit recevoir une adresse IP unique, choisie dans le réseau de sa salle. C'est toi qui construis le plan d'adressage, en respectant les règles.</p>
+
+      <div class="ipdemo" aria-label="Structure de l'adresse 192.168.10.12">
+        <div class="oct res"><b>192</b><small>réseau</small></div><span class="pt">.</span>
+        <div class="oct res"><b>168</b><small>réseau</small></div><span class="pt">.</span>
+        <div class="oct res"><b>10</b><small>réseau</small></div><span class="pt">.</span>
+        <div class="oct mac"><b>12</b><small>machine</small></div>
+      </div>
+      <p class="leg"><span><i style="background:var(--teal)"></i>partie réseau : identique pour toute la salle</span><span><i style="background:var(--magenta)"></i>partie machine : différente pour chaque appareil</span></p>
+
+      <div class="regles"><b>Les règles du plan d'adressage</b>
+        <ul>
+          <li>Les trois premiers nombres sont ceux du réseau de la salle (ex. 192.168.<b>10</b>.___ en technologie).</li>
+          <li>Le dernier nombre est compris entre <b>1 et 253</b> et n'est utilisé qu'une fois par réseau.</li>
+          <li>Le numéro <b>254</b> est réservé au routeur (mission 5). Les numéros 0 et 255 sont interdits.</li>
+          <li>Masque : <b>255.255.255.0</b> partout. La colonne passerelle se remplit à la mission 5.</li>
+        </ul>
+      </div>
+
+      <div class="deroule">
+        <table class="tab" id="plan" data-grille="plan">
+          <thead><tr><th>Équipement</th><th>Adresse IP</th><th>Masque</th><th>Passerelle (mission 5)</th><th aria-label="Vérification"></th></tr></thead>
+          <tbody>
+            <tr class="zone"><td colspan="5">Salle de technologie · réseau 192.168.10.0</td></tr>
+            <tr data-ligne="TECHNO-01" data-reseau="192.168.10"><td class="nom">TECHNO-01</td><td><input class="cell ip" id="p-t1-ip" placeholder="192.168.10.___"></td><td><input class="cell mask" id="p-t1-m"></td><td><input class="cell gw" id="p-t1-gw"></td><td class="verif"></td></tr>
+            <tr data-ligne="TECHNO-02" data-reseau="192.168.10"><td class="nom">TECHNO-02</td><td><input class="cell ip" id="p-t2-ip"></td><td><input class="cell mask" id="p-t2-m"></td><td><input class="cell gw" id="p-t2-gw"></td><td class="verif"></td></tr>
+            <tr data-ligne="IMP-TECHNO" data-reseau="192.168.10"><td class="nom">IMP-TECHNO</td><td><input class="cell ip" id="p-t3-ip"></td><td><input class="cell mask" id="p-t3-m"></td><td><input class="cell gw" id="p-t3-gw"></td><td class="verif"></td></tr>
+            <tr class="zone"><td colspan="5">CDI · réseau 192.168.20.0</td></tr>
+            <tr data-ligne="CDI-01" data-reseau="192.168.20"><td class="nom">CDI-01</td><td><input class="cell ip" id="p-c1-ip"></td><td><input class="cell mask" id="p-c1-m"></td><td><input class="cell gw" id="p-c1-gw"></td><td class="verif"></td></tr>
+            <tr data-ligne="CDI-02" data-reseau="192.168.20"><td class="nom">CDI-02</td><td><input class="cell ip" id="p-c2-ip"></td><td><input class="cell mask" id="p-c2-m"></td><td><input class="cell gw" id="p-c2-gw"></td><td class="verif"></td></tr>
+            <tr data-ligne="IMP-CDI" data-reseau="192.168.20"><td class="nom">IMP-CDI</td><td><input class="cell ip" id="p-c3-ip"></td><td><input class="cell mask" id="p-c3-m"></td><td><input class="cell gw" id="p-c3-gw"></td><td class="verif"></td></tr>
+            <tr class="zone"><td colspan="5">Salle des professeurs · réseau 192.168.30.0</td></tr>
+            <tr data-ligne="PROF-01" data-reseau="192.168.30"><td class="nom">PROF-01</td><td><input class="cell ip" id="p-p1-ip"></td><td><input class="cell mask" id="p-p1-m"></td><td><input class="cell gw" id="p-p1-gw"></td><td class="verif"></td></tr>
+            <tr data-ligne="PROF-02" data-reseau="192.168.30"><td class="nom">PROF-02</td><td><input class="cell ip" id="p-p2-ip"></td><td><input class="cell mask" id="p-p2-m"></td><td><input class="cell gw" id="p-p2-gw"></td><td class="verif"></td></tr>
+            <tr data-ligne="IMP-PROF" data-reseau="192.168.30"><td class="nom">IMP-PROF</td><td><input class="cell ip" id="p-p3-ip"></td><td><input class="cell mask" id="p-p3-m"></td><td><input class="cell gw" id="p-p3-gw"></td><td class="verif"></td></tr>
+            <tr class="zone"><td colspan="5">Salle des serveurs · réseau 192.168.40.0</td></tr>
+            <tr data-ligne="SERVEUR" data-reseau="192.168.40"><td class="nom">SERVEUR</td><td><input class="cell ip" id="p-s1-ip"></td><td><input class="cell mask" id="p-s1-m"></td><td><input class="cell gw" id="p-s1-gw"></td><td class="verif"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="retour" id="plan-retour" aria-live="polite"></p>
+
+      <p class="consigne" style="margin-top:12px">Reporte ensuite ton plan dans Filius : double-clic sur chaque appareil → adresse IP et masque.</p>
+      <div class="video" data-src="https://www.youtube-nocookie.com/embed/1blgUDkNktg">
+        <p class="vt">Filius : configurer des adresses IP</p>
+        <div class="actions">
+          <button class="vlire" type="button">Lire la vidéo</button>
+          <a href="https://youtu.be/1blgUDkNktg" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
+        </div>
+      </div>
+
+      <h3>Je justifie mes choix</h3>
+      <p class="consigne">Pourquoi deux appareils d'un même réseau ne peuvent-ils pas avoir la même adresse IP ? Compare avec l'adresse postale d'une maison.</p>
+      <textarea id="m3-unique" data-rep aria-label="Pourquoi une adresse unique"></textarea>
+      <p class="consigne" style="margin-top:14px">Pourquoi ne peut-on pas donner l'adresse 192.168.10.0 à un ordinateur de la salle de technologie ?</p>
+      <textarea id="m3-zero" data-rep aria-label="Pourquoi pas 192.168.10.0"></textarea>
+
+      <div class="aides">
+        <details><summary>Indice</summary><div class="in">Le tableau de vérification à droite te signale une adresse qui ne respecte pas les règles. Lis le message sous le tableau.</div></details>
+        <details><summary>Coup de pouce</summary><div class="in">Une adresse qui finit par 0 désigne le réseau tout entier, comme le nom d'une rue désigne toute la rue et pas une maison précise.</div></details>
+      </div>
+    </div>
+  </article>
+
+  <article class="bloc" id="m4">
+    <div class="marge"><span class="duree">15′</span></div>
+    <div class="corps">
+      <h2>Mission 4 — Expérimenter le masque de sous-réseau</h2>
+      <p class="consigne">Pourquoi écrit-on 255.255.255.0 ? Plutôt que de l'apprendre par cœur, tu vas le découvrir par l'expérience.</p>
+
+      <div class="telech">
+        <p class="vt">Fichier de l'expérience</p>
+        <ul>
+          <li><a class="fls" href="ressources/filius/p3-experience-masques.fls" download>Expérience des masques</a><span>Deux postes reliés au même switch, sans routeur. POSTE-A : 192.168.10.1 · POSTE-B : 192.168.20.1 · masque 255.255.255.0.</span></li>
+        </ul>
+      </div>
+
+      <div class="regles"><b>Protocole</b>
+        <ul>
+          <li><b>Expérience A.</b> Ouvre le fichier, passe en mode simulation (triangle vert), ouvre POSTE-A → <i>Ligne de commande</i> et tape <code>ping 192.168.20.1</code>.</li>
+          <li><b>Expérience B.</b> Repasse en mode conception. Change <b>uniquement les masques</b> des deux postes en <b>255.255.0.0</b>, sans toucher aux adresses ni aux câbles. Relance le même ping.</li>
+        </ul>
+        <p style="margin:8px 0 0">Avant chaque expérience, note ta <b>prévision</b>. Après, note ce que tu <b>observes</b>.</p>
+      </div>
+
+      <div class="deroule">
+        <table class="tab" data-grille="exp">
+          <thead><tr><th>Expérience</th><th>Je prévois que le ping va…</th><th>J'observe que le ping…</th></tr></thead>
+          <tbody>
+            <tr data-ligne="A — masque 255.255.255.0"><td class="nom">A — masque 255.255.255.0</td>
+              <td><div class="radios cell" role="radiogroup" aria-label="Prévision A"><label><input type="radio" name="expA-p" id="expA-p1" value="réussir">réussir</label><label><input type="radio" name="expA-p" id="expA-p2" value="échouer">échouer</label></div></td>
+              <td><div class="radios cell" role="radiogroup" aria-label="Observation A"><label><input type="radio" name="expA-o" id="expA-o1" value="réussit">réussit</label><label><input type="radio" name="expA-o" id="expA-o2" value="échoue">échoue</label></div></td></tr>
+            <tr data-ligne="B — masque 255.255.0.0"><td class="nom">B — masque 255.255.0.0</td>
+              <td><div class="radios cell" role="radiogroup" aria-label="Prévision B"><label><input type="radio" name="expB-p" id="expB-p1" value="réussir">réussir</label><label><input type="radio" name="expB-p" id="expB-p2" value="échouer">échouer</label></div></td>
+              <td><div class="radios cell" role="radiogroup" aria-label="Observation B"><label><input type="radio" name="expB-o" id="expB-o1" value="réussit">réussit</label><label><input type="radio" name="expB-o" id="expB-o2" value="échoue">échoue</label></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>J'explique</h3>
+      <p class="consigne">Les câbles et les adresses n'ont pas changé. Comment expliques-tu la différence entre les deux expériences ? Utilise le laboratoire ci-dessous pour t'aider.</p>
+      <textarea id="m4-explic" data-rep placeholder="Avec 255.255.255.0, les deux postes… Avec 255.255.0.0, ils…" aria-label="Explication de l'expérience"></textarea>
+
+      <div class="labo" id="labo">
+        <p class="vt">Laboratoire du masque</p>
+        <p class="vs">Choisis un masque et observe quelle partie de l'adresse 192.168.10.12 désigne le réseau.</p>
+        <div class="boutons" role="group" aria-label="Choix du masque">
+          <button type="button" data-masque="8">255.0.0.0</button>
+          <button type="button" data-masque="16">255.255.0.0</button>
+          <button type="button" data-masque="24" aria-pressed="true">255.255.255.0</button>
+        </div>
+        <div class="ipdemo" id="labo-ip" aria-live="polite"></div>
+        <label class="bin"><input type="checkbox" id="labo-bin-aff" data-nosave> Pour aller plus loin : voir le masque en binaire</label>
+        <div class="chiffres">
+          <div>Adresse du réseau<b id="labo-res">192.168.10.0</b></div>
+          <div>Appareils possibles dans ce réseau<b id="labo-nb">254</b></div>
+          <div>192.168.20.1 est-il dans le même réseau ?<b id="labo-meme">Non</b></div>
+        </div>
+        <p class="phrase" id="labo-phrase"></p>
+      </div>
+
+      <h3>Vérifie ta compréhension</h3>
+      <div class="qcm" data-qcm="m4q" data-titre="Lequel n'est pas un masque valide ?">
+        <p class="enonce">Lequel de ces masques n'est pas valide ?</p>
+        <p class="note">Une seule réponse.</p>
+        <div class="choix">
+          <label><input type="radio" name="m4q" id="m4q-a" value="a"><span class="lt">a)</span><span>255.255.255.0</span></label>
+          <label><input type="radio" name="m4q" id="m4q-b" value="b"><span class="lt">b)</span><span>255.255.0.0</span></label>
+          <label><input type="radio" name="m4q" id="m4q-c" value="c"><span class="lt">c)</span><span>255.255.255.0.0</span></label>
+          <label><input type="radio" name="m4q" id="m4q-d" value="d"><span class="lt">d)</span><span>255.0.0.0</span></label>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===================================================== SÉANCE 2 -->
+  <p class="seance">Séance 2 — configurer, tester, dépanner</p>
+
+  <article class="bloc" id="m5">
+    <div class="marge"><span class="duree">15′</span></div>
+    <div class="corps">
+      <h2>Mission 5 — Faire communiquer les salles : le routeur</h2>
+      <p class="amorce">Reprends ton fichier de la séance 1. En mode simulation, fais un essai depuis TECHNO-01 : le ping vers TECHNO-02 réussit, mais pas celui vers CDI-01. Les salles sont sur des réseaux différents : il faut configurer le routeur et les passerelles.</p>
+
+      <h3>1. Configurer les 4 interfaces du routeur</h3>
+      <p class="consigne">Double-clic sur le routeur : chaque onglet correspond à une interface, donc à un câble vers une salle. Donne à chaque interface le numéro <b>254</b> dans le réseau de la salle.</p>
+      <div class="deroule">
+        <table class="tab" id="routeur" data-grille="routeur">
+          <thead><tr><th>Interface vers…</th><th>Adresse IP</th><th>Masque</th><th aria-label="Vérification"></th></tr></thead>
+          <tbody>
+            <tr data-ligne="Salle de technologie" data-reseau="192.168.10"><td class="nom">Salle de technologie</td><td><input class="cell ip" id="r-1-ip"></td><td><input class="cell mask" id="r-1-m"></td><td class="verif"></td></tr>
+            <tr data-ligne="CDI" data-reseau="192.168.20"><td class="nom">CDI</td><td><input class="cell ip" id="r-2-ip"></td><td><input class="cell mask" id="r-2-m"></td><td class="verif"></td></tr>
+            <tr data-ligne="Salle des professeurs" data-reseau="192.168.30"><td class="nom">Salle des professeurs</td><td><input class="cell ip" id="r-3-ip"></td><td><input class="cell mask" id="r-3-m"></td><td class="verif"></td></tr>
+            <tr data-ligne="Salle des serveurs" data-reseau="192.168.40"><td class="nom">Salle des serveurs</td><td><input class="cell ip" id="r-4-ip"></td><td><input class="cell mask" id="r-4-m"></td><td class="verif"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="retour" id="routeur-retour" aria-live="polite"></p>
+      <p class="consigne">Attention : vérifie dans Filius vers quel switch part chaque interface (survole le câble ou regarde l'onglet). L'adresse doit correspondre à la salle reliée.</p>
+
+      <h3>2. Renseigner la passerelle de chaque appareil</h3>
+      <p class="regles" style="display:block">La <b>passerelle</b> est l'adresse de l'interface du routeur située dans la salle de l'appareil. C'est à elle que l'appareil confie les paquets destinés à un <b>autre réseau</b>.</p>
+      <p class="consigne">Complète la colonne <b>Passerelle</b> du plan d'adressage (mission 3), puis reporte-la dans Filius sur chaque appareil.</p>
+      <div class="video" data-src="https://www.youtube-nocookie.com/embed/8fQxqCC9mG4">
+        <p class="vt">Filius : configurer les passerelles</p>
+        <div class="actions">
+          <button class="vlire" type="button">Lire la vidéo</button>
+          <a href="https://youtu.be/8fQxqCC9mG4" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
+        </div>
+      </div>
+
+      <h3>3. Je comprends</h3>
+      <p class="consigne">Pourquoi le routeur possède-t-il plusieurs adresses IP ?</p>
+      <textarea id="m5-q1" data-rep aria-label="Pourquoi plusieurs adresses"></textarea>
+      <p class="consigne" style="margin-top:14px">Pourquoi la passerelle n'est-elle pas la même dans toutes les salles ? Quelle passerelle doit utiliser CDI-02 ?</p>
+      <textarea id="m5-q2" data-rep aria-label="Pourquoi des passerelles différentes"></textarea>
+      <p class="consigne" style="margin-top:14px">Un ordinateur sans passerelle peut-il encore joindre un appareil de sa propre salle ? Et d'une autre salle ? Explique.</p>
+      <textarea id="m5-q3" data-rep aria-label="Ordinateur sans passerelle"></textarea>
+
+      <div class="aides">
+        <details><summary>Indice</summary><div class="in">Une salle = un réseau = une interface du routeur. Le routeur a donc besoin d'une adresse dans <b>chaque</b> réseau qu'il relie.</div></details>
+        <details><summary>Coup de pouce</summary><div class="in">Pense à la porte d'un immeuble : chaque cage d'escalier a sa propre porte de sortie. Les habitants du CDI sortent par la porte du CDI, pas par celle de la salle de technologie.</div></details>
+      </div>
+    </div>
+  </article>
+
+  <article class="bloc" id="m6">
+    <div class="marge"><span class="duree">15′</span></div>
+    <div class="corps">
+      <h2>Mission 6 — Tester et valider le réseau</h2>
+      <p class="consigne">Un réseau construit n'est pas forcément un réseau qui fonctionne. Passe en mode simulation et réalise le procès-verbal de tests.</p>
+      <div class="regles"><b>La ligne de commande</b>
+        <ul>
+          <li>En mode simulation, clique sur un appareil pour ouvrir son bureau, puis <i>Ligne de commande</i>.</li>
+          <li>Tu as construit ton réseau toi-même ? Installe-la d'abord : bureau de l'appareil → <i>Installation des logiciels</i> → <i>Ligne de commande</i> → flèche vers « Installés » → <i>Appliquer les modifications</i>.</li>
+          <li><code>ipconfig</code> affiche la configuration de l'appareil ; <code>ping 192.168.20.1</code> teste la liaison avec l'adresse indiquée.</li>
+        </ul>
+      </div>
+      <div class="terminal" aria-label="Exemple de ping réussi"><span class="p">/&gt;</span> ping 192.168.20.1
+PING 192.168.20.1 (192.168.20.1)
+From 192.168.20.1 (192.168.20.1): icmp_seq=1 ttl=63 time=…ms
+…
+--- 192.168.20.1 Statistiques des paquets ---
+4 paquets transmis, 4 paquets reçus, 0% paquets perdus</div>
+      <p class="legende">Exemple illustratif d'un ping réussi : les 4 paquets reviennent.</p>
+
+      <div class="deroule">
+        <table class="tab" data-grille="pv">
+          <thead><tr><th>N°</th><th>Depuis</th><th>Vers</th><th>Commande tapée</th><th>Résultat</th></tr></thead>
+          <tbody>
+            <tr data-ligne="1. TECHNO-01 → TECHNO-02"><td>1</td><td class="nom">TECHNO-01</td><td class="nom">TECHNO-02</td><td><input class="cell" id="pv1-c" placeholder="ping …"></td><td><div class="radios cell"><label><input type="radio" name="pv1" id="pv1-ok" value="réussi">✓</label><label><input type="radio" name="pv1" id="pv1-ko" value="échec">✗</label></div></td></tr>
+            <tr data-ligne="2. TECHNO-01 → IMP-TECHNO"><td>2</td><td class="nom">TECHNO-01</td><td class="nom">IMP-TECHNO</td><td><input class="cell" id="pv2-c" placeholder="ping …"></td><td><div class="radios cell"><label><input type="radio" name="pv2" id="pv2-ok" value="réussi">✓</label><label><input type="radio" name="pv2" id="pv2-ko" value="échec">✗</label></div></td></tr>
+            <tr data-ligne="3. CDI-01 → IMP-CDI"><td>3</td><td class="nom">CDI-01</td><td class="nom">IMP-CDI</td><td><input class="cell" id="pv3-c" placeholder="ping …"></td><td><div class="radios cell"><label><input type="radio" name="pv3" id="pv3-ok" value="réussi">✓</label><label><input type="radio" name="pv3" id="pv3-ko" value="échec">✗</label></div></td></tr>
+            <tr data-ligne="4. PROF-01 → IMP-PROF"><td>4</td><td class="nom">PROF-01</td><td class="nom">IMP-PROF</td><td><input class="cell" id="pv4-c" placeholder="ping …"></td><td><div class="radios cell"><label><input type="radio" name="pv4" id="pv4-ok" value="réussi">✓</label><label><input type="radio" name="pv4" id="pv4-ko" value="échec">✗</label></div></td></tr>
+            <tr data-ligne="5. TECHNO-01 → CDI-01"><td>5</td><td class="nom">TECHNO-01</td><td class="nom">CDI-01</td><td><input class="cell" id="pv5-c" placeholder="ping …"></td><td><div class="radios cell"><label><input type="radio" name="pv5" id="pv5-ok" value="réussi">✓</label><label><input type="radio" name="pv5" id="pv5-ko" value="échec">✗</label></div></td></tr>
+            <tr data-ligne="6. CDI-01 → PROF-01"><td>6</td><td class="nom">CDI-01</td><td class="nom">PROF-01</td><td><input class="cell" id="pv6-c" placeholder="ping …"></td><td><div class="radios cell"><label><input type="radio" name="pv6" id="pv6-ok" value="réussi">✓</label><label><input type="radio" name="pv6" id="pv6-ko" value="échec">✗</label></div></td></tr>
+            <tr data-ligne="7. PROF-01 → SERVEUR"><td>7</td><td class="nom">PROF-01</td><td class="nom">SERVEUR</td><td><input class="cell" id="pv7-c" placeholder="ping …"></td><td><div class="radios cell"><label><input type="radio" name="pv7" id="pv7-ok" value="réussi">✓</label><label><input type="radio" name="pv7" id="pv7-ko" value="échec">✗</label></div></td></tr>
+            <tr data-ligne="8. TECHNO-01 → SERVEUR"><td>8</td><td class="nom">TECHNO-01</td><td class="nom">SERVEUR</td><td><input class="cell" id="pv8-c" placeholder="ping …"></td><td><div class="radios cell"><label><input type="radio" name="pv8" id="pv8-ok" value="réussi">✓</label><label><input type="radio" name="pv8" id="pv8-ko" value="échec">✗</label></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="retour" id="pv-retour" aria-live="polite"></p>
+      <h3>Anomalies constatées et corrections</h3>
+      <p class="consigne">Un test a échoué ? Note ce que tu as vérifié et ce que tu as corrigé avant de refaire le test.</p>
+      <textarea id="m6-anomalies" data-rep placeholder="Le test n°… échouait parce que… J'ai corrigé…" aria-label="Anomalies constatées"></textarea>
+      <div class="video" data-src="https://www.youtube-nocookie.com/embed/1FgrXbeeACI">
+        <p class="vt">Filius : tester la configuration du réseau (jusqu'à 3:10)</p>
+        <div class="actions">
+          <button class="vlire" type="button">Lire la vidéo</button>
+          <a href="https://youtu.be/1FgrXbeeACI" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="bloc" id="m7">
+    <div class="marge"><span class="duree">15′</span></div>
+    <div class="corps">
+      <h2>Mission 7 — Les techniciens dépannent</h2>
+      <p class="consigne">Le collège Lumière, voisin, a le même type de réseau, mais quatre incidents ont été signalés. Chaque ticket a son fichier : ouvre-le, teste, trouve la panne, corrige-la et prouve que ça marche.</p>
+      <div class="regles"><b>Plan d'adressage du collège Lumière</b> (attention : il diffère du vôtre)
+        <ul>
+          <li>Technologie 192.168.1.0 · CDI 192.168.2.0 · Professeurs 192.168.3.0 · Serveurs 192.168.4.0 — masque 255.255.255.0</li>
+          <li>Le routeur porte le numéro <b>1</b> dans chaque réseau. Postes : …<b>10</b> et …<b>11</b>, imprimante : …<b>50</b>, serveur : 192.168.4.10.</li>
+        </ul>
+        <p style="margin:8px 0 0">Méthode : <b>observer → formuler une hypothèse → vérifier (ipconfig, ping) → corriger → retester</b>. Teste toujours du plus proche au plus loin.</p>
+      </div>
+
+      <div class="ticket">
+        <p class="num">TICKET N° 1</p>
+        <h4>L'imprimante du CDI ne répond plus</h4>
+        <p class="sympt">Les postes du CDI communiquent entre eux, mais <code>ping 192.168.2.50</code> depuis CDI-01 échoue.</p>
+        <a class="fls" href="ressources/filius/p3-ticket1-imprimante-cdi.fls" download>Fichier du ticket 1</a>
+        <div class="grille trois" style="margin-top:12px" data-ticket="Ticket 1 — imprimante du CDI">
+          <div class="mini"><label for="t1-h">Mon hypothèse</label><textarea id="t1-h" data-rep></textarea></div>
+          <div class="mini"><label for="t1-v">Ce que j'ai vérifié</label><textarea id="t1-v" data-rep></textarea></div>
+          <div class="mini"><label for="t1-s">Ma correction</label><textarea id="t1-s" data-rep></textarea></div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <p class="num">TICKET N° 2</p>
+        <h4>Deux postes ont la même adresse</h4>
+        <p class="sympt">TECHNO-02 devrait répondre à l'adresse 192.168.1.11, mais <code>ping 192.168.1.11</code> échoue. Le responsable soupçonne une erreur de saisie.</p>
+        <a class="fls" href="ressources/filius/p3-ticket2-adresse-en-double.fls" download>Fichier du ticket 2</a>
+        <div class="grille trois" style="margin-top:12px" data-ticket="Ticket 2 — adresse en double">
+          <div class="mini"><label for="t2-h">Mon hypothèse</label><textarea id="t2-h" data-rep></textarea></div>
+          <div class="mini"><label for="t2-v">Ce que j'ai vérifié</label><textarea id="t2-v" data-rep></textarea></div>
+          <div class="mini"><label for="t2-s">Ma correction</label><textarea id="t2-s" data-rep></textarea></div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <p class="num">TICKET N° 3</p>
+        <h4>La salle des professeurs est isolée</h4>
+        <p class="sympt">Les postes des professeurs impriment sur IMP-PROF, mais aucun n'atteint le serveur 192.168.4.10, ni les autres salles.</p>
+        <a class="fls" href="ressources/filius/p3-ticket3-salle-des-profs.fls" download>Fichier du ticket 3</a>
+        <div class="grille trois" style="margin-top:12px" data-ticket="Ticket 3 — salle des professeurs">
+          <div class="mini"><label for="t3-h">Mon hypothèse</label><textarea id="t3-h" data-rep></textarea></div>
+          <div class="mini"><label for="t3-v">Ce que j'ai vérifié</label><textarea id="t3-v" data-rep></textarea></div>
+          <div class="mini"><label for="t3-s">Ma correction</label><textarea id="t3-s" data-rep></textarea></div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <p class="num">TICKET N° 4</p>
+        <h4>Un poste ne joint plus le CDI</h4>
+        <p class="sympt">TECHNO-01 joint TECHNO-02 sans problème, mais pas CDI-01 (192.168.2.10). Pourtant TECHNO-02, juste à côté, joint CDI-01.</p>
+        <a class="fls" href="ressources/filius/p3-ticket4-masque.fls" download>Fichier du ticket 4</a>
+        <div class="grille trois" style="margin-top:12px" data-ticket="Ticket 4 — un poste ne joint plus le CDI">
+          <div class="mini"><label for="t4-h">Mon hypothèse</label><textarea id="t4-h" data-rep></textarea></div>
+          <div class="mini"><label for="t4-v">Ce que j'ai vérifié</label><textarea id="t4-v" data-rep></textarea></div>
+          <div class="mini"><label for="t4-s">Ma correction</label><textarea id="t4-s" data-rep></textarea></div>
+        </div>
+      </div>
+      <div class="aides">
+        <details><summary>Indice</summary><div class="in">Sur l'appareil en panne, tape <code>ipconfig</code> et compare chaque ligne (adresse, masque, passerelle) au plan d'adressage du collège Lumière.</div></details>
+        <details><summary>Coup de pouce</summary><div class="in">Les trois pannes classiques : une adresse hors du réseau de la salle, une passerelle qui n'est pas celle de la salle, un masque différent des autres. Et une adresse déjà prise par un autre appareil.</div></details>
+      </div>
+    </div>
+  </article>
+
+  <article class="bloc" id="bilan">
+    <div class="marge"><span class="duree">10′</span></div>
+    <div class="corps">
+      <h2>Bilan — ce que je retiens</h2>
+      <p class="consigne">Explique avec tes mots, en une phrase chacun, le rôle de l'adresse IP, du masque et de la passerelle.</p>
+      <textarea id="synthese" data-rep placeholder="L'adresse IP… Le masque… La passerelle…" aria-label="Rôle de l'adresse IP, du masque et de la passerelle"></textarea>
+      <h3>Ce qui a marché, ce qui a bloqué</h3>
+      <p class="consigne">Avant de quitter la salle, note où tu en es : ce que tu as réussi, et le point qui t'a bloqué.</p>
+      <textarea id="bilan-p3" data-rep placeholder="J'ai réussi à…  Je suis bloqué sur…" aria-label="Ce qui a marché, ce qui a bloqué"></textarea>
+      <h3>Je développe mes compétences psychosociales</h3>
+      <div class="cps">
+        <p>Atteindre ses buts — maîtrise de soi. Où est-ce que je me situe aujourd'hui ?</p>
+        <div class="niveaux">
+          <label><input type="radio" name="cps" id="cps-1" value="1"><span><b>N1</b> — Je peux dire ce que je veux réussir.</span></label>
+          <label><input type="radio" name="cps" id="cps-2" value="2"><span><b>N2</b> — Je peux décomposer un but en étapes.</span></label>
+          <label><input type="radio" name="cps" id="cps-3" value="3"><span><b>N3</b> — Je prépare un plan pour y arriver.</span></label>
+          <label><input type="radio" name="cps" id="cps-4" value="4"><span><b>N4</b> — Je vais jusqu'au bout de mes objectifs.</span></label>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="bloc" id="defi">
+    <div class="marge"><span class="duree">+</span></div>
+    <div class="corps">
+      <div class="defi">
+        <span class="badge">Défi facultatif · en autonomie</span>
+        <h2>Le collège s'agrandit !</h2>
+        <p>La direction ajoute un <b>espace administratif</b> : 4 ordinateurs (ADMIN-01 à ADMIN-04) et une imprimante réseau (IMP-ADMIN). Le nouvel espace doit fonctionner <b>sans modifier aucune adresse déjà en place</b>. Aucune procédure n'est fournie.</p>
+        <p class="consigne">Astuce Filius : pour ajouter une interface au routeur, double-clic sur le routeur → onglet <i>Général</i> → <i>Gérer les connexions</i> → <i>Ajouter une interface</i>.</p>
+        <div class="deroule">
+          <table class="tab" data-grille="defi">
+            <thead><tr><th>Élément</th><th>Ma proposition</th></tr></thead>
+            <tbody>
+              <tr data-ligne="Adresse du nouveau réseau"><td class="nom">Adresse du nouveau réseau</td><td><input class="cell" id="d-res"></td></tr>
+              <tr data-ligne="Masque"><td class="nom">Masque</td><td><input class="cell" id="d-masque"></td></tr>
+              <tr data-ligne="Adresse de la 5e interface du routeur"><td class="nom">5e interface du routeur</td><td><input class="cell" id="d-routeur"></td></tr>
+              <tr data-ligne="Adresses des postes et de l'imprimante"><td class="nom">Postes et imprimante</td><td><input class="cell" id="d-postes" placeholder="ADMIN-01 : … ; ADMIN-02 : … ; IMP-ADMIN : …"></td></tr>
+              <tr data-ligne="Passerelle des appareils ADMIN"><td class="nom">Passerelle</td><td><input class="cell" id="d-gw"></td></tr>
+              <tr data-ligne="Équipements à ajouter"><td class="nom">Équipements à ajouter</td><td><input class="cell" id="d-equip"></td></tr>
+              <tr data-ligne="Test qui prouve que ça marche"><td class="nom">Test de validation</td><td><input class="cell" id="d-test" placeholder="ping … depuis … : réussi"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
 
   <section class="corrbloc" id="correction">
     <h2>Correction expliquée et bilan de l’activité</h2>
@@ -525,6 +1037,7 @@ document.getElementById("navfiches").addEventListener("change", function(){
   <div id="alerte" class="alerte" hidden></div>
 
 </main>
+
 <nav class="pager" aria-label="Navigation dans la Séquence 2"><a href="seq2-act1-p2.html">← Partie 2 · Jeu sans ordinateur</a><a href="seq2-act1-p4.html">Partie 4 · Analyser le routage →</a></nav>
 
 <div class="barre">
@@ -543,14 +1056,25 @@ document.getElementById("navfiches").addEventListener("change", function(){
 /* Logo de l'établissement, intégré au fichier. */
 var LOGO = "data:image/png;base64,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";
 
+var ROLES = [
+  ["ordi",    "Utilisé par une personne pour travailler, consulter ou imprimer des documents"],
+  ["serveur", "Stocke des données et rend des services aux autres appareils du réseau"],
+  ["switch",  "Relie entre eux les appareils d'une même salle, donc d'un même réseau"],
+  ["routeur", "Relie des réseaux différents et fait passer les paquets de l'un à l'autre"],
+  ["cable",   "Support physique qui transporte les données entre deux équipements"]
+];
+/* ordre d'affichage des propositions, volontairement mélangé */
+var ORDRE_ROLES = ["switch", "cable", "ordi", "routeur", "serveur"];
+
 var FICHE = {
   id: "seq2-act1-p3",
   ref: "Seq2-Act1-P3",
   sequence: 2,
   activite: 1,
-  titre: "Les chemins de l'information — partie 3 : configurer le réseau avec Filius",
+  titre: "Les chemins de l'information — partie 3 : configurer le réseau du collège avec Filius",
+  titreCourt: "Partie 3 : configurer le réseau du collège avec Filius",
   thematique: "T10 - La circulation de l'information dans un réseau informatique",
-  duree: "55 min",
+  duree: "2 x 55 min",
   niveau: "3e",
   cps: {
     intitule: "Atteindre ses buts - maîtrise de soi",
@@ -562,35 +1086,64 @@ var FICHE = {
     ]
   },
   sortie: [
-    { type:"filius", titre:"N3 — Configuration du réseau dans Filius", duree:"55'" },
-    { type:"texte", cle:"bilan-p3", titre:"Ce qui a marché, ce qui a bloqué" }
+    { type:"assoc", titre:"Mission 1 — Le rôle des équipements", duree:"5'" },
+    { type:"champ", cle:"m1-nbcables", titre:"Nombre de câbles nécessaires" },
+    { type:"texte", cle:"m1-diff", titre:"Switch ou routeur ?", min:3 },
+    { type:"etapes", cle:"etapes-m2", titre:"Mission 2 — Construire l'architecture dans Filius", duree:"15'" },
+    { type:"grille", cle:"plan", titre:"Mission 3 — Mon plan d'adressage", duree:"15'",
+      entetes:["Équipement","Adresse IP","Masque","Passerelle"], largeurs:[40,50,46,46] },
+    { type:"texte", cle:"m3-unique", titre:"Pourquoi une adresse unique ?", min:3 },
+    { type:"texte", cle:"m3-zero", titre:"Pourquoi pas 192.168.10.0 ?", min:3 },
+    { type:"grille", cle:"exp", titre:"Mission 4 — Expérience des masques", duree:"15'",
+      entetes:["Expérience","Prévision","Observation"], largeurs:[62,60,60] },
+    { type:"texte", cle:"m4-explic", titre:"Mon explication", min:4 },
+    { type:"qcm", cle:"m4q", titre:"Lequel n'est pas un masque valide ?" },
+    { type:"grille", cle:"routeur", titre:"Mission 5 — Les interfaces du routeur", duree:"15'",
+      entetes:["Interface vers","Adresse IP","Masque"], largeurs:[62,60,60] },
+    { type:"texte", cle:"m5-q1", titre:"Pourquoi le routeur a-t-il plusieurs adresses ?", min:3 },
+    { type:"texte", cle:"m5-q2", titre:"Pourquoi des passerelles différentes ?", min:3 },
+    { type:"texte", cle:"m5-q3", titre:"Un ordinateur sans passerelle", min:3 },
+    { type:"grille", cle:"pv", titre:"Mission 6 — Procès-verbal de tests", duree:"15'",
+      entetes:["Test","Commande","Résultat"], largeurs:[66,82,34] },
+    { type:"texte", cle:"m6-anomalies", titre:"Anomalies constatées et corrections", min:3 },
+    { type:"tickets", titre:"Mission 7 — Tickets d'incident", duree:"15'" },
+    { type:"texte", cle:"synthese", titre:"Bilan — adresse IP, masque, passerelle", duree:"10'", min:4 },
+    { type:"texte", cle:"bilan-p3", titre:"Ce qui a marché, ce qui a bloqué", min:4 },
+    { type:"cps" },
+    { type:"grille", cle:"defi", titre:"Défi — l'espace administratif", optionnel:true,
+      entetes:["Élément","Ma proposition"], largeurs:[62,120] }
   ],
   corrige: {
-    n1a: ["b) son adresse IP."],
-    n1b: ["a) une table de routage."],
-    n1c: ["a) bps, c) Mbps et d) Gb/s. Le Mo mesure une quantité de données, pas un débit."],
-    n1d: ["Adresse IP → numéro d'identification unique d'un appareil sur un réseau.",
-          "Débit → quantité de données transmises par seconde.",
-          "Table de routage → structure de données qui indique le chemin à suivre pour joindre une destination."],
-    n2a: ["La table de routage indique au routeur, pour chaque destination, vers quel voisin envoyer le paquet.",
-          "Sans elle, le routeur ne saurait pas quoi faire d'un paquet destiné à un réseau qu'il ne connaît pas directement."],
-    n2b: ["Le débit est la quantité de données transmises par seconde. Une vidéo représente beaucoup de données.",
-          "Si le débit est faible, il faut plus de temps pour transmettre la même quantité : la lecture attend que les données arrivent."],
-    n2c: ["L'adresse privée n'est valable qu'à l'intérieur du réseau local du collège ; plusieurs réseaux peuvent utiliser 192.168.1.25.",
-          "L'adresse publique est unique sur Internet et permet de joindre le serveur depuis n'importe où. Le passage de l'une à l'autre se fait par la Box."],
-    n4a: ["192.168.1.42 → réseau du collège.",
-          "203.0.113.200 → réseau du serveur vidéo.",
-          "198.51.100.9 → réseau du serveur Pronote.",
-          "192.168.2.25 → aucun des trois : le troisième nombre diffère, c'est un autre réseau.",
-          "203.0.113.300 → adresse impossible : un nombre d'une adresse IPv4 ne dépasse pas 255."],
-    n4b: ["Non. Les deux machines sont dans le même réseau 192.168.1.___, la livraison est directe via le switch.",
-          "La Box et le FAI ne servent qu'à sortir du réseau local."],
-    n4c: ["Non, le chemin le plus court n'est pas toujours retenu : le routage tient compte du débit disponible, pas seulement du nombre de sauts.",
-          "À trafic élevé, C est retenu malgré ses 4 sauts parce que son débit reste supérieur à celui de B, saturé.",
-          "En panne de R1, le chemin A disparaît et un autre chemin prend le relais : la redondance des routes assure la continuité du service."],
-    n4d: ["Table α → R5 : elle atteint le serveur via R6 et revient vers la source via R4, ce sont ses deux voisins sur le chemin C.",
-          "Table β → R2 : la source lui est directement reliée et il passe par R3 pour atteindre le serveur, c'est le chemin B.",
-          "Table γ → R6 : le serveur lui est directement relié et il revient vers la source par R5, fin du chemin C."]
+    "m1": ["Ordinateur → utilisé par une personne pour travailler.",
+           "Serveur → stocke des données et rend des services.",
+           "Switch → relie les appareils d'une même salle (même réseau).",
+           "Routeur → relie des réseaux différents.",
+           "Câble RJ45 → support physique des données."],
+    "m1-nbcables": ["14 câbles : 10 appareils reliés chacun à leur switch, plus 4 câbles des switchs vers le routeur."],
+    "m1-diff": ["Le switch relie les appareils d'un même réseau ; il ne sait pas faire passer un paquet vers un autre réseau.",
+                "Le routeur relie plusieurs réseaux et choisit vers quel réseau envoyer chaque paquet. Chaque salle ayant son réseau, il faut un routeur."],
+    "plan": ["Exemple de plan : TECHNO-01 192.168.10.1, TECHNO-02 192.168.10.2, IMP-TECHNO 192.168.10.50 ; même logique en 192.168.20, 30 ; SERVEUR 192.168.40.10.",
+             "Masque 255.255.255.0 partout. Passerelle : 192.168.10.254 en technologie, .20.254 au CDI, .30.254 en salle des professeurs, .40.254 pour le serveur.",
+             "Toute adresse respectant les règles (bon réseau, 1 à 253, pas de doublon) est juste."],
+    "m3-unique": ["Comme deux maisons portant le même numéro dans la même rue : on ne saurait pas à qui livrer. Les paquets arriveraient au mauvais appareil ou se perdraient."],
+    "m3-zero": ["192.168.10.0 est l'adresse du réseau lui-même (le nom de la rue), pas celle d'un appareil. De même, 192.168.10.255 sert à s'adresser à tous les appareils (diffusion)."],
+    "exp": ["A (255.255.255.0) : le ping échoue. B (255.255.0.0) : le ping réussit."],
+    "m4-explic": ["Le masque indique quelle partie de l'adresse désigne le réseau.",
+                  "Avec 255.255.255.0, on compare les trois premiers nombres : 192.168.10 et 192.168.20 diffèrent → réseaux différents, et sans routeur le paquet ne peut pas sortir.",
+                  "Avec 255.255.0.0, on ne compare que 192.168 : les deux postes sont dans le même réseau et se parlent directement par le switch."],
+    "m4q": ["c) 255.255.255.0.0 : une adresse IPv4, et donc un masque, compte exactement quatre nombres."],
+    "routeur": ["192.168.10.254, 192.168.20.254, 192.168.30.254, 192.168.40.254, chacune avec le masque 255.255.255.0.",
+                "Erreur fréquente : donner l'adresse d'une salle à l'interface reliée à une autre salle."],
+    "m5-q1": ["Le routeur appartient à quatre réseaux à la fois : il lui faut une adresse dans chacun pour y être joignable."],
+    "m5-q2": ["Un appareil ne peut joindre directement que les adresses de son propre réseau : sa passerelle est donc l'interface du routeur dans sa salle. CDI-02 utilise 192.168.20.254."],
+    "m5-q3": ["Sans passerelle, l'appareil joint encore sa salle (même réseau, via le switch), mais plus aucune autre salle : il ne sait pas à qui confier les paquets destinés à un autre réseau."],
+    "pv": ["Avec un réseau correct, les 8 tests réussissent. Exemple de commande : ping 192.168.10.2 depuis TECHNO-01 (selon ton plan d'adressage)."],
+    "t1": ["IMP-CDI a l'adresse 192.168.12.50 au lieu de 192.168.2.50 : elle n'est pas dans le réseau du CDI. Corriger l'adresse, puis ping 192.168.2.50 depuis CDI-01."],
+    "t2": ["TECHNO-02 a reçu 192.168.1.10, déjà utilisée par TECHNO-01. Lui donner 192.168.1.11 puis tester."],
+    "t3": ["Les trois appareils des professeurs ont la passerelle 192.168.1.1 (celle de la technologie). Mettre 192.168.3.1."],
+    "t4": ["TECHNO-01 a le masque 255.255.0.0 : il croit que 192.168.2.10 est dans son réseau et ne passe pas par la passerelle. Remettre 255.255.255.0."],
+    "defi": ["Réseau 192.168.50.0, masque 255.255.255.0, 5e interface du routeur 192.168.50.254, postes 192.168.50.1 à .4, IMP-ADMIN 192.168.50.50, passerelle 192.168.50.254.",
+             "À ajouter : 1 switch, 4 ordinateurs, 1 « imprimante », 6 câbles, 1 interface sur le routeur."]
   }
 };
 
@@ -602,16 +1155,23 @@ var champsId = ["nom","prenom","classe","groupe","role","date"];
 var etat = document.getElementById("etat");
 var alerte = document.getElementById("alerte");
 function el(id){ return document.getElementById(id); }
-function tous(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function tous(sel, racine){ return Array.prototype.slice.call((racine || document).querySelectorAll(sel)); }
 
-/* Toutes les commandes de saisie de la page, repérées par leur id. */
-function controles(){
-  return tous("input[id], textarea[id], select[id]");
-}
+/* Propositions de la mission 1 */
+tous("select[data-assoc]").forEach(function(s){
+  var o = document.createElement("option"); o.value = ""; o.textContent = "Choisir…"; s.appendChild(o);
+  ORDRE_ROLES.forEach(function(k){
+    var r = ROLES.filter(function(x){ return x[0] === k; })[0];
+    var op = document.createElement("option"); op.value = r[1]; op.textContent = r[1]; s.appendChild(op);
+  });
+});
+
+function controles(){ return tous("input[id], textarea[id], select[id]"); }
 
 function sauver(){
   var d = {};
   controles().forEach(function(c){
+    if(c.id === "corr-mdp") return;
     if(c.type === "checkbox" || c.type === "radio"){ if(c.checked) d[c.id] = true; }
     else if(c.value) d[c.id] = c.value;
   });
@@ -633,18 +1193,18 @@ function restaurer(){
   }catch(e){}
 }
 
-function grandir(z){ z.style.height = "auto"; z.style.height = (z.scrollHeight + 4) + "px"; }
+function grandir(z){ if(z.closest("table")) return; z.style.height = "auto"; z.style.height = (z.scrollHeight + 4) + "px"; }
 
+var REPERES = ["situation","m1","m2","m3","m4","m5","m6","m7","bilan","defi"];
 function majProgression(){
-  var liens = tous("#chrono a");
-  var repere = ["niveau3"];
-  repere.forEach(function(id, i){
+  var liens = tous("#chrono a:not(.sep)");
+  REPERES.forEach(function(id, i){
     var b = el(id);
     if(!b || !liens[i]) return;
     var rempli;
-    if(id === "situation" || id === "ressources") rempli = true;
+    if(id === "situation") rempli = true;
     else{
-      rempli = tous("#" + id + " textarea, #" + id + " input[type=text], #" + id + " input:not([type]), #" + id + " select")
+      rempli = tous("#" + id + " textarea, #" + id + " input[type=text], #" + id + " input[type=number], #" + id + " input:not([type]), #" + id + " select")
         .some(function(c){ return c.value.trim(); })
         || tous("#" + id + " input:checked").length > 0;
     }
@@ -653,16 +1213,83 @@ function majProgression(){
   });
 }
 
+/* ------------------------------------------------------------
+   Vérification formative des adresses (ne donne pas la réponse)
+   ------------------------------------------------------------ */
+function octets(t){
+  t = (t || "").trim();
+  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(t)) return null;
+  var o = t.split(".").map(Number);
+  return o.every(function(n){ return n >= 0 && n <= 255; }) ? o : null;
+}
+var MASQUES_VALIDES = ["255.0.0.0","255.255.0.0","255.255.255.0"];
+
+function verifierGrille(idTable, idRetour, avecPasserelle, routeur){
+  var lignes = tous("#" + idTable + " tr[data-reseau]");
+  var vues = {}, messages = [], remplies = 0, bonnes = 0;
+  lignes.forEach(function(tr){
+    var ip = tr.querySelector(".ip").value.trim();
+    if(ip) vues[ip] = (vues[ip] || 0) + 1;
+  });
+  lignes.forEach(function(tr){
+    var nom = tr.dataset.ligne, res = tr.dataset.reseau;
+    var ip = tr.querySelector(".ip").value.trim();
+    var mk = tr.querySelector(".mask").value.trim();
+    var gwEl = tr.querySelector(".gw"), gw = gwEl ? gwEl.value.trim() : "";
+    var cel = tr.querySelector(".verif");
+    var pb = null;
+    if(!ip && !mk && !gw){ cel.textContent = ""; cel.className = "verif"; return; }
+    remplies++;
+    var o = octets(ip);
+    if(!ip) pb = "adresse IP manquante";
+    else if(!o) pb = "l'adresse doit être formée de 4 nombres de 0 à 255 séparés par des points";
+    else if(o.slice(0,3).join(".") !== res) pb = "l'adresse n'est pas dans le réseau " + res + ".0";
+    else if(o[3] === 0) pb = "le numéro 0 désigne le réseau lui-même";
+    else if(o[3] === 255) pb = "le numéro 255 est réservé à la diffusion";
+    else if(!routeur && o[3] === 254) pb = "le numéro 254 est réservé au routeur";
+    else if(routeur && o[3] !== 254) pb = "la consigne demande le numéro 254 pour le routeur";
+    else if(vues[ip] > 1) pb = "cette adresse est utilisée deux fois";
+    else if(!mk) pb = "masque manquant";
+    else if(MASQUES_VALIDES.indexOf(mk) === -1) pb = "ce masque n'est pas valide";
+    else if(mk !== "255.255.255.0") pb = "le cahier des charges impose 255.255.255.0";
+    else if(avecPasserelle && gw){
+      if(!octets(gw)) pb = "la passerelle doit être une adresse IP";
+      else if(gw.split(".").slice(0,3).join(".") !== res) pb = "la passerelle doit être dans le réseau de la salle";
+      else if(gw === ip) pb = "la passerelle ne peut pas être l'appareil lui-même";
+      else if(gw.split(".")[3] !== "254") pb = "la passerelle est l'interface du routeur dans la salle";
+    }
+    if(pb){ cel.textContent = "⚠"; cel.className = "verif ko"; cel.title = pb; messages.push("<b>" + nom + "</b> : " + pb); }
+    else { cel.textContent = "✓"; cel.className = "verif ok"; cel.title = "conforme aux règles"; bonnes++; }
+  });
+  var r = el(idRetour);
+  if(!remplies){ r.innerHTML = ""; r.className = "retour"; return; }
+  if(messages.length){ r.innerHTML = messages.slice(0,3).join(" · ") + (messages.length > 3 ? " · …" : ""); r.className = "retour"; }
+  else { r.innerHTML = "<b>" + bonnes + " ligne" + (bonnes > 1 ? "s" : "") + " sur " + lignes.length + " conformes aux règles.</b>"; r.className = "retour tout-bon"; }
+}
+
+function verifierPV(){
+  var n = tous("#m6 input[type=radio]:checked").length;
+  var ok = tous("#m6 input[type=radio][value='réussi']:checked").length;
+  el("pv-retour").innerHTML = n ? ("<b>" + ok + " test" + (ok > 1 ? "s" : "") + " réussi" + (ok > 1 ? "s" : "") + " sur 8.</b>" + (ok === 8 ? " Réseau validé !" : (n === 8 ? " Diagnostique les échecs avant de valider." : ""))) : "";
+  el("pv-retour").className = "retour" + (ok === 8 ? " tout-bon" : "");
+}
+
+function toutVerifier(){
+  verifierGrille("plan", "plan-retour", true, false);
+  verifierGrille("routeur", "routeur-retour", false, true);
+  verifierPV();
+}
+
 document.addEventListener("input", function(e){
   if(e.target.matches("textarea")) grandir(e.target);
-  if(e.target.matches("input, textarea, select")){
+  if(e.target.matches("input, textarea, select") && e.target.id !== "corr-mdp"){
     e.target.classList.remove("manque");
-    majProgression(); sauver();
+    majProgression(); sauver(); toutVerifier();
     etat.textContent = "Réponses enregistrées sur cet appareil.";
   }
 });
 document.addEventListener("change", function(e){
-  if(e.target.matches("input, select")){ majProgression(); sauver(); }
+  if(e.target.matches("input, select") && e.target.id !== "corr-mdp"){ majProgression(); sauver(); toutVerifier(); }
 });
 
 el("effacer").addEventListener("click", function(){
@@ -673,7 +1300,7 @@ el("effacer").addEventListener("click", function(){
   });
   tous("textarea").forEach(grandir);
   try{ localStorage.removeItem(CLE); }catch(e){}
-  majProgression();
+  majProgression(); toutVerifier(); majLabo();
   etat.textContent = "Réponses effacées.";
 });
 
@@ -685,7 +1312,9 @@ el("effacer").addEventListener("click", function(){
 
 /* Vidéos : chargées seulement au clic, jamais à l'ouverture de la page. */
 tous(".video, .outil").forEach(function(v){
-  v.querySelector(".vlire").addEventListener("click", function(){
+  var b = v.querySelector(".vlire");
+  if(!b) return;
+  b.addEventListener("click", function(){
     var c = document.createElement("div");
     c.className = v.classList.contains("outil") ? "cadreoutil" : "cadre16";
     var f = document.createElement("iframe");
@@ -697,18 +1326,57 @@ tous(".video, .outil").forEach(function(v){
   });
 });
 
+/* ------------------------------------------------------------
+   Laboratoire du masque
+   ------------------------------------------------------------ */
+var IP_LABO = [192,168,10,12], masqueLabo = 24;
+function bin8(n){ return ("00000000" + n.toString(2)).slice(-8); }
+function majLabo(){
+  var nbOct = masqueLabo / 8, voirBin = el("labo-bin-aff").checked;
+  var masque = [0,1,2,3].map(function(i){ return i < nbOct ? 255 : 0; });
+  el("labo-ip").innerHTML = IP_LABO.map(function(n, i){
+    var res = i < nbOct;
+    return '<div class="oct ' + (res ? "res" : "mac") + '"><b>' + n + '</b><small>' +
+      (voirBin ? masque[i] + " = " + bin8(masque[i]) : (res ? "réseau" : "machine")) + '</small></div>';
+  }).join('<span class="pt">.</span>');
+  el("labo-res").textContent = IP_LABO.map(function(n, i){ return i < nbOct ? n : 0; }).join(".");
+  el("labo-nb").textContent = (Math.pow(2, 32 - masqueLabo) - 2).toLocaleString("fr-FR");
+  var autre = [192,168,20,1];
+  var meme = autre.slice(0, nbOct).join(".") === IP_LABO.slice(0, nbOct).join(".");
+  el("labo-meme").textContent = meme ? "Oui" : "Non";
+  var noms = {8:"le premier nombre", 16:"les deux premiers nombres", 24:"les trois premiers nombres"};
+  el("labo-phrase").innerHTML = "Avec le masque <b>" + masque.join(".") + "</b>, " + noms[masqueLabo] +
+    " désignent le réseau. Deux appareils sont dans le même réseau si cette partie est identique." +
+    (voirBin ? " En binaire, chaque 255 vaut huit 1 (partie réseau) et chaque 0 vaut huit 0 (partie machine)." : "");
+}
+tous("#labo [data-masque]").forEach(function(b){
+  b.addEventListener("click", function(){
+    masqueLabo = Number(b.dataset.masque);
+    tous("#labo [data-masque]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    majLabo();
+  });
+});
+el("labo-bin-aff").addEventListener("change", majLabo);
+
 restaurer();
 tous("textarea").forEach(grandir);
 majProgression();
+toutVerifier();
+majLabo();
 
 /* ============================================================
    3. MODE PROFESSEUR  →  ?prof=1
    ============================================================ */
 if(new URLSearchParams(location.search).get("prof") === "1"){
   var cibles = {
-    n1a: '[data-qcm="n1a"]', n1b: '[data-qcm="n1b"]', n1c: '[data-qcm="n1c"]',
-    n1d: ".assoc", n2a: "#n2a", n2b: "#n2b", n2c: "#n2c",
-    n4a: "#n4a", n4b: "#n4b", n4c: "#n4c3", n4d: "#n4d"
+    "m1": "#m1 .assoc", "m1-nbcables": "#m1 .ligne", "m1-diff": "#m1-diff",
+    "plan": "#plan-retour", "m3-unique": "#m3-unique", "m3-zero": "#m3-zero",
+    "exp": '#m4 [data-grille="exp"]', "m4-explic": "#m4-explic", "m4q": '[data-qcm="m4q"]',
+    "routeur": "#routeur-retour", "m5-q1": "#m5-q1", "m5-q2": "#m5-q2", "m5-q3": "#m5-q3",
+    "pv": "#pv-retour",
+    "t1": '[data-ticket^="Ticket 1"]', "t2": '[data-ticket^="Ticket 2"]',
+    "t3": '[data-ticket^="Ticket 3"]', "t4": '[data-ticket^="Ticket 4"]',
+    "defi": '[data-grille="defi"]'
   };
   Object.keys(cibles).forEach(function(k){
     var liste = FICHE.corrige[k];
@@ -718,45 +1386,52 @@ if(new URLSearchParams(location.search).get("prof") === "1"){
     d.className = "corrige";
     d.innerHTML = "<h4>Éléments de réponse attendus</h4><ul>" +
       liste.map(function(x){ return "<li>" + x.replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</li>"; }).join("") + "</ul>";
-    ancre.insertAdjacentElement("afterend", d);
+    (ancre.closest(".deroule") || ancre).insertAdjacentElement("afterend", d);
   });
 }
 
 /* ============================================================
    4. LECTURE DES RÉPONSES
    ============================================================ */
+function valeurCellule(c){
+  if(c.classList.contains("radios")){
+    var r = c.querySelector("input:checked");
+    return r ? r.value : "";
+  }
+  return (c.value || "").trim();
+}
+
 function lire(){
-  var d = { identite:{}, textes:{}, qcm:{}, assoc:[], filius:[], n4a:[], n4c:[], n4d:[], cps:null };
+  var d = { identite:{}, textes:{}, champs:{}, qcm:{}, assoc:[], etapes:{}, grilles:{}, tickets:[], cps:null };
   champsId.forEach(function(k){ d.identite[k] = el(k).value.trim(); });
   tous("textarea[data-rep]").forEach(function(z){ d.textes[z.id] = z.value.trim(); });
+  tous("input[id]").forEach(function(i){ if(i.type !== "radio" && i.type !== "checkbox") d.champs[i.id] = i.value.trim(); });
 
   tous("[data-qcm]").forEach(function(b){
     var cle = b.dataset.qcm;
     var choix = tous('input[name="' + cle + '"]')
       .filter(function(i){ return i.checked; })
-      .map(function(i){
-        return i.value + ") " + i.closest("label").querySelector("span:last-child").textContent.trim();
-      });
+      .map(function(i){ return i.value + ") " + i.closest("label").querySelector("span:last-child").textContent.trim(); });
     d.qcm[cle] = { titre: b.dataset.titre, reponses: choix };
   });
 
   tous("select[data-assoc]").forEach(function(s){ d.assoc.push([s.dataset.terme, s.value]); });
 
-  tous("#filius .cartefiche").forEach(function(c){
-    d.filius.push([c.dataset.etape, c.querySelector('input[type="checkbox"]').checked ? "Fait" : "-"]);
+  tous(".cartes[id]").forEach(function(bloc){
+    d.etapes[bloc.id] = tous(".cartefiche", bloc).map(function(c){
+      return [c.dataset.etape, c.querySelector('input[type="checkbox"]').checked ? "Fait" : "-"];
+    });
   });
 
-  tous("#n4a .ligne").forEach(function(l){
-    d.n4a.push([l.dataset.adresse, l.querySelector("select").value]);
+  tous("[data-grille]").forEach(function(t){
+    d.grilles[t.dataset.grille] = tous("tr[data-ligne]", t).map(function(tr){
+      return [tr.dataset.ligne].concat(tous(".cell", tr).map(valeurCellule));
+    });
   });
 
-  tous("#n4c .ligne").forEach(function(l){
-    var i = l.querySelectorAll("input");
-    d.n4c.push([l.dataset.volume, i[0].value.trim(), i[1].value.trim()]);
-  });
-
-  tous("#n4d .cartefiche").forEach(function(c){
-    d.n4d.push([c.dataset.table, c.querySelector("select").value, c.querySelector("textarea").value.trim()]);
+  tous("[data-ticket]").forEach(function(g){
+    var z = tous("textarea", g).map(function(x){ return x.value.trim(); });
+    d.tickets.push([g.dataset.ticket].concat(z));
   });
 
   var r = document.querySelector('input[name="cps"]:checked');
@@ -773,10 +1448,10 @@ var TEAL = [14,110,107], ENCRE = [20,38,43], DOUX = [110,125,130],
 
 function propre(t){
   return String(t == null ? "" : t)
-    .replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
-    .replace(/\u2026/g, "...").replace(/[\u2013\u2014]/g, "-")
-    .replace(/\u00A0/g, " ").replace(/\u2192/g, "->")
-    .replace(/\u03B1/g, "alpha").replace(/\u03B2/g, "beta").replace(/\u03B3/g, "gamma");
+    .replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+    .replace(/…/g, "...").replace(/[–—]/g, "-")
+    .replace(/[  ]/g, " ").replace(/→/g, "->")
+    .replace(/✓/g, "OK").replace(/✗/g, "X");
 }
 function dateFr(iso){
   if(!iso) return "";
@@ -785,7 +1460,7 @@ function dateFr(iso){
 }
 
 function construirePDF(d){
-  if(!window.jspdf || !window.jspdf.jsPDF){ window.print(); return; }
+  if(!window.jspdf || !window.jspdf.jsPDF){ window.print(); return null; }
   var doc = new window.jspdf.jsPDF({ unit:"mm", format:"a4" });
   var y = 0, page = 1;
   var nomComplet = propre((d.identite.nom + " " + d.identite.prenom).trim());
@@ -817,9 +1492,9 @@ function construirePDF(d){
   doc.setTextColor(ENCRE[0],ENCRE[1],ENCRE[2]);
   doc.text(propre("Fiche d'activité n°" + FICHE.activite + " de la séquence n°" + FICHE.sequence), M + 27, 20);
   doc.setFont("helvetica","normal"); doc.setTextColor(TEAL[0],TEAL[1],TEAL[2]);
-  doc.text(propre(FICHE.titre), M + 27, 26, { maxWidth: 128 });
+  doc.text(propre(FICHE.titreCourt || FICHE.titre), M + 27, 26, { maxWidth: 122 });
   doc.setFontSize(7.5); doc.setTextColor(DOUX[0],DOUX[1],DOUX[2]);
-  doc.text(propre("Technologie - " + FICHE.niveau + " - " + FICHE.thematique + " - Durée : " + FICHE.duree), M + 27, 32);
+  doc.text(propre("Technologie - " + FICHE.niveau + " - " + FICHE.thematique + " - Durée : " + FICHE.duree), M + 27, 33);
   var cx = 210 - M - 8;
   ["3","4","5"].forEach(function(n, i){
     var x = cx - i * 9;
@@ -837,7 +1512,7 @@ function construirePDF(d){
   doc.roundedRect(M, y, LARG, 15, 1.5, 1.5, "FD");
   var col = [M + 5, M + 66, M + 127];
   [["NOM", d.identite.nom, "Prénom", d.identite.prenom],
-   ["Groupe", d.identite.groupe, "Rôle", d.identite.role],
+   ["Binôme", d.identite.groupe, "Rôle", d.identite.role],
    ["Classe", d.identite.classe, "Date", dateFr(d.identite.date)]].forEach(function(duo, i){
     [[duo[0], duo[1], y + 6], [duo[2], duo[3], y + 11.5]].forEach(function(l){
       doc.setFont("helvetica","normal"); doc.setFontSize(7.5);
@@ -851,7 +1526,7 @@ function construirePDF(d){
   y += 22;
 
   function rubrique(titre, duree){
-    place(34);
+    place(26);
     doc.setFont("helvetica","bold"); doc.setFontSize(10);
     doc.setTextColor(ENCRE[0],ENCRE[1],ENCRE[2]);
     var t = propre(titre);
@@ -926,30 +1601,32 @@ function construirePDF(d){
       rubrique(s.titre, s.duree);
       cadre(d.textes[s.cle], { min: s.min || 5 });
     }
+    else if(s.type === "champ"){
+      rubrique(s.titre, s.duree);
+      cadre(d.champs[s.cle], { min: 1 });
+    }
     else if(s.type === "qcm"){
       var q = d.qcm[s.cle];
       rubrique(q.titre, null);
-      cadre(q.reponses.join("\n"), { min: 2 });
+      cadre(q.reponses.join("\n"), { min: 1 });
     }
     else if(s.type === "assoc"){
-      rubrique(s.titre, null);
-      tableau(["Terme", "Définition choisie"], d.assoc, [50, 132]);
-    }
-    else if(s.type === "filius"){
       rubrique(s.titre, s.duree);
-      tableau(["Étape", "Réalisée"], d.filius, [152, 30]);
+      tableau(["Équipement", "Rôle choisi"], d.assoc, [40, 142]);
     }
-    else if(s.type === "n4a"){
+    else if(s.type === "etapes"){
       rubrique(s.titre, s.duree);
-      tableau(["Adresse", "Réseau"], d.n4a, [60, 122]);
+      tableau(["Étape", "Réalisée"], d.etapes[s.cle] || [], [152, 30]);
     }
-    else if(s.type === "n4c"){
-      rubrique(s.titre, null);
-      tableau(["Volume de trafic", "Chemin retenu", "Débit du chemin"], d.n4c, [46, 68, 68]);
+    else if(s.type === "grille"){
+      var g = d.grilles[s.cle] || [];
+      if(s.optionnel && !g.some(function(l){ return l.slice(1).some(Boolean); })) return;
+      rubrique(s.titre, s.duree);
+      tableau(s.entetes, g, s.largeurs);
     }
-    else if(s.type === "n4d"){
-      rubrique(s.titre, null);
-      tableau(["Table", "Routeur", "Justification"], d.n4d, [24, 26, 132]);
+    else if(s.type === "tickets"){
+      rubrique(s.titre, s.duree);
+      tableau(["Ticket", "Hypothèse", "Vérification", "Correction"], d.tickets, [36, 49, 48, 49]);
     }
     else if(s.type === "cps"){
       place(36);
@@ -980,6 +1657,7 @@ function construirePDF(d){
         doc.text(t, M + 7, y + 3);
         y += Math.max(6.5, t.length * 4.6);
       });
+      y += 4;
     }
   });
 
@@ -989,7 +1667,7 @@ function construirePDF(d){
 
 function nomFichier(d){
   var net = function(t){
-    return propre(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    return propre(t).normalize("NFD").replace(/[̀-ͯ]/g, "")
       .replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
   };
   return [FICHE.ref || ("Seq" + FICHE.sequence + "-Act" + FICHE.activite),
@@ -1013,8 +1691,8 @@ el("pdf").addEventListener("click", function(){
   var b = el("pdf");
   b.disabled = true; b.textContent = "Création du PDF…";
   try{
-    construirePDF(d).save(nomFichier(d));
-    etat.textContent = "PDF téléchargé. Dépose-le sur Pronote.";
+    var doc = construirePDF(d);
+    if(doc){ doc.save(nomFichier(d)); etat.textContent = "PDF téléchargé. Dépose-le sur Pronote."; }
   }catch(e){
     alerte.hidden = false;
     alerte.textContent = "Le PDF n'a pas pu être créé. Vérifie ta connexion, puis réessaie.";
@@ -1030,7 +1708,7 @@ el("pdf").addEventListener("click", function(){
    dissuade la curiosité, sans constituer une vraie sécurité.
    ============================================================ */
 (function(){
-  var COFFRE = "W1siQ2UgcXVlIHR1IGFzIHLDqWVsbGVtZW50IGNvbmZpZ3Vyw6kiLCBbIjxwPkZpbGl1cyBlc3QgdW4gPHN0cm9uZz5zaW11bGF0ZXVyPC9zdHJvbmc+IDogdHUgeSBjb25zdHJ1aXMgdW4gbW9kw6hsZSBkZSByw6lzZWF1IHBvdXIgY29tcHJlbmRyZSBsYSBjb25maWd1cmF0aW9uIHNhbnMgaW50ZXJ2ZW5pciBzdXIgbGUgcsOpc2VhdSByw6llbCBkZSBs4oCZw6l0YWJsaXNzZW1lbnQuPC9wPiIsICI8ZGl2IGNsYXNzPVwidHlwZWluZm9cIj48c3Ryb25nPk1vZMOobGUgc2ltcGxpZmnDqTwvc3Ryb25nPjxzcGFuPkxhIHNpbXVsYXRpb24gY29uc2VydmUgbGVzIG5vdGlvbnMgZXNzZW50aWVsbGVzIOKAlCBtYWNoaW5lcywgaW50ZXJmYWNlcywgYWRyZXNzZXMsIHJvdXRldXJzLCBzZXJ2aWNlcyDigJQgdG91dCBlbiBtYXNxdWFudCB1bmUgcGFydGllIGRlIGxhIGNvbXBsZXhpdMOpIGTigJl1biByw6lzZWF1IHLDqWVsLjwvc3Bhbj48L2Rpdj4iXV0sIFsiVW5lIGNvbmZpZ3VyYXRpb24gY29ow6lyZW50ZSIsIFsiPHA+UG91ciBjb21tdW5pcXVlciBkaXJlY3RlbWVudCBkYW5zIHVuIG3Dqm1lIHNvdXMtcsOpc2VhdSwgbGVzIG1hY2hpbmVzIGRvaXZlbnQgZGlzcG9zZXIgZOKAmWFkcmVzc2VzIGNvbXBhdGlibGVzIGF2ZWMgbGUgbWFzcXVlIGNob2lzaS4gUG91ciBhdHRlaW5kcmUgdW4gYXV0cmUgcsOpc2VhdSwgZWxsZXMgb250IGJlc29pbiBk4oCZdW5lIHJvdXRlLCBzb3V2ZW50IHZpYSB1bmUgPHN0cm9uZz5wYXNzZXJlbGxlPC9zdHJvbmc+LjwvcD4iLCAiPHN2ZyBjbGFzcz1cInNjaGVtYVwiIHZpZXdCb3g9XCIwIDAgNzAwIDE1MFwiIHhtbG5zPVwiaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmdcIiByb2xlPVwiaW1nXCIgYXJpYS1sYWJlbD1cIlLDqXNlYXUgc2ltdWzDqVwiPjx0ZXh0IHg9XCIzNTAuMFwiIHk9XCIyMFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgZm9udC1mYW1pbHk9XCJBcmlhbCxzYW5zLXNlcmlmXCIgZm9udC1zaXplPVwiMTRcIiBmb250LXdlaWdodD1cIjcwMFwiIGZpbGw9XCIjMTQyNjJCXCI+UsOpc2VhdSBzaW11bMOpPC90ZXh0PjxkZWZzPjxtYXJrZXIgaWQ9XCJmbFwiIG1hcmtlcldpZHRoPVwiN1wiIG1hcmtlckhlaWdodD1cIjdcIiByZWZYPVwiNlwiIHJlZlk9XCIzLjVcIiBvcmllbnQ9XCJhdXRvXCI+PHBhdGggZD1cIk0wIDAgTDcgMy41IEwwIDcgelwiIGZpbGw9XCIjNUE2QzcxXCIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB4PVwiMTQuMFwiIHk9XCI1MlwiIHdpZHRoPVwiMTIzLjJcIiBoZWlnaHQ9XCI1OFwiIHJ4PVwiOVwiIGZpbGw9XCIjRTJFRkVFXCIgc3Ryb2tlPVwiIzBFNkU2QlwiIHN0cm9rZS13aWR0aD1cIjJcIi8+PHRleHQgeD1cIjc1LjZcIiB5PVwiNzZcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZvbnQtZmFtaWx5PVwiQXJpYWwsc2Fucy1zZXJpZlwiIGZvbnQtc2l6ZT1cIjExLjVcIiBmb250LXdlaWdodD1cIjYwMFwiIGZpbGw9XCIjMTQyNjJCXCI+UEMgLyBhZHJlc3NlIElQPC90ZXh0PjxwYXRoIGQ9XCJNMTQwLjIgODEgTDE0OC4yIDgxXCIgc3Ryb2tlPVwiIzVBNkM3MVwiIHN0cm9rZS13aWR0aD1cIjJcIiBtYXJrZXItZW5kPVwidXJsKCNmbClcIi8+PHJlY3QgeD1cIjE1MS4yXCIgeT1cIjUyXCIgd2lkdGg9XCIxMjMuMlwiIGhlaWdodD1cIjU4XCIgcng9XCI5XCIgZmlsbD1cIiNGREVDRjJcIiBzdHJva2U9XCIjQzIxODVCXCIgc3Ryb2tlLXdpZHRoPVwiMlwiLz48dGV4dCB4PVwiMjEyLjhcIiB5PVwiNzZcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZvbnQtZmFtaWx5PVwiQXJpYWwsc2Fucy1zZXJpZlwiIGZvbnQtc2l6ZT1cIjExLjVcIiBmb250LXdlaWdodD1cIjYwMFwiIGZpbGw9XCIjMTQyNjJCXCI+U3dpdGNoIGxvY2FsPC90ZXh0PjxwYXRoIGQ9XCJNMjc3LjQgODEgTDI4NS40IDgxXCIgc3Ryb2tlPVwiIzVBNkM3MVwiIHN0cm9rZS13aWR0aD1cIjJcIiBtYXJrZXItZW5kPVwidXJsKCNmbClcIi8+PHJlY3QgeD1cIjI4OC40XCIgeT1cIjUyXCIgd2lkdGg9XCIxMjMuMlwiIGhlaWdodD1cIjU4XCIgcng9XCI5XCIgZmlsbD1cIiNFMkVGRUVcIiBzdHJva2U9XCIjMEU2RTZCXCIgc3Ryb2tlLXdpZHRoPVwiMlwiLz48dGV4dCB4PVwiMzUwLjBcIiB5PVwiNjlcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZvbnQtZmFtaWx5PVwiQXJpYWwsc2Fucy1zZXJpZlwiIGZvbnQtc2l6ZT1cIjExLjVcIiBmb250LXdlaWdodD1cIjYwMFwiIGZpbGw9XCIjMTQyNjJCXCI+UGFzc2VyZWxsZSAvPC90ZXh0Pjx0ZXh0IHg9XCIzNTAuMFwiIHk9XCI4NFwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCIgZm9udC1mYW1pbHk9XCJBcmlhbCxzYW5zLXNlcmlmXCIgZm9udC1zaXplPVwiMTEuNVwiIGZvbnQtd2VpZ2h0PVwiNjAwXCIgZmlsbD1cIiMxNDI2MkJcIj5yb3V0ZXVyPC90ZXh0PjxwYXRoIGQ9XCJNNDE0LjYgODEgTDQyMi42IDgxXCIgc3Ryb2tlPVwiIzVBNkM3MVwiIHN0cm9rZS13aWR0aD1cIjJcIiBtYXJrZXItZW5kPVwidXJsKCNmbClcIi8+PHJlY3QgeD1cIjQyNS42XCIgeT1cIjUyXCIgd2lkdGg9XCIxMjMuMlwiIGhlaWdodD1cIjU4XCIgcng9XCI5XCIgZmlsbD1cIiNGREVDRjJcIiBzdHJva2U9XCIjQzIxODVCXCIgc3Ryb2tlLXdpZHRoPVwiMlwiLz48dGV4dCB4PVwiNDg3LjJcIiB5PVwiNzZcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZvbnQtZmFtaWx5PVwiQXJpYWwsc2Fucy1zZXJpZlwiIGZvbnQtc2l6ZT1cIjExLjVcIiBmb250LXdlaWdodD1cIjYwMFwiIGZpbGw9XCIjMTQyNjJCXCI+QXV0cmUgcsOpc2VhdTwvdGV4dD48cGF0aCBkPVwiTTU1MS44IDgxIEw1NTkuOCA4MVwiIHN0cm9rZT1cIiM1QTZDNzFcIiBzdHJva2Utd2lkdGg9XCIyXCIgbWFya2VyLWVuZD1cInVybCgjZmwpXCIvPjxyZWN0IHg9XCI1NjIuOFwiIHk9XCI1MlwiIHdpZHRoPVwiMTIzLjJcIiBoZWlnaHQ9XCI1OFwiIHJ4PVwiOVwiIGZpbGw9XCIjRTJFRkVFXCIgc3Ryb2tlPVwiIzBFNkU2QlwiIHN0cm9rZS13aWR0aD1cIjJcIi8+PHRleHQgeD1cIjYyNC40XCIgeT1cIjc2XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBmb250LWZhbWlseT1cIkFyaWFsLHNhbnMtc2VyaWZcIiBmb250LXNpemU9XCIxMS41XCIgZm9udC13ZWlnaHQ9XCI2MDBcIiBmaWxsPVwiIzE0MjYyQlwiPlNlcnZldXI8L3RleHQ+PC9zdmc+Il1dLCBbIlRlc3RlciBwbHV0w7R0IHF1ZSBzdXBwb3NlciIsIFsiPHA+VW4gYm9uIHRlY2huaWNpZW4gY2hhbmdlIHVuZSBjaG9zZSDDoCBsYSBmb2lzIHB1aXMgdsOpcmlmaWUgOiBhZHJlc3NlIElQLCBtYXNxdWUsIHBhc3NlcmVsbGUsIGPDomJsYWdlLCBzZXJ2aWNlIGR1IHNlcnZldXIuIFVuIHBpbmcgb3UgdW5lIHJlcXXDqnRlIHBlcm1ldCBkZSBsb2NhbGlzZXIgbGUgbml2ZWF1IG/DuSBsYSBjb21tdW5pY2F0aW9uIGJsb3F1ZS48L3A+IiwgIjxkaXYgY2xhc3M9XCJyZXRlbmlyXCI+PGI+w4AgcmV0ZW5pcjwvYj5MYSBkw6ltYXJjaGUgZGUgZGlhZ25vc3RpYyBlc3QgOiBvYnNlcnZlciDihpIgZm9ybXVsZXIgdW5lIGh5cG90aMOoc2Ug4oaSIHRlc3RlciDihpIgY29uY2x1cmUg4oaSIGNvcnJpZ2VyLjwvZGl2PiJdXSwgWyJQb3VyIHJldm9pciBsZSBwcmluY2lwZSIsIFsiPGEgY2xhc3M9XCJyZXNzb3VyY2UtY29yclwiIGhyZWY9XCJodHRwczovL3d3dy5sdW1uaS5mci92aWRlby9pbnRlcm5ldC1pcC11bi1wcm90b2NvbGUtdW5pdmVyc2VsXCIgdGFyZ2V0PVwiX2JsYW5rXCIgcmVsPVwibm9vcGVuZXJcIj48Yj5MdW1uaSAvIElucmlhIOKAlCBJbnRlcm5ldCwgSVAgOiB1biBwcm90b2NvbGUgdW5pdmVyc2VsPC9iPjxzcGFuPkNvbXBsw6ltZW50IHN1ciBs4oCZYWRyZXNzYWdlIGV0IGxlIHRyYW5zcG9ydCBkZSBkb25uw6llcy48L3NwYW4+PC9hPiJdXSwgWyJMZXMgdHJvaXMgcGFubmVzIHF1ZSB0dSBhcyBwZXV0LcOqdHJlIHJlbmNvbnRyw6llcyIsIFsiPHA+PHN0cm9uZz5EZXV4IG1hY2hpbmVzIGF2ZWMgbGEgbcOqbWUgYWRyZXNzZS48L3N0cm9uZz4gQydlc3QgZGV1eCBtYWlzb25zIHBvcnRhbnQgbGUgbcOqbWUgbnVtw6lybyA6IHBsdXMgcGVyc29ubmUgbmUgc2FpdCBvw7kgbGl2cmVyLCBldCBsZXMgZGV1eCBzZSBnw6puZW50LjwvcD4iLCAiPHA+PHN0cm9uZz5VbiB0cm9pc2nDqG1lIG5vbWJyZSBkaWZmw6lyZW50Ljwvc3Ryb25nPiBVbmUgbWFjaGluZSBlbiAxOTIuMTY4LjxlbT4yPC9lbT4uMTAgYXUgbWlsaWV1IGRlIDE5Mi4xNjguPGVtPjE8L2VtPi54IGNyb2l0IGhhYml0ZXIgdW4gYXV0cmUgcXVhcnRpZXIgOiBlbGxlIG5lIHBhcmxlIHBsdXMgw6Agc2VzIHZvaXNpbmVzLCBhbG9ycyBxdWUgbGUgY8OiYmxlIGVzdCBiaWVuIGJyYW5jaMOpLjwvcD4iLCAiPHA+PHN0cm9uZz5MYSBwYXNzZXJlbGxlIG91Ymxpw6llLjwvc3Ryb25nPiBDJ2VzdCBsYSBwYW5uZSBsYSBwbHVzIGTDqXJvdXRhbnRlIDogdGVzIG1hY2hpbmVzIHNlIHBhcmxlbnQgcGFyZmFpdGVtZW50IGVudHJlIGVsbGVzLCBtYWlzIHJpZW4gbmUgc29ydC4gVHUgY29ubmFpcyB0ZXMgdm9pc2lucyBkZSBwYWxpZXIsIG1haXMgcGVyc29ubmUgbmUgdCdhIGRpdCBvw7kgw6l0YWl0IGxhIHBvcnRlIGRlIGwnaW1tZXVibGUuPC9wPiIsICI8ZGl2IGNsYXNzPVwicmV0ZW5pclwiPjxiPsOAIHJldGVuaXI8L2I+UsOpc2VhdSBsb2NhbCBxdWkgZm9uY3Rpb25uZSBtYWlzIEludGVybmV0IGluYWNjZXNzaWJsZSA6IG5ldWYgZm9pcyBzdXIgZGl4LCBjJ2VzdCBsYSBwYXNzZXJlbGxlLjwvZGl2PiJdXSwgWyJMYSBtw6l0aG9kZSBkZSBkw6lwYW5uYWdlLCDDoCBnYXJkZXIgcG91ciB0b3V0ZSBsYSB2aWUiLCBbIjxwPlF1YW5kIHJpZW4gbmUgbWFyY2hlLCBsYSBwaXJlIG3DqXRob2RlIGVzdCBkZSB0b3V0IHJlY29tbWVuY2VyIGF1IGhhc2FyZC4gTGEgYm9ubmUgY29uc2lzdGUgw6AgdGVzdGVyIDxzdHJvbmc+ZHUgcGx1cyBwcm9jaGUgYXUgcGx1cyBsb2luPC9zdHJvbmc+LCBwYXJjZSBxdWUgY2hhcXVlIMOpY2hlYyBkw6lzaWduZSBhbG9ycyB1bmUgY2F1c2UgcHLDqWNpc2UuPC9wPiIsICI8cD48c3Ryb25nPjEuIFBpbmcgdW5lIG1hY2hpbmUgZHUgbcOqbWUgcsOpc2VhdS48L3N0cm9uZz4gU2kgw6dhIMOpY2hvdWUgOiBjw6JibGUgb3UgYWRyZXNzZS48L3A+IiwgIjxwPjxzdHJvbmc+Mi4gUGluZyBsZSByb3V0ZXVyLjwvc3Ryb25nPiBTaSDDp2Egw6ljaG91ZSBhbG9ycyBxdWUgbCfDqXRhcGUgMSBtYXJjaGFpdCA6IGwnYWRyZXNzZSBkdSByb3V0ZXVyIG91IGxhIHBhc3NlcmVsbGUuPC9wPiIsICI8cD48c3Ryb25nPjMuIFBpbmcgdW4gc2VydmV1ciBleHTDqXJpZXVyLjwvc3Ryb25nPiBTaSDDp2Egw6ljaG91ZSBhbG9ycyBxdWUgbGVzIGRldXggcHLDqWPDqWRlbnRzIG1hcmNoYWllbnQgOiBsYSBwYXNzZXJlbGxlIGR1IHNlcnZldXIsIG91IGxhIHJvdXRlIGRlIHNvcnRpZS48L3A+IiwgIjxwPk9uIGlzb2xlLCBvbiDDqWxpbWluZSwgb24gcmVzc2VycmUuIEMnZXN0IGNldHRlIGTDqW1hcmNoZSDigJQgcGFzIGxlIGxvZ2ljaWVsIOKAlCBxdWkgZXN0IGxhIHZyYWllIGNvbXDDqXRlbmNlIGRlIGxhIHPDqWFuY2UuPC9wPiJdXSwgWyJCaWxhbiBkZSBs4oCZYWN0aXZpdMOpIOKAlCBjZSBxdWUgdHUgZG9pcyByZXRlbmlyIiwgWyI8cD48c3Ryb25nPlR1IGFzIHRyYW5zZm9ybcOpIHVuIHNjaMOpbWEgdGjDqW9yaXF1ZSBlbiByw6lzZWF1IHNpbXVsw6kgZm9uY3Rpb25uZWwuPC9zdHJvbmc+PC9wPiIsICI8c3ZnIGNsYXNzPVwic2NoZW1hXCIgdmlld0JveD1cIjAgMCA3MDAgMTUwXCIgeG1sbnM9XCJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Z1wiIHJvbGU9XCJpbWdcIiBhcmlhLWxhYmVsPVwiQ29uZmlndXJlciB1biByw6lzZWF1IHNpbXVsw6lcIj48dGV4dCB4PVwiMzUwLjBcIiB5PVwiMjBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZvbnQtZmFtaWx5PVwiQXJpYWwsc2Fucy1zZXJpZlwiIGZvbnQtc2l6ZT1cIjE0XCIgZm9udC13ZWlnaHQ9XCI3MDBcIiBmaWxsPVwiIzE0MjYyQlwiPkNvbmZpZ3VyZXIgdW4gcsOpc2VhdSBzaW11bMOpPC90ZXh0PjxkZWZzPjxtYXJrZXIgaWQ9XCJmbFwiIG1hcmtlcldpZHRoPVwiN1wiIG1hcmtlckhlaWdodD1cIjdcIiByZWZYPVwiNlwiIHJlZlk9XCIzLjVcIiBvcmllbnQ9XCJhdXRvXCI+PHBhdGggZD1cIk0wIDAgTDcgMy41IEwwIDcgelwiIGZpbGw9XCIjNUE2QzcxXCIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB4PVwiMTQuMFwiIHk9XCI1MlwiIHdpZHRoPVwiMTU3LjVcIiBoZWlnaHQ9XCI1OFwiIHJ4PVwiOVwiIGZpbGw9XCIjRTJFRkVFXCIgc3Ryb2tlPVwiIzBFNkU2QlwiIHN0cm9rZS13aWR0aD1cIjJcIi8+PHRleHQgeD1cIjkyLjhcIiB5PVwiNzZcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZvbnQtZmFtaWx5PVwiQXJpYWwsc2Fucy1zZXJpZlwiIGZvbnQtc2l6ZT1cIjExLjVcIiBmb250LXdlaWdodD1cIjYwMFwiIGZpbGw9XCIjMTQyNjJCXCI+UGxhbiBk4oCZYWRyZXNzYWdlPC90ZXh0PjxwYXRoIGQ9XCJNMTc0LjUgODEgTDE4Mi41IDgxXCIgc3Ryb2tlPVwiIzVBNkM3MVwiIHN0cm9rZS13aWR0aD1cIjJcIiBtYXJrZXItZW5kPVwidXJsKCNmbClcIi8+PHJlY3QgeD1cIjE4NS41XCIgeT1cIjUyXCIgd2lkdGg9XCIxNTcuNVwiIGhlaWdodD1cIjU4XCIgcng9XCI5XCIgZmlsbD1cIiNGREVDRjJcIiBzdHJva2U9XCIjQzIxODVCXCIgc3Ryb2tlLXdpZHRoPVwiMlwiLz48dGV4dCB4PVwiMjY0LjJcIiB5PVwiNzZcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZvbnQtZmFtaWx5PVwiQXJpYWwsc2Fucy1zZXJpZlwiIGZvbnQtc2l6ZT1cIjExLjVcIiBmb250LXdlaWdodD1cIjYwMFwiIGZpbGw9XCIjMTQyNjJCXCI+Q29uZmlndXJlcjwvdGV4dD48cGF0aCBkPVwiTTM0Ni4wIDgxIEwzNTQuMCA4MVwiIHN0cm9rZT1cIiM1QTZDNzFcIiBzdHJva2Utd2lkdGg9XCIyXCIgbWFya2VyLWVuZD1cInVybCgjZmwpXCIvPjxyZWN0IHg9XCIzNTcuMFwiIHk9XCI1MlwiIHdpZHRoPVwiMTU3LjVcIiBoZWlnaHQ9XCI1OFwiIHJ4PVwiOVwiIGZpbGw9XCIjRTJFRkVFXCIgc3Ryb2tlPVwiIzBFNkU2QlwiIHN0cm9rZS13aWR0aD1cIjJcIi8+PHRleHQgeD1cIjQzNS44XCIgeT1cIjc2XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBmb250LWZhbWlseT1cIkFyaWFsLHNhbnMtc2VyaWZcIiBmb250LXNpemU9XCIxMS41XCIgZm9udC13ZWlnaHQ9XCI2MDBcIiBmaWxsPVwiIzE0MjYyQlwiPlRlc3RlcjwvdGV4dD48cGF0aCBkPVwiTTUxNy41IDgxIEw1MjUuNSA4MVwiIHN0cm9rZT1cIiM1QTZDNzFcIiBzdHJva2Utd2lkdGg9XCIyXCIgbWFya2VyLWVuZD1cInVybCgjZmwpXCIvPjxyZWN0IHg9XCI1MjguNVwiIHk9XCI1MlwiIHdpZHRoPVwiMTU3LjVcIiBoZWlnaHQ9XCI1OFwiIHJ4PVwiOVwiIGZpbGw9XCIjRkRFQ0YyXCIgc3Ryb2tlPVwiI0MyMTg1QlwiIHN0cm9rZS13aWR0aD1cIjJcIi8+PHRleHQgeD1cIjYwNy4yXCIgeT1cIjc2XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBmb250LWZhbWlseT1cIkFyaWFsLHNhbnMtc2VyaWZcIiBmb250LXNpemU9XCIxMS41XCIgZm9udC13ZWlnaHQ9XCI2MDBcIiBmaWxsPVwiIzE0MjYyQlwiPkRpYWdub3N0aXF1ZXI8L3RleHQ+PC9zdmc+IiwgIjx1bD48bGk+VW5lIGFkcmVzc2UgbmUgc2UgY2hvaXNpdCBwYXMgYXUgaGFzYXJkIDogZWxsZSBkb2l0IGNvcnJlc3BvbmRyZSBhdSBwbGFuIGTigJlhZHJlc3NhZ2UuPC9saT48bGk+TGUgbWFzcXVlIGluZGlxdWUgcXVlbGxlIHBhcnRpZSBkZSBs4oCZYWRyZXNzZSBkw6ljcml0IGxlIHLDqXNlYXUuPC9saT48bGk+TGEgcGFzc2VyZWxsZSBwZXJtZXQgZGUgc29ydGlyIGR1IHLDqXNlYXUgbG9jYWwgdmVycyB1biBhdXRyZSByw6lzZWF1LjwvbGk+PGxpPlVuIHRlc3QgcsOpdXNzaSB2YWxpZGUgdW5lIGh5cG90aMOoc2UgZGUgY29uZmlndXJhdGlvbiA7IHVuIMOpY2hlYyBmb3Vybml0IGF1c3NpIHVuZSBpbmZvcm1hdGlvbiB1dGlsZS48L2xpPjwvdWw+IiwgIjxwPjxzdHJvbmc+Vm9jYWJ1bGFpcmUgZXNzZW50aWVsIDo8L3N0cm9uZz4gYWRyZXNzZSDCtyBtYXNxdWUgwrcgcGFzc2VyZWxsZSDCtyBzZXJ2aWNlIMK3IGRpYWdub3N0aWMuPC9wPiIsICI8ZGl2IGNsYXNzPVwicmV0ZW5pclwiPjxiPsOAIHJldGVuaXI8L2I+U2kgdHUgcGV1eCBleHBsaXF1ZXIgbGUgc2Now6ltYSBhdmVjIHRlcyBwcm9wcmVzIG1vdHMgZXQgZG9ubmVyIHVuIGV4ZW1wbGUsIGzigJllc3NlbnRpZWwgZGUgbOKAmWFjdGl2aXTDqSBlc3QgYWNxdWlzLjwvZGl2PiJdXV0=";
+  var COFFRE = "W1siTWlzc2lvbiAxIOKAlCBMZSByw7RsZSBkZXMgw6lxdWlwZW1lbnRzIiwgWyI8c3Ryb25nPk9yZGluYXRldXI8L3N0cm9uZz4gOiB1dGlsaXPDqSBwYXIgdW5lIHBlcnNvbm5lIHBvdXIgdHJhdmFpbGxlciwgY29uc3VsdGVyIG91IGltcHJpbWVyLiIsICI8c3Ryb25nPlNlcnZldXI8L3N0cm9uZz4gOiBzdG9ja2UgZGVzIGRvbm7DqWVzIGV0IHJlbmQgZGVzIHNlcnZpY2VzIGF1eCBhdXRyZXMgYXBwYXJlaWxzLiIsICI8c3Ryb25nPlN3aXRjaDwvc3Ryb25nPiA6IHJlbGllIGxlcyBhcHBhcmVpbHMgZCd1bmUgbcOqbWUgc2FsbGUsIGRvbmMgZCd1biBtw6ptZSByw6lzZWF1LiIsICI8c3Ryb25nPlJvdXRldXI8L3N0cm9uZz4gOiByZWxpZSBkZXMgcsOpc2VhdXggZGlmZsOpcmVudHMgZXQgZmFpdCBwYXNzZXIgbGVzIHBhcXVldHMgZGUgbCd1biDDoCBsJ2F1dHJlLiIsICI8c3Ryb25nPkPDomJsZSBSSjQ1PC9zdHJvbmc+IDogc3VwcG9ydCBwaHlzaXF1ZSBxdWkgdHJhbnNwb3J0ZSBsZXMgZG9ubsOpZXMuIiwgIjxwPjxzdHJvbmc+MTQgY8OiYmxlczwvc3Ryb25nPiA6IDEwIGFwcGFyZWlscyByZWxpw6lzIGNoYWN1biBhdSBzd2l0Y2ggZGUgbGV1ciBzYWxsZSwgcGx1cyA0IGPDomJsZXMgZW50cmUgbGVzIHN3aXRjaHMgZXQgbGUgcm91dGV1ci48L3A+IiwgIjxwPkxlIHN3aXRjaCBuZSBzYWl0IGxpdnJlciBxdSfDoCBsJ2ludMOpcmlldXIgZCd1biByw6lzZWF1LiBEw6hzIHF1J3VuIHBhcXVldCBkb2l0IHBhc3NlciBkJ3VuIHLDqXNlYXUgw6AgdW4gYXV0cmUsIGMnZXN0IGxlIHJvdXRldXIgcXVpIGxlIHByZW5kIGVuIGNoYXJnZSA6IGNvbW1lIGNoYXF1ZSBzYWxsZSBhIHNvbiByw6lzZWF1LCBpbCBmYXV0IHVuIHJvdXRldXIuPC9wPiJdXSwgWyJNaXNzaW9uIDMg4oCUIFVuIHBsYW4gZCdhZHJlc3NhZ2UgcG9zc2libGUiLCBbIjxwPlRvdXRlIGFkcmVzc2UgcXVpIHJlc3BlY3RlIGxlcyByw6hnbGVzIGVzdCBqdXN0ZSA6IHRyb2lzIHByZW1pZXJzIG5vbWJyZXMgZGUgbGEgc2FsbGUsIGRlcm5pZXIgbm9tYnJlIGRlIDEgw6AgMjUzLCBhdWN1biBkb3VibG9uLiBWb2ljaSBsJ2V4ZW1wbGUgdXRpbGlzw6kgZGFucyBsZSBmaWNoaWVyIGNvcnJpZ8OpLjwvcD4iLCAiPHRhYmxlPjx0aGVhZD48dHI+PHRoPsOJcXVpcGVtZW50PC90aD48dGg+QWRyZXNzZSBJUDwvdGg+PHRoPk1hc3F1ZTwvdGg+PHRoPlBhc3NlcmVsbGU8L3RoPjwvdHI+PC90aGVhZD48dGJvZHk+PHRyPjx0ZD5URUNITk8tMDE8L3RkPjx0ZD4xOTIuMTY4LjEwLjE8L3RkPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48dGQ+MTkyLjE2OC4xMC4yNTQ8L3RkPjwvdHI+PHRyPjx0ZD5URUNITk8tMDI8L3RkPjx0ZD4xOTIuMTY4LjEwLjI8L3RkPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48dGQ+MTkyLjE2OC4xMC4yNTQ8L3RkPjwvdHI+PHRyPjx0ZD5JTVAtVEVDSE5PPC90ZD48dGQ+MTkyLjE2OC4xMC41MDwvdGQ+PHRkPjI1NS4yNTUuMjU1LjA8L3RkPjx0ZD4xOTIuMTY4LjEwLjI1NDwvdGQ+PC90cj48dHI+PHRkPkNESS0wMTwvdGQ+PHRkPjE5Mi4xNjguMjAuMTwvdGQ+PHRkPjI1NS4yNTUuMjU1LjA8L3RkPjx0ZD4xOTIuMTY4LjIwLjI1NDwvdGQ+PC90cj48dHI+PHRkPkNESS0wMjwvdGQ+PHRkPjE5Mi4xNjguMjAuMjwvdGQ+PHRkPjI1NS4yNTUuMjU1LjA8L3RkPjx0ZD4xOTIuMTY4LjIwLjI1NDwvdGQ+PC90cj48dHI+PHRkPklNUC1DREk8L3RkPjx0ZD4xOTIuMTY4LjIwLjUwPC90ZD48dGQ+MjU1LjI1NS4yNTUuMDwvdGQ+PHRkPjE5Mi4xNjguMjAuMjU0PC90ZD48L3RyPjx0cj48dGQ+UFJPRi0wMTwvdGQ+PHRkPjE5Mi4xNjguMzAuMTwvdGQ+PHRkPjI1NS4yNTUuMjU1LjA8L3RkPjx0ZD4xOTIuMTY4LjMwLjI1NDwvdGQ+PC90cj48dHI+PHRkPlBST0YtMDI8L3RkPjx0ZD4xOTIuMTY4LjMwLjI8L3RkPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48dGQ+MTkyLjE2OC4zMC4yNTQ8L3RkPjwvdHI+PHRyPjx0ZD5JTVAtUFJPRjwvdGQ+PHRkPjE5Mi4xNjguMzAuNTA8L3RkPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48dGQ+MTkyLjE2OC4zMC4yNTQ8L3RkPjwvdHI+PHRyPjx0ZD5TRVJWRVVSPC90ZD48dGQ+MTkyLjE2OC40MC4xMDwvdGQ+PHRkPjI1NS4yNTUuMjU1LjA8L3RkPjx0ZD4xOTIuMTY4LjQwLjI1NDwvdGQ+PC90cj48L3Rib2R5PjwvdGFibGU+IiwgIjxwPjxzdHJvbmc+QWRyZXNzZSB1bmlxdWUuPC9zdHJvbmc+IERldXggbWFpc29ucyBuZSBwZXV2ZW50IHBhcyBwb3J0ZXIgbGUgbcOqbWUgbnVtw6lybyBkYW5zIGxhIG3Dqm1lIHJ1ZSA6IGxlIGZhY3RldXIgbmUgc2F1cmFpdCBwYXMgb8O5IGxpdnJlci4gRGV1eCBhcHBhcmVpbHMgYXZlYyBsYSBtw6ptZSBhZHJlc3NlIHNlIGfDqm5lbnQgZXQgbGVzIHBhcXVldHMgc2UgcGVyZGVudC48L3A+IiwgIjxwPjxzdHJvbmc+MTkyLjE2OC4xMC4wPC9zdHJvbmc+IGTDqXNpZ25lIGxlIHLDqXNlYXUgdG91dCBlbnRpZXIgKGxlIG5vbSBkZSBsYSBydWUpIGV0IDxzdHJvbmc+MTkyLjE2OC4xMC4yNTU8L3N0cm9uZz4gc2VydCDDoCBwYXJsZXIgw6AgdG91dCBsZSBtb25kZSDDoCBsYSBmb2lzIChkaWZmdXNpb24pIDogYXVjdW5lIGRlIGNlcyBkZXV4IGFkcmVzc2VzIG5lIHBldXQgw6p0cmUgZG9ubsOpZSDDoCB1biBhcHBhcmVpbC48L3A+Il1dLCBbIk1pc3Npb24gNCDigJQgQ2UgcXVlIG1vbnRyZSBsJ2V4cMOpcmllbmNlIGRlcyBtYXNxdWVzIiwgWyI8dGFibGU+PHRoZWFkPjx0cj48dGg+RXhww6lyaWVuY2U8L3RoPjx0aD5Sw6lzdWx0YXQ8L3RoPjx0aD5Qb3VycXVvaTwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT48dHI+PHRkPkEg4oCUIDI1NS4yNTUuMjU1LjA8L3RkPjx0ZD5sZSBwaW5nIDxzdHJvbmc+w6ljaG91ZTwvc3Ryb25nPjwvdGQ+PHRkPm9uIGNvbXBhcmUgMTkyLjE2OC4xMCBldCAxOTIuMTY4LjIwIDogaWxzIGRpZmbDqHJlbnQsIGxlcyBwb3N0ZXMgc29udCBkYW5zIGRldXggcsOpc2VhdXggZGlmZsOpcmVudHMgZXQgaWwgbid5IGEgcGFzIGRlIHJvdXRldXI8L3RkPjwvdHI+PHRyPjx0ZD5CIOKAlCAyNTUuMjU1LjAuMDwvdGQ+PHRkPmxlIHBpbmcgPHN0cm9uZz5yw6l1c3NpdDwvc3Ryb25nPjwvdGQ+PHRkPm9uIG5lIGNvbXBhcmUgcXVlIDE5Mi4xNjggOiBsZXMgcG9zdGVzIHNvbnQgZGFucyBsZSBtw6ptZSByw6lzZWF1IGV0IHNlIHBhcmxlbnQgZGlyZWN0ZW1lbnQgcGFyIGxlIHN3aXRjaDwvdGQ+PC90cj48L3Rib2R5PjwvdGFibGU+IiwgIjxkaXYgY2xhc3M9XCJyZXRlbmlyXCI+PGI+w4AgcmV0ZW5pcjwvYj5MZSBtYXNxdWUgaW5kaXF1ZSBxdWVsbGUgcGFydGllIGRlIGwnYWRyZXNzZSBJUCBkw6lzaWduZSBsZSByw6lzZWF1LiBEZXV4IGFwcGFyZWlscyBzb250IGRhbnMgbGUgbcOqbWUgcsOpc2VhdSBzaSBjZXR0ZSBwYXJ0aWUgZXN0IGlkZW50aXF1ZS4gSWxzIHNlIHBhcmxlbnQgYWxvcnMgZGlyZWN0ZW1lbnQgOyBzaW5vbiwgaWxzIGRvaXZlbnQgcGFzc2VyIHBhciB1biByb3V0ZXVyLjwvZGl2PiIsICI8dGFibGU+PHRoZWFkPjx0cj48dGg+TWFzcXVlPC90aD48dGg+Tm90YXRpb248L3RoPjx0aD5QYXJ0aWUgcsOpc2VhdTwvdGg+PHRoPkFwcGFyZWlscyBwb3NzaWJsZXM8L3RoPjwvdHI+PC90aGVhZD48dGJvZHk+PHRyPjx0ZD4yNTUuMC4wLjA8L3RkPjx0ZD4vODwvdGQ+PHRkPjFlciBub21icmU8L3RkPjx0ZD4xNiA3NzcgMjE0PC90ZD48L3RyPjx0cj48dGQ+MjU1LjI1NS4wLjA8L3RkPjx0ZD4vMTY8L3RkPjx0ZD4yIHByZW1pZXJzIG5vbWJyZXM8L3RkPjx0ZD42NSA1MzQ8L3RkPjwvdHI+PHRyPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48dGQ+LzI0PC90ZD48dGQ+MyBwcmVtaWVycyBub21icmVzPC90ZD48dGQ+MjU0PC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT4iLCAiPHA+PHN0cm9uZz4yNTUuMjU1LjI1NS4wLjA8L3N0cm9uZz4gbidlc3QgcGFzIHZhbGlkZSA6IHVuZSBhZHJlc3NlIElQdjQsIGV0IGRvbmMgdW4gbWFzcXVlLCBjb21wdGUgZXhhY3RlbWVudCBxdWF0cmUgbm9tYnJlcy4gUG91ciBhbGxlciBwbHVzIGxvaW4gOiBlbiBiaW5haXJlLCAyNTUgcyfDqWNyaXQgMTExMTExMTEgKGh1aXQgYml0cyBkZSByw6lzZWF1KSBldCAwIHMnw6ljcml0IDAwMDAwMDAwIChodWl0IGJpdHMgZGUgbWFjaGluZSkuIElsIGV4aXN0ZSBkJ2F1dHJlcyBtYXNxdWVzLCBjb21tZSAyNTUuMjU1LjI1NS4xMjggKC8yNSksIMOpdHVkacOpcyBhdSBseWPDqWUuPC9wPiJdXSwgWyJNaXNzaW9uIDUg4oCUIFJvdXRldXIgZXQgcGFzc2VyZWxsZXMiLCBbIjx0YWJsZT48dGhlYWQ+PHRyPjx0aD5JbnRlcmZhY2UgZHUgcm91dGV1ciB2ZXJzPC90aD48dGg+QWRyZXNzZSBJUDwvdGg+PHRoPk1hc3F1ZTwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT48dHI+PHRkPlNhbGxlIGRlIHRlY2hub2xvZ2llPC90ZD48dGQ+MTkyLjE2OC4xMC4yNTQ8L3RkPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48L3RyPjx0cj48dGQ+Q0RJPC90ZD48dGQ+MTkyLjE2OC4yMC4yNTQ8L3RkPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48L3RyPjx0cj48dGQ+U2FsbGUgZGVzIHByb2Zlc3NldXJzPC90ZD48dGQ+MTkyLjE2OC4zMC4yNTQ8L3RkPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48L3RyPjx0cj48dGQ+U2FsbGUgZGVzIHNlcnZldXJzPC90ZD48dGQ+MTkyLjE2OC40MC4yNTQ8L3RkPjx0ZD4yNTUuMjU1LjI1NS4wPC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT4iLCAiTGUgcm91dGV1ciBhcHBhcnRpZW50IMOgIHF1YXRyZSByw6lzZWF1eCDDoCBsYSBmb2lzIDogaWwgbHVpIGZhdXQgdW5lIGFkcmVzc2UgZGFucyBjaGFjdW4uIiwgIlVuIGFwcGFyZWlsIG5lIHBldXQgam9pbmRyZSBkaXJlY3RlbWVudCBxdWUgc29uIHByb3ByZSByw6lzZWF1IDogc2EgcGFzc2VyZWxsZSBlc3QgbCdpbnRlcmZhY2UgZHUgcm91dGV1ciBkYW5zIHNhIHNhbGxlLiBDREktMDIgdXRpbGlzZSA8c3Ryb25nPjE5Mi4xNjguMjAuMjU0PC9zdHJvbmc+LiIsICJTYW5zIHBhc3NlcmVsbGUsIHVuIGFwcGFyZWlsIGpvaW50IGVuY29yZSBzYSBzYWxsZSAobcOqbWUgcsOpc2VhdSwgdmlhIGxlIHN3aXRjaCkgbWFpcyBwbHVzIGF1Y3VuZSBhdXRyZSA6IGlsIG5lIHNhaXQgcGFzIMOgIHF1aSBjb25maWVyIGxlcyBwYXF1ZXRzIGRlc3RpbsOpcyDDoCB1biBhdXRyZSByw6lzZWF1LiIsICJFcnJldXIgZnLDqXF1ZW50ZSA6IGF0dHJpYnVlciDDoCB1bmUgaW50ZXJmYWNlIGwnYWRyZXNzZSBkJ3VuZSBhdXRyZSBzYWxsZSBxdWUgY2VsbGUgw6AgbGFxdWVsbGUgc29uIGPDomJsZSBlc3QgcmVsacOpLiIsICI8ZGl2IGNsYXNzPVwicmV0ZW5pclwiPjxiPsOAIHJldGVuaXI8L2I+TGEgcGFzc2VyZWxsZSwgYydlc3QgbGEgcG9ydGUgZGUgc29ydGllIGRlIGxhIHNhbGxlIDogbCdhZHJlc3NlIGR1IHJvdXRldXIgZGFucyBsZSByw6lzZWF1IGRlIGwnYXBwYXJlaWwuPC9kaXY+Il1dLCBbIk1pc3Npb24gNiDigJQgTGUgcHJvY8Oocy12ZXJiYWwgZGUgdGVzdHMiLCBbIjxwPkF2ZWMgdW4gcsOpc2VhdSBjb3JyZWN0LCA8c3Ryb25nPmxlcyA4IHRlc3RzIHLDqXVzc2lzc2VudDwvc3Ryb25nPi4gTGVzIHRlc3RzIDEgw6AgNCByZXN0ZW50IGRhbnMgdW5lIHNhbGxlIChzd2l0Y2ggc2V1bCkgOyBsZXMgdGVzdHMgNSDDoCA4IHRyYXZlcnNlbnQgbGUgcm91dGV1ciBldCB2w6lyaWZpZW50IGxlcyBwYXNzZXJlbGxlcy48L3A+IiwgIjxwPk3DqXRob2RlIGRlIGRpYWdub3N0aWMsIGR1IHBsdXMgcHJvY2hlIGF1IHBsdXMgbG9pbiA6PC9wPiIsICI8c3Ryb25nPjEuPC9zdHJvbmc+IHBpbmcgZCd1biBhcHBhcmVpbCBkZSBsYSBtw6ptZSBzYWxsZSA6IGVuIGNhcyBkJ8OpY2hlYywgY8OiYmxlLCBhZHJlc3NlIG91IG1hc3F1ZS4iLCAiPHN0cm9uZz4yLjwvc3Ryb25nPiBwaW5nIGRlIGxhIHBhc3NlcmVsbGUgKOKApjI1NCkgOiBlbiBjYXMgZCfDqWNoZWMsIGFkcmVzc2UgZGUgbCdpbnRlcmZhY2UgZHUgcm91dGV1ciBvdSBwYXNzZXJlbGxlLiIsICI8c3Ryb25nPjMuPC9zdHJvbmc+IHBpbmcgZCd1bmUgYXV0cmUgc2FsbGUgOiBlbiBjYXMgZCfDqWNoZWMsIHBhc3NlcmVsbGUgZGUgbCdhcHBhcmVpbCBkJ2Fycml2w6llIChsYSByw6lwb25zZSBkb2l0IGF1c3NpIHJldmVuaXIpLiIsICI8ZGl2IGNsYXNzPVwicmV0ZW5pclwiPjxiPsOAIHJldGVuaXI8L2I+RMOpbWFyY2hlIGRlIGTDqXBhbm5hZ2UgOiBvYnNlcnZlciDihpIgZm9ybXVsZXIgdW5lIGh5cG90aMOoc2Ug4oaSIHRlc3RlciDihpIgY29uY2x1cmUg4oaSIGNvcnJpZ2VyIOKGkiByZXRlc3Rlci48L2Rpdj4iXV0sIFsiTWlzc2lvbiA3IOKAlCBMZXMgcXVhdHJlIHRpY2tldHMgZHUgY29sbMOoZ2UgTHVtacOocmUiLCBbIjx0YWJsZT48dGhlYWQ+PHRyPjx0aD5UaWNrZXQ8L3RoPjx0aD5DYXVzZTwvdGg+PHRoPkNvcnJlY3Rpb248L3RoPjx0aD5UZXN0IHF1aSBwcm91dmUgbGEgcsOpcGFyYXRpb248L3RoPjwvdHI+PC90aGVhZD48dGJvZHk+PHRyPjx0ZD4xIOKAlCBpbXByaW1hbnRlIGR1IENESTwvdGQ+PHRkPklNUC1DREkgYSBsJ2FkcmVzc2UgMTkyLjE2OC48c3Ryb25nPjEyPC9zdHJvbmc+LjUwIDogaG9ycyBkdSByw6lzZWF1IGR1IENESTwvdGQ+PHRkPjE5Mi4xNjguMi41MDwvdGQ+PHRkPnBpbmcgMTkyLjE2OC4yLjUwIGRlcHVpcyBDREktMDE8L3RkPjwvdHI+PHRyPjx0ZD4yIOKAlCBhZHJlc3NlIGVuIGRvdWJsZTwvdGQ+PHRkPlRFQ0hOTy0wMiBhIHJlw6d1IDE5Mi4xNjguMS48c3Ryb25nPjEwPC9zdHJvbmc+LCBkw6lqw6AgcHJpc2UgcGFyIFRFQ0hOTy0wMTwvdGQ+PHRkPjE5Mi4xNjguMS4xMTwvdGQ+PHRkPnBpbmcgMTkyLjE2OC4xLjExIGRlcHVpcyBDREktMDE8L3RkPjwvdHI+PHRyPjx0ZD4zIOKAlCBzYWxsZSBkZXMgcHJvZmVzc2V1cnM8L3RkPjx0ZD5wYXNzZXJlbGxlIDE5Mi4xNjguPHN0cm9uZz4xPC9zdHJvbmc+LjEgKGNlbGxlIGRlIGxhIHRlY2hub2xvZ2llKSBzdXIgbGVzIDMgYXBwYXJlaWxzPC90ZD48dGQ+MTkyLjE2OC4zLjE8L3RkPjx0ZD5waW5nIDE5Mi4xNjguNC4xMCBkZXB1aXMgUFJPRi0wMTwvdGQ+PC90cj48dHI+PHRkPjQg4oCUIHVuIHBvc3RlIG5lIGpvaW50IHBsdXMgbGUgQ0RJPC90ZD48dGQ+VEVDSE5PLTAxIGEgbGUgbWFzcXVlIDI1NS4yNTUuPHN0cm9uZz4wPC9zdHJvbmc+LjAgOiBpbCBjcm9pdCBxdWUgMTkyLjE2OC4yLjEwIGVzdCBkYW5zIHNvbiByw6lzZWF1IGV0IG4ndXRpbGlzZSBwYXMgbGEgcGFzc2VyZWxsZTwvdGQ+PHRkPjI1NS4yNTUuMjU1LjA8L3RkPjx0ZD5waW5nIDE5Mi4xNjguMi4xMCBkZXB1aXMgVEVDSE5PLTAxPC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT4iLCAiPHA+RGFucyBsZSB0aWNrZXQgMiwgbGEgY29tbWFuZGUgPGNvZGU+aXBjb25maWc8L2NvZGU+IHN1ciBsZXMgZGV1eCBwb3N0ZXMgZGUgdGVjaG5vbG9naWUgcsOpdsOobGUgdG91dCBkZSBzdWl0ZSBsZSBkb3VibG9uLjwvcD4iXV0sIFsiRMOpZmkg4oCUIGwnZXNwYWNlIGFkbWluaXN0cmF0aWYiLCBbIk5vdXZlYXUgcsOpc2VhdSA8c3Ryb25nPjE5Mi4xNjguNTAuMDwvc3Ryb25nPiwgbWFzcXVlIDI1NS4yNTUuMjU1LjAgKHRvdXRlIGFkcmVzc2UgZGUgcsOpc2VhdSBpbnV0aWxpc8OpZSBjb252aWVudCwgcGFyIGV4ZW1wbGUgMTkyLjE2OC41MC4wKS4iLCAiNWUgaW50ZXJmYWNlIGR1IHJvdXRldXIgOiA8c3Ryb25nPjE5Mi4xNjguNTAuMjU0PC9zdHJvbmc+IChHw6lyZXIgbGVzIGNvbm5leGlvbnMg4oaSIEFqb3V0ZXIgdW5lIGludGVyZmFjZSkuIiwgIkFETUlOLTAxIMOgIEFETUlOLTA0IDogMTkyLjE2OC41MC4xIMOgIC40IDsgSU1QLUFETUlOIDogMTkyLjE2OC41MC41MCA7IHBhc3NlcmVsbGUgMTkyLjE2OC41MC4yNTQuIiwgIsOAIGFqb3V0ZXIgOiAxIHN3aXRjaCwgNSBhcHBhcmVpbHMsIDYgY8OiYmxlcy4gQXVjdW5lIGFkcmVzc2UgZXhpc3RhbnRlIG4nZXN0IG1vZGlmacOpZS4iLCAiVGVzdCA6IHBpbmcgMTkyLjE2OC40MC4xMCAoc2VydmV1cikgZGVwdWlzIEFETUlOLTAxLiJdXSwgWyJGaWNoaWVycyBGaWxpdXMgY29ycmlnw6lzIChwcm9mZXNzZXVyKSIsIFsiPHA+PGEgY2xhc3M9XCJmbHNcIiBocmVmPVwicmVzc291cmNlcy9maWxpdXMvcDMtY29ycmlnZS1yZXNlYXUtY29sbGVnZS5mbHNcIiBkb3dubG9hZD5Sw6lzZWF1IGR1IGNvbGzDqGdlIGNvbmZpZ3Vyw6k8L2E+PGEgY2xhc3M9XCJmbHNcIiBocmVmPVwicmVzc291cmNlcy9maWxpdXMvcDMtY29ycmlnZS1kZWZpLWFkbWluaXN0cmF0aW9uLmZsc1wiIGRvd25sb2FkPkNvcnJpZ8OpIGR1IGTDqWZpPC9hPjwvcD4iLCAiPHA+TGVzIGZpY2hpZXJzIGRlIGTDqXBhcnQgZXQgZGVzIHRpY2tldHMgc2UgdHJvdXZlbnQgZGFucyBsYSBwYWdlLiBMYSBMaWduZSBkZSBjb21tYW5kZSBlc3QgZMOpasOgIGluc3RhbGzDqWUgc3VyIGNoYXF1ZSBwb3N0ZSBkZSBjZXMgZmljaGllcnMuPC9wPiJdXSwgWyJQb3VyIHJldm9pciBsZSBwcmluY2lwZSIsIFsiPGEgY2xhc3M9XCJyZXNzb3VyY2UtY29yclwiIGhyZWY9XCJodHRwczovL3d3dy5sdW1uaS5mci92aWRlby9pbnRlcm5ldC1pcC11bi1wcm90b2NvbGUtdW5pdmVyc2VsXCIgdGFyZ2V0PVwiX2JsYW5rXCIgcmVsPVwibm9vcGVuZXJcIj48Yj5MdW1uaSAvIElucmlhIOKAlCBJbnRlcm5ldCwgSVAgOiB1biBwcm90b2NvbGUgdW5pdmVyc2VsPC9iPjxzcGFuPkNvbXBsw6ltZW50IHN1ciBs4oCZYWRyZXNzYWdlIGV0IGxlIHRyYW5zcG9ydCBkZSBkb25uw6llcy48L3NwYW4+PC9hPiJdXSwgWyJCaWxhbiBkZSBs4oCZYWN0aXZpdMOpIOKAlCBjZSBxdWUgdHUgZG9pcyByZXRlbmlyIiwgWyI8dWw+PGxpPjxzdHJvbmc+TCdhZHJlc3NlIElQPC9zdHJvbmc+IGlkZW50aWZpZSB1biBhcHBhcmVpbCBzdXIgdW4gcsOpc2VhdSA7IGVsbGUgZXN0IHVuaXF1ZSBkYW5zIGNlIHLDqXNlYXUuPC9saT48bGk+PHN0cm9uZz5MZSBtYXNxdWU8L3N0cm9uZz4gaW5kaXF1ZSBxdWVsbGUgcGFydGllIGRlIGwnYWRyZXNzZSBkw6lzaWduZSBsZSByw6lzZWF1IDogZGV1eCBhcHBhcmVpbHMgc29udCBkYW5zIGxlIG3Dqm1lIHLDqXNlYXUgc2kgY2V0dGUgcGFydGllIGVzdCBpZGVudGlxdWUuPC9saT48bGk+PHN0cm9uZz5MZSBzd2l0Y2g8L3N0cm9uZz4gcmVsaWUgbGVzIGFwcGFyZWlscyBkJ3VuIG3Dqm1lIHLDqXNlYXUgOyA8c3Ryb25nPmxlIHJvdXRldXI8L3N0cm9uZz4gcmVsaWUgZGVzIHLDqXNlYXV4IGRpZmbDqXJlbnRzLjwvbGk+PGxpPjxzdHJvbmc+TGEgcGFzc2VyZWxsZTwvc3Ryb25nPiBlc3QgbCdhZHJlc3NlIGR1IHJvdXRldXIgZGFucyBsZSByw6lzZWF1IGRlIGwnYXBwYXJlaWwgOiBlbGxlIHBlcm1ldCBkZSBzb3J0aXIgdmVycyBsZXMgYXV0cmVzIHLDqXNlYXV4LjwvbGk+PGxpPlVuIHLDqXNlYXUgbmUgc2UgZMOpY2xhcmUgY29ycmVjdCBxdSdhcHLDqHMgZGVzIDxzdHJvbmc+dGVzdHM8L3N0cm9uZz4gKHBpbmcpLCBtZW7DqXMgZHUgcGx1cyBwcm9jaGUgYXUgcGx1cyBsb2luLjwvbGk+PC91bD4iLCAiPHA+PHN0cm9uZz5Wb2NhYnVsYWlyZSBlc3NlbnRpZWwgOjwvc3Ryb25nPiBhZHJlc3NlIElQIMK3IG1hc3F1ZSDCtyByw6lzZWF1IMK3IHN3aXRjaCDCtyByb3V0ZXVyIMK3IGludGVyZmFjZSDCtyBwYXNzZXJlbGxlIMK3IHBpbmcuPC9wPiIsICI8ZGl2IGNsYXNzPVwicmV0ZW5pclwiPjxiPsOAIHJldGVuaXI8L2I+U2kgdHUgcGV1eCBleHBsaXF1ZXIgcG91cnF1b2kgdW4gcGluZyByw6l1c3NpdCBvdSDDqWNob3VlIGVuIHBhcmxhbnQgZCdhZHJlc3NlLCBkZSBtYXNxdWUgZXQgZGUgcGFzc2VyZWxsZSwgbCdlc3NlbnRpZWwgZGUgbCdhY3Rpdml0w6kgZXN0IGFjcXVpcy48L2Rpdj4iXV1d";
   var EMPREINTE = 2314776296;
   function rendreLignes(lignes){
     var html = "", tampon = [];
@@ -1047,7 +1725,7 @@ el("pdf").addEventListener("click", function(){
     vider();
     return html;
   }
-  
+
   function empreinte(t){
     var h = 5381;
     for(var i = 0; i < t.length; i++){ h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; }
@@ -1066,21 +1744,6 @@ el("pdf").addEventListener("click", function(){
     cible.innerHTML = sections.map(function(s){
       return "<h3>" + s[0] + "</h3>" + rendreLignes(s[1]);
     }).join("");
-
-    /* les vidéos insérées dans la correction se chargent aussi au clic */
-    Array.prototype.slice.call(cible.querySelectorAll(".video")).forEach(function(v){
-      var b = v.querySelector(".vlire");
-      if(!b) return;
-      b.addEventListener("click", function(){
-        var c = document.createElement("div");
-        c.className = "cadre16";
-        var f = document.createElement("iframe");
-        f.src = v.dataset.src; f.allowFullscreen = true;
-        f.title = v.querySelector(".vt").textContent;
-        c.appendChild(f);
-        v.querySelector(".actions").replaceWith(c);
-      });
-    });
     cible.hidden = false;
     champ.closest(".saisie").hidden = true;
   }
@@ -1088,6 +1751,7 @@ el("pdf").addEventListener("click", function(){
   champ.addEventListener("keydown", function(e){ if(e.key === "Enter") ouvrir(); });
 })();
 </script>
+
 <script src="assets/correction-bilan.js"></script>
 </body>
 </html>

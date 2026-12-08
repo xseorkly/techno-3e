@@ -11,7 +11,7 @@ techno-3e/
 ├── seq1-act3.html    ← Séquence 1 · Activité 3
 ├── seq2-act1-p1.html ← Séquence 2 · Activité 1, partie 1
 ├── seq2-act1-p2.html ← Séquence 2 · Activité 1, partie 2 (adresse IP, routage, débit — sans ordinateur)
-├── seq2-act1-p3.html ← Séquence 2 · Activité 1, partie 3 (Filius)
+├── seq2-act1-p3.html ← Séquence 2 · Activité 1, partie 3 (Filius : réseau du collège, 2 séances)
 ├── seq2-act1-p4.html ← Séquence 2 · Activité 1, partie 4 (analyse du routage)
 ├── seq3-act1-p1.html ← Séquence 3 · Activité 1, partie 1 (micro:bit)
 ├── seq3-act1-p2.html ← Séquence 3 · Activité 1, partie 2 (micro:bit)
@@ -22,6 +22,7 @@ techno-3e/
 ├── seq3-act3-p2.html ← Séquence 3 · Activité 3, partie 2 (réalisation)
 ├── seq4-act1.html … seq4-act6.html ← Séquence 4 (arrosage automatique, 6 séances)
 ├── ressources/
+│   ├── filius/           ← fichiers Filius (.fls) de la partie 3 (voir ressources/filius/README.md)
 │   ├── arrosage-humidite.hex, arrosage-humidite-et-temperature.hex,
 │   │   arrosage-capteur-niveau-eau.hex, enregistrer-des-donnees.hex
 │   ├── MY_DATA.csv        ← 48 h de relevés, séance 5
