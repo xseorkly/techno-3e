@@ -1,5 +1,17 @@
 # Formation cybersécurité — journal des modifications
 
+## 25 décembre 2026 — formation allégée, travail en ligne par tables, administration
+
+- Deux journées resserrées en six séquences et une consolidation (pages « Journée 1 » et « Journée 2 ») : menaces et risques ; droit, données et responsabilités ; parc et failles ; comptes, accès et IA ; réseau, sauvegardes et mode dégradé ; exercice de crise ; feuille de route présentée à une « direction ». Chaque séquence garde les 7 étapes, avec objectifs, déroulé minuté, cas réels récents, variante petit établissement, focus, démonstrations et matrice à 5 critères.
+- Tout le reste passe dans « Pour aller plus loin », avec deux étiquettes : « Si le temps le permet » et « Prolonger dans votre établissement ». Les modules détaillés deviennent des pages d'approfondissement qui renvoient à leur séquence.
+- Inscription par code de session (prénom, nom, établissement, sans adresse électronique) ; fiche d'identité technique partagée par établissement ; liste des inscrits.
+- Travail par tables libres de 3 ou 4 établissements, recomposables à chaque séquence : les réponses de la table sont partagées entre ses membres (noms, prénoms et établissements affichés), la stratégie de chacun est personnelle et visible des autres membres.
+- Feuille de route construite depuis le serveur, imprimable ; auto-positionnement avant, après et à trois mois ; avis de fin de formation.
+- Espace d'administration réservé aux formateurs : tableau de bord, fiches, participants, tables et réponses, feuilles de route, exports CSV, code de session, mot de passe, suppression des données.
+- Données hébergées dans l'Union européenne (Supabase, Paris), accessibles aux seuls formateurs, supprimées trois mois après la formation ; mention d'information ajoutée.
+- Nouvelle page « Spécificités à l'étranger » (chaîne d'alerte à valider avec le RSSI, pays sensibles, restrictions locales, organisation).
+- Corrections de l'audit : loi « Résilience » (NIS2) définitivement adoptée le 15/12/2026 ; Wazuh 5.0 (règles Sigma, démonstration 04 réécrite, fichier lab-wazuh-regle.yml, règle XML conservée pour la 4.14) ; 7 nouvelles fiches outils (clés d'accès et FIDO2, gestion des tablettes, filtrage DNS, sauvegarde Microsoft 365 et Google, surveillance des fuites, protection de la messagerie, exercice de crise) ; outils de démonstration et experts regroupés ; SensCyber et opération Cactus ; matrice lisible sur téléphone.
+
 ## 29 novembre 2026 — focus théorique dans chaque atelier
 
 - L'étape 4 de chacun des 11 ateliers s'ouvre sur une carte « Focus · l'essentiel à retenir » en trois colonnes : côté technique, côté juridique (RGPD, Code pénal, obligations de déclaration…), pour l'établissement (qui décide, quelles preuves, quel argument pour la direction). Six points détaillés par colonne, en langage simple, avec des sources officielles.

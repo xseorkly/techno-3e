@@ -1,0 +1,108 @@
+// Espace d'administration des formateurs : lecture complète des données (RLS : réservé aux administrateurs)
+const ADM = 'c22-admin';
+function admJeton() { try { return JSON.parse(sessionStorage.getItem(ADM)) } catch (e) { return null } }
+function admSet(v) { try { v ? sessionStorage.setItem(ADM, JSON.stringify(v)) : sessionStorage.removeItem(ADM) } catch (e) { } }
+
+async function api(path, opt = {}) {
+  const t = admJeton();
+  const h = Object.assign({ apikey: SB.key, 'Content-Type': 'application/json' }, t ? { Authorization: 'Bearer ' + t.access_token } : {}, opt.headers || {});
+  let r; try { r = await fetch(SB.url + path, Object.assign({}, opt, { headers: h })) } catch (e) { throw new Error('Connexion au serveur impossible.') }
+  const x = await r.text(); let d = null; try { d = x ? JSON.parse(x) : null } catch (e) { }
+  if (r.status === 401) { admSet(null); throw new Error('Session expirée : reconnectez-vous.') }
+  if (!r.ok) throw new Error((d && (d.msg || d.message || d.error_description)) || ('Erreur ' + r.status));
+  return d;
+}
+const lire = t => api('/rest/v1/' + t);
+
+function admConnexion(z) {
+  z.innerHTML = `<form id="a-login" class="grille2" autocomplete="on"><div><label for="a-mail">Adresse électronique</label><input id="a-mail" type="email" required autocomplete="username"></div>
+  <div><label for="a-mdp">Mot de passe</label><input id="a-mdp" type="password" required autocomplete="current-password"></div>
+  <div><button class="btn" type="submit">Se connecter</button></div><p id="a-msg" class="msg" aria-live="polite"></p></form>`;
+  document.getElementById('a-login').onsubmit = async ev => {
+    ev.preventDefault(); const m = document.getElementById('a-msg'); m.textContent = 'Connexion…';
+    try {
+      const d = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: document.getElementById('a-mail').value, password: document.getElementById('a-mdp').value }) });
+      admSet({ access_token: d.access_token, email: d.user && d.user.email }); adminInit();
+    } catch (e) { m.textContent = /invalid/i.test(e.message) ? 'Adresse ou mot de passe incorrect.' : e.message }
+  };
+}
+
+function admCsv(nom, lignes) {
+  if (!lignes.length) return alert('Rien à exporter.');
+  const cols = [...new Set(lignes.flatMap(o => Object.keys(o)))];
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const txt = '\ufeff' + [cols.map(q).join(';'), ...lignes.map(o => cols.map(c => q(o[c])).join(';'))].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = nom; a.click();
+}
+const n = v => +v || 0;
+function compte(arr) { const c = {}; arr.filter(Boolean).forEach(v => c[v] = (c[v] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} : <b>${v}</b>`).join(' · ') || '—' }
+const LAB = k => { for (const m of Object.values(SEQUENCES)) { if (m.champs[k]) return m.champs[k]; if (m.perso[k]) return m.perso[k] } return (typeof LIBELLES_PERSO !== 'undefined' && LIBELLES_PERSO[k]) || k };
+
+async function adminInit() {
+  const z = document.getElementById('admin-zone'); if (!z) return;
+  const t = admJeton(); if (!t) return admConnexion(z);
+  z.innerHTML = '<p class="sub">Chargement des données…</p>';
+  let P, F, G, GM, R, PE, RG;
+  try { [P, F, G, GM, R, PE, RG] = await Promise.all(['participants?select=*&order=etablissement,nom', 'fiches?select=*&order=etablissement', 'groupes?select=*&order=sequence,cree_le', 'groupe_membres?select=*', 'reponses?select=*', 'perso?select=*', 'reglages?select=*'].map(lire)) }
+  catch (e) { z.innerHTML = `<p class="msg">${esc(e.message)}</p>`; if (!admJeton()) setTimeout(adminInit, 1200); return }
+  const pid = {}; P.forEach(p => pid[p.id] = p);
+  const nomP = id => pid[id] ? `${pid[id].prenom} ${pid[id].nom} (${pid[id].etablissement})` : '?';
+  const code = (RG.find(r => r.cle === 'code_session') || {}).valeur || '';
+  const fd = F.map(f => f.donnees || {});
+  const sum = k => fd.reduce((a, d) => a + n(d[k]), 0);
+  const nav = `<nav class="etapes-nav admin-nav"><a href="#a-bord"><b>1</b><span>Tableau de bord</span></a><a href="#a-fiches"><b>2</b><span>Fiches</span></a><a href="#a-part"><b>3</b><span>Participants</span></a><a href="#a-tables"><b>4</b><span>Tables et réponses</span></a><a href="#a-perso"><b>5</b><span>Feuilles de route</span></a><a href="#a-regl"><b>6</b><span>Réglages</span></a></nav>`;
+  let h = `<p class="ok">Connecté : <b>${esc(t.email || '')}</b> · <button class="lien" type="button" id="a-out">Se déconnecter</button> · <button class="lien" type="button" id="a-maj">Actualiser</button></p>` + nav;
+  // 1. Tableau de bord
+  h += `<section class="synth" id="a-bord"><h2>Tableau de bord</h2><div class="kpis">
+    <div><b>${P.length}</b><span>participants</span></div><div><b>${F.length}</b><span>établissements</span></div><div><b>${G.length}</b><span>tables créées</span></div>
+    <div><b>${sum('eleves')}</b><span>élèves</span></div><div><b>${sum('postes') + sum('portables')}</b><span>ordinateurs</span></div><div><b>${sum('tablettes') + sum('chromebooks')}</b><span>tablettes et Chromebook</span></div><div><b>${sum('serveurs')}</b><span>serveurs physiques</span></div></div>
+    <dl class="dl2"><dt>Profils</dt><dd>${compte(fd.map(d => d.profil))}</dd><dt>Comptes</dt><dd>${compte(fd.map(d => d.comptes))}</dd><dt>Double vérification</dt><dd>${compte(fd.map(d => d.mfa))}</dd>
+    <dt>Wi-Fi</dt><dd>${compte(fd.map(d => d.wifi))}</dd><dt>Gestion du parc</dt><dd>${compte(fd.map(d => d.gestion_parc))}</dd><dt>Dernier essai de restauration</dt><dd>${compte(fd.map(d => d.test_restauration))}</dd><dt>Budget</dt><dd>${compte(fd.map(d => d.budget))}</dd>
+    <dt>Auto-positionnement (moyenne sur 4)</dt><dd>${(() => { const moy = p => { const v = PE.filter(x => x.cle.startsWith('auto.' + p + '.') && n(x.valeur)); return v.length ? (v.reduce((a, x) => a + n(x.valeur), 0) / v.length).toFixed(2) : '—' }; return `avant : <b>${moy('avant')}</b> · après : <b>${moy('apres')}</b>` })()}</dd></dl></section>`;
+  // 2. Fiches
+  const champs = FICHE.flatMap(([, c]) => c);
+  h += `<section class="synth" id="a-fiches"><h2>Fiches d’identité des établissements</h2><p><button class="btn" type="button" id="x-fiches">Exporter en CSV</button></p><div class="tablewrap"><table class="admin-t"><thead><tr><th>Établissement</th>${['pays', 'profil', 'eleves', 'postes', 'portables', 'tablettes', 'serveurs', 'comptes', 'mfa', 'test_restauration'].map(k => `<th>${esc((champs.find(c => c[0] === k) || [k, k])[1])}</th>`).join('')}<th>Inscrits</th></tr></thead><tbody>` +
+    F.map(f => { const d = f.donnees || {}; return `<tr><th scope="row"><details><summary>${esc(f.etablissement)}</summary><dl class="dl2">${champs.filter(([k]) => d[k]).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${esc(d[k])}</dd>`).join('')}</dl></details></th>${['pays', 'profil', 'eleves', 'postes', 'portables', 'tablettes', 'serveurs', 'comptes', 'mfa', 'test_restauration'].map(k => `<td>${esc(d[k] || '')}</td>`).join('')}<td>${P.filter(p => p.etab_cle === f.etab_cle).length}</td></tr>` }).join('') + '</tbody></table></div></section>';
+  // 3. Participants
+  h += `<section class="synth" id="a-part"><h2>Participants</h2><p><button class="btn" type="button" id="x-part">Exporter en CSV</button></p><div class="tablewrap"><table class="admin-t"><thead><tr><th>Nom</th><th>Prénom</th><th>Établissement</th><th>Inscription</th><th>Tables</th><th></th></tr></thead><tbody>` +
+    P.map(p => `<tr><td>${esc(p.nom)}</td><td>${esc(p.prenom)}</td><td>${esc(p.etablissement)}</td><td>${new Date(p.cree_le).toLocaleString('fr-FR')}</td><td>${GM.filter(m => m.participant_id === p.id).map(m => { const g = G.find(x => x.id === m.groupe_id); return g ? esc(g.sequence + ' · ' + g.nom) : '' }).join(', ')}</td><td><button class="lien" type="button" data-supp-p="${p.id}">Supprimer</button></td></tr>`).join('') + '</tbody></table></div></section>';
+  // 4. Tables et réponses
+  h += `<section class="synth" id="a-tables"><h2>Tables et réponses par séquence</h2><p><button class="btn" type="button" id="x-rep">Exporter toutes les réponses des tables en CSV</button></p>`;
+  Object.entries(SEQUENCES).forEach(([seq, m]) => {
+    const gs = G.filter(g => g.sequence === seq);
+    h += `<details class="focus-pli"><summary>${esc(m.titre)} · ${gs.length} table(s)</summary>`;
+    gs.forEach(g => {
+      const rep = {}; R.filter(r => r.groupe_id === g.id).forEach(r => rep[r.cle] = r.valeur);
+      const mb = GM.filter(x => x.groupe_id === g.id).map(x => esc(nomP(x.participant_id)));
+      const comp = (m.solutions || []).map((s, i) => { const v = m.criteres.map((c, j) => n(rep[`${seq}.mx.${i}.${j}`])); return v.some(Boolean) ? `<li>${esc(s)} : ${v.join(' / ')} (total ${v.reduce((a, b) => a + b, 0)})</li>` : '' }).join('');
+      h += `<h3>Table « ${esc(g.nom)} » <button class="lien" type="button" data-supp-g="${g.id}">supprimer</button></h3><p class="sub">${mb.join(' ; ')}</p><dl class="dl2">${Object.entries(m.champs).filter(([k]) => rep[k]).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${esc(rep[k]).replace(/\n/g, '<br>')}</dd>`).join('') || '<dt>Réponses</dt><dd>—</dd>'}</dl>${comp ? `<p><i>Matrice (${m.criteres.map(esc).join(' / ')}) :</i></p><ul>${comp}</ul>` : ''}`;
+    });
+    h += '</details>';
+  });
+  h += '</section>';
+  // 5. Feuilles de route
+  h += `<section class="synth" id="a-perso"><h2>Stratégies et feuilles de route individuelles</h2><p><button class="btn" type="button" id="x-perso">Exporter en CSV</button></p>` +
+    P.map(p => { const ps = PE.filter(x => x.participant_id === p.id && x.valeur); return `<details class="focus-pli"><summary>${esc(nomP(p.id))} · ${ps.length} réponse(s)</summary><dl class="dl2">${ps.sort((a, b) => a.cle.localeCompare(b.cle)).map(x => `<dt>${esc(LAB(x.cle))}</dt><dd>${esc(x.valeur).replace(/\n/g, '<br>')}</dd>`).join('') || '<dt>—</dt><dd></dd>'}</dl></details>` }).join('') + '</section>';
+  // 6. Réglages
+  h += `<section class="synth" id="a-regl"><h2>Réglages</h2>
+    <div class="grille2"><div><label for="r-code">Code de session</label><input id="r-code" value="${esc(code)}"><p><button class="btn" type="button" id="r-code-ok">Enregistrer le code</button> <span class="msg" id="r-code-msg"></span></p></div>
+    <div><label for="r-mdp">Nouveau mot de passe administrateur (12 caractères au moins)</label><input id="r-mdp" type="password" autocomplete="new-password"><p><button class="btn" type="button" id="r-mdp-ok">Changer le mot de passe</button> <span class="msg" id="r-mdp-msg"></span></p></div></div>
+    <h3>Fin de formation</h3><p>Les données doivent être supprimées au plus tard trois mois après la formation. Exportez d’abord ce dont vous avez besoin.</p><p><button class="btn danger" type="button" id="r-purge">Supprimer toutes les données des participants</button> <span class="msg" id="r-purge-msg"></span></p></section>`;
+  z.innerHTML = h;
+  const $ = id => document.getElementById(id);
+  $('a-out').onclick = () => { admSet(null); adminInit() }; $('a-maj').onclick = adminInit;
+  $('x-fiches').onclick = () => admCsv('fiches-etablissements.csv', F.map(f => Object.assign({ etablissement: f.etablissement }, Object.fromEntries(champs.map(([k, l]) => [l, (f.donnees || {})[k] || ''])))));
+  $('x-part').onclick = () => admCsv('participants.csv', P.map(p => ({ nom: p.nom, prenom: p.prenom, etablissement: p.etablissement, inscription: p.cree_le })));
+  $('x-rep').onclick = () => admCsv('reponses-tables.csv', R.map(r => { const g = G.find(x => x.id === r.groupe_id) || {}; return { sequence: g.sequence, table: g.nom, membres: GM.filter(x => x.groupe_id === r.groupe_id).map(x => nomP(x.participant_id)).join(' ; '), question: LAB(r.cle), cle: r.cle, reponse: r.valeur } }));
+  $('x-perso').onclick = () => admCsv('reponses-individuelles.csv', PE.map(x => ({ participant: nomP(x.participant_id), question: LAB(x.cle), cle: x.cle, reponse: x.valeur })));
+  $('r-code-ok').onclick = async () => { const v = $('r-code').value.trim(); if (!v) return; try { await api('/rest/v1/reglages?cle=eq.code_session', { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ valeur: v }) }); $('r-code-msg').textContent = 'Code enregistré.' } catch (e) { $('r-code-msg').textContent = e.message } };
+  $('r-mdp-ok').onclick = async () => { const v = $('r-mdp').value; if (v.length < 12) return $('r-mdp-msg').textContent = '12 caractères au moins.'; try { await api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password: v }) }); $('r-mdp-msg').textContent = 'Mot de passe changé.'; $('r-mdp').value = '' } catch (e) { $('r-mdp-msg').textContent = e.message } };
+  $('r-purge').onclick = async () => {
+    if (!confirm('Supprimer toutes les données des participants (inscriptions, fiches, tables, réponses) ? Cette action est définitive.')) return;
+    if (prompt('Pour confirmer, tapez SUPPRIMER') !== 'SUPPRIMER') return;
+    try { await api('/rest/v1/rpc/admin_purger', { method: 'POST', body: '{}' }); adminInit() } catch (e) { $('r-purge-msg').textContent = e.message }
+  };
+  z.querySelectorAll('[data-supp-p]').forEach(b => b.onclick = async () => { if (!confirm('Supprimer ce participant et ses réponses individuelles ?')) return; try { await api('/rest/v1/participants?id=eq.' + b.dataset.suppP, { method: 'DELETE' }); adminInit() } catch (e) { alert(e.message) } });
+  z.querySelectorAll('[data-supp-g]').forEach(b => b.onclick = async () => { if (!confirm('Supprimer cette table et ses réponses ?')) return; try { await api('/rest/v1/groupes?id=eq.' + b.dataset.suppG, { method: 'DELETE' }); adminInit() } catch (e) { alert(e.message) } });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', adminInit); else adminInit();

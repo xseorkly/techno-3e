@@ -1,0 +1,21 @@
+# Règle pédagogique au format Sigma, pour un LABORATOIRE Wazuh 5 uniquement.
+# Les noms de champs dépendent du décodeur qui lit les événements : adaptez-les
+# à ce que montre le test du décodeur (champs normalisés du Wazuh Common Schema).
+# Vérifiez que l'identifiant est libre et testez la règle en brouillon avant de la publier.
+title: Horizon lab - échec du test de restauration
+id: 5b0c7a1e-3f2d-4c6b-9a81-2e4d6f8b1c30
+status: experimental
+description: Signale un test de restauration de sauvegarde qui a échoué (laboratoire Horizon).
+author: Formation cybersécurité AEFE
+date: 2026-12-25
+logsource:
+  product: horizon-lab
+  category: application
+detection:
+  echec:
+    horizon.event: backup_restore
+    horizon.result: failed
+  condition: echec
+falsepositives:
+  - Test de restauration volontairement interrompu par l'équipe
+level: high
