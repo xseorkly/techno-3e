@@ -1,5 +1,13 @@
 # Formation cybersécurité — journal des modifications
 
+## 25 décembre 2026 — effacement complet, auteurs des réponses, PDF
+
+- Administration : bouton « Tout effacer et fermer la session » (participants, fiches, tables, réponses individuelles ; le code ne fonctionne plus), avec double confirmation et bilan de ce qui a été supprimé. Un nouveau code rouvre une session.
+- Chaque réponse de table indique la dernière personne qui l'a modifiée et l'heure ; les stratégies individuelles des membres sont affichées sous leur table.
+- Vue d'ensemble par séquence : les réponses de toutes les tables, question par question, et la moyenne des comparaisons de solutions.
+- PDF : dossier complet de la formation, une séquence, toutes les fiches, toutes les feuilles de route ou celle d'un participant ; tableurs CSV (avec l'auteur et l'heure de chaque réponse).
+- Page Présentation et pied de page : les données sont entièrement effacées à la fin de la formation (au plus tard trois mois après).
+
 ## 25 décembre 2026 — une page par séquence, menu fixe, étapes en onglets
 
 - Chaque moment de la formation a sa page : Ouverture, Séquences 1 à 6, Bilan de la journée 1, Ma feuille de route, Clôture. Les pages « Journée 1 » et « Journée 2 » deviennent le programme de la journée.

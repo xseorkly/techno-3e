@@ -7,6 +7,7 @@ const CLE_SESSION = 'c22-session', CLE_TABLES = 'c22-tables';
 
 const MESSAGES = {
   code_invalide: 'Code de session incorrect. Demandez-le au formateur.',
+  session_fermee: 'La session de formation est terminée : les inscriptions sont fermées et les données ont été effacées.',
   champs_incomplets: 'Indiquez votre prénom, votre nom et votre établissement.',
   session_inconnue: 'Votre inscription n’est plus reconnue : inscrivez-vous à nouveau sur la page Présentation.',
   pas_membre: 'Vous ne faites pas partie de cette table : rejoignez-la d’abord.',

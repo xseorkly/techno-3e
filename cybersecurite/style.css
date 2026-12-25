@@ -556,3 +556,9 @@ fieldset{border:1px solid var(--filet);padding:8px 16px 14px;margin:14px 0}legen
 .pg-t b{display:block;font-size:16.5px}.pg-t small{color:var(--gris);font-size:13.5px}
 @media(max-width:760px){.pager a{max-width:none}.pager a b{font-size:13.5px}.onglets>.etapes-nav{gap:2px}.onglets>.etapes-nav span{display:none}.onglets>.etapes-nav a{align-items:center;padding:6px 2px}}
 @media print{.onglets>.etape{display:block!important}.pager,.etape-pied,.toast{display:none!important}.seq-hero{background:#fff!important;color:#000}.seq-hero h1,.seq-hero .chapo{color:#000!important}}
+.adm-doc .bloc{border:1px solid var(--filet);padding:10px 16px;margin:10px 0;background:#fff}
+.adm-doc .meta{color:var(--gris);font-size:13.5px}.adm-doc .auteur{color:var(--vert);font-size:12.5px}
+.adm-doc dt{font-weight:700;margin-top:8px}.adm-doc dd{margin:2px 0 0}
+.adm-doc table{font-size:13.5px}
+.zone-danger{border:2px solid var(--alerte);padding:6px 18px 12px;margin-top:22px;background:#fff7f7}
+.zone-danger h3{color:var(--alerte)}
