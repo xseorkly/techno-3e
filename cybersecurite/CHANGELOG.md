@@ -1,5 +1,12 @@
 # Formation cybersécurité — journal des modifications
 
+## 25 décembre 2026 — une page par séquence, menu fixe, étapes en onglets
+
+- Chaque moment de la formation a sa page : Ouverture, Séquences 1 à 6, Bilan de la journée 1, Ma feuille de route, Clôture. Les pages « Journée 1 » et « Journée 2 » deviennent le programme de la journée.
+- Flèches « Précédent / Suivant » en haut et en bas de chaque page ; menu de gauche toujours visible sur ordinateur (bouton « Sommaire » sur téléphone).
+- Les 7 étapes de chaque séquence s'affichent une par une, en onglets, avec « Étape suivante » ; la dernière mène à la séquence suivante. L'impression montre toutes les étapes.
+- Sans inscription : bandeau d'alerte en haut de chaque page et message au clic sur un champ verrouillé ; inscrit mais sans table : message qui renvoie au choix de la table.
+
 ## 25 décembre 2026 — formation allégée, travail en ligne par tables, administration
 
 - Deux journées resserrées en six séquences et une consolidation (pages « Journée 1 » et « Journée 2 ») : menaces et risques ; droit, données et responsabilités ; parc et failles ; comptes, accès et IA ; réseau, sauvegardes et mode dégradé ; exercice de crise ; feuille de route présentée à une « direction ». Chaque séquence garde les 7 étapes, avec objectifs, déroulé minuté, cas réels récents, variante petit établissement, focus, démonstrations et matrice à 5 critères.

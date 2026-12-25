@@ -44,8 +44,27 @@ function bandeauIdentite() {
   const s = session();
   z.innerHTML = s
     ? `<span>Connecté : <b>${esc(s.prenom)} ${esc(s.nom)}</b> · ${esc(s.etablissement)}</span> <a href="carnet-formation.html">Ma feuille de route</a> <button type="button" class="lien" onclick="quitterOrdinateur()">Je quitte cet ordinateur</button>`
-    : `<span>Vous n’êtes pas encore inscrit.</span> <a href="etablissements.html#inscription">S’inscrire avec le code de session</a>`;
+    : `<span><b>Vous n’êtes pas encore inscrit :</b> vous pouvez tout lire, mais pour écrire vos réponses, inscrivez-vous d’abord avec le code de session donné par le formateur.</span> <a class="btn petit" href="etablissements.html#inscription">Je m’inscris</a>`;
+  z.classList.toggle('non-inscrit', !s);
 }
+
+// ---------- Champs verrouillés : message au clic ----------
+function verrouCh(el, on) { el.disabled = on; if (on) el.setAttribute('data-verrou', ''); else el.removeAttribute('data-verrou') }
+let toastT;
+function toast(html) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t) }
+  t.innerHTML = html; t.classList.add('vu'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('vu'), 6000);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#toast')) return;
+  const x = e.clientX, y = e.clientY;
+  const el = [...document.querySelectorAll('[data-verrou]')].find(f => { const r = f.getBoundingClientRect(); return r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom });
+  if (!el) return;
+  if (!session()) return toast('Pour écrire, <b>inscrivez-vous d’abord</b> avec le code de session. <a href="etablissements.html#inscription">Je m’inscris →</a>');
+  const sec = el.closest('.sequence');
+  if (sec) { toast('Pour écrire, <b>rejoignez ou créez d’abord votre table</b> : c’est en haut de la séquence.'); const b = sec.querySelector('.table-bar'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }) }
+});
 
 // ---------- Page Présentation ----------
 const FICHE = [
@@ -141,12 +160,12 @@ async function pagePresentation() {
 const ETAT = {}; // seq -> {groupe, enCours:Set}
 function tablesMemo() { return lsGet(CLE_TABLES, {}) }
 function tablesMemoSet(seq, id) { const m = tablesMemo(); if (id) m[seq] = id; else delete m[seq]; lsSet(CLE_TABLES, m) }
-function verrouiller(sec, ok) { sec.querySelectorAll('[data-g]').forEach(el => { el.disabled = !ok }); sec.classList.toggle('sans-table', !ok) }
+function verrouiller(sec, ok) { sec.querySelectorAll('[data-g]').forEach(el => verrouCh(el, !ok)); sec.classList.toggle('sans-table', !ok) }
 
 async function barreTable(sec) {
   const seq = sec.dataset.seq, z = sec.querySelector('.table-bar'), s = session();
   if (!z) return;
-  if (!s) { z.innerHTML = `<p><b>Pour écrire, inscrivez-vous d’abord</b> avec le code de session. <a class="btn" href="etablissements.html#inscription">Je m’inscris</a></p>`; verrouiller(sec, false); return }
+  if (!s) { z.innerHTML = `<div class="bandeau-inscription"><p><b>Pour écrire dans cette séquence, inscrivez-vous d’abord</b> avec le code de session donné par le formateur. Vous retrouverez ensuite vos réponses sur toutes les pages.</p><a class="btn" href="etablissements.html#inscription">Je m’inscris</a></div>`; verrouiller(sec, false); return }
   z.innerHTML = '<p class="sub">Chargement des tables…</p>';
   let groupes;
   try { groupes = await rpc('groupes_sequence', { p_jeton: s.jeton, p_sequence: seq }) } catch (e) { z.innerHTML = `<p class="msg">${esc(e.message)}</p>`; return }
@@ -222,7 +241,7 @@ function lierChampsGroupe(sec) {
 async function lierChampsPerso() {
   const els = document.querySelectorAll('[data-p]'); if (!els.length) return;
   const s = session();
-  if (!s) { els.forEach(el => { el.disabled = true; el.title = 'Inscrivez-vous pour écrire' }); return }
+  if (!s) { els.forEach(el => verrouCh(el, true)); return }
   let perso = {};
   try { perso = await rpc('perso_lire', { p_jeton: s.jeton }) || {} } catch (e) { }
   els.forEach(el => {
@@ -286,5 +305,36 @@ async function pageSynthese() {
   const info = document.getElementById('synthese-info'); if (info) info.textContent = 'Document mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '.';
 }
 
-function initParcours() { bandeauIdentite(); pagePresentation(); initSequences(); lierChampsPerso(); pageSynthese() }
+// ---------- Étapes en onglets ----------
+function initOnglets() {
+  document.querySelectorAll('.sequence').forEach(sec => {
+    const et = [...sec.querySelectorAll(':scope > .etape')]; if (et.length < 2) return;
+    let nav = sec.querySelector(':scope > .etapes-nav');
+    if (!nav) { nav = document.createElement('nav'); nav.className = 'etapes-nav'; nav.setAttribute('aria-label', 'Étapes'); nav.innerHTML = et.map((e, i) => `<a href="#${e.id}"><b>${i + 1}</b><span>${esc(e.querySelector('.etape-t').textContent.replace(/^\d+\s*/, ''))}</span></a>`).join(''); et[0].before(nav) }
+    sec.classList.add('onglets'); nav.style.setProperty('--n', et.length);
+    const liens = [...nav.querySelectorAll('a')];
+    const suiv = document.querySelector('.pager .next');
+    et.forEach((e, i) => {
+      const pied = document.createElement('div'); pied.className = 'etape-pied no-print';
+      const pv = i > 0 ? `<a class="btn secondaire" href="#${et[i - 1].id}">← Étape ${i}</a>` : '<span></span>';
+      const nx = i < et.length - 1 ? `<a class="btn" href="#${et[i + 1].id}">Étape suivante : ${esc(liens[i + 1].querySelector('span').textContent)} →</a>` : (suiv ? `<a class="btn" href="${suiv.getAttribute('href')}">Terminé · ${esc(suiv.querySelector('b').textContent)} →</a>` : '');
+      pied.innerHTML = pv + nx; e.appendChild(pied);
+    });
+    const montrer = (i, defiler) => {
+      et.forEach((e, j) => e.classList.toggle('actif', j === i));
+      liens.forEach((a, j) => { a.classList.toggle('actif', j === i); a.classList.toggle('fait', j < i); if (j === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current') });
+      if (defiler) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    sec.addEventListener('click', ev => {
+      const a = ev.target.closest('a[href^="#"]'); if (!a) return;
+      const i = et.findIndex(e => '#' + e.id === a.getAttribute('href')); if (i < 0) return;
+      ev.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); montrer(i, true);
+    });
+    const depuisHash = () => { const i = et.findIndex(e => '#' + e.id === location.hash); if (i >= 0) montrer(i, true) };
+    window.addEventListener('hashchange', depuisHash);
+    const i0 = et.findIndex(e => '#' + e.id === location.hash); montrer(i0 >= 0 ? i0 : 0, false);
+  });
+}
+
+function initParcours() { initOnglets(); bandeauIdentite(); pagePresentation(); initSequences(); lierChampsPerso(); pageSynthese() }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initParcours); else initParcours();
