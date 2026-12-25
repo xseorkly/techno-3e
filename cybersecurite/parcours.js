@@ -1,8 +1,8 @@
-// Parcours « 22 établissements – 22 infrastructures – 22 stratégies – une méthodologie commune »
+// Parcours « 25 établissements – 25 infrastructures – 25 stratégies – une méthodologie commune »
 // Données des ateliers, rendu des étapes interactives, sauvegarde locale et document de synthèse.
 // Tout reste dans le navigateur du stagiaire (localStorage) : rien n'est envoyé sur Internet.
 
-const FIL22 = '22 établissements · 22 infrastructures · 22 stratégies · une méthodologie commune';
+const FIL22 = '25 établissements · 25 infrastructures · 25 stratégies · une méthodologie commune';
 
 const ETAPES = [
   ['1', 'Situation et problématique'],
@@ -371,7 +371,7 @@ function exportPortrait() {
   download('portrait-' + (d['pf.nom'] || 'etablissement').replace(/[^a-z0-9]+/gi, '-') + '.csv', csv([PORTRAIT.map(p => p[0]), PORTRAIT.map(p => protect(d['pf.' + p[0]] || ''))]), 'text/csv;charset=utf-8');
 }
 
-// Tableau des 22 établissements (formateur) : import local de plusieurs portraits CSV
+// Tableau des 25 établissements (formateur) : import local de plusieurs portraits CSV
 function lireCSV(txt) {
   txt = txt.replace(/^﻿/, ''); const rows = []; let r = [], f = '', q = false;
   const sep = (txt.split('\n')[0].match(/;/g) || []).length >= (txt.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
@@ -408,7 +408,7 @@ function afficherPortraits() {
   const compte = k => { const m = {}; PORTRAITS.forEach(p => { const v = p[k] || 'non renseigné'; m[v] = (m[v] || 0) + 1 }); return Object.entries(m).sort((a, b) => b[1] - a[1]) };
   const total = k => PORTRAITS.reduce((s, p) => s + (parseInt(p[k], 10) || 0), 0);
   const puces = k => compte(k).map(([v, n]) => `<span class="puce">${esc(v)} <b>${n}</b></span>`).join(' ');
-  alerteDouce(PORTRAITS.length + ' établissement(s) affiché(s) sur 22.');
+  alerteDouce(PORTRAITS.length + ' établissement(s) affiché(s) sur 25.');
   z.innerHTML = `<div class="sommes mur-chiffres"><div class="grid5"><div class="somme"><b>${PORTRAITS.length}</b><i>établissements</i></div><div class="somme"><b>${total('eleves').toLocaleString('fr-FR')}</b><i>élèves</i></div><div class="somme"><b>${total('personnels').toLocaleString('fr-FR')}</b><i>personnels</i></div><div class="somme"><b>${total('postes').toLocaleString('fr-FR')}</b><i>ordinateurs</i></div><div class="somme"><b>${compte('pays').length}</b><i>pays</i></div></div></div>
   <h3>Profils</h3><p>${puces('profil')}</p><h3>Gestion des comptes</h3><p>${puces('comptes')}</p><h3>Budget</h3><p>${puces('budget')}</p>
   <div class="tablewrap"><table><thead><tr><th>Établissement</th><th>Pays</th><th>Profil</th><th>Comptes</th><th>Ordinateurs</th><th>Équipe</th><th>Forces</th><th>Fragilités</th></tr></thead><tbody>${PORTRAITS.map(p => `<tr><td>${esc(p.nom)}</td><td>${esc(p.pays)}</td><td>${esc(p.profil)}</td><td>${esc(p.comptes)}</td><td>${esc(p.postes)}</td><td>${esc(p.equipe)}</td><td>${esc(p.forces)}</td><td>${esc(p.fragilites)}</td></tr>`).join('')}</tbody></table></div>`;
