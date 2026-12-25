@@ -13,6 +13,9 @@ async function api(path, opt = {}) {
   return d;
 }
 const lire = t => api('/rest/v1/' + t);
+const ERR_ADM = { email_invalide: 'Adresse électronique incorrecte.', mdp_court: 'Le mot de passe doit faire 12 caractères au moins.', pas_soi_meme: 'Vous ne pouvez pas retirer votre propre accès.', non_autorise: 'Action réservée aux formateurs.' };
+const rpcAdm = async (fn, args) => { try { return await api('/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(args || {}) }) } catch (e) { throw new Error(ERR_ADM[e.message] || e.message) } };
+function mdpProvisoire() { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'; const a = new Uint32Array(14); crypto.getRandomValues(a); return 'Cyb-' + [...a].map(x => c[x % c.length]).join('') }
 
 function admConnexion(z) {
   z.innerHTML = `<form id="a-login" class="grille2" autocomplete="on"><div><label for="a-mail">Adresse électronique</label><input id="a-mail" type="email" required autocomplete="username"></div>
@@ -59,8 +62,8 @@ async function adminInit() {
   const z = document.getElementById('admin-zone'); if (!z) return;
   const t = admJeton(); if (!t) return admConnexion(z);
   z.innerHTML = '<p class="sub">Chargement des données…</p>';
-  let P, F, G, GM, R, PE, RG;
-  try { [P, F, G, GM, R, PE, RG] = await Promise.all(['participants?select=*&order=etablissement,nom', 'fiches?select=*&order=etablissement', 'groupes?select=*&order=sequence,cree_le', 'groupe_membres?select=*', 'reponses?select=*', 'perso?select=*', 'reglages?select=*'].map(lire)) }
+  let P, F, G, GM, R, PE, RG, FO;
+  try { [P, F, G, GM, R, PE, RG, FO] = await Promise.all(['participants?select=*&order=etablissement,nom', 'fiches?select=*&order=etablissement', 'groupes?select=*&order=sequence,cree_le', 'groupe_membres?select=*', 'reponses?select=*', 'perso?select=*', 'reglages?select=*'].map(lire).concat([rpcAdm('admin_formateurs')])) }
   catch (e) { z.innerHTML = `<p class="msg">${esc(e.message)}</p>`; if (!admJeton()) setTimeout(adminInit, 1200); return }
   const pid = {}; P.forEach(p => pid[p.id] = p);
   const nomP = id => pid[id] ? `${pid[id].prenom} ${pid[id].nom} (${pid[id].etablissement})` : 'participant supprimé';
@@ -89,8 +92,8 @@ async function adminInit() {
   const htmlPerso = p => { const ps = PE.filter(x => x.participant_id === p.id && x.valeur).sort((a, b) => a.cle.localeCompare(b.cle)); return `<div class="bloc"><h3>${esc(nomP(p.id))}</h3><dl>${ps.map(x => `<dt>${esc(LAB(x.cle))}</dt><dd>${txt(x.valeur)} <span class="auteur">· ${quand(x.maj_le)}</span></dd>`).join('') || '<dd>Aucune réponse.</dd>'}</dl></div>` };
   const docSeq = (seq, m) => `<h2>${esc(m.titre)}</h2><p class="meta">${esc(m.jour)} · ${esc(m.production)}</p><h3>Vue d’ensemble, question par question</h3>${htmlVue(seq, m)}<h2>Le détail table par table</h2>${G.filter(g => g.sequence === seq).map(g => htmlTable(seq, m, g)).join('') || '<p class="meta">Aucune table.</p>'}`;
 
-  const nav = `<nav class="etapes-nav admin-nav" style="--n:7"><a href="#a-bord"><b>1</b><span>Tableau de bord</span></a><a href="#a-fiches"><b>2</b><span>Fiches</span></a><a href="#a-part"><b>3</b><span>Participants</span></a><a href="#a-tables"><b>4</b><span>Séquences et tables</span></a><a href="#a-perso"><b>5</b><span>Feuilles de route</span></a><a href="#a-pdf"><b>6</b><span>Exports et PDF</span></a><a href="#a-regl"><b>7</b><span>Réglages et effacement</span></a></nav>`;
-  let h = `<p class="ok">Connecté : <b>${esc(t.email || '')}</b> · <button class="lien" type="button" id="a-out">Se déconnecter</button> · <button class="lien" type="button" id="a-maj">Actualiser</button></p>` +
+  const nav = `<nav class="etapes-nav admin-nav" style="--n:7"><a href="#a-bord"><b>1</b><span>Tableau de bord</span></a><a href="#a-fiches"><b>2</b><span>Fiches</span></a><a href="#a-part"><b>3</b><span>Participants</span></a><a href="#a-tables"><b>4</b><span>Séquences et tables</span></a><a href="#a-perso"><b>5</b><span>Feuilles de route</span></a><a href="#a-pdf"><b>6</b><span>Exports et PDF</span></a><a href="#a-regl"><b>7</b><span>Formateurs, réglages, effacement</span></a></nav>`;
+  let h = `<p class="ok">Connecté : <b>${esc(((FO || []).find(f => f.email === (t.email || '').toLowerCase()) || {}).nom || t.email || '')}</b> · <button class="lien" type="button" id="a-out">Se déconnecter</button> · <button class="lien" type="button" id="a-maj">Actualiser</button></p>` +
     (code ? '' : '<div class="bandeau-inscription"><p><b>Session fermée :</b> aucun stagiaire ne peut s’inscrire. Pour une nouvelle formation, choisissez un nouveau code dans les réglages.</p></div>') + nav;
   // 1. Tableau de bord
   h += `<section class="synth" id="a-bord"><h2>Tableau de bord</h2><div class="kpis">
@@ -122,9 +125,15 @@ async function adminInit() {
     <p><button class="btn" type="button" id="p-tout">Dossier complet de la formation (PDF)</button> <button class="btn secondaire" type="button" id="x-tout">Toutes les données (4 fichiers CSV)</button></p>
     <p class="sub">Le dossier complet contient le tableau de bord, les fiches des établissements, chaque séquence (vue d’ensemble et détail des tables) et toutes les feuilles de route.</p></section>`;
   // 7. Réglages et effacement
-  h += `<section class="synth" id="a-regl"><h2>Réglages et effacement</h2>
+  h += `<section class="synth" id="a-regl"><h2>Formateurs, réglages et effacement</h2>
     <div class="grille2"><div><label for="r-code">Code de session${code ? '' : ' (session fermée)'}</label><input id="r-code" value="${esc(code)}" placeholder="Nouveau code, par exemple ROME2028"><p><button class="btn" type="button" id="r-code-ok">Enregistrer le code</button> <span class="msg" id="r-code-msg"></span></p></div>
     <div><label for="r-mdp">Nouveau mot de passe administrateur (12 caractères au moins)</label><input id="r-mdp" type="password" autocomplete="new-password"><p><button class="btn" type="button" id="r-mdp-ok">Changer le mot de passe</button> <span class="msg" id="r-mdp-msg"></span></p></div></div>
+    <div class="formateurs-zone" id="a-formateurs"><h3>Formateurs ayant accès à l’administration</h3>
+    <div class="tablewrap"><table class="admin-t"><thead><tr><th>Nom</th><th>Adresse de connexion</th><th>Dernière connexion</th><th></th></tr></thead><tbody>${(FO || []).map(f => `<tr><td>${esc(f.nom || '')}</td><td>${esc(f.email)}</td><td>${f.derniere_connexion ? quand(f.derniere_connexion) : 'jamais connecté'}</td><td>${f.email === (t.email || '').toLowerCase() ? '<span class="sub">vous</span>' : `<button class="lien" type="button" data-mdp-f="${esc(f.email)}">nouveau mot de passe</button> · <button class="lien" type="button" data-retirer-f="${esc(f.email)}">retirer l’accès</button>`}</td></tr>`).join('')}</tbody></table></div>
+    <h4>Ajouter un formateur</h4><div class="grille2"><div><label for="f-nom-n">Prénom et nom</label><input id="f-nom-n" placeholder="Par exemple : David PICOULEAU"></div><div><label for="f-mail-n">Adresse électronique (servira d’identifiant)</label><input id="f-mail-n" type="email" placeholder="prenom.nom@aefe.fr"></div>
+    <div><label for="f-mdp-n">Mot de passe provisoire (12 caractères au moins)</label><input id="f-mdp-n" autocomplete="off"><button class="lien" type="button" id="f-gen">Générer un mot de passe</button></div><div><p style="margin-top:34px"><button class="btn" type="button" id="f-ajout">Ajouter ce formateur</button></p></div></div>
+    <p class="msg" id="f-msg" aria-live="polite"></p>
+    <p class="sub">Transmettez l’adresse et le mot de passe provisoire au formateur par un canal sûr (de vive voix, ou en deux messages séparés). À sa première connexion, il le remplace par son propre mot de passe dans cette section, avec « Changer le mot de passe ». Tous les formateurs ont les mêmes droits, y compris l’effacement.</p></div>
     <div class="zone-danger"><h3>Fin de formation : tout effacer</h3><p>Ce bouton supprime <b>définitivement</b>, sur le serveur :</p><ul><li>les noms, prénoms et établissements des ${P.length} participant(s) ;</li><li>les ${F.length} fiche(s) d’identité des établissements ;</li><li>les ${G.length} table(s) et leurs ${R.length} réponse(s) ;</li><li>les ${PE.length} réponse(s) individuelles (stratégies, feuilles de route, auto-positionnement, avis) ;</li><li>et il <b>ferme la session</b> : le code ne fonctionne plus, plus personne ne peut s’inscrire.</li></ul>
     <p>Votre compte administrateur est conservé, pour une prochaine formation. <b>Exportez d’abord</b> ce dont vous avez besoin (PDF ou tableur) : rien ne pourra être récupéré.</p>
     <p><button class="btn danger" type="button" id="r-purge">Tout effacer et fermer la session</button> <span class="msg" id="r-purge-msg" aria-live="polite"></span></p></div></section>`;
@@ -159,6 +168,20 @@ async function adminInit() {
       zz.prepend(p);
     } catch (e) { $('r-purge-msg').textContent = e.message }
   };
+  $('f-gen').onclick = () => { $('f-mdp-n').value = mdpProvisoire() };
+  $('f-ajout').onclick = async () => {
+    const e = $('f-mail-n').value.trim(), nm = $('f-nom-n').value.trim(), m = $('f-mdp-n').value;
+    try { await rpcAdm('admin_ajouter_formateur', { p_email: e, p_nom: nm, p_mdp: m }); await adminInit(); const x = document.getElementById('f-msg'); x.className = 'ok'; x.innerHTML = `Accès créé pour <b>${esc(nm || e)}</b>. Identifiant : <b>${esc(e.toLowerCase())}</b> · mot de passe provisoire : <b>${esc(m)}</b> (notez-le maintenant, il ne sera plus affiché).`; document.getElementById('a-formateurs').scrollIntoView({ block: 'center' }) }
+    catch (er) { $('f-msg').textContent = er.message }
+  };
+  z.querySelectorAll('[data-mdp-f]').forEach(b => b.onclick = async () => {
+    const m = mdpProvisoire(); if (!confirm('Donner un nouveau mot de passe provisoire à ' + b.dataset.mdpF + ' ?')) return;
+    try { await rpcAdm('admin_ajouter_formateur', { p_email: b.dataset.mdpF, p_nom: '', p_mdp: m }); $('f-msg').className = 'ok'; $('f-msg').innerHTML = `Nouveau mot de passe provisoire pour <b>${esc(b.dataset.mdpF)}</b> : <b>${esc(m)}</b> (notez-le maintenant).` } catch (er) { $('f-msg').textContent = er.message }
+  });
+  z.querySelectorAll('[data-retirer-f]').forEach(b => b.onclick = async () => {
+    if (!confirm('Retirer l’accès de ' + b.dataset.retirerF + ' ? Son compte sera supprimé.')) return;
+    try { await rpcAdm('admin_retirer_formateur', { p_email: b.dataset.retirerF }); adminInit() } catch (er) { $('f-msg').textContent = er.message }
+  });
   z.querySelectorAll('[data-supp-p]').forEach(b => b.onclick = async () => { if (!confirm('Supprimer ce participant et ses réponses individuelles ?')) return; try { await api('/rest/v1/participants?id=eq.' + b.dataset.suppP, { method: 'DELETE' }); adminInit() } catch (e) { alert(e.message) } });
   z.querySelectorAll('[data-supp-g]').forEach(b => b.onclick = async () => { if (!confirm('Supprimer la table « ' + b.textContent + ' » et ses réponses ?')) return; try { await api('/rest/v1/groupes?id=eq.' + b.dataset.suppG, { method: 'DELETE' }); adminInit() } catch (e) { alert(e.message) } });
 }

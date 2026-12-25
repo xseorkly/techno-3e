@@ -562,3 +562,5 @@ fieldset{border:1px solid var(--filet);padding:8px 16px 14px;margin:14px 0}legen
 .adm-doc table{font-size:13.5px}
 .zone-danger{border:2px solid var(--alerte);padding:6px 18px 12px;margin-top:22px;background:#fff7f7}
 .zone-danger h3{color:var(--alerte)}
+.formateurs-zone{border:1px solid var(--filet);padding:6px 18px 12px;margin-top:22px;background:#f7faf9}
+.formateurs-zone h4{margin:16px 0 4px}

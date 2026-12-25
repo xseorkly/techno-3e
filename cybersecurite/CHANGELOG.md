@@ -1,5 +1,9 @@
 # Formation cybersécurité — journal des modifications
 
+## 25 décembre 2026 — plusieurs formateurs administrateurs
+
+- Administration : liste des formateurs ayant accès (dernière connexion), ajout d'un formateur avec un mot de passe provisoire (générateur intégré), nouveau mot de passe provisoire, retrait d'un accès. Chaque formateur remplace ensuite son mot de passe lui-même.
+
 ## 25 décembre 2026 — effacement complet, auteurs des réponses, PDF
 
 - Administration : bouton « Tout effacer et fermer la session » (participants, fiches, tables, réponses individuelles ; le code ne fonctionne plus), avec double confirmation et bilan de ce qui a été supprimé. Un nouveau code rouvre une session.
