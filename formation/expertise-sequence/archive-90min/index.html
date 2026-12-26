@@ -1,0 +1,120 @@
+<!doctype html><html lang="fr"><head><script src="../../garde.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expertiser une séquence — Atelier 90 min</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="formation.css">
+<style>
+.hook{position:relative;z-index:1;margin-top:18px;padding:16px 18px;border-radius:14px;background:#fdf6f9;border-left:5px solid var(--mag);font:600 20px/1.4 Archivo,sans-serif;color:var(--ink)}
+.hook small{display:block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mag);margin-bottom:6px}
+.timeline{display:flex;gap:4px;margin:16px 0 8px;border-radius:12px;overflow:hidden}
+.timeline>div{padding:12px 10px;color:#fff;font:700 14px/1.25 Archivo,sans-serif;min-width:0}
+.timeline>div span{display:block;font:600 12px "Source Sans 3",sans-serif;opacity:.92;margin-top:3px}
+.t-plen{background:#5a6c71}.t-grp{background:var(--teal)}.t-grp2{background:var(--teal2)}.t-resti{background:var(--mag)}
+.tl-legend{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.rules>div{background:var(--pale);border-radius:12px;padding:14px 15px;color:var(--teal2);font-weight:700}
+.rules>div span{display:block;font-weight:400;color:var(--ink);margin-top:4px;font-size:15px}
+.seqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.seq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.seq .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font:700 16px Archivo,sans-serif}
+.seq h3{margin:10px 0 2px}.seq .code{font:700 12px Archivo,sans-serif;color:var(--muted);letter-spacing:.05em}
+.seq .sup{font-size:15px;color:var(--muted);margin:8px 0}
+.seq .q{background:#f7fbfb;border-left:4px solid var(--teal);padding:10px 12px;border-radius:8px;font-size:15.5px;flex:1}
+.seq a{margin-top:10px;font-weight:700;color:var(--teal2)}
+.lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.len{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:18px}
+.len h3{margin:0;color:var(--c)}.len .sous{color:var(--muted);margin:2px 0 10px;font-style:italic}
+.len ol{margin:0;padding-left:0;list-style:none}.len li{margin:10px 0}.len li b{display:block}.len li span{font-size:15px;color:var(--muted)}
+.resti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.resti>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+.resti b{display:block;color:var(--mag);font:700 22px Archivo,sans-serif}
+.close-grid .q{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.close-grid .tag{flex:0 0 auto;font:700 12px Archivo,sans-serif;color:#fff;border-radius:999px;padding:3px 9px;margin-top:3px}
+.prim{display:grid;gap:8px;margin-top:10px}
+.prim label{display:flex;gap:10px;align-items:center;font-weight:700}
+.prim input{flex:1;min-width:0;border:1px solid #b9c9ca;border-radius:9px;padding:9px 10px;font:inherit}
+.big-cta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+@media(max-width:860px){.lens,.rules{grid-template-columns:1fr}.resti{grid-template-columns:1fr 1fr}.timeline{flex-direction:column}.timeline>div{flex:none!important}.tl-legend{display:none}}
+@media print{.nav,.fnav,.big-cta .btn{display:none}.card,.hero{box-shadow:none}}
+</style>
+<style id="navbar-css">.fnav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:4px 14px;background:transparent;font:500 13px/1.3 "Source Sans 3",Arial,sans-serif}.fnav a{color:#5b6b6a!important;text-decoration:none!important;padding:2px 0;background:none;border-radius:0}.fnav a:hover,.fnav a:focus-visible{color:#0f6b66!important;text-decoration:underline!important}@media print{.fnav{display:none}}</style></head>
+<body><nav class="fnav" aria-label="Navigation Formation"><a href="../../index.html">← Formation enseignants</a></nav>
+<main class="page">
+<p style="background:#fff5d9;border-radius:10px;padding:10px 14px;margin:0 0 14px"><strong>Version archivée.</strong> L’atelier a été remplacé par une <a href="../index.html">nouvelle version de 2 heures</a>.</p>
+<header class="hero">
+  <div class="brand">Atelier · 90 min · Analyser et faire évoluer ses pratiques</div>
+  <h1>Vous héritez d’une séquence</h1>
+  <p class="lead">Un collègue vous laisse sa séquence de 3e. Lundi, c’est vous qui la menez avec vos élèves. <strong>Que gardez-vous ? Que changez-vous ? Et pourquoi ?</strong></p>
+  <div class="hook"><small>Notre question de départ</small>Si les élèves terminent l’activité, comment savoir ce qu’ils ont vraiment appris&nbsp;?</div>
+  <p class="identity">Fehmi KLABI · Formation enseignants de technologie</p>
+</header>
+
+<nav class="nav"><a class="btn primary" href="atelier.html">Ouvrir la fiche de notre groupe →</a></nav>
+
+<section class="section"><div class="card mission">
+  <span class="kicker">Déroulement · 90 minutes</span>
+  <h2>60 minutes en groupe, 20 minutes pour partager</h2>
+  <div class="timeline" aria-label="Déroulement de l’atelier">
+    <div class="t-plen" style="flex:5">Lancer<span>5 min</span></div>
+    <div class="t-grp" style="flex:10">① Lire comme un élève<span>10 min</span></div>
+    <div class="t-grp2" style="flex:30">② Trois lunettes, six questions<span>30 min</span></div>
+    <div class="t-grp" style="flex:20">③ Décider<span>20 min</span></div>
+    <div class="t-resti" style="flex:20">Restituer<span>5 groupes × 4 min</span></div>
+    <div class="t-plen" style="flex:5">Clore<span>5 min</span></div>
+  </div>
+  <div class="tl-legend"><span>Tous ensemble</span><span>En groupe, sur la fiche du groupe</span><span>Tous ensemble</span></div>
+  <div class="rules">
+    <div>Une séquence par groupe<span>Chaque groupe choisit l’une des cinq séquences de l’académie de Bordeaux.</span></div>
+    <div>Une preuve, pas une impression<span>Chaque réponse s’appuie sur une consigne, un document ou une production de la séquence.</span></div>
+    <div>Une ou deux modifications<span>On ne réécrit pas la séquence : on prend une décision professionnelle argumentée.</span></div>
+  </div>
+</div></section>
+
+<section class="section">
+  <h2>Choisissez votre séquence</h2>
+  <p>Les cinq séquences sont des exemples officiels de l’académie de Bordeaux. On ne juge pas leurs auteurs&nbsp;: on se prépare à les enseigner.</p>
+  <div class="seqs" id="seqs"></div>
+</section>
+
+<section class="section">
+  <h2>Trois lunettes, six questions</h2>
+  <p>Pour chaque question, le groupe donne un verdict (<strong>solide</strong>, <strong>à renforcer</strong> ou <strong>absent</strong>) note en quelques lignes ce qu’il observe, et cite l’indice trouvé dans la séquence. Il termine en répondant à la question de son groupe.</p>
+  <div class="lens" id="lens"></div>
+</section>
+
+<section class="section"><div class="card mirror">
+  <span class="kicker">Restitution · 4 minutes par groupe</span>
+  <h2>Ce que chaque groupe présente</h2>
+  <p>Les autres groupes ne connaissent pas votre séquence. La fiche du groupe prépare automatiquement votre écran de restitution.</p>
+  <div class="resti">
+    <div><b>1</b><strong>Notre séquence</strong><br>Ce que l’élève fait, ce qu’il doit apprendre, et notre réponse à la question du groupe. <em>1 min</em></div>
+    <div><b>2</b><strong>Ce qu’on garde</strong><br>Ce qui fait réellement apprendre. <em>30 s</em></div>
+    <div><b>3</b><strong>Ce qu’on modifie</strong><br>La modification, la question qui la justifie, et comment on vérifiera. <em>1 min 30</em></div>
+    <div><b>4</b><strong>Notre question primordiale</strong><br>Celle qu’il faut se poser avant de reprendre une activité qu’on n’a pas conçue. <em>1 min</em></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="card science close-grid">
+  <span class="kicker">Clôture · 5 min</span>
+  <h2>Avant de reprendre une activité que je n’ai pas conçue</h2>
+  <p>Les six questions de l’atelier deviennent votre aide-mémoire pour toute séquence récupérée (collègue, manuel, site académique, IA).</p>
+  <div id="memo"></div>
+  <h3 style="margin-top:22px">Les questions primordiales des groupes</h3>
+  <p>À compléter par le formateur pendant les restitutions.</p>
+  <div class="prim" id="prim"></div>
+  <div class="big-cta" style="margin-top:16px"><p style="margin:0"><strong>À retenir :</strong> une activité attractive, une production terminée et un apprentissage réel sont trois choses différentes.</p><button class="btn secondary" type="button" onclick="print()">Imprimer l’aide-mémoire</button></div>
+</div></section>
+
+<div class="footer">Sources : banque officielle « Exemples de séquences 3ème », académie de Bordeaux (2026) · programme de technologie, BO n°9 du 29 février 2024. Pour approfondir les notions : <a href="../../sciences-cognitives/index.html">Sciences cognitives, repères pour enseigner</a>.</div>
+</main>
+<script src="sequences.js"></script>
+<script>
+(()=>{const E=window.EXPERTISE,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('seqs').innerHTML=E.sequences.map(s=>`<article class="seq"><div><span class="n">${s.id}</span></div><h3>${esc(s.titre)}</h3><div class="code">${esc(s.code)}</div><p class="sup">${esc(s.support)}</p><div class="q"><strong>Question du groupe :</strong> ${esc(s.question)}</div><a href="${E.source}" target="_blank" rel="noopener">Ouvrir la séquence (académie de Bordeaux) ↗</a></article>`).join('');
+document.getElementById('lens').innerHTML=E.lunettes.map(l=>`<div class="len" style="--c:${l.couleur}"><h3>Lunette ${esc(l.nom.toLowerCase())}</h3><p class="sous">${esc(l.sous)}</p><ol>${l.questions.map(q=>`<li><b>${q.id} · ${esc(q.titre)}</b><span>${esc(q.aide)}</span></li>`).join('')}</ol></div>`).join('');
+document.getElementById('memo').innerHTML=E.lunettes.map(l=>l.questions.map(q=>`<div class="q"><span class="tag" style="background:${l.couleur}">${esc(l.nom)}</span><div><strong>${esc(q.titre)}</strong> ${esc(q.aide)}</div></div>`).join('')).join('');
+const K='expertise90_primordiales';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+document.getElementById('prim').innerHTML=E.sequences.map(s=>`<label>Groupe ${s.id}<input type="text" data-k="g${s.id}" placeholder="Question primordiale du groupe ${s.id}"></label>`).join('');
+document.querySelectorAll('#prim input').forEach(i=>{i.value=st[i.dataset.k]||'';i.addEventListener('input',()=>{st[i.dataset.k]=i.value;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}})});
+})();
+</script>
+<script src="../../common-tools.js"></script>
+<script defer src="../../envoi-formateur.js" data-activite="FORMATION — Expertiser une séquence · Questions primordiales"></script>
+</body></html>
