@@ -1,5 +1,238 @@
-const CORR={"seance-1.html":[["Exercice 1","Les deux postes ont des adresses IP du même sous-réseau et la même passerelle. La différence visible est le DNS : 192.168.1.10 sur le poste 1, aucun DNS sur le poste 2.","Le symptôme concerne la résolution du nom, alors que la communication locale fonctionne.","Un DNS absent n’empêche pas toute communication IP : il gêne surtout la résolution de noms.","Quelle donnée diffère alors que la connectivité locale fonctionne ?"],["Exercice 2","L’hypothèse la plus plausible est l’absence de service de résolution de nom configuré sur le poste 2.","Le câble n’est pas débranché puisque le poste communique localement ; le site existe puisqu’il fonctionne sur l’autre poste.","DNS n’est pas synonyme d’Internet.","Quelle hypothèse explique exactement « serveur introuvable » sans contredire les autres indices ?"],["Exercice 3","Si l’adresse IP du serveur est joignable et si le service Web accepte l’accès direct par IP, la page peut s’ouvrir sans DNS.","Saisir une IP contourne l’étape de résolution du nom et aide à isoler l’origine de la panne.","Dans le Web réel, HTTPS ou l’hébergement virtuel peuvent empêcher un accès direct par IP.","Quel rôle du DNS contournez-vous en utilisant directement une IP ?"],["Exercice 4","Le DNS permet de retrouver les informations d’adressage associées à un nom de domaine.","Cette formulation évite l’image trop simple d’une simple « traduction ».","L’analogie de l’annuaire est utile mais incomplète : le DNS est distribué et hiérarchique.","Que cherche le poste lorsqu’il connaît le nom mais pas l’adresse à joindre ?"],["Exercice 5","Courriel, visioconférence, jeu en ligne et DNS utilisent Internet sans être le Web. Une page Web relève du Web.","Internet est l’infrastructure d’interconnexion ; le Web est un service qui repose sur cette infrastructure.","Wi‑Fi n’est pas synonyme d’Internet, et Google n’est pas le Web.","Citez un service Internet qui fonctionne sans navigateur Web."],["Exercice 6","Internet est un réseau de réseaux interconnectés qui transporte des données selon des protocoles. Le Web est un service d’accès à des ressources reliées et consultées via HTTP/HTTPS.","La distinction infrastructure/service permet de situer les autres services.","Cherchez une formulation courte et réutilisable avec vos élèves.","Si le Web ne fonctionne plus, quelles autres activités Internet peuvent encore fonctionner ?"]],"seance-2.html":[["Exercice 1","Les problèmes centraux sont la perte d’un fragment et l’ordre d’arrivée. L’adressage devient nécessaire dès qu’il faut savoir à qui envoyer les fragments.","Le message reçu montre à la fois un manque et un ordre différent.","Ne forcez pas chaque détail de l’analogie à correspondre au réseau réel.","Qu’est-ce qui empêche aujourd’hui de reconstituer le message exactement ?"],["Exercice 2","Ajoutez au minimum une destination et un numéro de fragment ; on peut aussi ajouter source, identifiant du message et nombre total de fragments.","La destination aide à l’acheminement ; la numérotation aide à la remise en ordre et à la détection d’un manque.","Dans un paquet réel, ces informations sont structurées dans des en-têtes.","De quoi avez-vous besoin pour savoir où va le fragment et quelle est sa place ?"],["Exercice 3","Numérotez les fragments et indiquez le nombre total attendu. Si 1, 2 et 4 arrivent sur 4, le fragment 3 manque.","La séquence rend l’absence détectable ; un protocole fiable peut ensuite demander une retransmission.","La fiabilité relève d’un protocole de transport comme TCP lorsqu’il est utilisé, pas d’IP seul.","Comment savoir combien de fragments vous deviez recevoir ?"],["Exercice 4","Non. Des paquets peuvent suivre des chemins différents et être correctement livrés ; ce qui compte est leur arrivée à la bonne destination.","Le réseau peut acheminer les paquets indépendamment.","Un message n’emprunte pas nécessairement un trajet unique et fixe.","Le destinataire a-t-il besoin du chemin exact ou surtout de recevoir les données ?"],["Exercice 5","Savoir où envoyer → adressage IP ; choisir un chemin → routage IP ; vérifier que tout est arrivé et remettre dans l’ordre → mécanismes d’un transport fiable comme TCP lorsqu’il est utilisé.","Cette classification sépare acheminement et transport de bout en bout.","TCP n’est pas utilisé par toutes les applications : UDP existe aussi.","Quelles fonctions concernent le réseau et lesquelles concernent la relation de bout en bout ?"],["Exercice 6","IP correspond surtout aux informations source/destination et à l’acheminement. TCP correspond à la numérotation, au suivi, à la retransmission et à la remise en ordre lorsqu’il est utilisé.","Les deux protocoles ont des rôles différents.","TCP/IP n’est pas un protocole unique.","Qu’est-ce qui aide le réseau à livrer ? Qu’est-ce qui aide à retrouver une suite fiable ?"],["Exercice 7","Limites possibles : un paquet n’est pas une enveloppe physique ; un routeur n’est pas un facteur ; les chemins changent ; les mécanismes de contrôle sont plus complexes ; TCP n’est pas toujours utilisé.","Une analogie est utile si elle éclaire une fonction, mais elle devient trompeuse si on la prend littéralement.","Annoncez toujours au moins une limite de l’analogie.","Quel détail de l’analogie pourrait fabriquer une idée fausse ?"]],"seance-3.html":[["Exercice 1","PC1, PC2 et le smartphone appartiennent à 192.168.10.0/24 et peuvent communiquer localement. PC3 appartient à 192.168.20.0/24 : communiquer avec lui nécessite du routage.","Avec /24, les trois premiers octets constituent ici la partie réseau.","« Directement » signifie sans routeur entre sous-réseaux ; un switch peut être traversé dans le LAN.","Quels octets appartiennent à la partie réseau avec /24 ?"],["Exercice 2","/24 correspond au masque 255.255.255.0 : les 24 premiers bits forment le préfixe réseau.","On compare donc 192.168.10 et 192.168.20 pour distinguer les sous-réseaux.","/24 n’est pas « la fin de l’adresse » : c’est la longueur du préfixe réseau.","Que signifie précisément le nombre 24 ?"],["Exercice 3","La commande attendue est ping.","Elle fournit un premier indice de joignabilité via ICMP.","Un ping qui échoue ne prouve pas à lui seul que la machine ou le réseau est en panne : ICMP peut être filtré.","Quel test simple donne un premier indice sans modifier la configuration ?"],["Exercice 4","Un routeur, ou un équipement assurant le routage, est nécessaire entre 192.168.10.0/24 et 192.168.20.0/24.","Il transfère les paquets entre réseaux selon sa table de routage.","Ne réduisez pas le routeur à « la box » : c’est une fonction réseau.","Quel équipement décide à partir du réseau de destination ?"],["Exercice 5","La passerelle par défaut manque probablement sur le smartphone.","Pour joindre une destination hors de son sous-réseau, l’hôte remet le paquet à un routeur local.","La passerelle n’est pas nécessaire pour une destination du même sous-réseau.","La destination est-elle locale ? Si non, à qui le smartphone remet-il le paquet ?"],["Exercice 6","La réponse dépend de la topologie Packet Tracer. Relevez les équipements réellement traversés et confrontez-les à votre prédiction.","Le but est de comparer un modèle mental à une simulation, pas de mémoriser une animation.","Packet Tracer reste un modèle du réseau réel.","Votre prédiction et l’observation diffèrent-elles ? Quelle règle devez-vous corriger ?"],["Exercice 7","La démarche de diagnostic oblige à observer, formuler une hypothèse, choisir un test et expliquer le résultat. Une recette peut réussir sans construire un modèle mental transférable.","L’apprentissage se voit dans la justification et le transfert.","Une procédure peut réduire la charge liée à l’outil, mais ne doit pas remplacer tout raisonnement.","Si le problème change demain, qu’est-ce qui reste réutilisable : la suite de clics ou la méthode ?"]],"seance-4.html":[["Exercice 1","Exemples : B-A-C-F = 6+5+9 = 20 ; B-A-D-F = 6+3+8 = 17.","B n’est relié directement qu’à A ; tout chemin part donc par BA.","Le nombre d’étapes ne suffit pas : additionnez les poids.","Par quelle liaison devez-vous nécessairement commencer depuis B ?"],["Exercice 2","B-A-C-F = 20 ; B-A-D-F = 17 ; B-A-C-D-F = 20 ; B-A-D-C-F = 19. Parmi ces chemins, B-A-D-F est minimal avec 17.","On compare la somme des poids, pas seulement le nombre de sommets.","L’intérêt d’une méthode systématique apparaît quand le graphe grandit.","Avez-vous comparé les coûts totaux ?"],["Exercice 3","La règle « moins de routeurs = meilleur chemin » est fausse en général : une liaison peut avoir un coût élevé. Le critère pertinent est la somme des poids.","Le nombre d’arêtes n’est équivalent au coût que dans des cas particuliers, par exemple si tous les poids valent 1.","Le dessin géographique ne suffit pas non plus à déterminer le coût.","Que représente réellement le poids d’une liaison ?"],["Exercice 4","Avec DF=2, B-A-D-F coûte 6+3+2 = 11.","Une modification locale d’un poids peut modifier ou renforcer le chemin optimal.","Le coût n’est pas forcément une distance physique : c’est une métrique.","Quel total obtenez-vous après avoir remplacé 8 par 2 ?"],["Exercice 5","Quand le nombre de routeurs augmente, le nombre de chemins possibles augmente fortement. Une méthode systématique permet de rechercher un coût minimal sans tester manuellement toutes les combinaisons.","L’algorithme formalise une stratégie répétable et contrôlable.","Faites naître le besoin de la méthode avant d’enseigner la procédure.","À quel moment la recherche manuelle devient-elle peu fiable ?"],["Exercice 6","Le graphe permet de comparer chemins et coûts indépendamment de l’apparence physique : routeurs → sommets, liaisons → arêtes, métriques → poids.","Cette abstraction est exploitable par un algorithme.","La distance dessinée entre sommets n’est pas nécessairement le coût.","Quelles informations restent si vous déplacez les sommets sur la feuille ?"],["Exercice 7","Dijkstra sert à déterminer un chemin de coût minimal dans un graphe pondéré à poids non négatifs.","Il répond au besoin d’une méthode systématique de choix d’un chemin selon une métrique.","Ne dites pas qu’Internet « utilise Dijkstra partout » ; les protocoles de routage réels sont variés.","Quel problème l’algorithme résout-il indépendamment du langage ?"],["Exercice 8","Avec les coûts initiaux, la prédiction attendue est B-A-D-F, coût 17 ; le programme doit confirmer ce résultat si le graphe est correctement saisi.","Comparer prédiction et exécution aide à distinguer erreur de raisonnement et erreur de modélisation/code.","Vérifiez les données du graphe avant de croire aveuglément la bibliothèque.","Le programme confirme-t-il votre calcul manuel ?"],["Exercice 9","Non. Le bon résultat ne prouve pas à lui seul la compréhension. Demandez : « Pourquoi B-A-D-F est-il préférable à B-A-C-F ? » ou faites prédire l’effet d’un changement de coût.","Une preuve d’apprentissage doit montrer explication, prédiction ou transfert.","Le code peut masquer une compréhension fragile.","Pouvez-vous justifier le résultat sans relancer Python ?"]]};
-const MIRROR={"seance-1.html":"Aide minimale : faites comparer les indices et demandez « Qu’est-ce qui fonctionne encore ? Qu’est-ce qui ne fonctionne plus ? » avant d’introduire le vocabulaire.","seance-2.html":"La difficulté productive consiste à inventer une règle de numérotation, d’adressage ou de contrôle. Donner ces règles dès le départ supprimerait le raisonnement recherché.","seance-3.html":"A : imposez une prédiction avant chaque clic. B : donnez une checklist de diagnostic, pas la procédure complète. C : proposez un rappel visuel du /24. D : exigez une justification sur un cas voisin.","seance-4.html":"En 3e, privilégiez : intuition → comparaison de quelques coûts → besoin d’une méthode → éventuellement code déjà structuré pour vérifier. Le code ne doit pas masquer le raisonnement."};
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderCorrection(){const root=document.getElementById('correction-root');if(!root)return;const key=location.pathname.split('/').pop();const rows=CORR[key]||[];root.innerHTML=`<section class="section"><div class="card correction"><span class="kicker">Correction de la séance</span><h2>Vérifiez votre raisonnement</h2><p>Vous trouverez ici une correction détaillée de chaque exercice : réponse attendue, raisonnement, point de vigilance et relance possible. Cherchez d’abord, puis utilisez la correction pour comparer votre raisonnement.</p><details class="corr-acc"><summary style="cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid #d2dede;border-radius:10px;background:#f4f8f8;margin:8px 0">Afficher la correction détaillée</summary><div id="corr-content" class="corr-content open" style="display:block">${rows.map(r=>`<div class="corr-item"><h3>${esc(r[0])}</h3><p><strong>Réponse attendue.</strong> ${esc(r[1])}</p><p class="why"><strong>Pourquoi ?</strong> ${esc(r[2])}</p><div class="watch"><strong>Point de vigilance.</strong> ${esc(r[3])}</div><div class="relance"><strong>Relance possible.</strong> ${esc(r[4])}</div></div>`).join('')}<div class="corr-item"><h3>Éléments pour votre miroir didactique</h3><p>${esc(MIRROR[key]||'')}</p></div></div></details></div></section>`;}
-(function(){const key='form_'+location.pathname;document.querySelectorAll('[data-save]').forEach((el,i)=>{if(!el.id)el.id='f'+i;const k=key+'_'+el.id;if(localStorage.getItem(k)!==null){if(el.type==='radio'||el.type==='checkbox')el.checked=localStorage.getItem(k)==='1';else el.value=localStorage.getItem(k)}el.addEventListener('input',()=>{if(el.type==='radio')document.querySelectorAll('input[name="'+el.name+'"]').forEach(r=>localStorage.setItem(key+'_'+r.id,r.checked?'1':'0'));else if(el.type==='checkbox')localStorage.setItem(k,el.checked?'1':'0');else localStorage.setItem(k,el.value)})});renderCorrection()})();
+/* Corrections du module. Les textes peuvent contenir du HTML.
+   L’enregistrement des réponses se fait uniquement dans la page de séance. */
+const CORR={
+ "seance-1.html": [
+  [
+   "Exercice 1",
+   "Les deux postes sont dans le même réseau et ont la même passerelle. La différence est le DNS : le poste 1 connaît le serveur 192.168.1.10, le poste 2 n’en connaît aucun.",
+   "Le poste 2 communique avec ses voisins : son câble et son adresse IP sont donc bons. Le problème apparaît seulement quand on utilise un nom de site.",
+   "Sans DNS, un poste n’est pas coupé de tout : il peut encore joindre un appareil dont il connaît l’adresse IP.",
+   "Quel réglage est différent entre les deux postes ?"
+  ],
+  [
+   "Exercice 2",
+   "Le poste 2 ne connaît aucun serveur DNS. Il ne peut donc pas obtenir l’adresse IP du site.",
+   "Le câble n’est pas débranché puisque le poste communique localement ; le site existe puisqu’il fonctionne sur l’autre poste.",
+   "Le DNS n’est pas Internet : c’est un service qui aide à trouver une adresse.",
+   "Quelle hypothèse explique « serveur introuvable » sans contredire les autres indices ?"
+  ],
+  [
+   "Exercice 3",
+   "La page peut s’ouvrir. Avec l’adresse IP, le poste sait déjà quel serveur joindre : il n’a plus besoin du DNS.",
+   "C’est un bon test. Si la page s’ouvre avec l’adresse IP et pas avec le nom, la panne vient du DNS.",
+   "En réalité, beaucoup de sites refusent cet accès. Un même serveur héberge souvent plusieurs sites : sans le nom, il ne sait pas lequel envoyer.",
+   "De quel service n’a-t-on plus besoin quand on saisit directement l’adresse IP ?"
+  ],
+  [
+   "Exercice 4",
+   "Le serveur de noms de domaine (DNS) indique au poste l’adresse IP qui correspond au nom du site.",
+   "Le poste connaît un nom. Pour envoyer sa demande, il lui faut une adresse.",
+   "Le DNS ne transporte pas la page. Notion de culture pour l’enseignant : elle figure en STI2D.",
+   "Que cherche le poste lorsqu’il connaît le nom du site, mais pas son adresse ?"
+  ],
+  [
+   "Exercice 5",
+   "<b>Non, Internet n’est pas coupé.</b> Le message part, donc l’accès à Internet fonctionne. Seul le Web est touché, ou bien la recherche des adresses des sites.<br>Les services qui utilisent Internet sans être le Web : courriel, visioconférence, jeu en ligne, DNS.",
+   "Internet transporte les données. Le Web n’est qu’un des services qui l’utilisent.",
+   "Le Wi-Fi n’est pas Internet non plus : il relie seulement l’appareil au réseau du lieu.",
+   "Citez un service qui fonctionne sans navigateur."
+  ],
+  [
+   "Exercice 6",
+   "Internet est un ensemble de réseaux reliés entre eux dans le monde entier. Le Web est l’ensemble des pages que l’on consulte avec un navigateur ; il utilise Internet.",
+   "Internet est le réseau qui transporte. Le Web est un des services transportés, comme le courriel.",
+   "Cherchez une formulation courte et réutilisable avec vos élèves.",
+   "Si le Web ne fonctionne plus, quelles autres activités Internet peuvent encore fonctionner ?"
+  ],
+  [
+   "Exercice 7",
+   "<div class=\"tableau\"><table><tr><th>Morceau</th><th>Son nom</th><th>La question à laquelle il répond</th></tr><tr><th><code>https://</code></th><td>Le protocole</td><td>Avec quelles règles échanger ? Ici, les échanges sont chiffrés : une autre personne ne peut pas les lire.</td></tr><tr><th><code>www.musee-exemple.fr</code></th><td>Le nom du site</td><td>Quel site ? C’est ce nom que le poste envoie au DNS pour obtenir une adresse IP.</td></tr><tr><th><code>/horaires</code></th><td>La page demandée</td><td>Quelle page de ce site ? Le serveur du musée cherche la page « horaires » et l’envoie.</td></tr></table></div>",
+   "Le navigateur utilise les morceaux l’un après l’autre : il trouve le serveur grâce au nom, puis il lui demande la page, en suivant les règles du protocole.",
+   "Ne pas confondre l’URL et l’adresse IP. L’URL désigne une page, avec des mots. L’adresse IP désigne un appareil, avec des nombres.",
+   "Dans https://www.meteo-exemple.fr/vienne/demain, quel est le nom du site ? Quelle est la page demandée ?"
+  ],
+  [
+   "Exercice 8",
+   "C’est le <b>nom du site</b>, www.musee-exemple.fr. Sans DNS, le poste 2 ne peut pas trouver l’adresse IP correspondante.",
+   "« https:// » est une règle déjà connue du navigateur. « /horaires » ne sert qu’une fois le serveur trouvé : le poste 2 n’arrive pas jusque-là.",
+   "Le poste 2 peut quand même échanger des fichiers avec les appareils voisins : il utilise alors leurs adresses, sans passer par un nom de site.",
+   "Quel réglage faut-il ajouter au poste 2 pour que la page s’ouvre ?"
+  ]
+ ],
+ "seance-2.html": [
+  [
+   "Exercice 1",
+   "Il manque le fragment <b>DEMAIN</b>. Le destinataire ne s’en rend pas compte, car « RENDEZ-VOUS À 10 H » a un sens. Deuxième problème : les fragments sont arrivés dans le désordre.",
+   "Rien, sur les enveloppes, n’indique combien il devait y en avoir, ni leur ordre.",
+   "Un message incomplet n’est pas forcément bizarre : c’est ce qui rend l’erreur dangereuse.",
+   "Le destinataire viendra-t-il le bon jour ? Comment pourrait-il se rendre compte de l’erreur ?"
+  ],
+  [
+   "Exercice 2",
+   "L’adresse du destinataire et un numéro du type « 2 sur 4 ». On peut ajouter l’adresse de l’expéditeur, pour qu’il puisse renvoyer un fragment perdu.",
+   "L’adresse sert à livrer. Le numéro sert à remettre en ordre et à voir ce qui manque.",
+   "Dans un vrai réseau, ces informations sont placées au début de chaque paquet : c’est l’en-tête.",
+   "Que faut-il écrire pour savoir où va l’enveloppe ? Et pour connaître sa place dans le message ?"
+  ],
+  [
+   "Exercice 3",
+   "On numérote les fragments et on indique le total. Ici arrivent les numéros 4, 1 et 3, sur 4 : le fragment 2 manque.",
+   "Le destinataire peut alors demander que l’on renvoie le fragment 2.",
+   "C’est le rôle du protocole TCP, quand il est utilisé. Le protocole IP seul ne vérifie rien.",
+   "Comment savoir combien de fragments on devait recevoir ?"
+  ],
+  [
+   "Exercice 4",
+   "Non. Ce qui compte, c’est que les deux enveloppes arrivent à la bonne adresse.",
+   "Chaque paquet voyage séparément. Les routeurs peuvent leur faire suivre des chemins différents.",
+   "Un message ne suit donc pas toujours un trajet unique. C’est aussi pour cela que l’ordre d’arrivée peut changer.",
+   "Le destinataire a-t-il besoin de connaître le chemin suivi ?"
+  ],
+  [
+   "Exercice 5",
+   "Savoir où envoyer et choisir un chemin : <b>IP</b>. Vérifier que tout est arrivé et remettre dans l’ordre : <b>TCP</b>, quand il est utilisé.",
+   "IP s’occupe du trajet. TCP s’occupe du message complet, entre l’expéditeur et le destinataire.",
+   "TCP n’est pas toujours utilisé. Pour un appel vidéo, on préfère souvent perdre une image plutôt que d’attendre.",
+   "Quelles tâches concernent le trajet ? Lesquelles concernent le message complet ?"
+  ],
+  [
+   "Exercice 6",
+   "IP : l’adresse de départ, l’adresse d’arrivée et l’acheminement. TCP : la numérotation, le contrôle de ce qui manque, le renvoi et la remise en ordre.",
+   "Les deux protocoles travaillent ensemble, mais chacun a son rôle.",
+   "On lit souvent « TCP/IP » : ce sont bien deux protocoles, pas un seul.",
+   "Lequel aide à livrer ? Lequel aide à retrouver le message complet ?"
+  ],
+  [
+   "Exercice 7",
+   "Par exemple : un paquet n’est pas un objet ; il est recopié d’un routeur à l’autre. Un routeur traite des milliers de paquets par seconde, un facteur non. Une lettre perdue n’est pas renvoyée automatiquement.",
+   "Une comparaison aide à comprendre une idée. Elle devient trompeuse si on la prend au mot.",
+   "Annoncez toujours à vos élèves au moins une limite de la comparaison.",
+   "Quel détail de la comparaison pourrait faire croire quelque chose de faux ?"
+  ]
+ ],
+ "seance-3.html": [
+  [
+   "Exercice 1",
+   "PC1, PC2 et le smartphone sont dans le réseau 192.168.10. PC3 et le serveur Web sont dans le réseau 192.168.20. À l’intérieur de chaque réseau, les appareils communiquent sans le routeur.",
+   "Les trois premiers nombres de l’adresse désignent ici le réseau : on les compare.",
+   "Le commutateur est bien traversé, mais il ne fait que relier les appareils d’un même réseau.",
+   "Quels nombres comparez-vous pour savoir si deux appareils sont dans le même réseau ?"
+  ],
+  [
+   "Exercice 2",
+   "Les trois premiers nombres désignent le réseau. Le dernier désigne l’appareil. Pour PC1 : réseau 192.168.10, appareil 21.",
+   "Dans le masque, 255 veut dire « cette partie désigne le réseau » et 0 veut dire « cette partie désigne l’appareil ».",
+   "Au lycée, on écrit aussi « /24 » : les 24 premiers bits de l’adresse désignent le réseau.",
+   "Dans 192.168.20.50, quelle partie désigne le réseau ?"
+  ],
+  [
+   "Exercice 3",
+   "Sur PC3 : <code>ping 192.168.10.21</code>. L’essai échoue.",
+   "La commande envoie un petit message et attend une réponse.",
+   "Une absence de réponse ne prouve pas que l’appareil est en panne : il peut être réglé pour ne pas répondre.",
+   "Quel autre appareil testeriez-vous depuis PC3 pour vérifier que PC3 fonctionne ?"
+  ],
+  [
+   "Exercice 4",
+   "Le <b>routeur</b> relie les deux réseaux. Il possède une adresse dans chacun : 192.168.10.1 et 192.168.20.1.",
+   "Chaque appareil doit avoir comme passerelle l’adresse du routeur située dans son propre réseau.",
+   "Le routeur seul ne suffit pas : sans passerelle, l’appareil ne sait pas à qui confier son message.",
+   "Quelle adresse du routeur PC1 utilise-t-il ? Et le serveur Web ?"
+  ],
+  [
+   "Exercice 5",
+   "Il leur manque la <b>passerelle</b>.<div class=\"tableau\"><table><tr><th>Appareil</th><th>Passerelle à saisir</th></tr><tr><th>Smartphone</th><td>192.168.10.1</td></tr><tr><th>PC3</th><td>192.168.20.1</td></tr></table></div>Sans elle, un appareil ne peut pas sortir de son réseau.",
+   "Le smartphone joint PC1, qui est dans son réseau, mais pas le serveur Web, qui est dans l’autre. PC3 joint le serveur Web, mais pas PC1.",
+   "L’échange doit fonctionner dans les deux sens : même si PC1 envoie un message à PC3, la réponse de PC3 ne peut pas revenir.",
+   "L’appareil à joindre est-il dans le même réseau ? Sinon, à qui faut-il confier le message ?"
+  ],
+  [
+   "Exercice 6",
+   "PC1 → commutateur 1 → routeur → commutateur 2 → serveur Web. La réponse suit le chemin inverse.",
+   "Le serveur est dans l’autre réseau : le message passe forcément par le routeur.",
+   "Si vous utilisez Packet Tracer, comparez cette réponse avec ce que montre le mode « Simulation ».",
+   "Quels équipements traverse un message de PC1 à PC2 ?"
+  ],
+  [
+   "Exercice 7",
+   "Elle oblige à observer, à faire une hypothèse et à la tester. L’élève pourra la réutiliser pour une autre panne.",
+   "Une suite de clics ne marche que pour une seule panne.",
+   "Une procédure écrite reste utile pour manipuler le logiciel, pas pour trouver la panne à la place de l’élève.",
+   "Si la panne change demain, que peut-on réutiliser : la suite de clics ou la démarche ?"
+  ]
+ ],
+ "seance-4.html": [
+  [
+   "Exercice 1",
+   "Exemple : B-A-C-F coûte 6 + 5 + 3 = <b>14</b>.",
+   "B n’est relié qu’à A : tous les chemins commencent par B-A.",
+   "On additionne les coûts. On ne compte pas les liaisons.",
+   "Par quelle liaison faut-il forcément commencer ?"
+  ],
+  [
+   "Exercice 2",
+   "<div class=\"tableau\"><table><tr><th>Chemin</th><th>Calcul</th><th>Coût total</th><th>Liaisons</th></tr><tr><th>B-A-D-C-F</th><td>6 + 3 + 1 + 3</td><td><b>13</b></td><td>4</td></tr><tr><th>B-A-C-F</th><td>6 + 5 + 3</td><td>14</td><td>3</td></tr><tr><th>B-A-D-F</th><td>6 + 3 + 8</td><td>17</td><td>3</td></tr><tr><th>B-A-C-D-F</th><td>6 + 5 + 1 + 8</td><td>20</td><td>4</td></tr></table></div>Le moins coûteux est B-A-D-C-F.",
+   "Il existe quatre chemins sans repasser deux fois par le même routeur.",
+   "Passer par C pour aller de D à F semble un détour, mais ce détour coûte moins cher.",
+   "Avez-vous essayé de passer par D, puis par C ?"
+  ],
+  [
+   "Exercice 3",
+   "Le chemin le moins coûteux, B-A-D-C-F (13), traverse plus de routeurs que B-A-C-F (14). La règle est donc fausse ici.",
+   "Une liaison rapide a un petit coût. Deux liaisons rapides peuvent coûter moins qu’une liaison lente.",
+   "La règle serait juste si toutes les liaisons avaient le même coût.",
+   "Que représente le nombre écrit sur chaque liaison ?"
+  ],
+  [
+   "Exercice 4",
+   "B-A-D-F coûte maintenant 6 + 3 + 2 = <b>11</b>. C’est le nouveau meilleur chemin : <b>le chemin change</b>.",
+   "Une seule liaison modifiée suffit à changer la meilleure route.",
+   "B-A-D-C-F coûte toujours 13 : il n’est plus le meilleur.",
+   "Quels chemins faut-il recalculer quand D-F change ?"
+  ],
+  [
+   "Exercice 5",
+   "Il y aurait beaucoup trop de chemins à comparer, et les coûts changent sans arrêt. Il faut que les routeurs fassent ce travail eux-mêmes, avec des règles communes : un <b>protocole de routage</b>.",
+   "C’est l’attendu de 3e : justifier la nécessité d’un protocole de routage.",
+   "On ne demande pas à l’élève de connaître la méthode de calcul des routeurs.",
+   "Qui prévient les autres routeurs quand une liaison tombe en panne ?"
+  ],
+  [
+   "Exercice 6",
+   "On voit tout de suite quels routeurs sont reliés, et par combien de chemins on peut passer.",
+   "Le schéma ne garde que l’utile : les routeurs, les liaisons et les coûts.",
+   "La longueur d’un trait sur le dessin ne donne pas le coût.",
+   "Si l’on déplace les routeurs sur la feuille, les coûts changent-ils ?"
+  ],
+  [
+   "Exercice 7",
+   "<div class=\"tableau\"><table><tr><th>Destination</th><th>Prochain routeur</th><th>Coût total</th></tr><tr><th>B</th><td>B</td><td>6</td></tr><tr><th>C</th><td>D</td><td>4</td></tr><tr><th>D</th><td>D</td><td>3</td></tr><tr><th>E</th><td>D</td><td>11</td></tr><tr><th>F</th><td>D</td><td>7</td></tr></table></div>",
+   "Pour C : passer par D coûte 3 + 1 = 4, alors que la liaison directe A-C coûte 5. Pour F : 3 + 1 + 3 = 7. Pour E : 3 + 1 + 7 = 11.",
+   "La table n’indique que le prochain routeur, pas tout le chemin.",
+   "Pourquoi A n’envoie-t-il pas directement à C les paquets destinés à C ?"
+  ],
+  [
+   "Exercice 8",
+   "Seule la ligne <b>F</b> change : prochain routeur D, coût 3 + 2 = <b>5</b>.",
+   "Le prochain routeur reste D, mais D enverra désormais le paquet directement à F.",
+   "Si la table n’est pas mise à jour, le paquet suit une route moins bonne, ou se perd.",
+   "La ligne « C » change-t-elle aussi ? Pourquoi ?"
+  ],
+  [
+   "Exercice 9",
+   "Par exemple : « Compare le chemin direct de A à C et le chemin qui passe par D. Que remarques-tu ? » Ou : « La liaison A-D passe à 10 : que devient la ligne C ? »",
+   "L’élève doit expliquer un choix ou prévoir un changement. Recopier une table ne suffit pas.",
+   "Une table juste peut avoir été copiée sur un voisin.",
+   "Si A-D passe à 10, quel est le nouveau prochain routeur vers C ?"
+  ]
+ ]
+};
+const MIRROR={
+ "seance-1.html": "Aide minimale : faites comparer les indices et demandez « Qu’est-ce qui fonctionne encore ? Qu’est-ce qui ne fonctionne plus ? » avant d’introduire le vocabulaire.",
+ "seance-2.html": "La difficulté utile consiste à inventer une règle : écrire une adresse, un numéro, un total. Donner cette règle dès le départ supprimerait la recherche.",
+ "seance-3.html": "A : demandez-lui d’annoncer ce qui va se passer avant chaque clic. B : donnez-lui la liste des étapes du diagnostic, pas la procédure complète. C : faites-lui surligner les trois premiers nombres de chaque adresse. D : demandez-lui d’expliquer une panne voisine.",
+ "seance-4.html": "En 3e : comparer deux ou trois chemins, remplir une table de routage, puis expliquer pourquoi elle doit être mise à jour."
+};
+function renderCorrection(){const root=document.getElementById('correction-root');if(!root)return;const key=location.pathname.split('/').pop();const rows=CORR[key]||[];root.innerHTML=`<section class="section"><div class="card correction"><span class="kicker">Correction de la séance</span><h2>Vérifiez votre raisonnement</h2><p>Vous trouverez ici une correction détaillée de chaque exercice : réponse attendue, raisonnement, point de vigilance et relance possible. Cherchez d’abord, puis utilisez la correction pour comparer votre raisonnement.</p><details class="corr-acc"><summary style="cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid #d2dede;border-radius:10px;background:#f4f8f8;margin:8px 0">Afficher la correction détaillée</summary><div id="corr-content" class="corr-content open" style="display:block">${rows.map(r=>`<div class="corr-item"><h3>${r[0]}</h3><div><strong>Réponse attendue.</strong><br>${r[1]}</div><p class="why"><strong>Pourquoi ?</strong> ${r[2]}</p><div class="watch"><strong>Point de vigilance.</strong> ${r[3]}</div><div class="relance"><strong>Relance possible.</strong> ${r[4]}</div></div>`).join('')}<div class="corr-item"><h3>Éléments pour votre miroir didactique</h3><p>${MIRROR[key]||''}</p></div></div></details></div></section>`;}
+
+document.addEventListener('DOMContentLoaded',renderCorrection);
