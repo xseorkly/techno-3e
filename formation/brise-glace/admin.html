@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr"><head><script src="../garde.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Administration — Le stylo tourne</title>
+<style>
+:root{--ink:#14262B;--teal:#0E6E6B;--mag:#C2185B;--yel:#FFC72C;--line:#D2DEDE;--muted:#52656A}
+*{box-sizing:border-box}body{margin:0;background:#F4F7F7;color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+h1,h2,button,select,th{font-family:Archivo,sans-serif}h1{font-size:24px;margin:0}h2{font-size:20px;margin:0 0 10px}
+.b{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;font-weight:700;font-size:15px;padding:8px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-family:Archivo,sans-serif}
+.b.p{background:var(--mag);border-color:var(--mag);color:#fff}.b.s{min-height:36px;padding:4px 10px;font-size:14px;border-width:1.5px}.b:disabled{opacity:.45;cursor:default}
+.b:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+input,select{font:600 18px "Source Sans 3",sans-serif;border:2px solid var(--ink);border-radius:10px;min-height:44px;padding:6px 12px;background:#fff;color:var(--ink)}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line)}header .sp{flex:1}
+main{padding:20px 24px 60px;max-width:1500px;margin:auto}[hidden]{display:none!important}
+.cartouche{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.grille{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}.gauche{display:grid;gap:20px}
+.act{font:800 23px/1.15 Archivo,sans-serif;margin:2px 0 4px}.puis{color:var(--muted);margin:0 0 14px}.cmd{display:grid;grid-template-columns:auto 1fr;gap:10px}.cmd .b{white-space:nowrap;justify-content:center;min-height:56px;font-size:17px}
+.chr{display:flex;gap:10px;align-items:center;margin-top:12px}.chr output{font:800 30px Archivo,sans-serif;min-width:3ch;font-variant-numeric:tabular-nums}
+.att{background:#E2EFEE;border-radius:12px;padding:12px 14px;margin:0 0 14px}.att p{margin:4px 0 0}
+.ong{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.ong .b[aria-pressed=true]{background:var(--ink);color:#fff}
+.def{overflow-x:auto}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:var(--muted);padding:6px 8px}td{border-top:1px solid var(--line);padding:9px 8px;vertical-align:middle}
+td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;font-weight:600;min-width:220px;overflow-wrap:anywhere}td.x.m{text-decoration:line-through;color:var(--muted)}td.v{white-space:nowrap}
+.pt{display:inline-block;width:11px;height:11px;border-radius:50%;background:#B5C2C4;margin-right:7px}.pt.ok{background:#148A5B}
+.v span{display:inline-block;min-width:36px;text-align:center;border-radius:7px;font:800 15px Archivo,sans-serif;padding:4px 5px;margin-right:4px;border:1.5px dashed var(--line)}.v .c5{background:var(--teal);color:#fff;border-color:var(--teal);border-style:solid}.v .c4{background:var(--mag);color:#fff;border-color:var(--mag);border-style:solid}.v .c3{background:var(--yel);border-color:var(--yel);border-style:solid}
+tr.sel td{background:#FFF5D9}.vide{color:var(--muted);font-weight:400}.err{color:#A3134B;font-weight:700}.prep{margin:6px 0 0;padding-left:20px}
+@media(max-width:950px){.grille{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>Le stylo tourne : administration</h1><span class="sp"></span><span id="tete"></span><span id="etatNet" class="err" role="alert"></span></header>
+<main>
+<section class="cartouche" id="porte" style="max-width:560px" hidden><h2>Code d’administration</h2><p>Ce code ouvre la page du formateur.</p><form id="fCode" style="display:flex;gap:10px;flex-wrap:wrap"><input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code d’administration" required><button class="b p">Entrer</button></form><p class="err" id="eCode" role="alert"></p></section>
+<div id="corps" hidden>
+<section class="cartouche" id="creer" style="margin-bottom:20px"><h2 id="creerT">Ouvrir une séance</h2><form id="fCreer" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label>Nombre de tables <input id="nb" type="number" min="1" max="10" value="6" required style="width:84px"></label><button class="b p" id="bCreer">Ouvrir la séance</button><button class="b" type="button" id="annuler" hidden>Annuler</button><span id="creerN"></span></form></section>
+<div class="grille" id="jeu" hidden>
+<div class="gauche">
+<section class="cartouche"><div class="act" id="act"></div><p class="puis" id="puis"></p><div class="cmd"><button class="b" id="prev" type="button">← Retour</button><button class="b p" id="next" type="button">Suivant →</button></div><div class="chr" id="chr"><output id="sec"></output><button class="b s" id="pause" type="button">Pause</button><button class="b s" id="plus" type="button">+ 30 s</button></div></section>
+<section class="cartouche"><h2>Écrans</h2><p style="margin:0 0 12px">Mettez votre ordinateur en mode « écran étendu » : la projection au vidéoprojecteur, cette page sur votre écran.</p><a class="b p" id="ouvrir" href="projection.html" target="bg_projection">Ouvrir la projection</a><h2 style="margin-top:20px">Après la séance</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="vieux" aria-label="Séance à télécharger"></select><button class="b" type="button" id="csv">Télécharger les réponses</button></div><p style="margin:16px 0 0"><button class="b s" type="button" id="nouvelle">Ouvrir une nouvelle séance</button></p></section>
+<section class="cartouche"><h2>À préparer</h2><ul class="prep"><li>Un ordinateur connecté par table.</li><li>Un Bic avec son capuchon et un stylo rétractable par table, une feuille.</li><li>Un numéro visible sur chaque table.</li></ul></section>
+</div>
+<section class="cartouche"><div class="ong" id="ong"></div><div class="att" id="att"></div><div class="def"><table><thead><tr><th>Table</th><th>Réponse</th><th id="thv">Avis des joueurs</th><th></th></tr></thead><tbody id="lig"></tbody></table></div><p id="saut" style="margin:14px 0 0"><button class="b" type="button" id="sauter">Projeter cette question maintenant</button></p><p id="tirage" style="margin:14px 0 0"><button class="b" type="button" id="autre">Tirer une autre table au sort</button></p></section>
+</div></div>
+</main>
+<script src="commun.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);},S=BG.scenes(false),D=BG.DEFIS,esc=BG.esc,code=BG.code(),e=null,vu=0,suivre=true,occupe=false,fin=0,vague=0,tourne=false,memo={};
+  function met(id,h){if(memo[id]!==h){memo[id]=h;$(id).innerHTML=h;}}
+  function refuse(t){BG.code(null);code='';$('porte').hidden=false;$('corps').hidden=true;$('eCode').textContent=t||'';$('code').focus();}
+  function appel(f,a){a=a||{};a.p_code=code;vague++;return BG.api(f,a);}
+  function lire(){
+    if(!code)return Promise.resolve();var v=++vague;
+    return BG.api('bg_admin_etat',{p_code:code}).then(function(x){if(v!==vague)return;$('etatNet').textContent='';$('porte').hidden=true;$('corps').hidden=false;e=x;fin=x.reste==null?0:performance.now()+x.reste;dessiner();})
+      .catch(function(x){if(x.code==='code')refuse('Ce code ne correspond pas. Vérifiez la saisie.');else $('etatNet').textContent='Connexion perdue. Nouvel essai…';});
+  }
+  function boucle(){tourne=true;lire().then(function(){if(code)setTimeout(boucle,1000);else tourne=false;});}
+  function dessiner(){
+    var ouvert=!!e.id;$('jeu').hidden=!ouvert;if(!ouvert)$('creer').hidden=false;else if(!$('creer').dataset.force)$('creer').hidden=true;
+    if(!ouvert){$('tete').textContent='';return;}
+    var s=S[e.scene]||S[0],n=S[e.scene+1];if(suivre)vu=s.defi||vu||1;
+    var la=e.presences.filter(function(p){return p.la;});
+    $('tete').textContent=la.length+' tables connectées sur '+e.tables+' · '+la.reduce(function(a,p){return a+p.j;},0)+' joueurs';
+    $('act').textContent=s.nom;$('puis').textContent=n?'Ensuite : '+n.nom:'Dernière diapositive';$('prev').disabled=!e.scene||occupe;$('next').disabled=!n||occupe;$('chr').style.visibility=s.d?'visible':'hidden';$('pause').textContent=e.pause?'Reprendre':'Pause';
+    met('ong',D.slice(1).map(function(d,i){return '<button type="button" class="b s" data-o="'+(i+1)+'" aria-pressed="'+(vu===i+1)+'">'+(i+1)+'. '+d.court+'</button>';}).join(''));
+    var d=D[vu];met('att',BG.typo('<b>'+d.q+'</b>'+(d.r?'<p>Réponse attendue : '+d.r+' Classe : '+d.n+'e.</p>':'')+(d.aide?'<p>À savoir : '+d.aide+'</p>':'')));
+    var h='',tire=e.tirages[vu];for(var t=1;t<=e.tables;t++){
+      var p=e.presences.filter(function(x){return x.t===t;})[0],r=e.reponses.filter(function(x){return x.t===t&&x.d===vu;})[0],v={},mx=p?p.j:0;e.votes.forEach(function(x){if(x[0]===vu&&x[1]===t){v[x[2]]=x[3];mx=Math.max(mx,x[2]);}});
+      var vs='';if(d.n)for(var j=1;j<=mx;j++)vs+='<span class="'+(v[j]?'c'+v[j]:'')+'" title="Joueur '+j+'">'+(v[j]?v[j]+'e':'J'+j)+'</span>';
+      h+='<tr'+(tire===t?' class="sel"':'')+'><td class="t"><i class="pt '+(p&&p.la?'ok':'')+'" title="'+(p&&p.la?'connectée':'non connectée')+'"></i>Table '+t+'</td><td class="x'+(r&&r.m?' m':'')+'">'+(r?esc(r.x):'<span class="vide">pas encore de réponse</span>')+'</td><td class="v">'+vs+'</td><td class="v">'+(r?(d.n?'<button type="button" class="b s" data-p="'+t+'"'+(tire===t||r.m?' disabled':'')+'>'+(tire===t?'Choisie':'Choisir')+'</button> ':'')+'<button type="button" class="b s" data-m="'+t+'" data-e="'+(r.m?0:1)+'">'+(r.m?'Réafficher':'Masquer')+'</button>':'')+'</td></tr>';}
+    met('lig',h);$('thv').textContent=d.n?'Avis des joueurs':'';$('saut').hidden=s.defi===vu;$('tirage').hidden=!d.n||s.phase!=='discuter'||s.defi!==vu;
+  }
+  function aller(i){if(occupe||!e||!S[i])return;occupe=true;suivre=true;dessiner();var s=S[i];appel('bg_admin_aller',{p_scene:i,p_defi:s.defi,p_phase:s.phase,p_duree:s.d||0}).catch(function(){$('etatNet').textContent='La diapositive n’a pas changé. Réessayez.';}).then(function(){occupe=false;return lire();});}
+  function agir(f,a){appel(f,a).then(lire).catch(function(){$('etatNet').textContent='Action non enregistrée. Réessayez.';});}
+  $('prev').addEventListener('click',function(){aller(e.scene-1);});$('next').addEventListener('click',function(){aller(e.scene+1);});
+  $('pause').addEventListener('click',function(){agir('bg_admin_chrono',{p_action:'pause'});});$('plus').addEventListener('click',function(){agir('bg_admin_chrono',{p_action:'plus'});});
+  $('sauter').addEventListener('click',function(){aller(S.findIndex(function(s){return s.phase==='chercher'&&s.defi===vu;}));});
+  $('ouvrir').addEventListener('click',function(){this.href='projection.html#'+encodeURIComponent(code);});
+  $('autre').addEventListener('click',function(){agir('bg_admin_tirer',{p_defi:vu});});
+  $('ong').addEventListener('click',function(x){var b=x.target.closest('[data-o]');if(b){vu=+b.dataset.o;suivre=S[e.scene].defi===vu;dessiner();}});
+  $('lig').addEventListener('click',function(x){var b=x.target.closest('button');if(!b)return;if(b.dataset.p)agir('bg_admin_tirer',{p_defi:vu,p_table:+b.dataset.p});else agir('bg_admin_masquer',{p_defi:vu,p_table:+b.dataset.m,p_masque:b.dataset.e==='1'});});
+  $('fCode').addEventListener('submit',function(x){x.preventDefault();code=$('code').value.replace(/\s/g,'').toUpperCase();$('eCode').textContent='';lire().then(function(){if(code&&e){BG.code(code);$('code').value='';seances();if(!tourne)boucle();}});});
+  $('nouvelle').addEventListener('click',function(){$('creer').dataset.force='1';$('creer').hidden=false;$('creerT').textContent='Ouvrir une nouvelle séance';$('creerN').textContent='La séance en cours s’arrête. Ses réponses restent enregistrées.';$('annuler').hidden=false;$('creer').scrollIntoView();$('nb').focus();});
+  $('annuler').addEventListener('click',function(){delete $('creer').dataset.force;dessiner();});
+  $('fCreer').addEventListener('submit',function(x){x.preventDefault();$('bCreer').disabled=true;appel('bg_admin_creer',{p_tables:+$('nb').value}).then(function(){delete $('creer').dataset.force;vu=1;suivre=true;return lire().then(seances);}).catch(function(){$('etatNet').textContent='La séance n’a pas été ouverte. Réessayez.';}).then(function(){$('bCreer').disabled=false;});});
+  document.addEventListener('keydown',function(x){if(!e||!e.id||$('corps').hidden||/INPUT|SELECT|TEXTAREA/.test(x.target.tagName))return;if(x.key==='ArrowRight'||x.key==='PageDown'){x.preventDefault();aller(e.scene+1);}else if(x.key==='ArrowLeft'||x.key==='PageUp'){x.preventDefault();aller(e.scene-1);}});
+  setInterval(function(){if(e&&e.id&&fin)$('sec').textContent=Math.max(0,Math.ceil((e.pause?e.reste:fin-performance.now())/1000));},250);
+  function seances(){BG.api('bg_admin_seances',{p_code:code}).then(function(l){$('vieux').innerHTML=l.map(function(s){return '<option value="'+s.id+'">'+new Date(s.cree_le).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})+' ('+s.reponses+' réponses)</option>';}).join('');}).catch(function(){});}
+  $('vieux').addEventListener('focus',seances);
+  $('csv').addEventListener('click',function(){
+    var id=+$('vieux').value;if(!id)return;BG.api('bg_admin_etat',{p_code:code,p_seance:id}).then(function(x){
+      var c=function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';},l=[['Question','Texte de la question','Classe attendue','Table','Réponse','Joueur 1','Joueur 2','Joueur 3','Joueur 4','Joueur 5','Joueur 6']];
+      for(var k=1;k<=7;k++)for(var t=1;t<=x.tables;t++){var r=x.reponses.filter(function(y){return y.d===k&&y.t===t;})[0],v=[1,2,3,4,5,6].map(function(j){var y=x.votes.filter(function(z){return z[0]===k&&z[1]===t&&z[2]===j;})[0];return y?y[3]+'e':'';});if(r||v.join(''))l.push([k,D[k].q,D[k].n?D[k].n+'e':'','Table '+t,r?r.x:''].concat(v));}
+      var a=document.createElement('a');a.href=window.URL.createObjectURL(new Blob(['\ufeff'+l.map(function(y){return y.map(c).join(';');}).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='brise-glace-reponses-'+x.cree_le.slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();
+    }).catch(function(){$('etatNet').textContent='Téléchargement impossible. Réessayez.';});
+  });
+  if(code){seances();boucle();}else refuse('');
+})();
+</script>
+</body></html>
