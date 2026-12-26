@@ -60,15 +60,21 @@ body:not(.fin) .envoi-formateur{display:none}
 @media(max-width:700px){.choix,.eleve,.deux,.cartes,.trois{grid-template-columns:minmax(0,1fr)}.barre{flex-direction:column}.barre span{text-align:left;flex:none!important;padding:8px 12px}table{font-size:15px}td,th{padding:7px}}
 @media print{.dos,dialog,.pas,.haut,.chrono,.suite,.nop,#formateur,#depart .barre{display:none!important}main>section:not(.envoi-formateur):not(#formateur):not(#depart):not(#concepts){display:block!important;margin-bottom:18px}body{font-size:12pt;background:#fff}.bloc,.eleve{break-inside:avoid}textarea{border:0;padding:0;min-height:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fc{border:1px solid #cfd6de;border-radius:8px;background:#eef1f4;padding:10px}.fc h3{margin:0 0 8px}.fc h3 span{font-weight:400;font-size:16px;color:var(--mut);margin-left:8px}
+.pgs{max-height:82vh;overflow:auto;display:grid;gap:10px;border-radius:4px}.pgs button{padding:0;border:0;background:none;display:block;width:100%;cursor:zoom-in}.pgs img,#trois img{width:100%;height:auto;display:block;background:#fff;box-shadow:0 1px 4px #0003}
+#dlg{width:min(1000px,96vw);max-width:none}.colle{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:12px;justify-content:space-between;align-items:start;padding:10px 0;margin:8px 0;border-bottom:1px solid #cfd6de}#ferme{flex:none}#trois figure{scroll-margin-top:130px}#onglets{display:flex;gap:8px;flex-wrap:wrap}#onglets [aria-pressed=true]{background:#17324d;color:#fff}#trois{display:block}#trois figure{margin:0 0 18px}#trois figcaption{font-size:16px;color:var(--mut);margin:0 0 6px}
+[data-taches]{list-style:none;padding-left:0}.exact{border-left:5px solid #17324d;background:#eef4fa;padding:12px 16px;border-radius:6px;margin:0 0 16px;font-size:18px}
+.eleve{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media(max-width:900px){.eleve{grid-template-columns:minmax(0,1fr)}.pgs{max-height:70vh}}
 </style></head><body>
-<div class="haut"><div><a href="../index.html">← Formation enseignants</a><a href="archive-90min/index.html">Ancienne version (90 min)</a><span id="etat">Atelier de 2 heures · Fehmi KLABI</span></div></div>
+<div class="haut"><div><a href="../index.html">← Formation enseignants</a><a href="archive-90min/index.html">Ancienne version (90 min)</a><span id="etat">Atelier de 2 heures · Fehmi KLABI</span></div></div>
 <nav class="pas" aria-label="Étapes de l’atelier"><ol id="pas"></ol></nav>
-<div class="dos" id="dos" hidden><div><b data-d="titre"></b><span data-liens style="display:contents"></span><button id="ouvre">Voir les 3 copies d’élèves</button></div></div>
-<dialog id="dlg" aria-label="Copies de trois élèves"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h2>Trois copies ramassées</h2><p class="note" style="margin:0">Copies construites pour la formation, à partir des vraies consignes. Elles contiennent des erreurs, certaines bien cachées.</p></div><button id="ferme" autofocus style="flex:none">Fermer</button></div><div class="trois" id="trois"></div></dialog>
+<div class="dos" id="dos" hidden><div><b><span data-d="titre"></span><br><small data-d="ref" style="font-weight:400"></small></b><span data-liens style="display:contents"></span><button id="ouvre">Voir les 3 fiches</button></div></div>
+<dialog id="dlg" aria-label="Fiches complétées par trois élèves"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h2>Trois fiches complétées</h2><p class="exact" data-d="exact" style="margin:8px 0"></p><p class="note" style="margin:0">C’est la vraie fiche d’activité de l’académie de Bordeaux. Les réponses manuscrites sont écrites pour la formation, avec des erreurs, certaines bien cachées.</p></div></div><div class="colle"><div id="onglets"></div><button id="ferme" autofocus>Fermer</button></div><div id="trois"></div></dialog>
 <main>
 <section id="depart">
  <h1>Ils ont fini. Ont-ils appris ?</h1>
- <p style="font-size:20px">Un collègue vous laisse une séance de 3e. Lundi, c’est vous qui la menez. Vous allez la vivre, regarder ce que trois élèves en font, mettre vos évidences à l’épreuve, puis changer une seule consigne et la défendre.</p>
+ <p style="font-size:20px">Un collègue vous laisse une séance de 3e. Lundi, c’est vous qui la menez. Vous allez la vivre, lire les fiches complétées par trois élèves, mettre vos évidences à l’épreuve, puis changer une seule consigne et la défendre.</p>
  <div class="barre" id="barre" aria-label="Déroulement en minutes"></div>
  <p class="note">En rose, vous travaillez seul. En vert, en groupe. En gris, tous ensemble.</p>
  <fieldset class="choix" id="choix"><legend>Quelle séance votre groupe reçoit-il ?</legend></fieldset><p id="alerte" role="status" style="color:#94103f;font-weight:700"></p>
@@ -76,9 +82,10 @@ body:not(.fin) .envoi-formateur{display:none}
 </section>
 
 <section id="parier"><div class="tete"><div><span class="qui seul">Seul, sans parler</span><h2>Votre pronostic de professeur</h2></div><button class="chrono" data-min="12"></button></div>
- <p>Prenez connaissance de la séance et des trois copies (8 min), puis décidez seul (4 min). Vous reviendrez sur ce pronostic à la fin.</p>
- <div class="bloc"><h3>1 · La séance : ce que les élèves ont fait</h3><p data-d="situation"></p><ol data-taches></ol><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px" data-liens></p><p class="note" style="margin:0">À chercher dans le document : <span data-d="ref"></span>.</p></div>
- <div class="deux"><div class="bloc"><h3>2 · Ce que vous avez ramassé</h3><p style="margin:0">24 élèves sur 28 ont rendu <span data-d="rendu"></span>. Voici trois copies de la classe, dont une inachevée.</p><p style="margin:12px 0 0"><button class="go" data-copies>Lire les 3 copies</button></p></div>
+ <p>Prenez connaissance de la séance et des trois fiches complétées (8 min), puis décidez seul (4 min). Vous reviendrez sur ce pronostic à la fin.</p>
+ <p class="exact"><b>Vous travaillez sur : </b><span data-d="exact"></span></p>
+ <div class="bloc"><h3>1 · La séance : ce que les élèves ont fait</h3><p data-d="situation"></p><ol data-taches></ol><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px" data-liens></p><p class="note" style="margin:0">N1 à N4 : les numéros des consignes sur la fiche de l’élève.</p></div>
+ <div class="deux"><div class="bloc"><h3>2 · Ce que vous avez ramassé</h3><p style="margin:0">24 élèves sur 28 ont rendu leur fiche. En voici trois, complétées à la main, dont une inachevée.</p><p style="margin:12px 0 0"><button class="go" data-copies>Lire les 3 fiches</button></p></div>
  <div class="bloc"><h3>3 · Ce qu’ils devaient apprendre</h3><p style="margin:0" data-d="savoir"></p></div></div>
  <div class="bloc"><h3>4 · La question que vous leur posez une semaine plus tard</h3><p style="font-size:19px;margin:0 0 8px" data-d="test"></p><p class="note" style="margin:0">Seuls, par écrit, sans leur cahier et sans avoir été prévenus.</p></div>
  <label class="f"><b>Combien d’élèves sur 28 y répondront correctement, avec une explication ?</b><input type="number" min="0" max="28" id="p_nb" data-f="p_nb" aria-label="Mon pronostic : nombre d’élèves sur 28" style="max-width:130px;margin-top:6px"></label>
@@ -87,19 +94,21 @@ body:not(.fin) .envoi-formateur{display:none}
 </section>
 
 <section id="faire"><div class="tete"><div><span class="qui">6 min seul, puis en groupe</span><h2>Faites la tâche, stylo en main</h2></div><button class="chrono" data-min="12"></button></div>
- <p>Répondez aux consignes 2 à 4 sur une feuille, par écrit, comme si vous la rendiez. Sans le matériel, écrivez ce que vous feriez et ce que vous attendez. Puis comparez vos feuilles.</p>
- <div class="bloc"><p><b data-d="titre"></b></p><p data-d="situation"></p><ol data-taches></ol><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px" data-liens></p><p class="note" style="margin:0">Consignes résumées : le document de l’académie de Bordeaux fait foi (<span data-d="ref"></span>).</p></div>
+ <p>Ouvrez la fiche élève. Répondez aux consignes N3 et N4 sur une feuille, par écrit, comme si vous la rendiez. Sans le matériel, écrivez ce que vous feriez et ce que vous attendez. Puis comparez vos feuilles.</p>
+ <p class="exact"><b>Vous travaillez sur : </b><span data-d="exact"></span></p>
+ <div class="bloc"><p data-d="situation"></p><ol data-taches></ol><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px" data-liens></p><p class="note" style="margin:0">Consignes résumées : la fiche de l’académie de Bordeaux fait foi.</p></div>
  <label class="f"><b>Ce que nous avons utilisé et que la séance n’apporte pas</b><small>Un mot, une méthode, un réflexe de technicien : ce que vous savez sans y penser et que vos élèves n’ont pas encore.</small><textarea id="f_exp" data-f="f_exp" aria-label="Connaissances utilisées que la séance n’apporte pas"></textarea></label>
  <label class="f"><b>Les moments où l’on peut répondre sans réfléchir</b><small>Recopier, repérer, éliminer, suivre l’exemple.</small><textarea id="f_auto" data-f="f_auto" aria-label="Moments où l’on répond sans réfléchir"></textarea></label>
 </section>
 
 <section id="enqueter"><div class="tete"><div><span class="qui">En groupe</span><h2>Trois élèves, une même séance</h2></div><button class="chrono" data-min="30"></button></div>
+ <p class="exact"><b>Vous travaillez sur : </b><span data-d="exact"></span></p>
  <p><b>Savoir visé :</b> <span data-d="savoir"></span></p>
- <h3>D’abord, juger les trois copies (15 min)</h3>
- <p>Relisez chaque copie en silence et cherchez ses erreurs. Votez ensuite tous en même temps : pouce levé, baissé ou horizontal. Discutez en commençant par la personne la plus isolée.</p>
+ <h3>D’abord, juger les trois fiches (15 min)</h3>
+ <p>Relisez chaque fiche en silence et cherchez ses erreurs. Cliquez sur une page pour l’agrandir. Votez ensuite tous en même temps : pouce levé, baissé ou horizontal. Discutez en commençant par la personne la plus isolée.</p>
  <p><b>Une erreur ne prouve pas que l’élève n’a rien appris.</b> Demandez-vous chaque fois si elle touche le savoir visé.</p>
  <div id="eleves"></div>
- <details class="nop"><summary>Corrigé des trois copies, à ouvrir après le vote</summary><div class="trois" id="corrige"></div><p class="note" style="margin-top:12px">Les fautes d’orthographe et les cases vides sont volontaires. La date du fax se discute : le principe est né au XIXe siècle, l’usage se répand bien plus tard.</p></details>
+ <details class="nop"><summary>Corrigé des trois fiches, à ouvrir après le vote</summary><div class="trois" id="corrige"></div><p id="off"></p><p class="note" style="margin-top:12px">Les fautes d’orthographe et les cases vides sont volontaires. La date du fax se discute : le principe est né au XIXe siècle, l’usage se répand bien plus tard.</p></details>
  <div class="part"><h3>Ensuite, en analyser un à fond (15 min)</h3><p>Choisissez l’élève qui vous divise le plus. Quatre questions, du savoir jusqu’à la classe.</p></div>
  <details class="nop"><summary>Revoir les consignes de la séance</summary><ol data-taches></ol></details>
  <label class="f"><b>L’élève choisi</b><input type="text" id="a_qui" data-f="a_qui" aria-label="Élève analysé" style="max-width:260px"></label>
@@ -150,7 +159,7 @@ body:not(.fin) .envoi-formateur{display:none}
  <label class="f"><b>Avant de reprendre une séance que je n’ai pas conçue, je me demande d’abord…</b><textarea id="n_q" data-f="n_q" aria-label="Question primordiale du groupe"></textarea></label>
  <div class="bloc nop"><h3>À l’écran du formateur</h3><p>Notez les questions des groupes, puis dévoilez les repères un à un. À chaque fois : « Quel groupe l’avait déjà posée ? »</p><div class="deux" id="collect"></div><div class="rep" id="rep" aria-live="polite"></div><button id="devoile">Dévoiler un repère</button></div>
  <details class="nop" id="verdicts"><summary>Vos verdicts sur la séance, à ouvrir quand les six questions sont dévoilées</summary><h3>Verdicts du groupe</h3><p>Vous connaissez maintenant la séance de l’intérieur. Pour chaque question, donnez le verdict du groupe sur la séance d’origine, avant votre modification.</p><div id="vq"></div>
- <label class="f"><b>Le point à renforcer en premier, et l’indice qui le montre</b><small>Une consigne, un document ou une copie d’élève.</small><textarea id="v_pr" data-f="v_pr" aria-label="Point à renforcer en premier, avec l’indice"></textarea></label></details>
+ <label class="f"><b>Le point à renforcer en premier, et l’indice qui le montre</b><small>Une consigne, un document ou une fiche d’élève.</small><textarea id="v_pr" data-f="v_pr" aria-label="Point à renforcer en premier, avec l’indice"></textarea></label></details>
  <p><b>À retenir :</b> une activité attractive, une production terminée et un apprentissage réel sont trois choses différentes.</p>
 </section>
 
@@ -168,7 +177,7 @@ body:not(.fin) .envoi-formateur{display:none}
 <section id="formateur"><h2>Conducteur du formateur</h2>
  <p>En accès libre, comme le reste. Le rôle du formateur : tenir le temps, retarder les réponses, faire parler la personne isolée.</p>
  <div class="scroll"><table><thead><tr><th>Étape</th><th>Ce que vous faites</th><th>Ce que vous évitez</th></tr></thead><tbody>
- <tr><td>1 · Prévoir<br>12 min</td><td>Laisser 8 min de lecture en silence (séance et copies), puis 4 min d’écriture. Relever quelques nombres et une raison, sans commenter.</td><td>Annoncer les concepts ou les six repères.</td></tr>
+ <tr><td>1 · Prévoir<br>12 min</td><td>Laisser 8 min de lecture en silence (séance et fiches), puis 4 min d’écriture. Relever quelques nombres et une raison, sans commenter.</td><td>Annoncer les concepts ou les six repères.</td></tr>
  <tr><td>2 · Faire<br>12 min</td><td>Exiger une réponse écrite. Relancer : « Où un élève s’arrêterait-il ? »</td><td>Laisser survoler les consignes à l’oral.</td></tr>
  <tr><td>3 · Enquêter<br>30 min</td><td>Faire chercher les erreurs, puis voter, puis discuter. Ouvrir le corrigé et demander : « Laquelle aviez-vous laissé passer, et pourquoi ? » À 15 min, imposer le choix d’un seul élève. À la fin, projeter un concept par dossier et demander : « Qu’est-ce qu’il vous fait voir ? »</td><td>Nommer le concept avant que le groupe ait décrit le phénomène.</td></tr>
  <tr><td>4 · Évidences<br>13 min</td><td>Faire prendre position avant d’ouvrir. S’arrêter sur Maslow : que garde-t-on, que laisse-t-on ? Demander un contre-exemple de classe.</td><td>Présenter ces idées comme des fautes. Elles contiennent toutes une part utile.</td></tr>
@@ -179,12 +188,12 @@ body:not(.fin) .envoi-formateur{display:none}
  <details open><summary>Selon le nombre de participants</summary><p><b>2 ou 3 :</b> un seul dossier. À l’étape 6, le formateur joue le visiteur. <b>4 à 7 :</b> deux groupes, qui se visitent. <b>8 à 16 :</b> trois ou quatre groupes, en rotation. Au-delà, donner le même dossier à deux groupes et comparer leurs consignes.</p></details>
  <details><summary>En 90 minutes</summary><p>Prévoir 10, enquêter 22, évidences 10 (deux idées sur quatre), décider 15, éprouver 13, nommer 10, transférer 10. L’étape 2 se fait avant la séance : chacun arrive avec sa feuille remplie.</p></details>
  <details><summary>Après la formation</summary><p>Trois ou quatre semaines plus tard, 45 minutes en visio : chacun montre ses trois traces anonymes et le groupe refait l’étape 3 dessus. Si l’équipe est locale, chacun peut observer cette séance chez un collègue.</p></details>
- <details><summary>Limite des trois traces</summary><p>Elles sont construites pour séparer « finir » et « apprendre ». Dites-le : en classe, les deux vont souvent ensemble. Dès que possible, remplacez-les par de vraies traces anonymes.</p></details>
+ <details><summary>Limite des trois fiches</summary><p>Les réponses sont écrites pour séparer « finir » et « apprendre ». Dites-le : en classe, les deux vont souvent ensemble. Dès que possible, remplacez-les par de vraies traces anonymes.</p></details>
 </section>
 <section id="concepts"><h2>Boîte à concepts</h2><p>Quinze outils pour relire une séance. Chacun tient en une idée, une question à se poser et une mise en garde.</p><div id="tous"></div><details><summary>Sources</summary><ul id="src"></ul></details></section>
 <div class="suite nop"><button id="prec">← Étape précédente</button><button id="suiv" class="go">Étape suivante →</button></div>
 </main>
-<footer>Séances : <a id="l_page" target="_blank" rel="noopener">exemples de séquences de 3e, académie de Bordeaux</a> (2026). Programme : BO n° 9 du 29 février 2024. Les nombres du pronostic et les traces d’élèves sont construits pour la formation.</footer>
+<footer>Séances : <a id="l_page" target="_blank" rel="noopener">exemples de séquences de 3e, académie de Bordeaux</a> (2026). Programme : BO n° 9 du 29 février 2024. Fiches d’activité : académie de Bordeaux, groupe STI. Les nombres du pronostic et les réponses manuscrites des élèves sont écrits pour la formation.</footer>
 <script src="dossiers.js"></script>
 <script>
 {const A=ATELIER,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='expertise_v2_fiche';
@@ -195,22 +204,24 @@ const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;
 const D=()=>A.dossiers.find(d=>d.id===st.dossier)||A.dossiers[0];
 $('#l_page').href=A.page;
 E.forEach(([id,nom,m,c])=>{const li=el('li'),b=el('button',nom);b.dataset.go=id;b.onclick=()=>va(id);li.append(b);$('#pas').append(li);if(m){const s=el('span',nom.replace(/^\d /,'')+' ');s.append(el('br'),m+' min');s.style.flex=m;s.className=c;$('#barre').append(s)}});
-A.dossiers.forEach(d=>{const l=el('label'),r=el('input');r.type='radio';r.name='dossier';r.value=d.id;r.id='do_'+d.id;r.checked=st.dossier===d.id;r.onchange=()=>{st.dossier=d.id;save();dossier();$('#alerte').textContent=''};l.append(r,el('b',d.titre),el('span',d.ref));$('#choix').append(l)});
+A.dossiers.forEach(d=>{const l=el('label'),r=el('input');r.type='radio';r.name='dossier';r.value=d.id;r.id='do_'+d.id;r.checked=st.dossier===d.id;r.onchange=()=>{st.dossier=d.id;save();dossier();$('#alerte').textContent=''};l.append(r,el('b',d.titre),' ',el('span',d.exact));$('#choix').append(l)});
 const V=[['oui','A appris'],['non','N’a pas encore appris'],['nsp','On ne peut pas savoir']];
-function copie(d,i){const e=d.eleves[i],n=el('div',null,'feuille'),h=el('h3',e.n);h.append(el('span',e.etat));n.append(h);const ecrit=(x,t='p')=>x?el(t,x,'main'):el(t,t==='p'?null:'',t==='p'?'rien':'');
- A.copies[d.id][i].forEach(b=>{if(b[1])n.append(el('p',b[1],'c'));if(b[0]==='q')n.append(ecrit(b[2]));
-  if(b[0]==='table'){const t=el('table'),r=el('tr');r.append(...b[2].map(x=>el('th',x)));t.append(r,...b[3].map(l=>{const y=el('tr');y.append(...l.map((x,k)=>k?ecrit(x,'td'):el('td',x)));return y}));n.append(t)}
-  if(b[0]==='chaine'){const c=el('div',null,'chaine');c.append(...b[2].map(([f,x])=>{const y=el('div');y.append(el('small',f),el('span',x||'','main'));return y}));n.append(c)}
-  if(b[0]==='frise'){const u=el('ul',null,'frise');u.append(...b[2].map(([a,o,v,w])=>{const y=el('li');y.append(el('span',(a||'…')+' · '+o,'main'),el('br'),el('span',v?v+' ; '+w:'(non complété)',v?'main':'vide'));return y}));n.append(u)}});return n}
+const src=(d,i,k)=>'copies/'+d.id+'/'+d.eleves[i].id+'-'+k+'.webp',nb=d=>d.pages+(d.frise?1:0);
+const page=(d,i,k)=>{const m=el('img');m.src=src(d,i,k);m.width=1324;m.height=1872;m.loading='lazy';m.alt='Fiche de '+d.eleves[i].n+', page '+k+'. Réponses écrites : '+(A.texte[d.id][i][k-1]||'aucune')+'.';return m};
+function voir(i,k){const d=D();$('#onglets').replaceChildren(...d.eleves.map((e,n)=>{const b=el('button',e.n);b.setAttribute('aria-pressed',n===i);b.onclick=()=>voir(n);return b}));
+ $('#trois').replaceChildren(...Array.from({length:nb(d)},(_,n)=>{const f=el('figure');f.append(el('figcaption',d.eleves[i].n+(n<d.pages?' · page '+(n+1)+' sur '+d.pages+' de la fiche':' · frise demandée en N3, faite sur Canva et jointe à la fiche')),page(d,i,n+1));return f}));
+ if(!$('#dlg').open)$('#dlg').showModal();if(k)$('#trois').children[k-1].scrollIntoView();else $('#dlg').scrollTop=0}
+function copie(d,i){const e=d.eleves[i],n=el('div',null,'fc'),h=el('h3',e.n),z=el('div',null,'pgs');h.append(el('span',e.etat));z.tabIndex=0;z.setAttribute('aria-label','Pages de la fiche de '+e.n);
+ z.append(...Array.from({length:nb(d)},(_,k)=>{const b=el('button');b.setAttribute('aria-label','Agrandir la page '+(k+1)+' de '+e.n);b.onclick=()=>voir(i,k+1);b.append(page(d,i,k+1));return b}));n.append(h,z);return n}
 function dossier(){const d=D();$$('[data-d]').forEach(n=>n.textContent=d[n.dataset.d]);
- $$('[data-taches]').forEach(o=>o.replaceChildren(...d.taches.map(t=>el('li',t))));$('#dos').hidden=!st.dossier;$$('[data-liens]').forEach(o=>o.replaceChildren(...[['Ouvrir la séance ↗',d.fiche,'lien'],A.eleveDirect[d.id]?['Document élève ↗',A.eleveDirect[d.id],'lien b']:['Documents élèves ↗',d.docs,'lien b']].map(([x,u,c])=>{const a=el('a',x,c);a.href=u;a.target='_blank';a.rel='noopener';return a})));$('#trois').replaceChildren(...d.eleves.map((e,i)=>copie(d,i)));
+ $$('[data-taches]').forEach(o=>o.replaceChildren(...d.taches.map(t=>el('li',t))));$('#dos').hidden=!st.dossier;$$('[data-liens]').forEach(o=>o.replaceChildren(...[['Fiche élève officielle ↗',d.eleve,'lien'],['Fiche du professeur ↗',d.fiche,'lien b'],...(d.plus?[[d.plus[0]+' ↗',d.plus[1],'lien b']]:[]),['Imprimer les 3 fiches (PDF)','copies/'+d.id+'.pdf','lien b']].filter(l=>!(o.closest('#dos')&&/PDF/.test(l[0]))).map(([x,u,c])=>{const a=el('a',x,c);a.href=u;a.target='_blank';a.rel='noopener';return a})));$('#off').replaceChildren(...(d.corrige?[Object.assign(el('a','Corrigé officiel de la fiche ↗'),{href:d.corrige,target:'_blank',rel:'noopener'})]:[]));
  $('#eleves').replaceChildren(...d.eleves.map((e,i)=>{const k=d.id+'_'+i,a=el('div',null,'eleve'),c=copie(d,i),q=el('div');
   const f=el('fieldset',null,'verd'),lg=el('legend','Selon vous, '+e.n);lg.style.width='100%';f.append(lg);
   V.forEach(([v,t])=>{const l=el('label'),r=el('input');r.type='radio';r.name='v_'+k;r.id='v_'+k+v;r.checked=st['v_'+k]===v;r.onchange=()=>{st['v_'+k]=v;save()};l.append(r,t);f.append(l)});
   const l=el('label',null,'f'),x=el('textarea');x.id='i_'+k;x.setAttribute('aria-label',e.n+' — l’indice qui le montre');x.value=st['i_'+k]||'';x.oninput=()=>{st['i_'+k]=x.value;save()};l.append(el('b','L’indice qui le montre'),x);const m=el('label',null,'f'),z=el('textarea');z.id='er_'+k;z.setAttribute('aria-label',e.n+' — erreurs repérées');z.value=st['er_'+k]||'';z.oninput=()=>{st['er_'+k]=z.value;save()};m.append(el('b','Les erreurs que vous repérez'),el('small','Au moins une se voit tout de suite. Au moins une autre est discrète.'),z);q.append(m,f,l);a.append(c,q);return a}));
  const p=(b,t)=>{const n=el('p');n.append(el('b',b+' '),t);return n};
  $('#corrige').replaceChildren(...d.eleves.map((e,i)=>{const n=el('div',null,'carte');n.append(el('h3',e.n));A.erreurs[d.id][i].forEach(([z,s,x])=>{const y=el('p');y.append(el('span',z==='f'?'Visible':'Discrète','tag '+z),el('span',s?'Touche le savoir visé':'À côté du savoir visé','tag'),el('br'),x);n.append(y)});return n}));
- $('#eclair').replaceChildren(...d.eleves.map(e=>p(e.n+'.',e.l)),p('Le savoir : un obstacle possible.',d.obstacle),p('La tâche : ce que la séance permet.',d.permis),p('Une variable à changer.',d.variable),p('Le professeur : une relance possible.',d.regul),p('La classe : une phrase à garder.',d.noter),p('Ce que la séance réussit déjà.',d.garder),el('p','Ces trois traces sont construites pour séparer « finir » et « apprendre ». En classe, les deux vont souvent ensemble.','note'));
+ $('#eclair').replaceChildren(...d.eleves.map(e=>p(e.n+'.',e.l)),p('Le savoir : un obstacle possible.',d.obstacle),p('La tâche : ce que la séance permet.',d.permis),p('Une variable à changer.',d.variable),p('Le professeur : une relance possible.',d.regul),p('La classe : une phrase à garder.',d.noter),p('Ce que la séance réussit déjà.',d.garder),p('À vérifier dans les documents.',d.attention),el('p','Ces trois traces sont construites pour séparer « finir » et « apprendre ». En classe, les deux vont souvent ensemble.','note'));
  $('#apports').replaceChildren(...d.concepts.map(([k,x])=>carte(CC[k],x)));
  $('#prenom').textContent=d.eleves.find(e=>/terminée|complet|complète/.test(e.etat)).n}
 const CC=Object.fromEntries(A.concepts.map(c=>[c[0],c]));
@@ -225,7 +236,7 @@ const vide=t=>el('p',t,'vide');
 function maj(){$('#grand').textContent=(st.x_fin||st.d_ap||'').trim()||'La consigne écrite à l’étape 5 s’affichera ici.';
  const r=$('#relire');r.replaceChildren();if(!st.p_nb&&!st.p_mod&&!st.p_pq)r.append(vide('Il apparaîtra ici si vous avez rempli l’étape 1 sur cet appareil. Sinon, reprenez votre feuille.'));else{if(st.p_nb)r.append(el('p',st.p_nb+' élèves sur 28. '+(st.p_pq||'')));if(st.p_mod)r.append(el('p','Première idée : '+st.p_mod))}
  $('#rep').replaceChildren(...A.reperes.slice(0,vu).map(([l,c,t,a])=>{const n=el('div'),i=el('i','Lunette '+l.toLowerCase());i.style.setProperty('--c',c);n.append(i,el('br'),el('b',t),el('br'),a);return n}));$('#devoile').disabled=vu>=6;$('#devoile').textContent=vu>=6?'Les six repères sont dévoilés':'Dévoiler un repère ('+vu+' sur 6)'}
-[$('#ouvre'),...$$('[data-copies]')].forEach(b=>b.onclick=()=>$('#dlg').showModal());$('#ferme').onclick=()=>$('#dlg').close();
+[$('#ouvre'),...$$('[data-copies]')].forEach(b=>b.onclick=()=>voir(0));$('#ferme').onclick=()=>$('#dlg').close();
 $('#devoile').onclick=()=>{vu++;maj()};
 for(let i=1;i<5;i++){const l=el('label',null,'f'),x=el('input');x.type='text';x.id='c_'+i;x.dataset.f='c_'+i;x.setAttribute('aria-label','Question du groupe '+i);l.append(el('b','Groupe '+i),x);$('#collect').append(l)}
 $$('[data-f]').forEach(x=>{x.value=st[x.dataset.f]||'';x.oninput=()=>{st[x.dataset.f]=x.value;save();if(x.dataset.f==='x_fin')maj()}});
