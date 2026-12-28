@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><script src="../garde.js"></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Table — Ateliers didactiques</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../expertise-sequence/formation.css"><link rel="stylesheet" href="puzzle.css?v=20261020b"><link rel="stylesheet" href="contenus.css?v=20261020b">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Table — Ateliers didactiques</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../expertise-sequence/formation.css"><link rel="stylesheet" href="puzzle.css?v=20261228a"><link rel="stylesheet" href="contenus.css?v=20261228a">
 <style>
 .topbar{position:sticky;top:0;z-index:50;background:rgba(244,247,247,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -22px;padding:10px 22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .topbar .who{font:700 16px Archivo,sans-serif;margin-right:8px}
@@ -14,22 +14,45 @@ ol.dq{margin:10px 0;padding-left:22px}ol.dq li{margin:6px 0}
 <style id="navbar-css">.fnav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:4px 14px;background:transparent;font:500 13px/1.3 "Source Sans 3",Arial,sans-serif}.fnav a{color:#5b6b6a!important;text-decoration:none!important;padding:2px 0;background:none;border-radius:0}.fnav a:hover,.fnav a:focus-visible{color:#0f6b66!important;text-decoration:underline!important}@media print{.fnav{display:none}}</style></head>
 <body><nav class="fnav" aria-label="Navigation Formation"><a href="../index.html">← Formation enseignants</a><a href="index.html">↑ Ateliers didactiques</a></nav>
 <main class="page" id="root"></main>
+<div class="full" id="corrs" role="dialog" aria-modal="true" aria-label="Corrections de l’atelier"><button class="btn secondary fs-close" type="button">✕ Fermer</button><div class="fs"></div></div>
 <div class="full" id="resti" role="dialog" aria-modal="true" aria-label="Présentation de la table"><button class="btn secondary fs-close" type="button">✕ Fermer</button><div class="fs"></div></div>
-<script src="data.js?v=20261020b"></script><script src="contenus.js?v=20261020b"></script><script src="puzzle.js?v=20261020b"></script><script src="rotation.js?v=20261020b"></script>
+<script src="data.js?v=20261228a"></script><script src="contenus.js?v=20261228a"></script><script src="corrections-ateliers.js?v=20261228a"></script><script src="puzzle.js?v=20261228a"></script><script src="rotation.js?v=20261228a"></script>
 <script>
 (()=>{const P=window.PUZZLE,A=P.parcours,esc=PZ.esc,root=document.getElementById('root');
-const L=Object.fromEntries(P.lunettes.map(l=>[l.id,l]));let C=[];
-const extra=(key,titre)=>{const h=C.map(pt=>pt[key]?`<div class="partie"><h3 style="font-size:17px">${esc(pt.titre)}</h3>${pt[key]}</div>`:'').join('');return h.trim()?`<details class="sub dossier" style="border-style:solid"><summary style="cursor:pointer;font-weight:700;color:var(--teal2);padding:8px 0">${titre}</summary>${h}</details>`:''};
+const L=Object.fromEntries(P.lunettes.map(l=>[l.id,l]));let C=[],K=null;
+/* Corrections : un seul code ouvre toutes celles de la page, jusqu'à la fermeture de l'onglet. */
+const CODE='ZESE2027',CLE='ad_corrections';let ouvert=false;try{ouvert=sessionStorage.getItem(CLE)==='1'}catch(e){}
+const corrige=(titre,cle)=>K?`<details class="corrige" data-cor="${cle}"><summary>${titre}</summary><div class="cc"></div></details>`:'';
+const ex=(x,n)=>`<div class="cx"><h4>Question ${n}</h4><div class="r"><span class="s">Réponse.</span> ${x.rep}</div><p><span class="s">Pourquoi ?</span> ${x.why}</p><p class="v"><strong>Point de vigilance.</strong> ${x.vig}</p><p class="l"><strong>Relance possible.</strong> ${x.rel}</p></div>`;
+const qr=l=>l.map(x=>`<div class="cx"><h4>${x.q}</h4><div class="r">${x.rep}</div></div>`).join('');
+function contenu(cle){const [t,i]=cle.split(':'),p=K.parties[i],u=K.lunettes;
+  if(t==='ex')return `<p class="ess"><strong>L’essentiel.</strong> ${p.essentiel}</p>${p.prealable?`<p>${p.prealable}</p>`:''}${p.ex.map((x,n)=>ex(x,n+1)).join('')}`;
+  if(t==='lun2')return `<div class="cx"><h4>L’obstacle</h4><div class="r">${u.obstacle}</div></div><div class="cx"><h4>L’aide minimale</h4><div class="r">${u.aide}</div></div>`;
+  if(t==='lun3')return `<div class="cx"><h4>La question différée</h4><div class="r">${u.differee}</div></div><div class="cx"><h4>La réponse qui prouve la compréhension</h4><div class="r">${u.preuve}</div></div>`;
+  return `<p>Des éléments pour comparer avec vos réponses, pas une réponse unique.</p>${qr(p[t])}`}
+const FORM='<form data-code><label>Code donné par le formateur<input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-envoi="non"></label><button class="btn primary" type="submit">Afficher les corrections</button><p class="non" role="alert" hidden>Ce code n’est pas le bon.</p></form>',FERMER='<div class="actions"><button class="btn secondary" type="button" data-refermer>Verrouiller les corrections</button></div>';
+const pan=document.getElementById('corrs');
+function peindre(){root.querySelectorAll('.corrige').forEach(d=>{d.querySelector('.cc').innerHTML=ouvert?contenu(d.dataset.cor)+FERMER:FORM})}
+/* Panneau « Corrections » : tout l'atelier au même endroit */
+function panneau(){const bloc=(t,k,o)=>`<details class="corrige" ${o?'open':''}><summary>${t}</summary><div class="cc">${contenu(k)}</div></details>`,plus=z=>K.parties.map((p,i)=>p[z].length?bloc(`Partie ${i+1} · ${esc(C[i].titre.replace(/^Partie \d+ · /,''))}`,`${z}:${i}`):'').join('');
+  pan.querySelector('.fs').innerHTML=`<h1>Corrections · ${esc(document.title.split(' · ').slice(2).join(' · '))}</h1><div class="dossier">`+(ouvert?`<h2>Tour 1 · Les exercices</h2>${K.parties.map((p,i)=>bloc(`Partie ${i+1} · ${esc(C[i].titre.replace(/^Partie \d+ · /,''))}`,`ex:${i}`,!i)).join('')}<h2>Tour 2 · L’obstacle et l’aide</h2>${bloc('L’obstacle et l’aide minimale','lun2')}${plus('tour2')}<h2>Tour 3 · La question différée</h2>${bloc('La question différée et la réponse attendue','lun3')}${plus('tour3')}${FERMER}`:`<div class="corrige" style="padding:16px">${FORM}</div>`)+'</div>'}
+function fermer(){pan.classList.remove('open');pan.querySelector('.fs').innerHTML=''}
+function ouvrir(){panneau();pan.scrollTop=0;pan.classList.add('open');(pan.querySelector('input')||pan.querySelector('.fs-close')).focus()}
+function verrou(v){ouvert=v;try{v?sessionStorage.setItem(CLE,'1'):sessionStorage.removeItem(CLE)}catch(e){}peindre();if(pan.classList.contains('open'))panneau()}
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-code]');if(!f)return;e.preventDefault();const d=f.closest('.corrige');if(f.querySelector('input').value.trim().toUpperCase()===CODE){verrou(true);if(d.isConnected)d.scrollIntoView({block:'start'})}else f.querySelector('.non').hidden=false});
+document.addEventListener('click',e=>{if(e.target.closest('[data-corrections]'))ouvrir();else if(e.target.closest('[data-refermer]')){root.querySelectorAll('.corrige').forEach(d=>d.open=false);verrou(false)}else if(e.target.closest('#corrs .fs-close'))fermer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fermer()});
+const extra=(key,titre)=>{const h=C.map(pt=>pt[key]?`<div class="partie"><h3 style="font-size:17px">${esc(pt.titre)}</h3>${pt[key]}${K&&K.parties[C.indexOf(pt)][key].length?corrige(`Voir les éléments de réponse, partie ${C.indexOf(pt)+1}`,`${key}:${C.indexOf(pt)}`):""}</div>`:'').join('');return h.trim()?`<details class="sub dossier" style="border-style:solid"><summary style="cursor:pointer;font-weight:700;color:var(--teal2);padding:8px 0">${titre}</summary>${h}</details>`:''};
 const lens=(l,k)=>`<div class="lensq" style="--c:${l.couleur}"><div class="f"><span class="lens-tag">${esc(l.nom)}</span> <strong style="display:inline">${esc(l.titre)}</strong><small>${esc(l.question)}</small><textarea data-k="${k}"></textarea></div></div>`;
-const tableCourante=()=>{const m=location.hash.match(/^#t(\d+)$/);let k=m?+m[1]:0;try{if(k)sessionStorage.setItem('ad_v3_table',k);else k=+sessionStorage.getItem('ad_v3_table')||1}catch(e){k=k||1}return k};
+const tableCourante=()=>{const m=location.hash.match(/^#[tc](\d+)$/);let k=m?+m[1]:0;try{if(k)sessionStorage.setItem('ad_v3_table',k);else k=+sessionStorage.getItem('ad_v3_table')||1}catch(e){k=k||1}return k};
 function draw(){
   const k=tableCourante();
-  const ai=ROT.atelierDe(k),a=A[ai],st=ROT.reponses(k),save=()=>ROT.setReponses(k,st);C=(window.CONTENUS||{})[a.id]||[];
+  const ai=ROT.atelierDe(k),a=A[ai],st=ROT.reponses(k),save=()=>ROT.setReponses(k,st);C=(window.CONTENUS||{})[a.id]||[];K=(window.CORRECTIONS||{})[a.id]||null;
   const p=ROT.plan();const known=t=>(ROT.orga().noms&&p.tours[t][k-1])?p.tours[t][k-1].join(', '):'';
   ['m1','m2','m3'].forEach((m,t)=>{if(!st[m]&&known(t))st[m]=known(t)});
   document.title=`Table ${k} · Atelier ${ai+1} · ${a.nom}`;
   root.innerHTML=`
-  <div class="topbar" style="--c:${a.couleur}"><span class="who">Table ${k} · Atelier ${ai+1}</span><button type="button" data-go="tour1">Tour 1 · Le défi</button><button type="button" data-go="tour2">Tour 2 · L’obstacle et l’aide</button><button type="button" data-go="tour3">Tour 3 · La question différée</button><button type="button" data-go="bilan" style="--c:var(--mag)">Bilan</button></div>
+  <div class="topbar" style="--c:${a.couleur}"><span class="who">Table ${k} · Atelier ${ai+1}</span><button type="button" data-go="tour1">Tour 1 · Le défi</button><button type="button" data-go="tour2">Tour 2 · L’obstacle et l’aide</button><button type="button" data-go="tour3">Tour 3 · La question différée</button><button type="button" data-go="bilan" style="--c:var(--mag)">Bilan</button><button type="button" class="tcorr" data-corrections>🔑 Corrections</button></div>
   <header class="hero" style="margin-top:16px"><div class="brand" style="color:${a.couleur}">Table ${k} · Atelier ${ai+1} · ${esc(a.nom)}</div><h1>« ${esc(a.accroche)} »</h1>
     <p class="lead">Cette table garde son atelier pendant les trois tours. Le gardien (n°1) reste ; à chaque tour, une nouvelle personne arrive et l’atelier avance d’une étape. Le dossier reprend ${C.length} parties du parcours complet.</p></header>
 
@@ -39,7 +62,7 @@ function draw(){
     <div class="callout" style="margin:12px 0"><strong>Ce dossier est volontairement long et exigeant.</strong> Commencez par la partie 1 et avancez aussi loin que possible : vous n’aurez pas le temps de tout faire, et ce n’est pas grave. Dites ce que vous pensez, même si c’est faux.</div>
     <div class="dossier">${C.map((pt,i)=>`<div class="partie" style="--c:${a.couleur}"><h3>${esc(pt.titre)}</h3><p class="lead2">${pt.lead}</p>
       <div class="fiche"><div class="pb"><b>Le problème</b><p>${esc(pt.fiche.probleme)}</p></div><div><b>Objectifs</b><ul>${pt.fiche.objectifs.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div><div><b>Ce que vous allez faire</b>${esc(pt.fiche.faire)}<br><br><b>Production attendue</b>${esc(pt.fiche.production)}</div></div>
-      ${pt.eleve}</div>`).join('')}</div>
+      ${pt.eleve}${corrige(`Voir la correction de la partie ${i+1}`,`ex:${i}`)}</div>`).join('')}</div>
     <details class="reserved"><summary>Coup de pouce : seulement si vous êtes bloqués</summary><ol>${a.aides.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
     <div class="f"><strong>Où avons-nous bloqué ?</strong><small>À chaud, avant d’oublier : c’est la matière du tour 2.</small><textarea data-k="bloque"></textarea></div>
   </div></section>
@@ -48,7 +71,7 @@ function draw(){
     <div class="mhead"><div><span class="kicker">Tour 2 · 20 min · une personne arrive</span><h2>L’obstacle et l’aide</h2></div><button class="timer" type="button" data-min="20"></button></div>
     <div class="f"><strong>Qui est à la table ?</strong><input type="text" data-k="m2" placeholder="Prénoms (marquez le nouvel arrivant)"></div>
     <div class="sub"><span class="t">5 min</span><h3>Accueillez le nouvel arrivant… sans lui montrer vos réponses</h3><p style="margin:4px 0">Posez-lui la question du défi qui vous a le plus bloqués. Observez où il hésite : c’est un élève de plus.</p><div class="f"><textarea data-k="arrivant2" placeholder="Ce qu’il a répondu, où il a bloqué"></textarea></div></div>
-    <div class="sub"><span class="t">15 min</span><h3>Analysez, en posture d’enseignant</h3>${lens(L.dida,'dida')}${lens(L.peda,'peda')}</div>
+    <div class="sub"><span class="t">15 min</span><h3>Analysez, en posture d’enseignant</h3>${lens(L.dida,'dida')}${lens(L.peda,'peda')}${corrige('Voir les éléments de réponse : l’obstacle et l’aide','lun2')}</div>
     ${extra('tour2','Pour aller plus loin : les questions du parcours')}
   </div></section>
 
@@ -56,9 +79,9 @@ function draw(){
     <div class="mhead"><div><span class="kicker">Tour 3 · 20 min · une autre personne arrive</span><h2>La question différée et la finalisation</h2></div><button class="timer" type="button" data-min="20"></button></div>
     <div class="f"><strong>Qui est à la table ?</strong><input type="text" data-k="m3" placeholder="Prénoms (marquez le nouvel arrivant)"></div>
     <div class="sub"><span class="t">5 min</span><h3>Le nouvel arrivant conteste</h3><p style="margin:4px 0">Il lit tout ce qui précède et dit ce qui ne le convainc pas : un obstacle mal identifié, une relance qui donne la réponse…</p><div class="f"><textarea data-k="objections" placeholder="Ses objections, et ce que vous corrigez"></textarea></div></div>
-    <div class="sub"><span class="t">15 min</span><h3>Terminez l’atelier</h3>${lens(L.cogn,'cogn')}
+    <div class="sub"><span class="t">15 min</span><h3>Terminez l’atelier</h3>${lens(L.cogn,'cogn')}${corrige('Voir les éléments de réponse : la question différée','lun3')}
       <div class="f" style="background:#fdf6f9;border-radius:12px;padding:12px 14px"><strong>Notre message pour le bilan</strong><small>Ce que cet atelier répond au fil rouge : « la difficulté fait apprendre quand… »</small><input type="text" data-k="message"></div>
-      <details class="reserved" style="border-color:var(--teal)"><summary style="color:var(--teal2)">À la fin : ce qui était attendu dans le dossier</summary>${C.map(pt=>`<p><strong>${esc(pt.titre)}.</strong> ${esc(pt.attendu)}</p>`).join('')}</details></div>
+      <p style="margin:10px 0 0">Toutes les corrections s’ouvrent avec le bouton « Corrections », en haut de la page. Le formateur vous donne le code.</p></div>
     ${extra('tour3','Pour aller plus loin : la scénarisation du parcours')}
   </div></section>
 
@@ -69,7 +92,7 @@ function draw(){
   </div></section>`;
   root.querySelectorAll('[data-k]').forEach(el=>{const key=el.dataset.k;if(el.type==='radio'){el.checked=st[key]===el.value;el.addEventListener('change',()=>{if(el.checked){st[key]=el.value;save()}});return}el.value=st[key]||'';el.addEventListener('input',()=>{st[key]=el.value;save()})});
   root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
-  PZ.timers();
+  peindre();PZ.timers();if(/^#c\d+$/.test(location.hash)){history.replaceState(null,'','#t'+k);ouvrir()}
   document.getElementById('open').onclick=PZ.full('resti',()=>`<div class="kicker">Table ${k} · Atelier ${ai+1} · ${esc(a.nom)}</div><h1>« ${esc(a.accroche)} »</h1><div class="meta">${esc(st.m3||st.m1||'')}</div><div class="fs-grid">${P.lunettes.map(l=>`<div class="fs-box" style="--c:${l.couleur}"><h2>${esc(l.nom)} · ${esc(l.titre)}</h2>${PZ.val(st,l.id)}</div>`).join('')}<div class="fs-box wide" style="--c:var(--mag);background:#fdf6f9"><h2>Notre message</h2><span style="font-size:24px;font-weight:600">${PZ.val(st,'message')}</span></div></div>`);
 }
 window.addEventListener('hashchange',()=>{draw();scrollTo(0,0)});draw();

@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><script src="../garde.js"></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ateliers didactiques — 105 min</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../expertise-sequence/formation.css"><link rel="stylesheet" href="puzzle.css?v=20261020b">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ateliers didactiques — 105 min</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../expertise-sequence/formation.css"><link rel="stylesheet" href="puzzle.css?v=20261228a">
 <style>
 .ateliers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .at{background:#fff;border:1px solid var(--line);border-top:8px solid var(--c);border-radius:16px;padding:18px;display:flex;flex-direction:column}
@@ -144,7 +144,7 @@
 </main>
 <div class="bshow" id="bshow" role="dialog" aria-modal="true" aria-label="Bilan du formateur"><div class="bstage" id="bstage"></div><div class="bnav"><button type="button" id="bPrev" aria-label="Précédent">←</button><span id="bCount"></span><button type="button" id="bNext" aria-label="Suivant">→</button><button type="button" id="bPrint">Imprimer / PDF</button><button type="button" class="reset" id="bReset">Effacer les réponses</button><button type="button" id="bClose">✕ Fermer</button></div></div>
 <div class="full" id="proj" role="dialog" aria-modal="true" aria-label="Rotation"><button class="btn secondary fs-close" type="button">✕ Fermer</button><div class="fs"></div></div>
-<script src="data.js?v=20261020b"></script><script src="puzzle.js?v=20261020b"></script><script src="rotation.js?v=20261020b"></script><script src="bilan-formateur.js?v=20261020b"></script>
+<script src="data.js?v=20261228a"></script><script src="puzzle.js?v=20261228a"></script><script src="rotation.js?v=20261228a"></script><script src="bilan-formateur.js?v=20261228a"></script>
 <script>
 (()=>{const P=window.PUZZLE,A=P.parcours,esc=PZ.esc;
 document.getElementById('fil').textContent=P.filRouge;
@@ -159,7 +159,7 @@ function draw(){const o=ROT.orga(),p=ROT.plan(o);
   document.getElementById('nbt').innerHTML=`<button type="button" data-n="0" aria-pressed="${p.auto}" style="width:auto;padding:0 12px;font-size:15px">Auto (${ROT.nbTablesAuto(p.N)})</button>`+[3,4,5,6,7,8].map(n=>`<button type="button" data-n="${n}" aria-pressed="${!p.auto&&p.T===n}">${n}</button>`).join('');
   document.querySelectorAll('#nbt button').forEach(b=>b.onclick=()=>{ROT.setOrga({...ROT.orga(),nb:+b.dataset.n});draw()});
   document.getElementById('ateliers').innerHTML=A.map((a,ai)=>{const ts=[];for(let k=1;k<=p.T;k++)if(ROT.atelierDe(k)===ai)ts.push(k);
-    return `<article class="at" style="--c:${a.couleur}"><span class="n">Atelier ${ai+1}</span><h3>${esc(a.nom)}</h3><p class="acc">« ${esc(a.accroche)} »</p><div class="tables">${ts.map(k=>`<a href="atelier.html#t${k}">Table ${k} →</a>`).join('')}</div></article>`}).join('');
+    return `<article class="at" style="--c:${a.couleur}"><span class="n">Atelier ${ai+1}</span><h3>${esc(a.nom)}</h3><p class="acc">« ${esc(a.accroche)} »</p><div class="tables">${ts.map(k=>`<a href="atelier.html#t${k}">Table ${k} →</a>`).join('')}</div><p style="margin:12px 0 0"><a href="atelier.html#c${ts[0]}"><strong>🔑 Corrections de cet atelier</strong></a></p></article>`}).join('');
   document.getElementById('tableau').innerHTML=tableHTML(p,[0,1,2]);
   document.getElementById('moves').innerHTML=[1,2].map(t=>`<div><strong>Avant le tour ${t+1}</strong> (à ${t===1?'25':'45'} min) : la n°${t+1} de chaque table part<ul>${p.moves[t].map(m=>`<li>${esc(m.nom)} : table ${m.de} → <strong>table ${m.vers}</strong></li>`).join('')}</ul></div>`).join('');
 }
