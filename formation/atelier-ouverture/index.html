@@ -3,266 +3,364 @@
 
 <style id="navbar-css">.fnav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:4px 14px;background:transparent;font:500 13px/1.3 "Source Sans 3",Arial,sans-serif}.fnav a{color:#5b6b6a!important;text-decoration:none!important;padding:2px 0;background:none;border-radius:0}.fnav a:hover,.fnav a:focus-visible{color:#0f6b66!important;text-decoration:underline!important}@media print{.fnav{display:none}}</style>
 <style>
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.frame{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}
-.frame .card h3{margin:0 0 8px}
-.objectif{border-left:5px solid var(--teal)}
-.objectif p{color:var(--ink);margin:0 0 10px}
-.attendus ol{margin:6px 0 0;padding-left:22px}.attendus li{margin:5px 0}
-.attendus .indiv{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted)}
-.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.theme{border-radius:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);font-size:15px}
-.theme b{font-family:Archivo,sans-serif;display:block;margin-bottom:3px}
-.theme.ost{border-top-color:#12395f}.theme.ccri{border-top-color:#9a6900}
-.frise{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 6px;padding:0;list-style:none}
-.frise a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;height:100%}
-.frise a:hover{border-color:var(--teal)}
-.frise .n{font:700 12px Archivo,sans-serif;color:var(--teal);letter-spacing:.05em;text-transform:uppercase}
-.frise strong{display:block;font-family:Archivo,sans-serif;margin:2px 0}
-.frise span{font-size:13px;color:var(--muted)}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0 4px}
-details.step{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:16px;margin:12px 0;box-shadow:var(--shadow)}
-details.step>summary{list-style:none;cursor:pointer;padding:18px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
-details.step>summary::-webkit-details-marker{display:none}
-.badge{width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 18px Archivo,sans-serif}
-.s-title{font:700 20px/1.25 Archivo,sans-serif}
-.s-title small{display:block;font:600 14px "Source Sans 3",sans-serif;color:var(--muted);margin-top:2px}
-.s-time{font:700 14px Archivo,sans-serif;color:var(--teal2);background:var(--pale);padding:6px 10px;border-radius:999px;white-space:nowrap}
-details.step[open]>summary{border-bottom:1px solid var(--line)}
-.s-body{padding:18px 22px 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
-.box{border-radius:12px;padding:14px 16px}
-.box h4{margin:0 0 6px;font:700 13px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.box ul,.box ol{margin:4px 0 0;padding-left:20px}.box li{margin:4px 0}
-.consigne{background:#f7fbfb;border:1px solid #d7e8e7;grid-row:span 2}.consigne h4{color:var(--teal2)}
-.produire{background:#fff8e8;border:1px solid #f0dfb3}.produire h4{color:var(--amber)}
-.reussi{background:#f2f0fb;border:1px solid #dcd7f2}.reussi h4{color:#4b3a9a}
-.ress{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--muted)}
-.ress a{font-weight:700;color:var(--teal2)}
-.axes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.resources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.resources a{text-decoration:none}
-.resource{height:100%;border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.resource strong{display:block;color:var(--teal2);margin-bottom:4px}.resource span{color:var(--muted);font-size:14px}
-.resbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
-.resbar a{display:flex;gap:10px;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink)}
-.resbar a:hover{border-color:var(--teal)}
-.resbar .ico{font-size:24px}.resbar strong{display:block;color:var(--teal2);font-size:15.5px}.resbar span{font-size:13px;color:var(--muted)}
-.objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.object{position:relative;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:2px solid var(--line);border-radius:16px;padding:16px;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s}
-.object:hover{border-color:var(--teal);transform:translateY(-2px)}
-.object[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 4px var(--pale)}
-.object[aria-pressed="true"]::after{content:"✓ Objet choisi";position:absolute;top:12px;right:12px;font:700 12px Archivo,sans-serif;background:var(--teal);color:#fff;padding:4px 9px;border-radius:999px}
-.object .ico{font-size:44px;line-height:1}
-.object h3{margin:8px 0 6px;font-size:19px}
-.object .pistes{margin:0;font-size:15px;color:var(--muted)}
-.consigne a{color:var(--teal2);font-weight:700}
-.choice{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--pale);color:var(--teal2);font-weight:600}
-.chosen{display:inline-block;margin:0 0 8px;padding:5px 10px;border-radius:999px;background:var(--teal);color:#fff;font:700 13px Archivo,sans-serif}
-.chosen.none{background:#eef1f1;color:var(--muted)}
-.trainer-link{color:var(--muted);font-size:14px}.trainer-link a{color:var(--muted)}
-@media(max-width:900px){.frise{grid-template-columns:repeat(3,minmax(0,1fr))}.resources,.resbar{grid-template-columns:1fr 1fr}.objects{grid-template-columns:1fr 1fr}}
-@media(max-width:850px){.frame,.s-body,.themes{grid-template-columns:1fr}.consigne{grid-row:auto}}
-@media(max-width:560px){.objects,.resbar{grid-template-columns:1fr}.frise,.resources{grid-template-columns:1fr 1fr}details.step>summary{grid-template-columns:auto 1fr}.s-time{grid-column:2;justify-self:start}}
-@media print{details.step{box-shadow:none;break-inside:avoid}details.step .s-body{display:grid}.toolbar{display:none}}
-</style><style>
-.seqs-ia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-@media(max-width:760px){.seqs-ia{grid-template-columns:1fr}}
-.seq-ia{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:14px 16px;transition:border-color .15s,box-shadow .15s}
-.seq-ia:hover,.seq-ia:focus-visible{border-color:var(--teal);box-shadow:var(--shadow)}
-.seq-ia .ico{font-size:26px}.seq-ia .k{font:700 12px Archivo,sans-serif;color:var(--teal);letter-spacing:.05em;text-transform:uppercase}
-.seq-ia h3{margin:0;font-size:18px}.seq-ia p{margin:0;color:var(--muted);font-size:15px}.seq-ia p.rep{font:600 13px Archivo,sans-serif;color:var(--ink)}
-.seq-ia .grp{font-size:13px;color:var(--muted)}.seq-ia .go{margin-top:auto;font-weight:700;color:var(--teal)}
-.ia-note{border-left:4px solid #9a6900;background:#fff5d9;border-radius:0 10px 10px 0;padding:10px 14px;font-size:15px;margin-top:12px}
-</style>
-</head><body>
+.page{max-width:1320px;padding-top:10px}
+h1{font-size:32px;line-height:1.1;margin:0}h1:focus{outline:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.b{font:600 16px/1.2 "Source Sans 3",sans-serif;color:var(--ink);cursor:pointer;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;text-decoration:none;display:inline-flex;align-items:center}
+.b.go{background:var(--teal);color:#fff;border-color:var(--teal)}.b:disabled{opacity:.45;cursor:default}
+.b.sm{min-height:34px;font-size:14px;padding:3px 10px}
+.pas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0 18px}.pas .b{justify-content:center;text-align:center;padding:6px 8px;font-size:15px}.pas .ok::before{content:"✓\00a0";color:var(--teal);font-weight:700}.pas .ok[aria-current=step]::before{color:#fff}
+.pas .b[aria-current=step]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip{display:inline-block;font:700 13px/1 Archivo,sans-serif;color:#fff;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.OST{background:#12395f}.SFC{background:#0e6e6b}.CCRI{background:#8a5e00}
+/* Étape 1 */
+.saisie{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.saisie h2{font-size:21px;margin:20px 0 4px}.saisie h2:first-child{margin-top:0}
+.saisie textarea,.row input,.row select{width:100%;box-sizing:border-box;font:16px/1.45 "Source Sans 3",sans-serif;color:var(--ink);border:1px solid #9fb3b3;border-radius:8px;background:#fff;padding:8px 10px;min-height:44px}
+.row{display:grid;grid-template-columns:28px 76px auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+.row b{font-family:Archivo,sans-serif;color:var(--teal)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* Étapes 2 et 3 */
+.duo{display:grid;grid-template-columns:minmax(290px,5fr) 8fr;gap:18px;align-items:start}
+#fiche{position:sticky;top:8px;background:var(--pale);border-radius:12px;padding:14px;max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box}
+#fiche h2{font-size:19px;margin:0}#hint{margin:6px 0 10px;font-weight:600}
+#lines{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#lines li{background:#fff;border:2px solid transparent;border-radius:9px;padding:8px 10px;line-height:1.4}
+#lines li.on{background:var(--amberp);border-color:var(--amber)}#lines li.over{border:2px dashed var(--mag)}
+.pick{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;min-height:28px}.pick:focus-visible,.pickc:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.pick b{font-family:Archivo,sans-serif;margin-right:5px}
+.res{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:5px}
+.side{font-weight:700;color:var(--amber)}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.why span{width:100%;font-size:14.5px}
+.flash{animation:fl .9s}@keyframes fl{0%{background:var(--mag);color:#fff}}
+.top{display:flex;flex-wrap:wrap;gap:6px}.top .b[aria-pressed=true]{background:var(--ink);color:#fff}
+#count{margin:8px 0}
+.th{color:#fff;border-radius:8px;padding:8px 12px;margin:14px 0 8px;font-size:16px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.carte{border:2px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;background:#fff;font-size:15px;line-height:1.32;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.carte:hover{border-color:var(--teal)}
+.carte.used{background:var(--pale);border-color:var(--teal)}.carte.star{background:var(--amberp);border-color:var(--amber)}
+.carte.off{cursor:default;border-color:var(--line)}.carte.off .pickc{opacity:.45;cursor:default}
+.pickc{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%}
+.carte small{font-size:13.5px;font-weight:700;color:var(--teal2)}.carte.star small{color:var(--amber)}
+.info{all:unset;cursor:pointer;margin-top:auto;font-size:13.5px;color:var(--teal2);text-decoration:underline;padding:5px 0}.info:focus-visible{outline:3px solid var(--mag)}
+dialog{border:0;border-radius:14px;padding:22px 24px;max-width:560px;width:calc(100vw - 32px);box-sizing:border-box;color:var(--ink);box-shadow:0 20px 75px rgba(10,36,41,.32)}dialog::backdrop{background:rgba(7,25,30,.6)}
+dialog h2{font-size:20px;line-height:1.3;margin:10px 0}dialog h3{font-size:16px;margin:14px 0 4px}dialog ul{margin:0 0 14px;padding-left:20px}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}#fiche{max-height:46vh;z-index:2;border:1px solid var(--line)}.deck{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.row{grid-template-columns:24px 72px 1fr;border-bottom:1px solid var(--line);padding-bottom:10px}.row input,.row button{grid-column:1/-1;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+/* Parcours guidé */
+.titre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}.titre .n{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 20px Archivo,sans-serif;flex:none}
+.titre h1{flex:1 1 260px}.titre h1 small{display:block;font:600 16px "Source Sans 3",sans-serif;color:var(--muted);margin-top:4px}
+.tete{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:16px}
+.tete>div{border-radius:12px;padding:14px 18px}.tete h2{margin:0 0 4px;font-size:16px}.tete ul{margin:0;padding-left:20px}.tete li{margin:3px 0}
+.cons{background:#fff;border:1px solid var(--line)}.reus{background:#f2f0fb;border:1px solid #dcd7f2}.reus h2{color:#4b3a9a}.reus p{margin:0}
+.objets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.objet{font:inherit;color:var(--ink);text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}.objet:hover{border-color:var(--teal)}
+.objet[aria-pressed=true]{border-color:var(--teal);background:var(--pale)}.objet .ico{font-size:38px;line-height:1}.objet strong{display:block;font-family:Archivo,sans-serif}.objet small{font-size:14.5px;color:var(--muted)}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.saisie label.l{display:block;font-weight:700;margin:0 0 4px}.saisie input[type=text],.saisie select{width:100%;box-sizing:border-box;font:16px/1.45 "Source Sans 3",sans-serif;color:var(--ink);border:1px solid #9fb3b3;border-radius:8px;background:#fff;padding:8px 10px;min-height:44px}
+.saisie textarea{resize:vertical;field-sizing:content}.saisie+.saisie,details+.saisie{margin-top:14px}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.trois textarea{min-height:190px}#f-seq{min-height:320px}
+.suite{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}.suite .go{min-height:52px;font-size:18px;padding:8px 22px;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{all:unset;cursor:pointer;color:#fff;font:700 13px/1 Archivo,sans-serif;border-radius:6px;padding:9px 9px;box-sizing:border-box}.chips button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}.chips .OST{background:#12395f}.chips .SFC{background:#0e6e6b}.chips .CCRI{background:#8a5e00}.chips .flash{animation:fl .9s}.chips button::after{content:" ×";font-size:15px}
+.carte.ici{background:var(--amberp);border-color:var(--amber)}.carte.ici small{color:var(--amber)}
+#depart h3{font-size:16px;margin:12px 0 6px;color:var(--teal2)}#depart h3:first-child{margin-top:4px}
+.rond{flex:none;width:20px;height:20px;box-sizing:border-box;border:2px solid #7d9494;border-radius:50%;background:#fff}.choix[aria-pressed=true] .rond{border:6px solid var(--amber)}
+.choix{font:inherit;color:var(--ink);text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;border:2px solid var(--line);border-radius:10px;background:#fff;padding:9px 12px;margin:0 0 6px;line-height:1.45}.choix:hover{border-color:var(--teal)}.choix[aria-pressed=true]{background:var(--amberp);border-color:var(--amber)}
+.grad{display:grid;grid-template-columns:minmax(170px,1fr) repeat(3,minmax(0,1.35fr));gap:8px 10px}.gt{font:700 17px Archivo,sans-serif;color:var(--teal2)}.gq strong{display:block;line-height:1.3}.gq span{font-size:14.5px;line-height:1.35;color:var(--muted);display:block;margin-top:3px}.gc textarea{width:100%;height:100%;min-height:92px}.ex .gc{background:var(--paper);border-radius:8px;padding:8px 10px;line-height:1.4}
+@media(max-width:800px){.grad{grid-template-columns:minmax(0,1fr)}.gt{display:none}.gq{margin-top:10px}.gc::before{content:attr(data-l);display:block;font-weight:700;color:var(--teal2)}.gc textarea{height:auto}}
+.case{flex:none;width:20px;height:20px;box-sizing:border-box;border:2px solid #7d9494;border-radius:5px;background:#fff;display:grid;place-items:center;font:700 14px/1 Arial,sans-serif;color:#fff}.choix[aria-checked=true]{background:var(--amberp);border-color:var(--amber)}.choix[aria-checked=true] .case{background:var(--amber);border-color:var(--amber)}.choix[aria-checked=true] .case::after{content:"✓"}
+.partir{background:var(--amberp);border-radius:10px;padding:9px 14px;margin:0 0 10px}.saisie select{text-overflow:ellipsis}
+details.plus{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:14px;padding:0 18px}details.plus>summary{cursor:pointer;font:700 16px/1.3 Archivo,sans-serif;padding:14px 0;color:var(--teal2)}details.plus[open]{padding-bottom:16px}
+.onglets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.onglets .b[aria-pressed=true]{background:var(--ink);color:#fff}
+.jeu>div{display:grid;grid-template-columns:minmax(0,1fr) auto 12em;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.niv{display:flex;gap:4px}.niv .b{padding:3px 12px}.niv .b[aria-pressed=true]{background:var(--teal);color:#fff}.rep{font-weight:700;color:#4b3a9a}
+.rappel{background:var(--pale);border-radius:12px;padding:14px 18px;margin-bottom:14px}.rappel h2{font-size:17px;margin:0 0 6px}.rappel p{margin:4px 0}.rappel ul{margin:4px 0 0;padding-left:20px}.rappel li{margin:5px 0}
+.recap h2{font-size:20px;margin:22px 0 6px}.recap h3{font-size:16px;margin:12px 0 2px;color:var(--teal2)}.recap p{margin:0;white-space:pre-line}
+.seqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.seqs a{border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}.seqs a:hover{border-color:var(--teal)}.seqs b{display:block;color:var(--teal2)}
+body:not([data-e="6"]) .envoi-formateur{display:none}
+@media(max-width:900px){.pas{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:700px){.pas .b{font-size:14px;padding:4px}.tete,.trois,.objets,.seqs,.jeu>div{grid-template-columns:minmax(0,1fr)}.suite .go{margin-left:0;width:100%;justify-content:center}}
+</style></head><body>
 <nav class="fnav" aria-label="Navigation Formation"><a href="../index.html">← Formation enseignants</a></nav>
 <main class="page">
+<nav class="pas" aria-label="Étapes de l'atelier" id="pas"></nav>
 
-<header class="hero">
-<span class="kicker">Atelier d'ouverture · Nouveau programme de technologie en 3e</span>
-<h1>Du produit à la séquence&nbsp;: s'approprier le programme de 3e</h1>
-<p class="lead">Vous partez d'un objet technique et de la séquence que vous construiriez aujourd'hui. Vous la confrontez ensuite au nouveau programme, puis vous la reconcevez. Le programme se découvre en s'en servant, pas en le lisant.</p>
-<div class="meta"><span class="tag">90 minutes</span><span class="tag">Groupes de 3 ou 4</span><span class="tag">Un objet technique par groupe</span><span class="tag">Fiche groupe imprimée</span></div>
-<nav class="resbar" aria-label="Ressources de l'atelier">
-<a href="#objets"><span class="ico">🧰</span><span><strong>Choisir l'objet</strong><span>Six objets techniques</span></span></a>
-<a href="fiche-groupe.html"><span class="ico">📝</span><span><strong>Fiche groupe</strong><span>Les cinq cadres à remplir</span></span></a>
-<a href="cartes-3e.html"><span class="ico">🃏</span><span><strong>Les 38 repères de 3e</strong><span>Par thème et compétence</span></span></a>
-<a href="jeux-progression.html"><span class="ico">📈</span><span><strong>Jeux de progression</strong><span>Vérifier une gradation</span></span></a>
-</nav>
-</header>
-
-<section class="section">
-<div class="frame">
-<div class="card objectif">
-<span class="kicker">Objectif</span>
-<h3>Comprendre et s'approprier le nouveau programme de technologie de 3e à partir d'objets techniques exploitables en classe.</h3>
-<p><strong>Démarche.</strong> À partir d'un objet technique, vous identifiez d'abord les compétences et connaissances que vous pensez faire travailler en 3e, et la séquence que vous pourriez construire. Les outils de l'atelier vous permettent ensuite de confronter ces choix au nouveau programme, d'en repérer les attendus et de faire évoluer votre séquence.</p>
-<p class="muted" style="margin:0">Le BO n'est volontairement pas lu au départ : vous rendez d'abord visibles vos choix professionnels, puis vous les confrontez au texte.</p>
-</div>
-<div class="card attendus">
-<span class="kicker">Ce que vous produisez</span>
-<h3>À la fin de l'atelier, chaque groupe aura&nbsp;:</h3>
-<ol>
-<li>une <strong>première séquence</strong> esquissée avec l'objet&nbsp;;</li>
-<li>cette séquence <strong>positionnée sur les repères de 3e</strong>&nbsp;: repères visés, thèmes associés, repères absents&nbsp;;</li>
-<li>une même tâche <strong>graduée en 5e, 4e et 3e</strong>, avec les axes de progressivité observés&nbsp;;</li>
-<li>une <strong>séquence révisée</strong> pour la 3e&nbsp;;</li>
-<li>2 ou 3 <strong>besoins de formation</strong> prioritaires.</li>
-</ol>
-<p class="indiv"><strong>Individuellement :</strong> trois phrases de bilan, que vous relirez en fin de formation.</p>
-</div>
-</div>
-
-<div class="panel" style="margin-top:15px">
-<span class="kicker">Le référentiel utilisé</span>
-<h3 style="margin:6px 0 4px">Les 38 repères de 3e du BO n° 9 du 29 février 2024</h3>
-<p class="muted" style="margin:0">Les cartes reprennent mot pour mot la colonne 3e des repères de progressivité, regroupés selon les trois thèmes et les neuf compétences de fin de cycle. Chaque thème porte trois des neuf compétences, numérotées C1 à C9, et chaque carte est rattachée à l'une d'elles : <b>SFC2x</b> = 2e compétence du thème SFC = <b>C5</b> « Identifier un dysfonctionnement… ». La <a href="cartes-3e.html#vue">vue d'ensemble</a> montre les 38 repères sur une seule page.</p>
-<div class="themes">
-<div class="theme ost"><b>OST</b>Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser</div>
-<div class="theme"><b>SFC</b>Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre</div>
-<div class="theme ccri"><b>CCRI</b>Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</div>
-</div>
-</div>
+<section data-ecran="0" hidden>
+<div class="titre"><h1 tabindex="-1">Du produit à la séquence : s'approprier le programme de 3e</h1></div>
+<p class="lead" style="margin:0 0 6px">Vous partez d'un objet et de la séquence que vous mèneriez aujourd'hui. Vous la comparez au nouveau programme, puis vous la reconcevez. Tout se fait ici, étape par étape.</p>
+<p class="muted" style="margin:0 0 16px">90 minutes, par groupes de 3 ou 4, avec un objet technique et un ordinateur par groupe.</p>
+<div class="saisie" id="deja" hidden><p style="margin:0 0 10px"><strong>Une fiche est déjà commencée sur cet ordinateur.</strong> Continuez-la, ou repartez d'une fiche vide si elle n'est pas à vous.</p><button class="b" type="button" id="vider">Effacer et recommencer</button></div>
+<div class="saisie"><h2>Choisissez votre objet</h2><p class="muted" style="margin:0 0 12px">Les mots-clés ne sont que des pistes : à vous de voir ce que l'objet permet vraiment de faire apprendre.</p>
+<div class="objets" id="objets"></div>
+<div class="champs"><div><label class="l" for="f-objet">Votre objet (ou un autre)</label><input type="text" id="f-objet" data-f="objet"></div><div><label class="l" for="f-groupe">Nom de votre groupe</label><input type="text" id="f-groupe" data-f="groupe"></div></div></div>
+<details class="plus"><summary>Objectif et résultats attendus</summary>
+<p><strong>Objectif.</strong> Comprendre et s'approprier le nouveau programme de technologie de 3e à partir d'objets techniques exploitables en classe.</p>
+<p>Le BO n'est volontairement pas lu au départ : vous rendez d'abord visibles vos choix professionnels, puis vous les confrontez au texte.</p>
+<p style="margin-bottom:4px"><strong>À la fin, votre groupe aura :</strong></p><ul style="margin:0"><li>une première séquence esquissée avec l'objet ;</li><li>cette séquence positionnée sur les repères de 3e, avec ce qui manque ;</li><li>une même activité graduée en 5e, 4e et 3e ;</li><li>une séquence révisée pour la 3e ;</li><li>trois phrases de bilan.</li></ul></details>
 </section>
 
-<section class="section" id="objets"><div class="panel">
-<span class="kicker">Avant de commencer</span>
-<h2>Choisissez l'objet que votre groupe va étudier</h2>
-<p class="muted">L'objet n'est qu'un support : l'enjeu est d'identifier ce qu'il permet réellement de faire apprendre en 3e. Cliquez sur l'objet de votre groupe ; il restera affiché dans les étapes. Les mots-clés ne sont que des pistes : à vous de voir ce que l'objet permet vraiment.</p>
-<div class="objects" role="group" aria-label="Objets techniques">
-<button type="button" class="object" data-obj="Trottinette électrique" aria-pressed="false"><div class="ico">🛴</div><h3>Trottinette électrique</h3><p class="pistes">Énergie · sécurité · capteurs · maintenance · communication.</p></button>
-<button type="button" class="object" data-obj="Aspirateur robot" aria-pressed="false"><div class="ico">🤖</div><h3>Aspirateur robot</h3><p class="pistes">Capteurs · algorithmes · déplacement · cartographie · décision.</p></button>
-<button type="button" class="object" data-obj="Station météo connectée" aria-pressed="false"><div class="ico">🌦️</div><h3>Station météo connectée</h3><p class="pistes">Mesure · données · transmission · stockage · exploitation.</p></button>
-<button type="button" class="object" data-obj="Visseuse sans fil" aria-pressed="false"><div class="ico">🔩</div><h3>Visseuse sans fil</h3><p class="pistes">Chaîne d’énergie · matériaux · fonctions · maintenance.</p></button>
-<button type="button" class="object" data-obj="Caméra IP" aria-pressed="false"><div class="ico">📷</div><h3>Caméra IP</h3><p class="pistes">Réseau · données · protocole · sécurité · usage.</p></button>
-<button type="button" class="object" data-obj="Imprimante 3D" aria-pressed="false"><div class="ico">🖨️</div><h3>Imprimante 3D</h3><p class="pistes">Modélisation · fabrication · matériaux · essais · amélioration.</p></button>
-</div>
-<p class="choice" id="choiceLine">Aucun objet choisi pour l'instant. Si le formateur vous remet un autre objet, notez-le en haut de la fiche groupe.</p>
-</div></section>
-
-<section class="section" id="atelier">
-<h2>Déroulé</h2>
-<ol class="frise">
-<li><a href="#e1"><span class="n">Étape 1 · 0–10'</span><strong>Esquisser</strong><span>Votre séquence, sans le programme</span></a></li>
-<li><a href="#e2"><span class="n">Étape 2 · 10–35'</span><strong>Cartographier</strong><span>Sur les 38 repères de 3e</span></a></li>
-<li><a href="#e3"><span class="n">Étape 3 · 35–55'</span><strong>Graduer</strong><span>Une tâche en 5e, 4e, 3e</span></a></li>
-<li><a href="#e4"><span class="n">Étape 4 · 55–80'</span><strong>Reconcevoir</strong><span>La séquence version 3e</span></a></li>
-<li><a href="#e5"><span class="n">Étape 5 · 80–90'</span><strong>Partager</strong><span>Besoins et bilan</span></a></li>
-</ol>
-<p class="muted" style="margin:6px 0 0">Le formateur annonce le passage d'une étape à la suivante. Toutes les consignes restent consultables à tout moment.</p>
-<div class="toolbar"><button class="btn alt" type="button" id="openAll">Tout déplier</button><button class="btn alt" type="button" id="closeAll">Tout replier</button></div>
-
-<details class="step" id="e1" open>
-<summary><span class="badge">1</span><span class="s-title">Esquisser votre séquence<small>Avec l'objet, sans le programme</small></span><span class="s-time">0–10 min</span></summary>
-<div class="s-body">
-<div class="box consigne"><h4>Consigne</h4><span class="chosen none" data-chosen>Objet : à choisir</span><ul>
-<li>Observez et manipulez l'objet remis à votre groupe (<a href="#objets">voir les objets</a>).</li>
-<li>Esquissez la séquence de 3e que vous mèneriez <strong>aujourd'hui</strong> avec cet objet&nbsp;: une problématique, puis 3 ou 4 séances en titres.</li>
-<li>Pour chaque séance, notez sur post-it ce que l'élève apprend, en commençant par « L'élève apprend à… ». Une idée par post-it.</li>
-<li>Ne consultez ni le BO ni les cartes&nbsp;: c'est votre pratique actuelle qui nous intéresse.</li>
-</ul></div>
-<div class="box produire"><h4>À produire</h4>Cadre 1 de la fiche groupe&nbsp;: problématique, séances, 8 à 15 post-it d'apprentissages.</div>
-<div class="box reussi"><h4>C'est réussi si…</h4>la problématique est formulée comme une question posée aux élèves et chaque séance vise au moins un apprentissage.</div>
-<div class="ress">Ressources : <a href="#objets">choisir l'objet</a> · <a href="fiche-groupe.html">fiche groupe, cadre 1</a></div>
-</div>
-</details>
-
-<details class="step" id="e2">
-<summary><span class="badge">2</span><span class="s-title">Cartographier votre séquence<small>Sur les 38 repères de 3e</small></span><span class="s-time">10–35 min</span></summary>
-<div class="s-body">
-<div class="box consigne"><h4>Consigne</h4><ul>
-<li>Étalez les 38 cartes en trois zones&nbsp;: OST, SFC, CCRI.</li>
-<li>Placez chaque post-it sur le repère qu'il travaille <strong>réellement</strong>. Une activité qui ne fait qu'effleurer un repère ne compte pas.</li>
-<li>Mettez de côté les post-it sans place et notez pourquoi&nbsp;: attendu d'un autre niveau&nbsp;? activité plutôt qu'apprentissage&nbsp;? formulation trop générale&nbsp;? hors programme&nbsp;?</li>
-<li>Comptez les thèmes que votre séquence associe, puis repérez 3 cartes vides qui vous interrogent&nbsp;: votre objet permettrait-il de les travailler&nbsp;?</li>
-</ul></div>
-<div class="box produire"><h4>À produire</h4>Cadre 2&nbsp;: repères visés, nombre de thèmes associés, post-it mis de côté (avec la raison), 3 cartes vides révélatrices.</div>
-<div class="box reussi"><h4>C'est réussi si…</h4>chaque post-it est placé ou mis de côté avec une raison, et vous savez dire combien de thèmes votre séquence associe. Le guide d'accompagnement recommande d'en associer au moins deux.</div>
-<div class="ress">Ressources : <a href="cartes-3e.html">les 38 repères de 3e</a> (cliquez sur une carte pour voir les connaissances associées) · <a href="fiche-groupe.html">fiche groupe, cadre 2</a></div>
-</div>
-</details>
-
-<details class="step" id="e3">
-<summary><span class="badge">3</span><span class="s-title">Graduer une tâche en 5e, 4e et 3e<small>Comprendre la progressivité en la construisant</small></span><span class="s-time">35–55 min</span></summary>
-<div class="s-body">
-<div class="box consigne"><h4>Consigne</h4><ol>
-<li>Choisissez un repère de 3e visé par votre séquence.</li>
-<li>Rédigez la consigne élève de la <strong>même tâche</strong>, sur votre objet, en 5e, en 4e et en 3e.</li>
-<li>Pour chaque niveau, précisez ce qui est fourni à l'élève, ce qu'il produit et le critère de réussite.</li>
-<li>Vérifiez votre gradation avec le jeu de progression correspondant (A, B, C ou D), puis nommez les axes de progressivité que vous avez utilisés.</li>
-</ol>
-<div class="axes"><span class="tag">autonomie : fourni → choisi → élaboré</span><span class="tag">objet → système</span><span class="tag">qualitatif → quantitatif</span><span class="tag">langage naturel → modèles</span><span class="tag">identifier → argumenter</span></div>
-</div>
-<div class="box produire"><h4>À produire</h4>Cadre 3&nbsp;: trois consignes (5e, 4e, 3e) et les axes de progressivité nommés.</div>
-<div class="box reussi"><h4>C'est réussi si…</h4>le passage d'un niveau à l'autre ne repose pas seulement sur un changement de verbe, mais sur ce que l'élève doit décider ou construire lui-même.</div>
-<div class="ress">Ressources : <a href="cartes-3e.html">les 38 repères</a> · <a href="jeux-progression.html">jeux de progression A–D</a> (pour vérifier, pas pour deviner) · <a href="fiche-groupe.html">fiche groupe, cadre 3</a></div>
-</div>
-</details>
-
-<details class="step" id="e4">
-<summary><span class="badge">4</span><span class="s-title">Reconcevoir la séquence version 3e<small>Ce qui change dans votre enseignement</small></span><span class="s-time">55–80 min</span></summary>
-<div class="s-body">
-<div class="box consigne"><h4>Consigne</h4><p style="margin:0 0 6px">Réécrivez votre séquence en intégrant ce que vous avez découvert. Elle doit comporter&nbsp;:</p><ul>
-<li>une problématique ancrée dans un enjeu de société&nbsp;;</li>
-<li>au moins deux thèmes du programme associés&nbsp;;</li>
-<li>la démarche choisie (investigation, résolution de problème, projet)&nbsp;;</li>
-<li>un temps de structuration des connaissances&nbsp;;</li>
-<li>une trace évaluable&nbsp;: un repère de 3e et le critère observable de sa réussite.</li>
-</ul>
-<p style="margin:10px 0 4px"><strong>Relisez-la avec ces questions&nbsp;:</strong></p><ol>
-<li>Dans chaque activité, qu'est-ce qui est encore <strong>fourni</strong> à l'élève alors que la 3e attend qu'il le choisisse ou l'élabore&nbsp;?</li>
-<li>Votre objet est-il étudié comme un objet isolé ou comme un élément d'un <strong>système</strong>&nbsp;?</li>
-<li>Les cartes restées vides à l'étape 2 trouvent-elles une place&nbsp;?</li>
-</ol></div>
-<div class="box produire"><h4>À produire</h4>Cadre 4&nbsp;: la séquence version 3e.</div>
-<div class="box reussi"><h4>C'est réussi si…</h4>un collègue qui la lit peut dire quels repères de 3e sont travaillés, lesquels sont évalués, et comment.</div>
-<div class="ress">Ressources : <a href="cartes-3e.html#vue">vue d'ensemble des 9 compétences</a> · <a href="cartes-3e.html">les 38 repères</a> · <a href="fiche-groupe.html">fiche groupe, cadre 4</a></div>
-</div>
-</details>
-
-<details class="step" id="e5">
-<summary><span class="badge">5</span><span class="s-title">Partager et faire le bilan<small>Les besoins du groupe deviennent le programme de la formation</small></span><span class="s-time">80–90 min</span></summary>
-<div class="s-body">
-<div class="box consigne"><h4>Consigne</h4><ul>
-<li>Chaque groupe annonce la transformation principale entre sa séquence de départ et sa séquence révisée.</li>
-<li>Il annonce ensuite ses cartes restées vides et 2 ou 3 besoins de formation. Le formateur les reporte sur le thermomètre collectif, qui compte combien de groupes ont laissé chaque carte vide.</li>
-<li>Individuellement, complétez les trois phrases du cadre 5&nbsp;:<br>
-<em>Ce qui m'a surpris dans le programme de 3e… · Un contenu que je maîtrise peu aujourd'hui… · Une pratique que je vais faire évoluer…</em></li>
-</ul></div>
-<div class="box produire"><h4>À produire</h4>Les besoins du groupe (thermomètre) et vos trois phrases, conservées sur la fiche jusqu'à la fin de la formation.</div>
-<div class="box reussi"><h4>C'est réussi si…</h4>chaque besoin annoncé est relié à une carte ou à une difficulté rencontrée pendant l'atelier.</div>
-<div class="ress">Ressources : <a href="fiche-groupe.html">fiche groupe, cadre 5</a> · <a href="cartes-3e.html">les 38 repères</a> (pour nommer vos cartes vides)</div>
-</div>
-</details>
+<section data-ecran="1" hidden>
+<div class="titre"><span class="n">1</span><h1 tabindex="-1">Esquisser votre séquence<small>Avec l'objet, sans le programme</small></h1><span class="tag">0–10 min</span></div>
+<div class="tete"><div class="cons"><h2>Ce que vous faites</h2><ul><li>Observez et manipulez votre objet : <strong data-objet></strong>.</li><li>Esquissez la séquence de 3e que vous mèneriez <strong>aujourd'hui</strong> avec cet objet.</li><li>Pour chaque séance, notez ce que l'élève apprend.</li><li>Ne consultez pas le BO : c'est votre pratique actuelle qui nous intéresse.</li></ul></div>
+<div class="reus"><h2>C'est réussi si…</h2><p>la problématique est une question posée aux élèves et chaque séance vise au moins un apprentissage.</p></div></div>
+<div class="saisie">
+<h2><label for="f-pb">Votre problématique</label></h2><textarea id="f-pb" data-f="problematique" rows="2"></textarea>
+<h2><label for="f-se">Vos séances</label></h2><p class="muted" style="margin:0 0 6px">Un titre par ligne : S1, S2, S3…</p><textarea id="f-se" data-f="seances" rows="4"></textarea>
+<h2>Ce que l'élève apprend</h2><p class="muted" style="margin:0 0 6px">Une idée par ligne. Écrivez-en autant que vous voulez.</p>
+<p class="muted" id="ancien" hidden>Des repères ont déjà été notés à la main sur la fiche. Ils seront remplacés dès que vous écrirez une ligne ici.</p>
+<div id="rows"></div><div class="bar"><button class="b" type="button" id="add">Ajouter une ligne</button><button class="b" type="button" data-undo="1">Annuler la dernière action</button></div></div>
 </section>
 
-<section class="section" id="sequences-ia"><div class="panel">
-<h2>Séances générées par l’IA</h2>
-<p class="ia-note"><strong>Séquences générées par l’IA (Claude) à partir des fiches groupes de l’atelier.</strong> Chaque fichier est autonome : espace élève, mode enseignant (corrigés, grilles, traçabilité des compétences), sauvegarde locale. Ce sont des propositions de travail à relire, adapter et tester avant usage en classe : les objets, valeurs et modèles cités sont en partie fictifs et signalés comme tels.</p>
-<div class="seqs-ia"><a class="seq-ia" href="sequences-ia/robot-aspirateur.html"><span class="ico" aria-hidden="true">🤖</span><span class="k">Aspirateur robot · 7 séances</span><h3>Robot aspirateur : ni téléphone, ni queue de chat !</h3><p>Comment être sûr que le robot aspirateur n’attrape ni votre téléphone ni la queue du chat ?</p><p class="rep">OST21 · SFC13 · SFC14 · CCRI31 · OST33</p><span class="grp">Groupe « triange rectangle BSL »</span><span class="go">Ouvrir la séquence →</span></a><a class="seq-ia" href="sequences-ia/imprimante-3d.html"><span class="ico" aria-hidden="true">🖨️</span><span class="k">Imprimante 3D · 7 séances</span><h3>Imprimerie, imprimante, 3D… et après ?</h3><p>Quelle imprimante pour répondre aux besoins de demain ?</p><p class="rep">OST11 · OST13 · SFC12 · SFC21 · SFC22 · OST33 · CCRI12</p><span class="grp">Groupe 3</span><span class="go">Ouvrir la séquence →</span></a><a class="seq-ia" href="sequences-ia/camera-ip.html"><span class="ico" aria-hidden="true">📷</span><span class="k">Caméra IP · 8 séances</span><h3>Être présent chez soi tout en étant absent</h3><p>Léa veut vérifier que son chat va bien pendant son absence : comment être présent chez soi tout en étant absent ?</p><p class="rep">OST33 · SFC11 · SFC13 · SFC17 · SFC18 · CCRI18 · OST15</p><span class="grp">Groupe « Caméra IP »</span><span class="go">Ouvrir la séquence →</span></a><a class="seq-ia" href="sequences-ia/trottinette-electrique.html"><span class="ico" aria-hidden="true">🛴</span><span class="k">Trottinette électrique · 7 séances</span><h3>La trottinette électrique : de la batterie à la roue</h3><p>Comment l’énergie est-elle stockée, convertie et transmise jusqu’à la roue, et comment améliorer les performances sans sortir du cadre légal ?</p><p class="rep">SFC11 · OST34 · CCRI11</p><span class="grp">Groupe BRUFRAN</span><span class="go">Ouvrir la séquence →</span></a></div>
-<p style="margin:12px 0 0"><a class="btn alt" href="sequences-ia/index.html">Voir la rubrique complète</a></p>
-</div></section>
+<section data-ecran="2" hidden>
+<div class="titre"><span class="n">2</span><h1 tabindex="-1">Cartographier votre séquence<small>Sur les 38 repères de 3e</small></h1><span class="tag">10–35 min</span></div>
+<div class="tete"><div class="cons"><h2>Ce que vous faites</h2><ul><li>Prenez vos idées une par une. Pour chacune, cliquez sur <strong>toutes les cartes</strong> des repères réellement travaillés : il peut y en avoir plusieurs.</li><li>Si aucune carte ne convient, cliquez sur la raison.</li><li>Choisissez ensuite les repères qui manquent à votre séquence.</li></ul></div>
+<div class="reus"><h2>C'est réussi si…</h2><p>chaque idée est placée ou mise de côté avec une raison, et votre séquence associe au moins deux thèmes, comme le recommande le guide d'accompagnement.</p></div></div>
+<div class="onglets" id="phases"></div>
+<div class="duo"><aside id="fiche"><h2>Notre fiche</h2><p id="hint" aria-live="polite"></p><ol id="lines"></ol></aside>
+<div><div class="top" id="filt"></div><p id="count" class="muted"></p><div id="deck"></div></div></div>
+</section>
 
-<section class="section"><p class="muted" style="margin:0">Textes de référence, à lire après l'atelier : <a href="https://www.education.gouv.fr/bo/2024/Hebdo9/MENE2402802A" target="_blank" rel="noopener">programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)</a> · <a href="https://eduscol.education.gouv.fr/sites/default/files/document/guide-daccompagnement-du-programme-de-technologie-mai-2024pdf-106860.pdf" target="_blank" rel="noopener">guide d'accompagnement (mai 2024)</a>.</p></section>
+<section data-ecran="3" hidden>
+<div class="titre"><span class="n">3</span><h1 tabindex="-1">Graduer une activité en 5e, 4e et 3e<small>À partir d'une activité de votre séquence</small></h1><span class="tag">35–55 min</span></div>
+<div class="tete"><div class="cons"><h2>Ce que vous faites</h2><ul><li>Choisissez une activité <strong>dans votre séquence</strong>.</li><li>Décrivez cette même activité en 5e, en 4e, puis en 3e, en répondant à quatre questions.</li><li>Vérifiez avec un jeu de progression, puis cochez ce qui change de la 5e à la 3e.</li></ul><p style="margin:8px 0 0"><strong>Pourquoi ?</strong> Votre séquence est prévue pour la 3e. En la comparant à la 5e et à la 4e, vous voyez ce qui est vraiment du niveau 3e. La version 3e vous servira à l'étape 4.</p></div>
+<div class="reus"><h2>C'est réussi si…</h2><p>d'un niveau à l'autre, on ne change pas seulement le verbe, mais ce que l'élève doit décider ou construire lui-même.</p></div></div>
+<div class="saisie"><h2>De quelle activité partez-vous ?</h2><p class="muted" style="margin:0 0 6px">Cliquez sur une activité.</p><div id="depart"></div>
+<h2><label for="repere">Le repère de 3e travaillé par cette activité</label></h2><select id="repere"></select></div>
+<div class="saisie"><h2>La même activité, trois niveaux</h2><p class="partir" id="partir"></p><p class="muted" style="margin:0 0 10px">Répondez aux quatre questions pour chaque niveau. Lisez ensuite chaque ligne de gauche à droite : vous voyez ce qui change de la 5e à la 3e.</p>
+<div class="grad"><div class="gt"></div><div class="gt">En 5e</div><div class="gt">En 4e</div><div class="gt">En 3e</div>
+<div class="gq"><strong>Que demandez-vous à l'élève ?</strong><span>La consigne, avec les mots que vous utiliseriez en classe.</span></div><div class="gc" data-l="En 5e"><textarea data-g="5a" rows="3" aria-label="En 5e : Que demandez-vous à l'élève ?"></textarea></div><div class="gc" data-l="En 4e"><textarea data-g="4a" rows="3" aria-label="En 4e : Que demandez-vous à l'élève ?"></textarea></div><div class="gc" data-l="En 3e"><textarea data-g="3a" rows="3" aria-label="En 3e : Que demandez-vous à l'élève ?"></textarea></div>
+<div class="gq"><strong>Que lui donnez-vous ?</strong><span>Par exemple : un protocole, du matériel, un schéma, un programme à compléter.</span></div><div class="gc" data-l="En 5e"><textarea data-g="5b" rows="3" aria-label="En 5e : Que lui donnez-vous ?"></textarea></div><div class="gc" data-l="En 4e"><textarea data-g="4b" rows="3" aria-label="En 4e : Que lui donnez-vous ?"></textarea></div><div class="gc" data-l="En 3e"><textarea data-g="3b" rows="3" aria-label="En 3e : Que lui donnez-vous ?"></textarea></div>
+<div class="gq"><strong>Que doit-il vous rendre ?</strong><span>Par exemple : des mesures, un schéma, un texte, son propre protocole.</span></div><div class="gc" data-l="En 5e"><textarea data-g="5c" rows="3" aria-label="En 5e : Que doit-il vous rendre ?"></textarea></div><div class="gc" data-l="En 4e"><textarea data-g="4c" rows="3" aria-label="En 4e : Que doit-il vous rendre ?"></textarea></div><div class="gc" data-l="En 3e"><textarea data-g="3c" rows="3" aria-label="En 3e : Que doit-il vous rendre ?"></textarea></div>
+<div class="gq"><strong>À quoi voyez-vous qu'il a réussi ?</strong><span>Un signe précis que vous pouvez observer dans son travail.</span></div><div class="gc" data-l="En 5e"><textarea data-g="5d" rows="3" aria-label="En 5e : À quoi voyez-vous qu'il a réussi ?"></textarea></div><div class="gc" data-l="En 4e"><textarea data-g="4d" rows="3" aria-label="En 4e : À quoi voyez-vous qu'il a réussi ?"></textarea></div><div class="gc" data-l="En 3e"><textarea data-g="3d" rows="3" aria-label="En 3e : À quoi voyez-vous qu'il a réussi ?"></textarea></div></div></div>
+<details class="plus"><summary>Voir un exemple : l'autonomie de la trottinette (OST34)</summary><div class="grad ex"><div class="gt"></div><div class="gt">En 5e</div><div class="gt">En 4e</div><div class="gt">En 3e</div>
+<div class="gq"><strong>Que demandez-vous à l'élève ?</strong></div><div class="gc" data-l="En 5e">« Mesure l'autonomie de deux trottinettes et compare-les. »</div><div class="gc" data-l="En 4e">« Choisis les appareils de mesure, puis mesure l'autonomie. »</div><div class="gc" data-l="En 3e">« Définis un protocole pour mesurer l'autonomie, puis mets-le en œuvre. »</div>
+<div class="gq"><strong>Que lui donnez-vous ?</strong></div><div class="gc" data-l="En 5e">Le protocole et les appareils de mesure.</div><div class="gc" data-l="En 4e">Le protocole et plusieurs appareils, à lui de choisir.</div><div class="gc" data-l="En 3e">La trottinette et le matériel. Pas de protocole.</div>
+<div class="gq"><strong>Que doit-il vous rendre ?</strong></div><div class="gc" data-l="En 5e">Ses mesures et une phrase de comparaison.</div><div class="gc" data-l="En 4e">Les appareils choisis, avec ses raisons, et ses mesures.</div><div class="gc" data-l="En 3e">Son protocole, ses mesures et sa conclusion.</div>
+<div class="gq"><strong>À quoi voyez-vous qu'il a réussi ?</strong></div><div class="gc" data-l="En 5e">Il a suivi le protocole et sa comparaison s'appuie sur ses mesures.</div><div class="gc" data-l="En 4e">Les appareils choisis conviennent à ce qu'il doit mesurer.</div><div class="gc" data-l="En 3e">Un autre groupe peut suivre son protocole et trouver un résultat proche.</div></div><p style="margin:10px 0 0"><strong>Ce qui change :</strong> l'élève décide davantage. On lui donne de moins en moins, il construit de plus en plus.</p></details>
+<details class="plus"><summary>Vérifier avec un jeu de progression</summary><p class="muted" style="margin:0 0 10px">À ouvrir après avoir rédigé. Indiquez à quel niveau correspond chaque attendu, puis comparez avec le programme.</p><div class="onglets" id="jchoix"></div><div class="jeu" id="jeu"></div><div class="bar"><button class="b" type="button" id="jvoir">Comparer avec le programme</button></div></details>
+<div class="saisie"><h2>Qu'est-ce qui change entre la 5e et la 3e ?</h2><p class="muted" style="margin:0 0 10px">Relisez votre tableau ligne par ligne, puis cochez ce qui change dans votre activité. Plusieurs réponses sont possibles.</p><div id="axes"></div>
+<label class="l" for="f-axes" style="margin-top:14px">Autres évolutions que vous identifiez entre la 5e et la 3e</label><textarea id="f-axes" rows="2"></textarea></div>
+</section>
 
-<div class="footer">Atelier d'ouverture · Nouveau programme de technologie du cycle 4, en vigueur en 3e à la rentrée 2026-2027. <span class="trainer-link">· <a href="formateur.html">Espace formateur</a></span></div>
+<section data-ecran="4" hidden>
+<div class="titre"><span class="n">4</span><h1 tabindex="-1">Reconcevoir la séquence pour la 3e<small>Ce qui change dans votre enseignement</small></h1><span class="tag">55–80 min</span></div>
+<div class="tete"><div class="cons"><h2>Ce que vous faites</h2><p style="margin:0 0 4px">Réécrivez votre séquence avec ce que vous avez découvert. Elle doit comporter :</p><ul><li>une problématique ancrée dans un enjeu de société ;</li><li>au moins deux thèmes du programme associés ;</li><li>la démarche choisie : investigation, résolution de problème ou projet ;</li><li>un temps de structuration des connaissances ;</li><li>une trace évaluable : un repère de 3e et le critère observable de sa réussite.</li></ul></div>
+<div class="reus"><h2>C'est réussi si…</h2><p>un collègue qui la lit peut dire quels repères de 3e sont travaillés, lesquels sont évalués, et comment.</p></div></div>
+<div class="rappel" id="rappel4"></div>
+<div class="saisie"><h2><label for="f-seq">Votre séquence pour la 3e</label></h2><textarea id="f-seq" data-f="sequence"></textarea><div class="bar"><button class="b" type="button" id="reprendre">Partir de notre première séquence</button></div></div>
+<div class="saisie"><h2>Relisez-la avec ces trois questions</h2><ol style="margin:0;padding-left:22px"><li>Dans chaque activité, qu'est-ce qui est encore <strong>fourni</strong> à l'élève alors que la 3e attend qu'il le choisisse ou l'élabore ?</li><li>Votre objet est-il étudié comme un objet isolé ou comme un élément d'un <strong>système</strong> ?</li><li>Les repères qui manquaient trouvent-ils une place ?</li></ol></div>
+</section>
+
+<section data-ecran="5" hidden>
+<div class="titre"><span class="n">5</span><h1 tabindex="-1">Partager et faire le bilan<small>Ce qui a changé dans votre séquence</small></h1><span class="tag">80–90 min</span></div>
+<div class="tete"><div class="cons"><h2>Ce que vous faites</h2><ul><li>Annoncez ce qui a le plus changé entre votre première séquence et la nouvelle.</li><li>Annoncez les repères qui manquaient. Le formateur les relève pour toute la salle.</li><li>Complétez les trois phrases de bilan.</li></ul></div>
+<div class="reus"><h2>C'est réussi si…</h2><p>vous savez dire ce que vous avez changé, et quel repère de 3e vous y a conduits.</p></div></div>
+<div class="rappel" id="rappel5"></div>
+<div class="saisie"><h2><label for="f-su">Ce qui m'a surpris dans le programme de 3e…</label></h2><textarea id="f-su" data-f="surpris" rows="2"></textarea>
+<h2><label for="f-ma">Un contenu que je maîtrise peu aujourd'hui…</label></h2><textarea id="f-ma" data-f="maitrise" rows="2"></textarea>
+<h2><label for="f-pr">Une pratique que je vais faire évoluer…</label></h2><textarea id="f-pr" data-f="pratique" rows="2"></textarea></div>
+</section>
+
+<section data-ecran="6" hidden>
+<div class="titre"><h1 tabindex="-1">Votre fiche<small>Relisez-la, puis envoyez-la au formateur en bas de page</small></h1></div>
+<div class="saisie recap" id="recapVu"></div><pre id="recap" hidden></pre>
+<div class="bar"><a class="b" href="fiche-groupe.html">Imprimer ou enregistrer la fiche</a></div>
+<details class="plus"><summary>Pour aller plus loin : quatre séquences générées par l'IA</summary><p style="margin:0">Séquences générées par l'IA (Claude) à partir de fiches groupes de l'atelier. Ce sont des propositions à relire, adapter et tester avant usage en classe : les objets, valeurs et modèles cités sont en partie fictifs et signalés comme tels.</p><div class="seqs">
+<a href="sequences-ia/robot-aspirateur.html"><b>Robot aspirateur : ni téléphone, ni queue de chat !</b>7 séances · OST21, SFC13, SFC14, CCRI31, OST33</a>
+<a href="sequences-ia/imprimante-3d.html"><b>Imprimerie, imprimante, 3D… et après ?</b>7 séances · OST11, OST13, SFC12, SFC21, SFC22, OST33, CCRI12</a>
+<a href="sequences-ia/camera-ip.html"><b>Être présent chez soi tout en étant absent</b>8 séances · OST33, SFC11, SFC13, SFC17, SFC18, CCRI18, OST15</a>
+<a href="sequences-ia/trottinette-electrique.html"><b>La trottinette électrique : de la batterie à la roue</b>7 séances · SFC11, OST34, CCRI11</a></div></details>
+<details class="plus"><summary>Les textes officiels, à lire maintenant</summary><p style="margin:0"><a href="https://www.education.gouv.fr/bo/2024/Hebdo9/MENE2402802A" target="_blank" rel="noopener">Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)</a><br><a href="https://eduscol.education.gouv.fr/sites/default/files/document/guide-daccompagnement-du-programme-de-technologie-mai-2024pdf-106860.pdf" target="_blank" rel="noopener">Guide d'accompagnement (mai 2024)</a></p></details>
+</section>
+
+<div class="suite"><button class="b" type="button" id="retour">← Revenir</button><span class="muted" id="etat" aria-live="polite"></span><button class="b go" type="button" id="valider"></button></div>
+<dialog id="dlg" aria-labelledby="dt"><span id="dc"></span><h2 id="dt"></h2><h3>Connaissances associées</h3><ul id="dk"></ul><h3>Ressources</h3><ul id="dl"></ul><p class="muted" style="font-size:14px">La liste officielle est établie par rubrique pour tout le cycle 4, et non carte par carte.</p><button class="b go" type="button" id="dx">Fermer</button></dialog>
+<footer class="footer">Atelier d'ouverture · les 38 repères reprennent mot pour mot la colonne 3e du BO n° 9 du 29 février 2024. · <a href="formateur.html" style="color:inherit">Espace formateur</a></footer>
 </main>
 <script>
-const steps=[...document.querySelectorAll('details.step')];
-document.getElementById('openAll').onclick=()=>steps.forEach(d=>d.open=true);
-document.getElementById('closeAll').onclick=()=>steps.forEach(d=>d.open=false);
-function openFromHash(){const t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}}
-document.querySelectorAll('.frise a').forEach(a=>a.addEventListener('click',()=>setTimeout(openFromHash,0)));
-window.addEventListener('hashchange',openFromHash);openFromHash();
-const KEY='atelier_ouverture_objet';
-function setObj(name){
-  document.querySelectorAll('.object').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.obj===name)));
-  const line=document.getElementById('choiceLine');
-  document.querySelectorAll('[data-chosen]').forEach(el=>{el.textContent=name?'Objet : '+name:'Objet : à choisir';el.classList.toggle('none',!name)});
-  line.textContent=name?'Objet de votre groupe : '+name+'. Notez-le en haut de la fiche groupe, puis passez à l\'étape 1.':'Aucun objet choisi pour l\'instant. Si le formateur vous remet un autre objet, notez-le en haut de la fiche groupe.';
-  try{name?localStorage.setItem(KEY,name):localStorage.removeItem(KEY)}catch(e){}
+(()=>{
+/* c : code du repère, x : texte du BO, k : connaissances associées (reprises de cartes-3e.html) */
+const R=[
+{"c": "OST11", "x": "Identifier les innovations de rupture qui sont attachées à l'évolution d'un OST", "k": ["Invention, innovation et évolution des besoins", "Famille et lignée d’objets ou systèmes techniques", "Fonction technique et principe technique"], "p": 4, "b": [["OST1a", "Invention et innovation"], ["OST1c", "Famille et lignée"]], "t": "Famille et lignée"},
+{"c": "OST12", "x": "Mettre en relation une découverte scientifique avec ses développements technologiques et leurs effets sur la société", "k": ["Invention, innovation et évolution des besoins", "Fonction technique et principe technique", "Incidences des innovations sur les usages et la société"], "p": 4, "b": [["OST1a", "Évolution des besoins"], ["OST1b", "Fonction et principe techniques"]], "t": "Famille et lignée"},
+{"c": "OST13", "x": "Exprimer dans un argumentaire court l'incidence d'un OST sur la société", "k": ["Contraintes sociétales et développement durable", "Incidences sociétales des technologies", "Biais et effets de l’usage d’une intelligence artificielle"], "p": 4, "b": [["OST1f", "Incidences sociétales et biais de l’IA"], ["OST1d", "Contraintes sociétales"]], "t": "L’intelligence artificielle"},
+{"c": "OST14", "x": "Exprimer dans un argumentaire court l'incidence des contraintes sociétales sur les OST", "k": ["Contraintes sociétales dans l’évolution des OST", "Évolution des besoins : invention, innovation et développement durable", "Incidences sociétales des usages technologiques"], "p": 4, "b": [["OST1d", "Contraintes sociétales"], ["OST1a", "Évolution des besoins"]], "t": "Cycle de vie d’un objet · L’incidence environnementale"},
+{"c": "OST15", "x": "Exprimer dans un argumentaire court le rôle du développement stratégique du numérique au sein de la société et des environnements professionnels (ou des métiers)", "k": ["Systèmes d’information, fichiers, dossiers et arborescences", "Flux et stockage des données : incidences", "Cybersécurité : données personnelles, traces numériques, identification et authentification", "Cyberviolence, propriété intellectuelle et usage détourné"], "p": 4, "b": [["OST1k", "Flux, stockage et réseaux d’information"], ["OST1l", "Cybersécurité"], ["OST1m", "Cyberviolence"]], "t": "Cybersécurité et cyberviolence"},
+{"c": "OST21", "x": "Décrire l'expérience de l'utilisateur d'un OST à l'aide de modes de représentation choisis", "k": ["Interacteurs extérieurs : usagers, données, autres objets et environnement", "Modes de représentation : croquis, schéma, graphique, algorithme et modélisation", "Contraintes et exigences ; ergonomie liée à l’usage"], "p": 5, "b": [["OST2a", "Interacteurs extérieurs"], ["OST2b", "Modes de représentation"], ["OST2d", "Ergonomie"]], "t": "Cahier des charges · Contraintes et interacteurs"},
+{"c": "OST31", "x": "Établir une liste d'OST possibles en vue de répondre à un besoin", "k": ["Critères de choix d’un OST : qualité, efficacité énergétique, durabilité, recyclabilité", "Documentation technique et notice : composantes et organisation", "Besoins, cycle de vie et développement durable"], "p": 6, "b": [["OST3a", "Notice et documentation technique"], ["OST3e", "Critères de choix"]], "t": "Notice"},
+{"c": "OST32", "x": "Choisir un OST et argumenter ce choix en prenant en compte son cycle de vie et les trois piliers du développement durable", "k": ["Les trois piliers du développement durable et le cycle de vie d’un OST", "Impacts environnementaux : air, eau, sol et santé", "Critères de choix : durabilité, recyclabilité et efficacité énergétique"], "p": 6, "b": [["OST3d", "Développement durable et cycle de vie"], ["OST3c", "Impacts environnementaux"]], "t": "Cycle de vie d’un objet · L’incidence environnementale"},
+{"c": "OST33", "x": "Évaluer les OST selon des exigences ou des critères identifiés (caractéristiques, performances, coût, indice de réparabilité)", "k": ["Critères de choix : qualité, durabilité, efficacité énergétique et recyclabilité", "Indice énergétique et indice de réparabilité", "Notice et documentation technique ; exigences et critères de comparaison"], "p": 6, "b": [["OST3b", "Indices énergétique et de réparabilité"], ["OST3e", "Critères de choix"]], "t": "Cahier des charges · Critères de choix et de performance"},
+{"c": "OST34", "x": "Définir et mettre en œuvre un protocole pour mesurer une caractéristique, une performance d'un OST", "k": ["Critères de performance d’un OST", "Grandeurs mesurables (par exemple vitesse et autonomie énergétique)", "Mesure et comparaison à partir d’un protocole"], "p": 6, "b": [["OST3f", "Critères de performance et grandeurs"]], "t": "Grandeurs mesurées · Protocole"},
+{"c": "SFC11", "x": "Élaborer, à l'aide d'un schéma bloc, la chaîne d'énergie d'un OST", "k": ["Formes d’énergie : électrique, cinétique, potentielle, thermique et lumineuse", "Conversions d’énergie : moteur électrique, lampe, radiateur, génératrice et vérin", "Fonctions de la batterie, du relais et de l’interrupteur", "Transmission et transformation de mouvements : engrenages, courroies et chaînes"], "p": 8, "b": [["SFC1a", "Formes d’énergie"], ["SFC1b", "Conversions d’énergie"], ["SFC1c", "Constituants de la chaîne d’énergie"], ["SFC1d", "Transmissions de mouvement"]], "t": "Chaîne d’énergie"},
+{"c": "SFC12", "x": "Justifier le choix d'un matériau et de son procédé de mise en forme au regard des contraintes techniques et environnementales", "k": ["Caractéristiques et propriétés des principaux matériaux", "Caractéristiques des procédés de mise en forme disponibles au laboratoire", "Cycle de vie d’un OST et incidence environnementale"], "p": 8, "b": [["SFC1e", "Caractéristiques des matériaux"], ["SFC1f", "Procédés de mise en forme"], ["SFC1h", "Incidence environnementale"]], "t": "Caractéristique des matériaux"},
+{"c": "SFC13", "x": "Décrire un OST en caractérisant sa chaîne d'information", "k": ["Fonctions des capteurs (température, présence, distance…)", "Rôle d’un microcontrôleur", "Interface humain-machine (IHM) : boutons, afficheurs et autres composants"], "p": 9, "b": [["SFC1i", "Capteurs, microcontrôleur et IHM"]], "t": "Chaîne d’information"},
+{"c": "SFC14", "x": "Associer des grandeurs analogiques issues d'un OST à des données exploitables", "k": ["Grandeurs acquises par les capteurs", "Fonctions des capteurs, du microcontrôleur et de l’IHM", "Données exploitables issues de la chaîne d’information"], "p": 9, "b": [["SFC1i", "Capteurs et données mesurées"]], "t": "Chaîne d’information"},
+{"c": "SFC15", "x": "Représenter sous forme de données les informations de diverses natures utilisées par un OST", "k": ["Vocabulaire : objet, descripteur, collection (liste), types et données structurées", "Représentation numérique : bit, booléen, mots et nombres entiers naturels", "Traitement des données dans un tableur : calcul, filtre et tri"], "p": 9, "b": [["SFC1j", "Vocabulaire des données"], ["SFC1k", "Bit"], ["SFC1l", "Représentation numérique"]], "t": "Fichier informatique · Représentation des données"},
+{"c": "SFC16", "x": "Identifier, selon les cas, leur mise en forme, leur transmission ou leur stockage dans des fichiers (texte, image, nombre) afin de comprendre le fonctionnement de l'OST", "k": ["Types, formats et structuration des données", "Bit et représentation des booléens, mots et nombres", "Mise en forme et traitement des données dans un tableur"], "p": 9, "b": [["SFC1j", "Types et données structurées"], ["SFC1m", "Traitement par tableur"]], "t": "Tableur · Traitement des données"},
+{"c": "SFC17", "x": "Identifier et représenter la circulation d'une information dans le réseau Internet", "k": ["Distinction entre réseau local et réseau mondial (Internet)", "Rôle des terminaux, cartes réseau, liaisons, commutateurs, routeurs et serveurs", "Adresse IP et tables de routage", "Débit et ordres de grandeur associés"], "p": 9, "b": [["SFC1n", "Réseau local et Internet"], ["SFC1o", "Constituants d’un réseau"], ["SFC1p", "Adresse IP et routage"]], "t": "Réseau Internet"},
+{"c": "SFC18", "x": "Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux (activité débranchée, table de routage donnée)", "k": ["Rôle du routeur dans la communication entre réseaux", "Rôle et structure d’une adresse IP", "Rôle des tables de routage", "Réseau local et réseau mondial (Internet)"], "p": 9, "b": [["SFC1o", "Routeur et équipements réseau"], ["SFC1p", "Adresse IP et tables de routage"]], "t": "Réseau Internet"},
+{"c": "SFC21", "x": "Formuler des hypothèses expliquant le dysfonctionnement d'un objet technique", "k": ["Fiabilité, durabilité et indice de réparabilité", "Caractéristiques des composants : capteurs, actionneurs, microcontrôleurs et générateurs", "Modes de sollicitation des matériaux (flexion, torsion)"], "p": 10, "b": [["SFC2a", "Fiabilité, durabilité et réparabilité"], ["SFC2c", "Composants à remplacer"]], "t": "Indice de réparabilité · Efficacité"},
+{"c": "SFC22", "x": "Proposer un protocole de dépannage puis de réparation", "k": ["Fiabilité, durabilité et indice de réparabilité", "Caractéristiques des composants à remplacer", "Règles de sécurité ; outillage et moyens de prototypage et de fabrication"], "p": 10, "b": [["SFC2a", "Fiabilité, durabilité et réparabilité"], ["SFC2b", "Règles de sécurité"], ["SFC2c", "Composants à remplacer"]], "t": "Indice de réparabilité · Efficacité"},
+{"c": "SFC23", "x": "Réaliser le dépannage ou la réparation d'un système défectueux", "k": ["Caractéristiques des composants à remplacer", "Règles usuelles de sécurité et équipements de protection individuelle", "Outillage manuel et moyens de prototypage électronique", "Procédés d’obtention, de mise en forme et d’assemblage"], "p": 10, "b": [["SFC2b", "Sécurité en atelier"], ["SFC2c", "Composants à remplacer"], ["SFC2d", "Procédés et assemblage"]], "t": "Procédés de mise en forme"},
+{"c": "SFC24", "x": "Réaliser une pièce sur mesure pour réparer un objet technique", "k": ["Procédés d’obtention de pièces : ajout et enlèvement de matière", "Mise en forme : pliage, thermoformage ; assemblage fixe et démontable", "Moyens de production : découpe laser, usinage et fabrication additive", "Sécurité dans l’atelier et propriétés des matériaux"], "p": 10, "b": [["SFC2d", "Obtention, mise en forme et assemblage"], ["SFC2e", "Moyens de production"], ["SFC2b", "Sécurité"]], "t": "Procédés de mise en forme"},
+{"c": "SFC31", "x": "Déterminer les données utilisées et produites par un programme associé à une fonctionnalité en vue de le modifier", "k": ["Données d’entrée et de sortie d’un programme : capteurs, IHM, actionneurs, fichiers", "Variables (mots, nombres, booléens), affectations et listes", "Événements et déclenchement d’instructions"], "p": 11, "b": [["SFC3a", "Variables et affectations"], ["SFC3i", "Entrées et sorties"]], "t": "Algorithmique et programmation"},
+{"c": "SFC32", "x": "Programmer un algorithme lié à une nouvelle fonctionnalité", "k": ["Variables, affectations et opérateurs arithmétiques et logiques", "Instructions conditionnelles et itératives", "Événements, séquences d’instructions et listes", "Programmation par blocs et lien avec la programmation textuelle (fin de 3e)"], "p": 11, "b": [["SFC3b", "Opérateurs"], ["SFC3c", "Conditions"], ["SFC3d", "Itérations"], ["SFC3j", "Programmation par blocs"]], "t": "Algorithmique et programmation"},
+{"c": "SFC33", "x": "Modifier et tester le programme associé à une nouvelle fonctionnalité d'un OST", "k": ["Entrées et sorties d’un programme", "Conditions, boucles, opérateurs, variables et événements", "Programmation graphique par blocs et lien avec la programmation textuelle (fin de 3e)"], "p": 11, "b": [["SFC3i", "Entrées et sorties"], ["SFC3j", "Programmation par blocs"], ["SFC3k", "Lien blocs et texte"]], "t": "Algorithmique et programmation"},
+{"c": "CCRI11", "x": "Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées", "k": ["Diagramme de planification : tâches, durée et contraintes entre tâches", "Étapes d’un projet et rôle d’une revue de projet", "Écoconception", "À remobiliser : cycle de vie, contraintes sociétales et piliers du développement durable"], "p": 13, "b": [["CCRI1a", "Planification des tâches"], ["CCRI1b", "Étapes et revues de projet"], ["CCRI1c", "Écoconception"]], "t": "Planification"},
+{"c": "CCRI12", "x": "Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation)", "k": ["Modes de représentation : croquis, schéma, graphique, algorithme et modélisation", "Procédés de réalisation, de mise en forme et d’assemblage", "Ergonomie, exigences, interacteurs et critères", "Règles usuelles de sécurité en atelier de fabrication collaboratif"], "p": 13, "b": [["OST2b", "Modes de représentation (à remobiliser)"], ["SFC2d", "Procédés et assemblage (à remobiliser)"], ["SFC2b", "Sécurité (à remobiliser)"]], "t": "Les modes de représentation"},
+{"c": "CCRI13", "x": "Choisir un matériau constitutif d'un objet et/ou système technique", "k": ["Propriétés et modes de sollicitation : flexion et torsion", "Conductibilités électrique et thermique", "Disponibilité, valorisation et recyclage des matériaux", "Cycle de vie et empreinte carbone"], "p": 13, "b": [["SFC2g", "Sollicitations des matériaux (à remobiliser)"], ["SFC2h", "Propriétés et recyclage (à remobiliser)"], ["SFC1g", "Cycle de vie (à remobiliser)"]], "t": "Caractéristique des matériaux"},
+{"c": "CCRI14", "x": "Choisir une source d'énergie pour un OST", "k": ["Formes d’énergie : électrique, cinétique, thermique et lumineuse", "Conversions d’énergie : moteur, lampe, radiateur, génératrice et vérin"], "p": 14, "b": [["SFC1a", "Formes d’énergie (à remobiliser)"], ["SFC1b", "Conversions d’énergie (à remobiliser)"]], "t": "Energie"},
+{"c": "CCRI15", "x": "Choisir les constituants et assembler un prototype", "k": ["Fonctions de la batterie, du relais et de l’interrupteur", "Transmission du mouvement : engrenages, courroies et chaînes", "Capteurs, microcontrôleur et composants d’une IHM"], "p": 14, "b": [["SFC1c", "Batterie, relais, interrupteur (à remobiliser)"], ["SFC1d", "Transmission (à remobiliser)"], ["SFC1i", "Capteurs et IHM (à remobiliser)"]], "t": "Chaîne d’énergie"},
+{"c": "CCRI16", "x": "Modéliser une forme voulue", "k": ["Instruments de mesure", "Moyens de production : découpe laser, usinage et fabrication additive", "Règles de sécurité et de mise en œuvre dans l’atelier"], "p": 14, "b": [["CCRI1d", "Instruments de mesure"], ["SFC2e", "Moyens de production (à remobiliser)"]], "t": "Procédés de mise en forme"},
+{"c": "CCRI17", "x": "Choisir les moyens et produire la forme voulue", "k": ["Instruments de mesure", "Règles usuelles de sécurité en atelier collaboratif", "Moyens de production : découpe laser, centre d’usinage et imprimante 3D"], "p": 14, "b": [["CCRI1d", "Instruments de mesure"], ["SFC2b", "Sécurité (à remobiliser)"], ["SFC2e", "Moyens de production (à remobiliser)"]], "t": "Procédés de mise en forme"},
+{"c": "CCRI18", "x": "Interfacer deux objets techniques communicants", "k": ["Rôles des terminaux, cartes réseau, liaisons, commutateurs, routeurs et serveurs", "Composants d’une interface humain-machine (IHM) : boutons, afficheurs…"], "p": 14, "b": [["SFC1o", "Composants réseau (à remobiliser)"], ["SFC1i", "IHM (à remobiliser)"]], "t": "Réseau local · Adresse IP"},
+{"c": "CCRI21", "x": "Mettre en œuvre une simulation pour valider la tenue mécanique d'un matériau", "k": ["Modes de sollicitation des matériaux : flexion et torsion", "Indice énergétique et indice de réparabilité"], "p": 15, "b": [["SFC2g", "Sollicitations des matériaux (à remobiliser)"], ["OST3b", "Indices de performance (à remobiliser)"]], "t": "Caractéristique des matériaux"},
+{"c": "CCRI22", "x": "Proposer un protocole de test pour valider la tenue mécanique d'un matériau", "k": ["Modes de sollicitation des matériaux : flexion et torsion", "Indice énergétique et indice de réparabilité"], "p": 15, "b": [["SFC2g", "Sollicitations des matériaux (à remobiliser)"], ["OST3b", "Indices (à remobiliser)"]], "t": "Caractéristique des matériaux"},
+{"c": "CCRI23", "x": "Proposer un protocole de test pour valider le comportement et les performances d'un objet technique", "k": ["Paramètres et grandeurs mesurées associés à un protocole", "Exigences et contraintes issues d’une norme ou d’un cahier des charges"], "p": 15, "b": [["OST3f", "Grandeurs et performance (à remobiliser)"], ["OST2c", "Contraintes et cahier des charges (à remobiliser)"]], "t": "Grandeurs mesurées · Protocole"},
+{"c": "CCRI31", "x": "Élaborer ou concevoir un algorithme permettant de répondre au besoin visé, puis le traduire en un programme structuré, le tester et le mettre au point", "k": ["Connaissances du thème SFC sur l’algorithmique : variables, opérateurs, conditions, boucles, listes, événements, entrées et sorties", "Modularité : sous-programme et fonction", "Structuration d’un programme : organisation, modularité et commentaires"], "p": 16, "b": [["SFC3a", "Variables (à remobiliser)"], ["SFC3c", "Conditions (à remobiliser)"], ["SFC3d", "Itérations (à remobiliser)"], ["CCRI3e", "Modularité"], ["CCRI3f", "Structuration du programme"]], "t": "Programmation et IHM · Sous programme · Structuration d’un programme"},
+{"c": "CCRI32", "x": "Réaliser et mettre au point un programme commandant un système réel incluant une interaction entre un humain et une machine", "k": ["Connaissances du thème SFC sur l’algorithmique et la programmation", "Entrées et sorties, notamment avec capteurs, actionneurs et IHM", "Modularité : sous-programmes et fonctions", "Structuration : organisation, modularité et commentaires"], "p": 16, "b": [["SFC3i", "Entrées et sorties (à remobiliser)"], ["CCRI3e", "Sous-programmes et fonctions"], ["CCRI3f", "Organisation et commentaires"]], "t": "Programmation et IHM · Sous programme · Structuration d’un programme"}
+];
+/* Jeux de progression : textes de jeux-progression.html, niveaux du corrigé de formateur.html */
+const J={"A": {"t": "La performance des OST", "l": [["A1", "Choisir les appareils de mesure à utiliser pour mesurer une performance d'un OST à partir d'un protocole donné", "4e"], ["A2", "Définir et mettre en œuvre un protocole pour mesurer une caractéristique, une performance d'un OST", "3e"], ["A3", "Mesurer et comparer une performance d'un OST à partir d'un protocole fourni", "5e"]]}, "B": {"t": "Le dépannage et la réparation", "l": [["B1", "Réaliser une pièce sur mesure pour réparer un objet technique", "3e"], ["B2", "Réaliser une réparation en suivant un protocole fourni", "5e"], ["B3", "Remplacer une pièce défectueuse sans protocole fourni (la pièce de remplacement étant fournie)", "4e"], ["B4", "Formuler des hypothèses expliquant le dysfonctionnement d'un objet technique", "3e"], ["B5", "Repérer visuellement une pièce défectueuse", "5e"], ["B6", "Proposer un protocole permettant de vérifier l'origine d'un dysfonctionnement", "4e"], ["B7", "Proposer un protocole de dépannage puis de réparation", "3e"], ["B8", "Choisir les procédés de réalisation et les mettre en œuvre", "4e"], ["B9", "Découvrir les procédés de réalisation présents dans un atelier de fabrication collaboratif", "5e"]]}, "C": {"t": "La circulation de l'information dans un réseau", "l": [["C1", "Paramétrer une adresse IP fixe pour ajouter un objet connecté à un réseau local", "4e"], ["C2", "Identifier et représenter la circulation d'une information dans le réseau Internet", "3e"], ["C3", "Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil) et sa topologie", "5e"], ["C4", "Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux", "3e"], ["C5", "Compléter une simulation fournie pour valider le comportement d'un réseau informatique", "4e"], ["C6", "Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local", "5e"]]}, "D": {"t": "La programmation d'une nouvelle fonctionnalité", "l": [["D1", "Programmer un algorithme lié à une nouvelle fonctionnalité", "3e"], ["D2", "Modifier les paramètres d'un programme et identifier ou évaluer ses effets en termes de fonctionnalité", "5e"], ["D3", "Compléter un programme pour répondre à une fonctionnalité d'un OST", "4e"], ["D4", "Comprendre et traduire en un algorithme en langage naturel le programme associé à une fonctionnalité d'un OST", "5e"], ["D5", "Déterminer les données utilisées et produites par un programme associé à une fonctionnalité en vue de le modifier", "3e"], ["D6", "Analyser les données et en déduire des modifications à apporter au programme", "4e"]]}};
+const PDF="https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20de%20technologie%20du%20cycle%204-368016.pdf";
+const OBJ=[['🛴','Trottinette électrique','Énergie, sécurité, capteurs, maintenance'],['🤖','Aspirateur robot','Capteurs, algorithmes, déplacement, décision'],['🌦️','Station météo connectée','Mesure, données, transmission, stockage'],['🔩','Visseuse sans fil',"Chaîne d'énergie, matériaux, maintenance"],['📷','Caméra IP','Réseau, données, sécurité, usages'],['🖨️','Imprimante 3D','Modélisation, fabrication, matériaux, essais']];
+/* [réponse enregistrée, explication affichée, ancien libellé] */
+const AXES=[["L'élève décide davantage","D'abord, on lui donne tout. Ensuite, il choisit. Enfin, il construit lui-même.","L'autonomie : fourni, puis choisi, puis élaboré"],["L'élève passe de l'objet seul au système","D'abord, il étudie l'objet seul. Ensuite, il l'étudie avec tout ce qui est relié à lui : autres objets, réseau, usagers.","Le support : de l'objet au système"],["L'élève passe de la description aux valeurs","D'abord, il décrit ce qu'il voit. Ensuite, il mesure, calcule et compare des valeurs.","L'analyse : du qualitatif au quantitatif"],["L'élève passe des mots aux schémas et aux programmes","D'abord, il explique avec ses mots. Ensuite, il utilise un schéma, un algorithme ou un programme.",'Les représentations : du langage naturel aux modèles'],["L'élève justifie davantage","D'abord, il repère et il nomme. Ensuite, il explique ses choix et il argumente.","L'exigence : d'identifier à argumenter"]];
+const NOMS=['Objet','1. Esquisser','2. Cartographier','3. Graduer','4. Reconcevoir','5. Partager','Notre fiche'],ANC=['objet','etape-1','etape-2','etape-3','etape-4','etape-5','fiche'];
+const T={OST:'Les objets et les systèmes techniques, leurs usages et leurs interactions',SFC:'Structure, fonctionnement, comportement',CCRI:'Création, conception, réalisation, innovations'};
+const WHY=["Attendu d'un autre niveau","Activité plutôt qu'apprentissage",'Formulation trop générale','Hors programme'];
+/* Même enregistrement que fiche-groupe.html : ST.carto porte les lignes, les autres champs sont ceux de la fiche. */
+const K='fiche_groupe_ouverture_v1';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),th=c=>c.replace(/\d+/,''),by=c=>R.find(r=>r.c===c);
+const chip=c=>`<span class="chip ${th(c)}">${c}</span>`,neuf=()=>Math.random().toString(36).slice(2,9),L=(s,t)=>({id:neuf(),s,t,cs:[],w:null});
+let ST={},S,hist=[],flash=-1,step=2,ecran=0,jeu='A',jrep={},jvu=false,filtre='Tous',mem=null;
+const read=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return mem||{}}};
+const SE=['S1','S2','S3','S4','S5','S6','S7','S8'],done=l=>l.cs.length||l.w,full=()=>S.l.map((l,i)=>i).filter(i=>S.l[i].t.trim());
+function load(){ST=read();const c=ST.carto;S=c&&Array.isArray(c.l)?{l:c.l.map(l=>({id:typeof l.id==='string'&&/^\w+$/.test(l.id)?l.id:neuf(),s:SE.includes(l.s)?l.s:'S1',t:String(l.t||''),cs:(Array.isArray(l.cs)?l.cs:[l.c]).filter(by),w:WHY.includes(l.w)?l.w:null})),v:(c.v||[]).filter(by)}:{l:[1,2,3,4].map(n=>L('S'+n,'')),v:[]};S.on=-1;champs();const vus=new Set();S.l.forEach(l=>{if(vus.has(l.id))l.id=neuf();vus.add(l.id)});
+ if(c)keep();$('ancien').hidden=!!c||!['ost','sfc','ccri'].some(k=>ST[k])}
+function champs(){document.querySelectorAll('input[data-f],textarea[data-f]').forEach(e=>e.value=ST[e.dataset.f]||'');const g=grille();document.querySelectorAll('[data-g]').forEach(e=>e.value=g[e.dataset.g]||'')}
+/* Étape 3 : 4 questions x 3 niveaux dans ST.grad ; n5, n4 et n3 en sont le texte, pour la fiche et l'envoi. */
+const QG=[['a','Ce que nous demandons'],['b','Ce que nous donnons'],['c',"Ce que l'élève rend"],['d',"Ce qui montre qu'il a réussi"]];
+const grille=()=>ST.grad&&typeof ST.grad==='object'?ST.grad:{'5a':ST.n5||'','4a':ST.n4||'','3a':ST.n3||''};
+function graver(k,v){const g={...grille(),[k]:v},n=x=>QG.map(([q,t])=>String(g[x+q]||'').trim()&&`${t} : ${g[x+q].trim()}`).filter(Boolean).join('\n');keep({grad:g,n5:n('5'),n4:n('4'),n3:n('3')})}
+function keep(extra={}){
+ const cur={...read(),...extra},f=full();
+ if(f.length||cur.carto){
+  const use=usages();const codes=R.map(r=>r.c).filter(c=>use[c]);
+  const liste=x=>codes.filter(c=>th(c)===x).map(c=>`${c} (ligne${use[c].length>1?'s':''} ${use[c].join(', ')})`).join('\n');
+  cur.carto={l:S.l.map(({id,s,t,cs,w})=>({id,s,t,cs,w})),v:S.v};
+  cur.apprentissages=f.map(i=>{const l=S.l[i];return `${i+1}. [${l.s}] L'élève apprend à ${l.t.trim()}${l.cs.length?' → '+l.cs.join(', '):l.w?' → mis de côté':''}`}).join('\n');
+  cur.ost=liste('OST');cur.sfc=liste('SFC');cur.ccri=liste('CCRI');
+  cur.nbThemes=codes.length?String(new Set(codes.map(th)).size):'';
+  cur.manque=S.v.map(c=>`${c} : ${by(c).x}`).join('\n');
+  cur.misDeCote=f.filter(i=>S.l[i].w).map(i=>`${i+1}. ${S.l[i].t.trim()} : ${S.l[i].w}`).join('\n');
+ }
+ cur.depart=origine(cur.tache,cur);if(!cur.depart)delete cur.tache;
+ ST=mem=cur;try{localStorage.setItem(K,JSON.stringify(cur));$('etat').textContent='Enregistré sur cet ordinateur.'}catch(e){$('etat').textContent="L'enregistrement automatique est impossible dans ce navigateur."}
 }
-document.querySelectorAll('.object').forEach(b=>b.addEventListener('click',()=>{const same=b.getAttribute('aria-pressed')==='true';setObj(same?'':b.dataset.obj);if(!same){document.getElementById('e1').open=true}}));
-let saved='';try{saved=localStorage.getItem(KEY)||''}catch(e){}
-if(saved)setObj(saved);
+const copie=()=>JSON.stringify({l:S.l,v:S.v,on:S.on}),snap=()=>{hist.push(copie());if(hist.length>60)hist.shift()};
+function next(){const f=full();S.on=f.find(i=>i>S.on&&!done(S.l[i]))??f.find(i=>!done(S.l[i]))??-1}
+function usages(){const u={};full().forEach(i=>S.l[i].cs.forEach(c=>(u[c]??=[]).push(i+1)));return u}
+/* Une ligne accepte plusieurs cartes : un clic ajoute la carte, un second clic la retire. */
+function place(i,c){const l=S.l[i];if(!l)return;snap();const a=l.cs.includes(c);l.cs=a?l.cs.filter(x=>x!==c):[...l.cs,c];l.w=null;if(!a)S.v=S.v.filter(x=>x!==c);flash=a?-1:i;S.on=i;keep();draw()}
+function aside(i,w){snap();S.l[i].w=w;S.l[i].cs=[];next();keep();draw()}
+function star(c){if(usages()[c])return;snap();S.v=S.v.includes(c)?S.v.filter(x=>x!==c):[...S.v,c];keep();draw()}
+/* Point de départ de l'étape 3 : « L » + identifiant de ligne, ou « R » + code d'un repère qui manque. */
+const titres=o=>String((o||ST).seances||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>x.replace(/^S(éance)?\s*\d+\s*[:.–-]?\s*/i,''));
+const seance=(s,o)=>{const t=titres(o)[SE.indexOf(s)];return t?`${s} : ${t}`:s};
+function origine(t,o){if(!t)return'';if(t[0]==='R')return by(t.slice(1))?`Repère qui manquait à la séquence : ${t.slice(1)}`:'';const l=S.l.find(l=>l.id===t.slice(1)&&l.t.trim());return l?`${seance(l.s,o).replace(/([^?!.…])$/,'$1.')} L'élève apprend à ${l.t.trim()}`:''}
+const txt=k=>String(ST[k]||'').trim();
+const caler=()=>{if(S.on<0||!S.l[S.on]?.t.trim()||done(S.l[S.on])){S.on=-1;next()}};
+function phase(n){step=n;if(n===2)caler();draw()}
+function aller(n,clic=true){ecran=n;if(n===2){step=2;caler()}if(location.hash!=='#'+ANC[n])history[clic?'pushState':'replaceState'](null,'','#'+ANC[n]);draw();scrollTo(0,0);if(clic)document.querySelector(`[data-ecran="${n}"] h1`).focus({preventScroll:true})}
+/* Valider ne bloque jamais : on passe toujours à la suite. */
+function valider(){if(ecran===2&&step===2){phase(3);$('phases').scrollIntoView({block:'start'});return}
+ keep({etapes:[...new Set([...(ST.etapes||[]),ecran])]});aller(ecran+1)}
+function pied(){$('valider').hidden=ecran===6;$('retour').hidden=ecran===0;
+ $('valider').textContent=ecran===0?"Commencer l'étape 1 →":ecran===2&&step===2?'Continuer : ce qui manque →':ecran===5?'Valider et voir notre fiche →':`Valider et passer à l'étape ${ecran+1} →`}
+function etapes(){$('pas').innerHTML=NOMS.map((t,i)=>`<button type="button" class="b ${i<6&&(ST.etapes||[]).includes(i)?'ok':''}" data-e="${i}" ${ecran===i?'aria-current="step"':''}>${t}</button>`).join('')}
+function draw(){document.body.dataset.e=ecran;etapes();document.querySelectorAll('[data-ecran]').forEach(s=>s.hidden=+s.dataset.ecran!==ecran);
+ document.querySelectorAll('[data-undo]').forEach(b=>b.disabled=!hist.length);document.querySelectorAll('[data-objet]').forEach(e=>e.textContent=txt('objet')||'à choisir');
+ [objets,rows,placer,graduer,rappels,rappels,fiche][ecran]();flash=-1;pied()}
+function objets(){$('objets').innerHTML=OBJ.map(o=>`<button type="button" class="objet" data-obj="${o[1]}" aria-pressed="${ST.objet===o[1]}"><span class="ico" aria-hidden="true">${o[0]}</span><span><strong>${o[1]}</strong><small>${o[2]}</small></span></button>`).join('');$('deja').hidden=!(txt('problematique')||txt('sequence')||full().length)}
+function placer(){$('phases').innerHTML=[[2,'Placer vos idées'],[3,'Ce qui manque']].map(([n,t])=>`<button type="button" class="b" data-ph="${n}" aria-pressed="${step===n}">${t}</button>`).join('')+`<button type="button" class="b" data-undo="1" ${hist.length?'':'disabled'}>Annuler la dernière action</button>`;lines();deck();const a=document.querySelector('#lines li.on'),p=$('fiche');if(a)p.scrollTop+=a.getBoundingClientRect().top-p.getBoundingClientRect().top-90}
+const JDE=c=>c==='OST34'?'A':/^SFC2/.test(c)?'B':/^SFC1[78]$/.test(c)?'C':/^SFC3/.test(c)?'D':'';
+function graduer(){const f=full(),b=(k,x)=>`<button type="button" class="choix" data-tache="${k}" aria-pressed="${ST.tache===k}"><span class="rond" aria-hidden="true"></span><span>${x}</span></button>`;
+ $('depart').innerHTML=(f.length?SE.map(s=>{const l=f.filter(i=>S.l[i].s===s);return l.length?`<h3>${esc(seance(s))}</h3>${l.map(i=>b('L'+S.l[i].id,`L'élève apprend à ${esc(S.l[i].t)} ${S.l[i].cs.map(chip).join(' ')}${S.l[i].w?`<span class="side">${S.l[i].w}</span>`:''}`)).join('')}`:''}).join(''):"<p class=\"muted\" style=\"margin:0\">Votre séquence est encore vide (étape 1). Vous pouvez aussi choisir directement un repère.</p>")+(S.v.length?`<h3>Ou un repère qui manque à votre séquence</h3>${S.v.map(c=>b('R'+c,`${chip(c)} ${esc(by(c).x)}`)).join('')}`:'');
+ reperes();axes();jouer()}
+function reperes(){const t=ST.tache||'',ln=t[0]==='L'?S.l.find(l=>l.id===t.slice(1)):null,ici=ln?ln.cs:[],opt=c=>`<option value="${c}" ${ST.repere===c?'selected':''}>${c} : ${esc(by(c).x)}</option>`,g=(t,l)=>l.length?`<optgroup label="${t}">${l.map(opt).join('')}</optgroup>`:'',manq=S.v.filter(c=>!ici.includes(c)),autres=R.map(r=>r.c).filter(c=>!ici.includes(c)&&!manq.includes(c));
+ $('repere').innerHTML=`<option value="">Choisissez un repère</option>${ST.repere&&!by(ST.repere)?`<option selected>${esc(ST.repere)}</option>`:''}${g('Les cartes de cette activité',ici)}${g('Ce qui manque à votre séquence',manq)}${g('Les autres repères',autres)}`;
+ $('partir').innerHTML=txt('depart')?`<strong>Vous partez de :</strong> ${esc(txt('depart'))}${by(ST.repere)&&t[0]!=='R'?' '+chip(ST.repere):''}`:'Choisissez une activité ci-dessus : elle s\'affichera ici.'}
+function partirDe(t){const ln=t[0]==='L'?S.l.find(l=>l.id===t.slice(1)):null,rep=t[0]==='R'?t.slice(1):ln.cs.includes(ST.repere)?ST.repere:ln.cs[0]||'';keep({tache:t,repere:rep});conseil();graduer();document.querySelector(`[data-tache="${t}"]`).focus({preventScroll:true})}
+function conseil(){const c=JDE(ST.repere||'');if(c)jeu=c;jvu=false}
+/* ST.axes : une ligne par réponse cochée, puis le texte libre. */
+function lireAxes(){const c=[],l=[];String(ST.axes||'').split('\n').forEach(x=>{const a=AXES.find(a=>a[0]===x.trim()||a[2]===x.trim());a?c.push(a[0]):l.push(x)});return{c,l:l.join('\n')}}
+function ecrireAxes(c,l){keep({axes:[...AXES.map(a=>a[0]).filter(a=>c.includes(a)),...(l?[l]:[])].join('\n')})}
+function axes(){const{c,l}=lireAxes();$('axes').innerHTML=AXES.map((a,i)=>`<button type="button" class="choix" data-ax="${i}" role="checkbox" aria-checked="${c.includes(a[0])}"><span class="case" aria-hidden="true"></span><span><strong>${a[0]}</strong><br>${a[1]}</span></button>`).join('');if(document.activeElement!==$('f-axes'))$('f-axes').value=l}
+function jouer(){const c=JDE(ST.repere||'');$('jchoix').innerHTML=Object.keys(J).map(k=>`<button type="button" class="b sm" data-j="${k}" aria-pressed="${jeu===k}">${esc(J[k].t)}${c===k?' (conseillé)':''}</button>`).join('');
+ $('jeu').innerHTML=J[jeu].l.map(([k,x,n])=>`<div><span>${esc(x)}</span><span class="niv" role="group" aria-label="Niveau">${['5e','4e','3e'].map(v=>`<button type="button" class="b sm" data-n="${k}" data-v="${v}" aria-pressed="${jrep[k]===v}">${v}</button>`).join('')}</span><span class="rep">${jvu?'Dans le programme : '+n:''}</span></div>`).join('')}
+function rappels(){const f=full(),m=S.v.length?`<ul>${S.v.map(c=>`<li>${chip(c)} ${esc(by(c).x)}</li>`).join('')}</ul>`:'<p>Rien de noté à l\'étape 2.</p>';
+ $('rappel4').innerHTML=`<h2>Votre première séquence</h2><p><b>Problématique :</b> ${esc(txt('problematique')||'non écrite')}</p><p style="white-space:pre-line">${esc(txt('seances'))}</p>${f.length?`<ul>${f.map(i=>`<li>${esc(S.l[i].t)} ${S.l[i].cs.map(chip).join(' ')}${S.l[i].w?`<span class="side">${S.l[i].w}</span>`:''}</li>`).join('')}</ul>`:''}<h2 style="margin-top:12px">Ce qui manque à votre séquence</h2>${m}${txt('n3')?`<h2 style="margin-top:12px">Votre activité, version 3e (étape 3)</h2><p style="white-space:pre-line">${esc(txt('n3'))}</p>`:''}`;
+ $('rappel5').innerHTML=`<h2>Ce qui manquait à votre première séquence</h2>${m}`}
+const SECT=[['1. Notre séquence de départ',[['Problématique','problematique'],['Séances','seances'],["Ce que l'élève apprend",'apprentissages']]],['2. Notre séquence sur les repères',[['OST','ost'],['SFC','sfc'],['CCRI','ccri'],['Nombre de thèmes associés','nbThemes'],['Ce qui manque à notre séquence','manque'],['Ce que nous avons mis de côté, et pourquoi','misDeCote']]],['3. Une même activité en 5e, 4e et 3e',[['Activité de départ','depart'],['Repère de 3e','repere'],['En 5e','n5'],['En 4e','n4'],['En 3e','n3'],['Ce qui change de la 5e à la 3e','axes']]],['4. Notre séquence pour la 3e',[['Séquence','sequence']]],['5. Bilan',[["Ce qui m'a surpris dans le programme de 3e",'surpris'],["Un contenu que je maîtrise peu aujourd'hui",'maitrise'],['Une pratique que je vais faire évoluer','pratique']]]];
+/* #recap est le texte envoyé au formateur par envoi-formateur.js */
+function fiche(){const s=[['Notre groupe',[['Objet','objet'],['Groupe','groupe']]],...SECT].map(([t,l])=>[t,l.filter(([,k])=>txt(k))]).filter(([,l])=>l.length);
+ $('recapVu').innerHTML=s.map(([t,l])=>`<h2>${t}</h2>${l.map(([n,k])=>`<h3>${n}</h3><p>${esc(txt(k))}</p>`).join('')}`).join('')||'<p>La fiche est encore vide. Commencez par choisir votre objet.</p>';
+ $('recap').textContent=s.map(([t,l])=>`## ${t}\n\n${l.map(([n,k])=>`### ${n}\n${txt(k)}`).join('\n\n')}`).join('\n\n')}
+function vider(b){if(!b.dataset.sur){b.dataset.sur=1;b.textContent='Oui, tout effacer';return}
+ try{localStorage.removeItem(K);localStorage.removeItem('atelier_ouverture_objet')}catch(e){}mem=null;delete b.dataset.sur;b.textContent='Effacer et recommencer';jrep={};jvu=false;load();hist=[];draw()}
+function reprendre(){const u=usages(),t=Object.keys(T).filter(x=>Object.keys(u).some(c=>th(c)===x)).join(', '),m=`Problématique (enjeu de société) : ${txt('problematique')}\n\nThèmes associés : ${t}\n\nDémarche : \n\nSéances :\n${txt('seances')}${txt('n3')?`\n\nActivité de 3e travaillée à l'étape 3 :\n${txt('n3')}`:''}\n\nTemps de structuration des connaissances : \n\nTrace évaluable (repère et critère observable) : `;
+ keep({sequence:txt('sequence')?ST.sequence+'\n\n'+m:m});champs();$('f-seq').focus()}
+function choisirObjet(o){keep({objet:ST.objet===o?'':o});champs();draw()}
+function basculerAxe(i){const{c,l}=lireAxes(),a=AXES[i][0];ecrireAxes(c.includes(a)?c.filter(x=>x!==a):[...c,a],l);axes();document.querySelector(`[data-ax="${i}"]`).focus({preventScroll:true})}
+function rows(){$('rows').innerHTML=S.l.map((l,i)=>`<div class="row"><b>${i+1}</b><select data-s="${i}" aria-label="Séance de la ligne ${i+1}">${SE.map(s=>`<option ${s===l.s?'selected':''}>${s}</option>`).join('')}</select><span class="muted">L'élève apprend à</span><input type="text" id="te${i}" data-t="${i}" value="${esc(l.t)}" aria-label="Ligne ${i+1} : l'élève apprend à"><button type="button" class="b sm" data-del="${i}" aria-label="Supprimer la ligne ${i+1}">Supprimer</button></div>`).join('')}
+function ajouter(i){snap();S.l.splice(i,0,L(S.l[i-1]?.s||'S1',''));keep();draw();$('te'+i).focus()}
+function lines(){const f=full(),reste=f.filter(i=>!done(S.l[i])&&i!==S.on).length;
+ $('hint').textContent=step===3?'Cliquez sur les repères que votre séquence ne travaille pas encore, et que votre objet permettrait de travailler. Trois suffisent.':!f.length?"Vos idées de l'étape 1 s'afficheront ici.":S.on>=0?`Ligne ${S.on+1} : cliquez sur une ou plusieurs cartes.`:'Cliquez sur une ligne pour ajouter ou retirer des cartes.';
+ $('lines').innerHTML=(step===3?S.v.map(c=>`<li>${chip(c)} ${esc(by(c).x)}<div class="res"><span></span><button type="button" class="b sm" data-star="${c}" aria-label="Retirer ${c}">Retirer</button></div></li>`):f.map(i=>{const l=S.l[i],on=i===S.on;
+ return `<li data-i="${i}" class="${on?'on':''}"><button type="button" class="pick" data-on="${i}" aria-pressed="${on}"><b>${i+1}</b>${esc(l.t)} <span class="muted">(${l.s})</span></button>${l.cs.length?`<div class="res"><span class="chips">${l.cs.map((c,k)=>`<button type="button" class="${th(c)} ${i===flash&&k===l.cs.length-1?'flash':''}" data-ote="${i}" data-code="${c}" aria-label="Retirer ${c} de la ligne ${i+1}">${c}</button>`).join('')}</span></div>`:l.w?`<div class="res"><span class="side">${l.w}</span><button type="button" class="b sm" data-off="${i}" aria-label="Retirer la raison de la ligne ${i+1}">Retirer</button></div>`:''}${on?`<div class="why">${l.cs.length?'':`<span>Aucune carte ne convient ? Dites pourquoi :</span>${WHY.map((w,k)=>`<button type="button" class="b sm" data-w="${k}">${w}</button>`).join('')}`}${reste?'<button type="button" class="b sm go" data-suiv="1">Ligne suivante →</button>':''}</div>`:''}</li>`})).join('')}
+function deck(){const use=usages(),k=Object.keys(use),ici=step===2&&S.on>=0?S.l[S.on].cs:[];
+ $('filt').innerHTML=['Tous','OST','SFC','CCRI'].map(f=>`<button type="button" class="b" data-f="${f}" aria-pressed="${filtre===f}">${f==='Tous'?'Les 38 cartes':f}</button>`).join('');
+ $('count').textContent=`Repères travaillés : ${k.length} sur 38. Thèmes associés : ${new Set(k.map(th)).size} sur 3 (au moins 2 recommandés).`;
+ $('deck').innerHTML=Object.keys(T).filter(x=>filtre==='Tous'||filtre===x).map(x=>`<h3 class="th ${x}">${x} : ${T[x]}</h3><div class="deck">${R.filter(r=>th(r.c)===x).map(r=>{const u=use[r.c],s=S.v.includes(r.c),off=step===3&&u,a=ici.includes(r.c);
+ return `<div class="carte ${a?'ici':u?'used':''} ${s?'star':''} ${off?'off':''}" data-c="${r.c}" draggable="${step===2}"><button type="button" class="pickc" ${off?'aria-disabled="true"':`aria-pressed="${a||s}"`}>${chip(r.c)}<span>${esc(r.x)}</span>${u?`<small>Ligne${u.length>1?'s':''} ${u.join(', ')}</small>`:s?'<small>Manque à notre séquence</small>':''}</button><button type="button" class="info" data-k="${r.c}" aria-label="Connaissances associées à ${r.c}">Connaissances</button></div>`}).join('')}</div>`).join('')}
+function hit(c){if(step===3)star(c);else if(S.on>=0)place(S.on,c);else if(full().length)$('hint').textContent="Cliquez d'abord sur une ligne, puis sur les cartes.";document.querySelector(`.carte[data-c="${c}"] .pickc`)?.focus({preventScroll:true})}
+function info(c){const r=by(c);$('dc').innerHTML=chip(c);$('dt').textContent=r.x;$('dk').innerHTML=r.k.map(k=>`<li>${esc(k)}</li>`).join('');$('dl').innerHTML=r.b.map(b=>`<li><a href="https://ent2d.ac-bordeaux.fr/disciplines/sti-college/2024/06/13/fiches-connaissances/" target="_blank" rel="noopener">${esc(b[0]+' : '+b[1])} (académie de Bordeaux)</a></li>`).join('')+`<li><a href="https://pedagogie.ac-toulouse.fr/sii/CF-2024" target="_blank" rel="noopener">${esc(r.t)} (académie de Toulouse)</a></li><li><a href="${PDF}#page=${r.p}" target="_blank" rel="noopener">La rubrique du BO</a></li>`;$('dlg').showModal()}
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+document.addEventListener('click',e=>{const b=e.target.closest('button,.carte');if(!b)return;const d=b.dataset;
+ if(d.k)info(d.k);else if(d.e)aller(+d.e);else if(d.ph)phase(+d.ph);else if(d.obj)choisirObjet(d.obj);else if(d.ax)basculerAxe(+d.ax);
+ else if(d.j){jeu=d.j;jvu=false;jouer()}
+ else if(d.n){jrep[d.n]=d.v;jouer();document.querySelector(`[data-n="${d.n}"][data-v="${d.v}"]`).focus()}
+ else if(b.id==='jvoir'){jvu=true;jouer()}else if(b.id==='valider')valider();else if(b.id==='retour')aller(ecran-1);
+ else if(b.id==='vider')vider(b);else if(b.id==='reprendre')reprendre();
+ else if(b.closest('.carte'))hit(b.closest('.carte').dataset.c);
+ else if(d.on){S.on=+d.on;draw()}else if(d.w)aside(S.on,WHY[d.w]);
+ else if(d.suiv){next();draw()}else if(d.ote)place(+d.ote,d.code);else if(d.tache)partirDe(d.tache);
+ else if(d.off){snap();const l=S.l[d.off];l.w=null;S.on=+d.off;keep();draw()}
+ else if(d.star)star(d.star);else if(d.f){filtre=d.f;draw()}
+ else if(d.del){snap();S.l.splice(+d.del,1);S.on=-1;keep();draw()}
+ else if(b.id==='add')ajouter(S.l.length)
+ else if(d.undo&&hist.length){S=JSON.parse(hist.pop());keep();draw()}});
+let avant=null;document.addEventListener('focusin',e=>{const d=e.target.dataset;avant=d&&(d.t||d.s)?copie():null});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.g){graver(d.g,t.value);return}if(t.id==='f-axes'){ecrireAxes(lireAxes().c,t.value);return}if(!d.t&&!d.s&&!d.f)return;
+ if(avant){hist.push(avant);avant=null;document.querySelectorAll('[data-undo]').forEach(b=>b.disabled=false)}
+ if(d.t)S.l[d.t].t=t.value;else if(d.s)S.l[d.s].s=t.value;
+ keep(d.f?{[d.f]:t.value}:{});if(d.f==='objet')objets()});
+document.addEventListener('keydown',e=>{const t=e.target.dataset?.t;if(t&&e.key==='Enter'){e.preventDefault();const i=+t+1;S.l[i]&&!S.l[i].t?$('te'+i).focus():ajouter(i)}});
+$('repere').addEventListener('change',e=>{keep({repere:e.target.value});conseil();reperes();jouer()});
+let drag=null;const li=e=>e.target.closest?.('#lines li[data-i]'),clr=()=>document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+document.addEventListener('dragstart',e=>{drag=e.target.closest?.('.carte')?.dataset.c||null;if(drag)e.dataTransfer.setData('text/plain',drag)});
+document.addEventListener('dragover',e=>{const x=li(e);clr();if(drag&&x){e.preventDefault();x.classList.add('over')}});
+document.addEventListener('drop',e=>{const x=li(e);if(drag&&x){e.preventDefault();place(+x.dataset.i,drag)}drag=null});
+document.addEventListener('dragend',()=>{drag=null;clr()});
+const lieu=()=>Math.max(0,ANC.indexOf(location.hash.slice(1)));
+const init=()=>{load();hist=[];conseil();aller(lieu(),false)};
+addEventListener('popstate',()=>{const n=lieu();if(n!==ecran)aller(n,false)});
+addEventListener('storage',e=>{if(e.key===K||e.key===null){load();hist=[];if(ecran===2)caler();draw()}});addEventListener('pageshow',e=>{if(e.persisted)init()});
+init();
+})();
 </script>
-<script src="../common-tools.js"></script>
+<script defer src="../envoi-formateur.js" data-activite="FORMATION — Atelier d'ouverture · Nouveau programme de 3e" data-source="#recap"></script>
 </body></html>
