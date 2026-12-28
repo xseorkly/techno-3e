@@ -66,6 +66,11 @@ body:not(.fin) .envoi-formateur{display:none}
 [data-taches]{list-style:none;padding-left:0}.exact{border-left:5px solid #17324d;background:#eef4fa;padding:12px 16px;border-radius:6px;margin:0 0 16px;font-size:18px}
 .eleve{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 @media(max-width:900px){.eleve{grid-template-columns:minmax(0,1fr)}.pgs{max-height:70vh}}
+/* Objectif de l’atelier et de chaque étape */
+.obj{background:var(--teal2);color:#fff;border-radius:14px;padding:20px 24px;margin:18px 0}.obj h2{font-size:18px;margin:0 0 6px;color:#d5ebe9}.obj p{font:600 clamp(20px,2.6vw,25px)/1.35 Archivo,sans-serif;margin:0;max-width:none}
+.der{list-style:none;margin:8px 0 0!important;padding:0!important}.der li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:10px 0;margin:0!important;border-top:1px solid var(--line)}.der li:first-child{border-top:0}.der b{font:700 16px/1.4 Archivo,sans-serif;color:var(--teal2)}.der small{display:block;font:400 14.5px/1.4 "Source Sans 3",sans-serif;color:var(--mut)}
+.but{background:var(--pale);border-left:5px solid var(--teal);border-radius:6px;padding:12px 16px;margin:0 0 16px;font-size:18px;max-width:none}
+@media(max-width:600px){.der li{grid-template-columns:minmax(0,1fr)}.der small{display:inline;margin-left:8px}}
 /* Vignettes des documents et visionneuse */
 .vigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin:18px 0 10px;max-width:900px}.vigs.une{grid-template-columns:minmax(170px,210px)}
 .vig{--c:var(--teal);display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font:inherit;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s}
@@ -89,10 +94,12 @@ body:not(.fin) .envoi-formateur{display:none}
 <main>
 <section id="depart">
  <h1>Ils ont fini. Ont-ils appris ?</h1>
- <p style="font-size:20px">Un collègue vous laisse une séance de 3e. Lundi, c’est vous qui la menez. Vous allez la vivre, lire les fiches complétées par trois élèves, mettre vos évidences à l’épreuve, puis changer une seule consigne et la défendre.</p>
- <div class="barre" id="barre" aria-label="Déroulement en minutes"></div>
- <p class="note">En vert, chaque groupe à son ordinateur. En gris, tous les groupes ensemble.</p>
- <fieldset class="choix" id="choix"><legend>Quelle séance votre groupe reçoit-il ?</legend></fieldset><p id="alerte" role="status" style="color:#94103f;font-weight:700"></p>
+ <div class="obj"><h2>Objectif de l’atelier</h2><p>Savoir vérifier si une séance fait vraiment apprendre les élèves, et réécrire une consigne pour qu’elle les oblige à réfléchir.</p></div>
+ <p style="font-size:19px"><b>Pourquoi ?</b> Un élève peut rendre une fiche bien remplie sans avoir compris : il a recopié, deviné ou suivi l’exemple. Vous allez chercher ces indices dans une séance de 3e et dans les fiches de trois élèves.</p>
+ <div class="deux"><div class="bloc"><h3>À la fin, vous saurez</h3><ul style="margin:6px 0 0;padding-left:20px"><li>lire une fiche d’élève et distinguer ce qui est compris de ce qui est seulement recopié ou deviné ;</li><li>repérer dans une séance la consigne qui permet de répondre sans réfléchir ;</li><li>réécrire cette consigne et justifier votre choix.</li></ul></div>
+ <div class="bloc"><h3>Votre groupe aura produit</h3><ul style="margin:6px 0 0;padding-left:20px"><li>l’analyse détaillée de la fiche d’un élève ;</li><li>une consigne réécrite, relue par un autre groupe, avec trois arguments ;</li><li>une consigne améliorée pour une de vos propres séances.</li></ul></div></div>
+ <div class="bloc"><h3>Le déroulement : 8 étapes, 2 heures</h3><ol class="der" id="der"></ol></div>
+ <fieldset class="choix" id="choix"><legend style="font:700 24px/1.25 Archivo,sans-serif;padding-top:14px">Pour commencer : quelle séance votre groupe reçoit-il ?</legend></fieldset><p id="alerte" role="status" style="color:#94103f;font-weight:700"></p>
  <div class="bloc"><h3>Un travail entre collègues</h3><p style="margin:0">Vous travaillez en groupe, sur un seul ordinateur, et vous vous organisez comme vous le souhaitez. Vos expériences de classe comptent autant que les documents. Un désaccord argumenté a sa place dans vos réponses.</p><p class="note" style="margin:10px 0 0">Les réponses restent enregistrées dans le navigateur de cet ordinateur.</p></div>
 </section>
 
@@ -214,7 +221,15 @@ body:not(.fin) .envoi-formateur{display:none}
 <script src="dossiers.js"></script>
 <script>
 {const A=ATELIER,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='expertise_v2_fiche';
-const E=[['depart','Départ'],['parier','1 Prévoir',12,''],['faire','2 Faire',12,''],['enqueter','3 Enquêter',30,''],['evidences','4 Évidences',13,''],['decider','5 Décider',18,''],['eprouver','6 Éprouver',13,''],['nommer','7 Nommer',12,'t'],['transferer','8 Transférer',10,''],['formateur','Formateur'],['concepts','Concepts']],FIN=8;
+const E=[['depart','Départ'],['parier','1 Prévoir',12,''],['faire','2 Faire',12,''],['enqueter','3 Enquêter',30,''],['evidences','4 Évidences',13,''],['decider','5 Décider',18,''],['eprouver','6 Éprouver',13,''],['nommer','7 Nommer',12,'t'],['transferer','8 Transférer',10,''],['formateur','Formateur'],['concepts','Concepts']],FIN=8,
+BUT={parier:'Découvrir la séance et les fiches de trois élèves, puis estimer combien d’élèves auront retenu l’essentiel une semaine plus tard.',
+faire:'Répondre vous-mêmes à une partie de la fiche élève, pour repérer ce qu’elle suppose connu sans l’apporter.',
+enqueter:'Lire de près les trois fiches, pour distinguer ce que chaque élève a compris de ce qu’il a recopié ou deviné.',
+evidences:'Comparer quatre idées courantes sur l’apprentissage avec votre expérience et avec la recherche.',
+decider:'Réécrire une seule consigne de la séance, pour que l’élève ne puisse plus y répondre sans réfléchir, et justifier ce choix.',
+eprouver:'Faire lire votre consigne par un autre groupe, qui cherche comment un élève pourrait y répondre sans avoir compris.',
+nommer:'Mettre en commun les questions à se poser avant de reprendre une séance que l’on n’a pas conçue.',
+transferer:'Appliquer cette démarche à une consigne de l’une de vos séances.'};
 let st={},ici='depart',vu=0;try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));$('#etat').textContent='Enregistré à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#etat').textContent='Enregistrement impossible dans ce navigateur'}};
 /* Aperçus : images des pages officielles, dans apercus/<dossier>-<document>-<page>.webp (v : vignette) */
@@ -229,7 +244,7 @@ function lireDoc(k){const x=docs.find(x=>x[0]===k),n=PAGES[DS.id][k];$('#vut').t
 const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
 const D=()=>A.dossiers.find(d=>d.id===st.dossier)||A.dossiers[0];
 $('#l_page').href=A.page;
-E.forEach(([id,nom,m,c])=>{const li=el('li'),b=el('button',nom);b.dataset.go=id;b.onclick=()=>va(id);li.append(b);$('#pas').append(li);if(m){const s=el('span',nom.replace(/^\d /,'')+' ');s.append(el('br'),m+' min');s.style.flex=m;s.className=c;$('#barre').append(s)}});
+E.forEach(([id,nom,m,c])=>{const li=el('li'),b=el('button',nom);b.dataset.go=id;b.onclick=()=>va(id);li.append(b);$('#pas').append(li);if(m){const l=el('li'),t=el('b',nom.replace(' ',' · '));t.append(el('small',m+' min · '+(c==='t'?'tous ensemble':id==='eprouver'?'deux groupes':'en groupe')));l.append(t,el('span',BUT[id]));$('#der').append(l);const q=el('p','','but');q.append(el('b','Objectif de l’étape : '),BUT[id]);$('#'+id+' .tete').after(q)}});
 A.dossiers.forEach(d=>{const l=el('label'),r=el('input');r.type='radio';r.name='dossier';r.value=d.id;r.id='do_'+d.id;r.checked=st.dossier===d.id;r.onchange=()=>{st.dossier=d.id;save();dossier();$('#alerte').textContent=''};l.append(r,el('b',d.titre),' ',el('span',d.exact));$('#choix').append(l)});
 const V=[['oui','A appris'],['non','N’a pas encore appris'],['nsp','On ne peut pas savoir']];
 const src=(d,i,k)=>'copies/'+d.id+'/'+d.eleves[i].id+'-'+k+'.webp',nb=d=>d.pages+(d.frise?1:0);
