@@ -66,11 +66,26 @@ body:not(.fin) .envoi-formateur{display:none}
 [data-taches]{list-style:none;padding-left:0}.exact{border-left:5px solid #17324d;background:#eef4fa;padding:12px 16px;border-radius:6px;margin:0 0 16px;font-size:18px}
 .eleve{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 @media(max-width:900px){.eleve{grid-template-columns:minmax(0,1fr)}.pgs{max-height:70vh}}
+/* Vignettes des documents et visionneuse */
+.vigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin:18px 0 10px;max-width:900px}.vigs.une{grid-template-columns:minmax(170px,210px)}
+.vig{--c:var(--teal);display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font:inherit;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.vig:hover,.vig:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #0d2a2c2b;border-color:var(--c)}
+.vig .im{display:block;height:200px;overflow:hidden;background:#e4eaea;padding:16px 16px 0;border-bottom:4px solid var(--c)}
+.vig .im img{display:block;width:100%;height:auto;background:#fff;border-radius:3px 3px 0 0;box-shadow:0 0 0 1px #0000001a,5px -5px 0 -1px #fff,5px -5px 0 0 #0000001f}
+.vig.seul .im img{box-shadow:0 0 0 1px #0000001a}
+.vig .tx{display:block;padding:11px 14px 13px}.vig .tx b{display:block;font:700 16px/1.25 Archivo,sans-serif}.vig .tx small{display:block;color:var(--mut);font-size:14.5px;margin-top:3px}
+.vig .tx i{display:inline-block;font:700 14px Archivo,sans-serif;color:var(--c);margin-top:7px}
+#vue{width:min(1000px,96vw);max-width:none;height:92vh;padding:0 20px 20px;overflow:auto}#vue .colle{padding:14px 0 10px;margin:0 0 14px;flex-wrap:wrap}#vue h2{margin:0;font-size:22px}#vuo{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 100%;order:3}#vuo [aria-pressed=true]{background:var(--teal);color:#fff}#vua{display:flex;gap:8px}
+#vup{display:grid;gap:14px;justify-items:center}#vup img{width:min(860px,100%);height:auto;aspect-ratio:1/1.414;background:#fff;box-shadow:0 1px 6px #0003}
+.dos .lien{cursor:pointer}
+@media(max-width:480px){.vigs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vig .im{height:150px;padding:10px 10px 0}}
+@media print{#vue,.vigs{display:none!important}}
 </style></head><body>
 <div class="haut"><div><a href="../index.html">← Formation enseignants</a><a href="archive-90min/index.html">Ancienne version (90 min)</a><span id="etat">Atelier de 2 heures · Fehmi KLABI</span></div></div>
 <nav class="pas" aria-label="Étapes de l’atelier"><ol id="pas"></ol></nav>
 <div class="dos" id="dos" hidden><div><b><span data-d="titre"></span><br><small data-d="ref" style="font-weight:400"></small></b><span data-liens style="display:contents"></span><button id="ouvre">Voir les 3 fiches</button></div></div>
 <dialog id="dlg" aria-label="Fiches complétées par trois élèves"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h2>Trois fiches complétées</h2><p class="exact" data-d="exact" style="margin:8px 0"></p><p class="note" style="margin:0">C’est la vraie fiche d’activité de l’académie de Bordeaux. Les réponses manuscrites sont écrites pour la formation, avec des erreurs, certaines bien cachées.</p></div></div><div class="colle"><div id="onglets"></div><button id="ferme" autofocus>Fermer</button></div><div id="trois"></div></dialog>
+<dialog id="vue" aria-labelledby="vut"><div class="colle"><div><h2 id="vut"></h2><p class="note" style="margin:2px 0 0">Document de l’académie de Bordeaux <span id="vun"></span></p></div><div id="vua"><a class="lien b" id="vul" target="_blank" rel="noopener">Ouvrir l’original ↗</a><button id="vuf" type="button">Fermer</button></div><div id="vuo"></div></div><div id="vup"></div></dialog>
 <main>
 <section id="depart">
  <h1>Ils ont fini. Ont-ils appris ?</h1>
@@ -84,9 +99,9 @@ body:not(.fin) .envoi-formateur{display:none}
 <section id="parier"><div class="tete"><div><span class="qui">En groupe</span><h2>Votre pronostic commun</h2></div><button class="chrono" data-min="12"></button></div>
  <p>Lisez la séance et les trois fiches d’élèves, puis confrontez vos lectures. À partir de votre expérience, que resterait-il de cette séance une semaine plus tard ? Vous reviendrez sur ce pronostic à la fin.</p>
  <p class="exact"><b>Vous travaillez sur : </b><span data-d="exact"></span></p>
- <div class="bloc"><h3>1 · La séance : ce que les élèves ont fait</h3><p data-d="situation"></p><ol data-taches></ol><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px" data-liens></p><p class="note" style="margin:0">N1 à N4 : les numéros des consignes sur la fiche de l’élève.</p></div>
- <div class="deux"><div class="bloc"><h3>2 · Ce que vous avez ramassé</h3><p style="margin:0">24 élèves sur 28 ont rendu leur fiche. En voici trois, complétées à la main, dont une inachevée.</p><p style="margin:12px 0 0"><button class="go" data-copies>Lire les 3 fiches</button></p></div>
- <div class="bloc"><h3>3 · Ce qu’ils devaient apprendre</h3><p style="margin:0" data-d="savoir"></p></div></div>
+ <div class="bloc"><h3>1 · La séance : ce que les élèves ont fait</h3><p data-d="situation"></p><ol data-taches></ol><div class="vigs" data-vigs></div><p class="note" style="margin:0">N1 à N4 : les numéros des consignes sur la fiche de l’élève.</p></div>
+ <div class="bloc"><h3>2 · Ce que vous avez ramassé</h3><p style="margin:0">24 élèves sur 28 ont rendu leur fiche. En voici trois, complétées à la main, dont une inachevée. Cliquez sur un élève pour lire sa fiche entière.</p><div class="vigs" data-vigeleves></div></div>
+ <div class="bloc"><h3>3 · Ce qu’ils devaient apprendre</h3><p style="margin:0" data-d="savoir"></p></div>
  <div class="bloc"><h3>4 · La question que vous leur posez une semaine plus tard</h3><p style="font-size:19px;margin:0 0 8px" data-d="test"></p><p class="note" style="margin:0">Les élèves répondent par écrit, sans leur cahier et sans avoir été prévenus.</p></div>
  <label class="f"><b>Combien d’élèves sur 28 y répondront correctement, avec une explication ?</b><small>Si vos estimations divergent, notez l’écart : il est instructif.</small><input type="number" min="0" max="28" id="p_nb" data-f="p_nb" aria-label="Notre pronostic : nombre d’élèves sur 28" style="max-width:130px;margin-top:6px"></label>
  <label class="f"><b>Qu’est-ce qui vous fait dire ce nombre ?</b><small>Une consigne de la fiche, une réponse d’élève, une situation comparable dans vos classes.</small><textarea id="p_pq" data-f="p_pq" aria-label="Ce qui justifie notre pronostic"></textarea></label>
@@ -96,7 +111,7 @@ body:not(.fin) .envoi-formateur{display:none}
 <section id="faire"><div class="tete"><div><span class="qui">En groupe</span><h2>La tâche, vue de l’intérieur</h2></div><button class="chrono" data-min="12"></button></div>
  <p>Traitez les consignes N3 et N4 de la fiche élève. L’enjeu n’est pas de réussir l’exercice : c’est de repérer ce que votre expertise vous fait faire sans y penser, et qu’un élève de 3e n’a pas encore.</p>
  <p class="exact"><b>Vous travaillez sur : </b><span data-d="exact"></span></p>
- <div class="bloc"><p data-d="situation"></p><ol data-taches></ol><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px" data-liens></p><p class="note" style="margin:0">Consignes résumées : la fiche de l’académie de Bordeaux fait foi.</p></div>
+ <div class="bloc"><p data-d="situation"></p><ol data-taches></ol><div class="vigs" data-vigs></div><p class="note" style="margin:0">Consignes résumées : la fiche de l’académie de Bordeaux fait foi.</p></div>
  <label class="f"><b>Ce que nous avons utilisé et que la séance n’apporte pas</b><small>Un mot, une méthode, un réflexe de technicien : ce que vous savez sans y penser et que vos élèves n’ont pas encore.</small><textarea id="f_exp" data-f="f_exp" aria-label="Connaissances utilisées que la séance n’apporte pas"></textarea></label>
  <label class="f"><b>Les moments où l’on peut répondre sans réfléchir</b><small>Recopier, repérer, éliminer, suivre l’exemple.</small><textarea id="f_auto" data-f="f_auto" aria-label="Moments où l’on répond sans réfléchir"></textarea></label>
 </section>
@@ -108,7 +123,7 @@ body:not(.fin) .envoi-formateur{display:none}
  <p>Analysez les trois fiches comme vous le feriez en équipe : ce que l’élève sait, ce qui le gêne, ce que la fiche ne permet pas de savoir. Cliquez sur une page pour l’agrandir. Le corrigé est disponible plus bas, quand vous voudrez confronter votre lecture.</p>
  <p><b>Une erreur ne prouve pas que l’élève n’a rien appris.</b> Demandez-vous chaque fois si elle touche le savoir visé.</p>
  <div id="eleves"></div>
- <details class="nop"><summary>Corrigé des trois fiches</summary><div class="trois" id="corrige"></div><p id="off"></p><p class="note" style="margin-top:12px">Les fautes d’orthographe et les cases vides sont volontaires. Les dates de la frise sont celles du corrigé officiel. Celle du fax (1966) se discute : le principe est né au XIXe siècle.</p></details>
+ <details class="nop"><summary>Corrigé des trois fiches</summary><div class="trois" id="corrige"></div><div class="vigs une" id="off"></div><p class="note" style="margin-top:12px">Les fautes d’orthographe et les cases vides sont volontaires. Les dates de la frise sont celles du corrigé officiel. Celle du fax (1966) se discute : le principe est né au XIXe siècle.</p></details>
  <div class="part"><h3>Ensuite, en analyser un à fond (15 min)</h3><p>Choisissez l’élève qui vous divise le plus. Quatre questions, du savoir jusqu’à la classe.</p></div>
  <details class="nop"><summary>Revoir les consignes de la séance</summary><ol data-taches></ol></details>
  <label class="f"><b>L’élève choisi</b><input type="text" id="a_qui" data-f="a_qui" aria-label="Élève analysé" style="max-width:260px"></label>
@@ -202,6 +217,15 @@ body:not(.fin) .envoi-formateur{display:none}
 const E=[['depart','Départ'],['parier','1 Prévoir',12,''],['faire','2 Faire',12,''],['enqueter','3 Enquêter',30,''],['evidences','4 Évidences',13,''],['decider','5 Décider',18,''],['eprouver','6 Éprouver',13,''],['nommer','7 Nommer',12,'t'],['transferer','8 Transférer',10,''],['formateur','Formateur'],['concepts','Concepts']],FIN=8;
 let st={},ici='depart',vu=0;try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));$('#etat').textContent='Enregistré à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#etat').textContent='Enregistrement impossible dans ce navigateur'}};
+/* Aperçus : images des pages officielles, dans apercus/<dossier>-<document>-<page>.webp (v : vignette) */
+const PAGES={savon:{eleve:5,fiche:8,plus:1,corrige:5},mbot:{eleve:6,fiche:8,corrige:6},livreur:{eleve:6,fiche:13,corrige:6},telephone:{eleve:6,fiche:11,corrige:6}};
+let docs=[],DS=null;const nbp=k=>{const n=PAGES[DS.id][k];return n+' page'+(n>1?'s':'')};
+function carteVig(n,src,titre,sous,action,c,seul){n.className='vig'+(seul?' seul':'');n.style.setProperty('--c',c);const im=el('span',null,'im'),g=el('img');g.src=src;g.alt='';g.loading='lazy';im.append(g);const t=el('span',null,'tx');t.append(el('b',titre),el('small',sous),el('i',action));n.append(im,t);return n}
+function vignette([k,t,x,,c]){const b=el('button');b.type='button';b.onclick=()=>lireDoc(k);return carteVig(b,`apercus/${DS.id}-${k}-v.webp`,t,x+' · '+nbp(k),'Lire ici',c,PAGES[DS.id][k]===1)}
+function vigCopies(){const a=el('a');a.href='copies/'+DS.id+'.pdf';a.target='_blank';a.rel='noopener';return carteVig(a,`copies/${DS.id}/${DS.eleves[0].id}-1.webp`,'Les 3 fiches sur papier','Le PDF complet, prêt à imprimer','Imprimer le PDF ↗','#c2185b')}
+function lireDoc(k){const x=docs.find(x=>x[0]===k),n=PAGES[DS.id][k];$('#vut').textContent=x[1]+' · '+DS.titre;$('#vun').textContent='· '+nbp(k);$('#vul').href=x[3];
+ $('#vuo').replaceChildren(...docs.filter(y=>(y[0]==='corrige')===(k==='corrige')).map(y=>{const b=el('button',y[1]);b.type='button';b.setAttribute('aria-pressed',y[0]===k);b.onclick=()=>lireDoc(y[0]);return b}));$('#vuo').hidden=k==='corrige';
+ $('#vup').replaceChildren(...Array.from({length:n},(_,i)=>{const g=el('img');g.loading=i?'lazy':'eager';g.src=`apercus/${DS.id}-${k}-${i+1}.webp`;g.alt=`${x[1]}, page ${i+1} sur ${n}`;return g}));if(!$('#vue').open)$('#vue').showModal();$('#vue').scrollTop=0}
 const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
 const D=()=>A.dossiers.find(d=>d.id===st.dossier)||A.dossiers[0];
 $('#l_page').href=A.page;
@@ -216,7 +240,7 @@ function voir(i,k){const d=D();$('#onglets').replaceChildren(...d.eleves.map((e,
 function copie(d,i){const e=d.eleves[i],n=el('div',null,'fc'),h=el('h3',e.n),z=el('div',null,'pgs');h.append(el('span',e.etat));z.tabIndex=0;z.setAttribute('aria-label','Pages de la fiche de '+e.n);
  z.append(...Array.from({length:nb(d)},(_,k)=>{const b=el('button');b.setAttribute('aria-label','Agrandir la page '+(k+1)+' de '+e.n);b.onclick=()=>voir(i,k+1);b.append(page(d,i,k+1));return b}));n.append(h,z);return n}
 function dossier(){const d=D();$$('[data-d]').forEach(n=>n.textContent=d[n.dataset.d]);
- $$('[data-taches]').forEach(o=>o.replaceChildren(...d.taches.map(t=>el('li',t))));$('#dos').hidden=!st.dossier;$$('[data-liens]').forEach(o=>o.replaceChildren(...[['Fiche élève officielle ↗',d.eleve,'lien'],['Fiche du professeur ↗',d.fiche,'lien b'],...(d.plus?[[d.plus[0]+' ↗',d.plus[1],'lien b']]:[]),['Imprimer les 3 fiches (PDF)','copies/'+d.id+'.pdf','lien b']].filter(l=>!(o.closest('#dos')&&/PDF/.test(l[0]))).map(([x,u,c])=>{const a=el('a',x,c);a.href=u;a.target='_blank';a.rel='noopener';return a})));$('#off').replaceChildren(...(d.corrige?[Object.assign(el('a','Corrigé officiel de la fiche ↗'),{href:d.corrige,target:'_blank',rel:'noopener'})]:[]));
+ $$('[data-taches]').forEach(o=>o.replaceChildren(...d.taches.map(t=>el('li',t))));$('#dos').hidden=!st.dossier;docs=[['eleve','Fiche élève','Ce que l’élève reçoit',d.eleve,'var(--teal)'],['fiche','Fiche du professeur','La présentation de la séquence',d.fiche,'#245d8a'],...(d.plus?[['plus',d.plus[0],'Les photos des branchements',d.plus[1],'#9a6900']]:[]),...(d.corrige?[['corrige','Corrigé officiel','Les réponses attendues',d.corrige,'#6a4a9c']]:[])];DS=d;$$('[data-liens]').forEach(o=>o.replaceChildren(...docs.filter(x=>x[0]!=='corrige').map(x=>{const b=el('button',x[1],'lien b');b.type='button';b.onclick=()=>lireDoc(x[0]);return b})));$$('[data-vigs]').forEach(o=>o.replaceChildren(...docs.filter(x=>x[0]!=='corrige').map(vignette)));$$('[data-vigeleves]').forEach(o=>o.replaceChildren(...d.eleves.map((e,i)=>{const b=el('button');b.type='button';b.onclick=()=>voir(i);return carteVig(b,`apercus/${d.id}-${e.id}-v.webp`,e.n,e.etat+' · '+nb(d)+' pages','Lire sa fiche','#17324d')}),vigCopies()));$('#off').replaceChildren(...docs.filter(x=>x[0]==='corrige').map(vignette));
  $('#eleves').replaceChildren(...d.eleves.map((e,i)=>{const k=d.id+'_'+i,a=el('div',null,'eleve'),c=copie(d,i),q=el('div');
   const f=el('fieldset',null,'verd'),lg=el('legend','Selon vous, '+e.n);lg.style.width='100%';f.append(lg);
   V.forEach(([v,t])=>{const l=el('label'),r=el('input');r.type='radio';r.name='v_'+k;r.id='v_'+k+v;r.checked=st['v_'+k]===v;r.onchange=()=>{st['v_'+k]=v;save()};l.append(r,t);f.append(l)});
@@ -238,7 +262,7 @@ const vide=t=>el('p',t,'vide');
 function maj(){$('#grand').textContent=(st.x_fin||st.d_ap||'').trim()||'La consigne écrite à l’étape 5 s’affichera ici.';
  const r=$('#relire');r.replaceChildren();if(!st.p_nb&&!st.p_mod&&!st.p_pq)r.append(vide('Il apparaîtra ici si le groupe a rempli l’étape 1.'));else{if(st.p_nb)r.append(el('p',st.p_nb+' élèves sur 28. '+(st.p_pq||'')));if(st.p_mod)r.append(el('p','Première idée : '+st.p_mod))}
  $('#rep').replaceChildren(...A.reperes.slice(0,vu).map(([l,c,t,a])=>{const n=el('div'),i=el('i','Lunette '+l.toLowerCase());i.style.setProperty('--c',c);n.append(i,el('br'),el('b',t),el('br'),a);return n}));$('#devoile').disabled=vu>=6;$('#devoile').textContent=vu>=6?'Les six repères sont affichés':'Afficher un repère ('+vu+' sur 6)'}
-[$('#ouvre'),...$$('[data-copies]')].forEach(b=>b.onclick=()=>voir(0));$('#ferme').onclick=()=>$('#dlg').close();
+[$('#ouvre'),...$$('[data-copies]')].forEach(b=>b.onclick=()=>voir(0));$('#ferme').onclick=()=>$('#dlg').close();$('#vuf').onclick=()=>$('#vue').close();$('#vue').onclick=e=>{if(e.target===$('#vue'))$('#vue').close()};
 $('#devoile').onclick=()=>{vu++;maj()};
 for(let i=1;i<5;i++){const l=el('label',null,'f'),x=el('input');x.type='text';x.id='c_'+i;x.dataset.f='c_'+i;x.setAttribute('aria-label','Question du groupe '+i);l.append(el('b','Groupe '+i),x);$('#collect').append(l)}
 $$('[data-f]').forEach(x=>{x.value=st[x.dataset.f]||'';x.oninput=()=>{st[x.dataset.f]=x.value;save();if(x.dataset.f==='x_fin')maj()}});
