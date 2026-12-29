@@ -15,7 +15,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 
 .bar a{color:var(--teal2);font-weight:600}
 .deck{max-width:max(320px,min(96vw,calc((100vh - 150px)*1.7778)));margin:1.4vh auto 0;padding:0 8px}
 .stage{container-type:inline-size}
-.slide{display:none;aspect-ratio:16/9;background:#fff;border-radius:22px;box-shadow:0 16px 38px rgba(20,48,44,.09);border-top:10px solid var(--teal);padding:4.2cqw 5cqw 3.4cqw;flex-direction:column;overflow:hidden;font-size:clamp(13px,2cqw,44px);line-height:1.38}
+.slide{display:none;aspect-ratio:16/9;background:#fff;border-radius:22px;box-shadow:0 16px 38px rgba(20,48,44,.09);border-top:10px solid var(--teal);padding:4.2cqw 5cqw 3.4cqw;flex-direction:column;overflow:hidden;font-size:clamp(var(--fmin,9px),2cqw,44px);line-height:1.38}
 .slide.on{display:flex}
 .slide h1,.slide h2,.slide h3,.k{font-family:Archivo,"Segoe UI",system-ui,sans-serif}
 .k{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mag);font-size:.62em}
@@ -83,6 +83,17 @@ pre.py{font:600 .92em/1.45 ui-monospace,Consolas,monospace;margin:0;white-space:
 .q7{display:grid;grid-template-columns:1fr 1fr;gap:.55em 1.2em;margin:0;padding:0;list-style:none;counter-reset:q}.q7 li{counter-increment:q;display:flex;gap:.7em;align-items:center;background:var(--pale);border-radius:12px;padding:.5em .8em;font-weight:600}.q7 li::before{content:counter(q);flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
 .refs{columns:2;column-gap:2em;font-size:.68em;padding-left:1.1em;margin:.3em 0 0}.refs li{break-inside:avoid;margin:0 0 .4em}.refs a{color:var(--teal2)}
 @media(max-width:700px){.kids,.q7{grid-template-columns:1fr}.chain,.steps{flex-direction:column}.chain i{transform:rotate(90deg)}.bars{grid-template-columns:7.5em 1fr}.refs{columns:1;font-size:.86em}.src{font-size:.8em}table{font-size:.84em}.slide{font-size:15px!important}td,th{padding:.4em .45em}.slide h1{font-size:1.9em}.slide h2{font-size:1.45em}.row{grid-template-columns:1fr!important}}
+/* Notes : la diapo se réduit pour que les notes restent à l'écran */
+.notes{margin:10px auto 0;padding:0;max-width:none}.notes div{max-height:150px;overflow:auto;padding:10px 16px}.notes p{margin:4px 0 0}
+body.avec-notes .deck{max-width:max(320px,min(96vw,calc((100vh - 325px)*1.7778)))}
+@media(min-width:701px){.notes,.controls{width:min(94vw,1100px);margin-left:calc(50% - min(47vw,550px))}.notes div{font-size:15.5px;line-height:1.45}}
+/* Plein écran : la diapo seule */
+body.plein{background:#0B1F22;overflow:hidden}
+body.plein .bar,body.plein .controls,body.plein .hint,body.plein .notes{display:none}
+body.plein .deck{position:fixed;inset:0;margin:auto;padding:0;max-width:none;width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
+body.plein .slide{border-radius:0;box-shadow:none;cursor:pointer}
+@media(max-width:700px){.notes div{max-height:none}body.plein{overflow:auto}body.plein .deck{position:static;width:auto;height:auto}body.plein .slide{min-height:100vh}}
+@media print{.notes{display:none!important}}
 </style>
 </head>
 <body>
@@ -115,7 +126,7 @@ pre.py{font:600 .92em/1.45 ui-monospace,Consolas,monospace;margin:0;white-space:
 <p class="quote big" style="margin-top:1.1em">Lesquelles entendez-vous dans vos classes ? Laquelle vous paraît la plus difficile à faire évoluer ?</p>
 </section>
 
-<section style="font-size:clamp(13px,1.85cqw,44px)" class="slide " data-notes="Relier chaque réponse à ce qui vient d’être dit. En didactique, ces idées sont des représentations : Astolfi et Martinand proposent d’en choisir une, et d’en faire l’objectif de la séance. C’est l’objectif-obstacle, que l’on retrouvera dans l’exemple de séance en 3e.">
+<section style="font-size:clamp(var(--fmin,9px),1.85cqw,44px)" class="slide " data-notes="Relier chaque réponse à ce qui vient d’être dit. En didactique, ces idées sont des représentations : Astolfi et Martinand proposent d’en choisir une, et d’en faire l’objectif de la séance. C’est l’objectif-obstacle, que l’on retrouvera dans l’exemple de séance en 3e.">
 <div class="k">Réponses</div>
 <h2>Que répondre à ces six phrases ?</h2>
 <table>
@@ -140,7 +151,7 @@ pre.py{font:600 .92em/1.45 ui-monospace,Consolas,monospace;margin:0;white-space:
 <p style="margin-top:.8em"><strong>Deux familles de modèles entraînés :</strong> l’IA qui <strong>classe</strong> (« c’est une canette ») et l’IA qui <strong>génère</strong> un texte ou une image. Les deux apprennent sur des exemples.</p>
 </section>
 
-<section style="font-size:clamp(13px,1.72cqw,44px)" class="slide " data-notes="Le programme demande de connaître les grands types d’apprentissage. Le texte ne les détaille pas : ces trois types sont la présentation la plus courante. Le premier est le plus simple à mettre en œuvre en classe.">
+<section style="font-size:clamp(var(--fmin,9px),1.72cqw,44px)" class="slide " data-notes="Le programme demande de connaître les grands types d’apprentissage. Le texte ne les détaille pas : ces trois types sont la présentation la plus courante. Le premier est le plus simple à mettre en œuvre en classe.">
 <div class="k">Comprendre · 2</div>
 <h2>Trois façons d’apprendre pour une machine</h2>
 <div class="row">
@@ -152,7 +163,7 @@ pre.py{font:600 .92em/1.45 ui-monospace,Consolas,monospace;margin:0;white-space:
 <p class="src">Programme : <a href="https://www.education.gouv.fr/media/160767/download" target="_blank" rel="noopener">BO n° 9 du 29 février 2024</a></p>
 </section>
 
-<section style="font-size:clamp(13px,1.9cqw,44px)" class="slide " data-notes="Bien séparer les deux chaînes : l’action du clapet relève de la chaîne d’énergie, pas de la fonction communiquer. Les valeurs 92 % et 80 % sont choisies pour l’exemple. Question possible au groupe : qui choisit le seuil de 80 %, et que se passe-t-il si on le baisse ?">
+<section style="font-size:clamp(var(--fmin,9px),1.9cqw,44px)" class="slide " data-notes="Bien séparer les deux chaînes : l’action du clapet relève de la chaîne d’énergie, pas de la fonction communiquer. Les valeurs 92 % et 80 % sont choisies pour l’exemple. Question possible au groupe : qui choisit le seuil de 80 %, et que se passe-t-il si on le baisse ?">
 <div class="k">Comprendre · 3</div>
 <h2>Où se trouve l’IA dans un trieur de déchets ?</h2>
 <h3>Chaîne d’information</h3>
@@ -162,7 +173,7 @@ pre.py{font:600 .92em/1.45 ui-monospace,Consolas,monospace;margin:0;white-space:
 <p class="big" style="margin-top:.2em"><strong>L’IA ne remplace pas la chaîne d’information :</strong> elle prend place dans la fonction « traiter ».</p>
 </section>
 
-<section style="font-size:clamp(13px,1.82cqw,44px)" class="slide " data-notes="Exemple fictif, facile à montrer devant la classe. C’est le cœur de ce que les élèves doivent comprendre : l’erreur vient des exemples, pas d’un bug. Pour une démonstration, utiliser des objets, jamais des visages ni des voix d’élèves : ce sont des données personnelles, et biométriques si elles servent à identifier quelqu’un.">
+<section style="font-size:clamp(var(--fmin,9px),1.82cqw,44px)" class="slide " data-notes="Exemple fictif, facile à montrer devant la classe. C’est le cœur de ce que les élèves doivent comprendre : l’erreur vient des exemples, pas d’un bug. Pour une démonstration, utiliser des objets, jamais des visages ni des voix d’élèves : ce sont des données personnelles, et biométriques si elles servent à identifier quelqu’un.">
 <div class="k">Comprendre · 4</div>
 <h2>Pourquoi une IA se trompe-t-elle ?</h2>
 <div class="row">
@@ -174,7 +185,7 @@ pre.py{font:600 .92em/1.45 ui-monospace,Consolas,monospace;margin:0;white-space:
 <p style="margin-top:.4em"><strong>Hors de la classe :</strong> si un groupe de personnes est peu présent dans les exemples, l’IA risque de se tromper plus souvent pour lui.</p>
 </section>
 
-<section style="font-size:clamp(13px,1.68cqw,44px)" class="slide " data-notes="La progression du bas est une proposition, pas un texte officiel. Le projet d’aménagement a été adopté par le Conseil supérieur des programmes le 26 juin 2025 et soumis à consultation du 18 mai au 19 juin 2026. Au 29 décembre 2026, aucune publication au Bulletin officiel n’a été trouvée : vérifier avant chaque session.">
+<section style="font-size:clamp(var(--fmin,9px),1.68cqw,44px)" class="slide " data-notes="La progression du bas est une proposition, pas un texte officiel. Le projet d’aménagement a été adopté par le Conseil supérieur des programmes le 26 juin 2025 et soumis à consultation du 18 mai au 19 juin 2026. Au 29 décembre 2026, aucune publication au Bulletin officiel n’a été trouvée : vérifier avant chaque session.">
 <div class="k">Enseigner · 1</div>
 <h2>Ce que demandent les textes</h2>
 <div class="row">
@@ -186,7 +197,7 @@ pre.py{font:600 .92em/1.45 ui-monospace,Consolas,monospace;margin:0;white-space:
 <p class="src"><a href="https://www.education.gouv.fr/media/160767/download" target="_blank" rel="noopener">Programme, BO n° 9 du 29 février 2024</a> · <a href="https://www.education.gouv.fr/sites/default/files/document/Le%20projet%20d%E2%80%99am%C3%A9nagement%20des%20programmes%20de%20technologie%20pour%20le%20cycle%204-477302.pdf" target="_blank" rel="noopener">Projet d’aménagement, Conseil supérieur des programmes</a></p>
 </section>
 
-<section style="font-size:clamp(13px,1.8cqw,44px)" class="slide " data-notes="On retrouve l’objectif-obstacle : la séance est construite autour d’une seule idée à dépasser. Ce sont les mêmes questions que dans le module sur l’enseignement explicite. La dernière question change d’objet : elle vérifie le transfert.">
+<section style="font-size:clamp(var(--fmin,9px),1.8cqw,44px)" class="slide " data-notes="On retrouve l’objectif-obstacle : la séance est construite autour d’une seule idée à dépasser. Ce sont les mêmes questions que dans le module sur l’enseignement explicite. La dernière question change d’objet : elle vérifie le transfert.">
 <div class="k">Enseigner · 2 · Un exemple en 3e</div>
 <h2>Expliquer pourquoi le trieur se trompe</h2>
 <table>
@@ -223,7 +234,7 @@ pre.py{font:600 .92em/1.45 ui-monospace,Consolas,monospace;margin:0;white-space:
 <p class="src"><a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">Bastani et al., PNAS, 2025</a> · Soderstrom et Bjork (2015), sur la différence entre performance et apprentissage</p>
 </section>
 
-<section style="font-size:clamp(13px,1.85cqw,44px)" class="slide " data-notes="Confier une partie de l’effort à un outil s’appelle le délestage cognitif (Risko et Gilbert, 2016). Il peut être utile ou non : tout dépend de l’objectif. Rabardel (1995) distingue l’objet, ou artefact, et l’instrument : l’outil devient un instrument quand l’élève a construit une façon de s’en servir. Au DNB, l’élève rédige seul.">
+<section style="font-size:clamp(var(--fmin,9px),1.85cqw,44px)" class="slide " data-notes="Confier une partie de l’effort à un outil s’appelle le délestage cognitif (Risko et Gilbert, 2016). Il peut être utile ou non : tout dépend de l’objectif. Rabardel (1995) distingue l’objet, ou artefact, et l’instrument : l’outil devient un instrument quand l’élève a construit une façon de s’en servir. Au DNB, l’élève rédige seul.">
 <div class="k">Apprendre avec l’IA · 2</div>
 <h2>Aider l’élève sans penser à sa place</h2>
 <table>
@@ -261,7 +272,7 @@ else:
 <p class="src"><a href="https://qmro.qmul.ac.uk/xmlui/handle/123456789/57800" target="_blank" rel="noopener">Sentance, Waite et Kallia (2019), la méthode PRIMM</a></p>
 </section>
 
-<section style="font-size:clamp(13px,1.66cqw,44px)" class="slide " data-notes="Le cadre autorise l’usage par les élèves à partir de la 4e. La ligne 5e est déduite de cette règle : la page du ministère ne nomme pas la 5e. Entraîner un petit modèle qui classe des objets n’est pas de l’IA générative. Fraude, selon le cadre : utiliser l’IA pour un devoir sans autorisation explicite et sans travail personnel d’appropriation. À l’étranger, ajouter le droit local et les consignes de l’établissement.">
+<section style="font-size:clamp(var(--fmin,9px),1.66cqw,44px)" class="slide " data-notes="Le cadre autorise l’usage par les élèves à partir de la 4e. La ligne 5e est déduite de cette règle : la page du ministère ne nomme pas la 5e. Entraîner un petit modèle qui classe des objets n’est pas de l’IA générative. Fraude, selon le cadre : utiliser l’IA pour un devoir sans autorisation explicite et sans travail personnel d’appropriation. À l’étranger, ajouter le droit local et les consignes de l’établissement.">
 <div class="k">Décider · côté élève</div>
 <h2>Quand l’élève peut-il utiliser l’IA générative ?</h2>
 <table>
@@ -276,7 +287,7 @@ else:
 <p class="src"><a href="https://www.education.gouv.fr/cadre-d-usage-de-l-ia-en-education-450647" target="_blank" rel="noopener">Cadre d’usage de l’IA en éducation, ministère de l’Éducation nationale, juin 2025</a></p>
 </section>
 
-<section style="font-size:clamp(13px,1.82cqw,44px)" class="slide " data-notes="Un essai anglais avec 259 professeurs de sciences mesure un gain moyen de 25 minutes de préparation par semaine, soit 31 %, avec un guide d’utilisation. La qualité des supports a été jugée équivalente, sur un petit échantillon. Le règlement européen classe l’évaluation des acquis par une IA parmi les usages à haut risque ; ces obligations s’appliqueront à partir du 2 décembre 2027.">
+<section style="font-size:clamp(var(--fmin,9px),1.82cqw,44px)" class="slide " data-notes="Un essai anglais avec 259 professeurs de sciences mesure un gain moyen de 25 minutes de préparation par semaine, soit 31 %, avec un guide d’utilisation. La qualité des supports a été jugée équivalente, sur un petit échantillon. Le règlement européen classe l’évaluation des acquis par une IA parmi les usages à haut risque ; ces obligations s’appliqueront à partir du 2 décembre 2027.">
 <div class="k">Décider · côté professeur</div>
 <h2>L’IA propose, le professeur décide</h2>
 <table>
@@ -302,7 +313,7 @@ else:
 <p class="quote big" style="margin-top:1em">La fiche est claire et bien présentée. Que faudrait-il corriger avant de l’utiliser ?</p>
 </section>
 
-<section style="font-size:clamp(13px,1.86cqw,44px)" class="slide " data-notes="C’est le professeur qui répond de la sécurité. Le risque principal n’est pas l’erreur grossière, mais la fiche bien présentée que l’on ne relit plus. Selon le matériel de l’établissement, certaines versions du capteur acceptent 3 V : lire la notice.">
+<section style="font-size:clamp(var(--fmin,9px),1.86cqw,44px)" class="slide " data-notes="C’est le professeur qui répond de la sécurité. Le risque principal n’est pas l’erreur grossière, mais la fiche bien présentée que l’on ne relit plus. Selon le matériel de l’établissement, certaines versions du capteur acceptent 3 V : lire la notice.">
 <div class="k">Réponses</div>
 <h2>Une fiche convaincante peut être fausse</h2>
 <div class="row">
@@ -312,7 +323,7 @@ else:
 <p class="quote" style="margin-top:.9em">Avant d’utiliser une fiche produite par une IA, je la réalise moi-même, en entier.</p>
 </section>
 
-<section style="font-size:clamp(13px,1.8cqw,44px)" class="slide " data-notes="Une seule grille, à garder. Si la réponse à la deuxième question est oui, ou si la première reste sans réponse, on change la tâche ou on se passe de l’IA. Dernier échange possible : dans laquelle de vos séances l’IA serait-elle utile, et dans laquelle serait-elle de trop ?">
+<section style="font-size:clamp(var(--fmin,9px),1.8cqw,44px)" class="slide " data-notes="Une seule grille, à garder. Si la réponse à la deuxième question est oui, ou si la première reste sans réponse, on change la tâche ou on se passe de l’IA. Dernier échange possible : dans laquelle de vos séances l’IA serait-elle utile, et dans laquelle serait-elle de trop ?">
 <div class="k">Décider</div>
 <h2>Sept questions avant d’utiliser l’IA en classe</h2>
 <ol class="q7"><li>Que doit apprendre l’élève ?</li><li>L’IA ferait-elle ce travail à sa place ?</li><li>Un moyen plus simple suffit-il ?</li><li>Est-ce permis à ce niveau ?</li><li>Quelles données entrent dans l’outil ?</li><li>Comment l’élève vérifiera-t-il la réponse ?</li><li>Que saura-t-il faire ensuite, sans IA ?</li></ol>
@@ -341,10 +352,10 @@ else:
 </ul>
 </section>
 </div>
-<nav class="controls" aria-label="Navigation du diaporama"><button id="prev">← Précédent</button><span id="count" aria-live="polite"></span><button id="next">Suivant →</button><button class="ghost" id="notesBtn" aria-pressed="false">Notes sous la diapo (N)</button><button class="ghost" id="winBtn">Fenêtre formateur (F)</button><button class="ghost" onclick="window.print()">Imprimer / PDF</button></nav>
-<p class="hint">Flèches ← → pour naviguer · F : notes dans une fenêtre séparée, à garder sur votre écran · N : notes sous la diapo.</p>
-</main>
 <aside class="notes" id="notes"><div><b>Notes du formateur</b><p id="notesText"></p></div></aside>
+<nav class="controls" aria-label="Navigation du diaporama"><button id="prev">← Précédent</button><span id="count" aria-live="polite"></span><button id="next">Suivant →</button><button class="ghost" id="pleinBtn">Plein écran (P)</button><button class="ghost" id="notesBtn" aria-pressed="false">Notes sous la diapo (N)</button><button class="ghost" id="winBtn">Fenêtre formateur (F)</button><button class="ghost" onclick="window.print()">Imprimer / PDF</button></nav>
+<p class="hint">Flèches ← → pour naviguer · P : plein écran, Échap pour en sortir · N : notes sous la diapo · F : notes dans une fenêtre séparée.</p>
+</main>
 <script>
 (function(){
 var s=[].slice.call(document.querySelectorAll('.slide')),n=0,notes=document.getElementById('notes'),btn=document.getElementById('notesBtn'),w=null;
@@ -360,9 +371,16 @@ document.getElementById('prev').disabled=n===0;document.getElementById('next').d
 document.getElementById('notesText').textContent=s[n].getAttribute('data-notes')||'';try{history.replaceState(null,'','#'+(n+1))}catch(e){}maj()}
 function go(d){n=Math.max(0,Math.min(s.length-1,n+d));show()}
 document.getElementById('prev').onclick=function(){go(-1)};document.getElementById('next').onclick=function(){go(1)};
-btn.onclick=function(){var on=notes.classList.toggle('on');btn.setAttribute('aria-pressed',on)};
+btn.onclick=function(){var on=notes.classList.toggle('on');document.body.classList.toggle('avec-notes',on);btn.setAttribute('aria-pressed',on)};
+function estPlein(){return document.body.classList.contains('plein')}
+function quitter(){document.body.classList.remove('plein');if(document.fullscreenElement)document.exitFullscreen()}
+function plein(){if(estPlein()){quitter();return}document.body.classList.add('plein');window.scrollTo(0,0);
+var d=document.documentElement;if(d.requestFullscreen){var q=d.requestFullscreen();if(q&&q.catch)q.catch(function(){})}}
+document.getElementById('pleinBtn').onclick=function(){this.blur();plein()};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.body.classList.remove('plein')});
+document.getElementById('stage').addEventListener('click',function(e){if(estPlein()&&!e.target.closest('a,button'))go(1)});
 document.getElementById('winBtn').onclick=ouvrir;
-document.addEventListener('keydown',function(e){clavier(e);if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='n'||e.key==='N')btn.click();if(e.key==='f'||e.key==='F')ouvrir()});
+document.addEventListener('keydown',function(e){clavier(e);if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape'&&estPlein())quitter();if(e.key==='p'||e.key==='P')plein();if((e.key==='n'||e.key==='N')&&!estPlein())btn.click();if(e.key==='f'||e.key==='F')ouvrir()});
 var h=parseInt((location.hash||'').slice(1),10);if(h>0&&h<=s.length)n=h-1;show();
 window.addEventListener('hashchange',function(){var k=parseInt((location.hash||'').slice(1),10);if(k>0&&k<=s.length&&k-1!==n){n=k-1;show()}});
 })();
