@@ -24,19 +24,22 @@ textarea{width:100%;min-height:150px;font:600 25px/1.35 "Source Sans 3",sans-ser
 button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline-offset:3px}header button:focus-visible{outline-color:#fff}
 .attente{padding-top:9vh}.attente h1{font-size:clamp(34px,6vw,60px)}
 .coupure{background:var(--yel);padding:10px 26px;font-weight:700}.coupure[hidden]{display:none}
-/* Feuille de travail : la question et l'aide à gauche, l'espace pour écrire à droite */
-main.large{max-width:1320px;padding:24px 26px 30px}main.large h1{font-size:clamp(26px,3vw,38px);margin-bottom:18px;max-width:none}
-.feuille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
-.bloc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 16px;margin-bottom:10px;font-size:18px;line-height:1.36}.bloc b{display:block;color:#0A5A58;font:700 17px Archivo,sans-serif;margin-bottom:2px}.bloc p{margin:0 0 5px}.bloc p:last-child{margin:0}.bloc ul{margin:0;padding-left:20px}.bloc.ex{background:#E2EFEE;border:0}
-.zone{background:#fff;border:3px solid var(--mag);border-radius:16px;padding:18px 20px}.zone h2{margin:0 0 4px;font-size:26px;color:var(--mag)}.zone .quoi{font-weight:600;font-size:21px;margin-bottom:12px}.zone textarea{min-height:210px}
-.notre{background:#fff;border-left:8px solid var(--mag);border-radius:12px;padding:16px 20px;font-weight:600;font-size:25px;max-width:none}.notre b{display:block;font:700 17px Archivo,sans-serif;color:var(--mag)}
-@media(max-width:820px){.feuille{grid-template-columns:1fr}}
+/* À gauche la diapositive projetée, à droite l'espace pour écrire */
+#poste{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:18px 22px 24px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:20px;align-items:start}[hidden]{display:none!important}
+.ecran{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:14px;background:var(--ink)}.ecran iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0}
+.suivre{margin:10px 2px 0;font-size:17px;color:var(--muted);max-width:none}
+.rappel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.rappel p{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.34}.rappel b,.exemple b{display:block;color:#0A5A58;font:700 16px Archivo,sans-serif;margin-bottom:2px}
+.zone{background:#fff;border:3px solid var(--mag);border-radius:16px;padding:16px 18px}.zone h2{margin:0 0 4px;font-size:26px;color:var(--mag)}.zone .quoi{font-weight:600;font-size:19px;line-height:1.35;margin-bottom:12px}.zone textarea{min-height:190px;font-size:23px;resize:none}
+.zone.ferme{border-color:#8B9A9D}.zone.ferme h2{color:var(--ink)}.zone.ferme textarea{background:#F0F4F4;border-color:#8B9A9D}
+.exemple{margin:12px 0 0;font-size:17px;line-height:1.36}
+@media(max-width:820px){#poste{grid-template-columns:1fr}.rappel{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header><b id="titre">Vous savez. Et vos élèves ?</b><span id="sous"></span><span class="sp"></span><span class="sec" id="sec"></span><button type="button" id="changer" hidden>Changer de table</button></header>
 <div class="coupure" id="coupure" role="alert" hidden>Connexion perdue. Nouvel essai en cours, votre texte est gardé.</div>
 <main id="m" aria-live="polite"></main>
-<script src="commun.js?v=7"></script>
+<div id="poste" hidden><section><div class="ecran" id="ecran"><iframe id="diapo" title="La diapositive du grand écran" tabindex="-1"></iframe></div><div id="sousecran"></div></section><section id="cote" aria-live="polite"></section></div>
+<script src="commun.js?v=8"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);},m=$('m'),esc=BG.esc;
@@ -44,7 +47,13 @@ main.large{max-width:1320px;padding:24px 26px 30px}main.large h1{font-size:clamp
   var apercu=/[?&]apercu/.test(location.search);
   if(!apercu)try{moi=JSON.parse(sessionStorage.getItem('bg_table'));}catch(x){}
   function garder(){if(!apercu)try{sessionStorage.setItem('bg_table',JSON.stringify(moi));}catch(x){}}
-  function met(h){m.innerHTML=BG.typo(h);}
+  function met(h){$('poste').hidden=true;m.hidden=false;m.innerHTML=BG.typo(h);}
+  /* La diapositive du grand écran, en plus petit */
+  var S=BG.scenes(false);
+  function taille(){$('diapo').style.transform='scale('+$('ecran').clientWidth/1280+')';}
+  if(window.ResizeObserver)new ResizeObserver(taille).observe($('ecran'));else addEventListener('resize',taille);
+  function pousser(){var f=$('diapo');if(!moi||!e||!f.src)return;f.contentWindow.postMessage({etat:Object.assign({},e,{reste:e.reste==null?null:e.pause?e.reste:Math.max(0,fin-performance.now())})},location.origin);}
+  addEventListener('message',function(x){if(x.origin===location.origin&&x.data==='bg_vue_prete')pousser();});
 
   function accueil(){
     $('titre').textContent='Vous savez. Et vos élèves ?';$('sous').textContent='';$('changer').hidden=true;$('sec').textContent='';
@@ -53,22 +62,24 @@ main.large{max-width:1320px;padding:24px 26px 30px}main.large h1{font-size:clamp
   }
   function attendre(t,s){met('<div class="attente"><h1>'+t+'</h1><p class="geste">'+s+'</p></div>');}
   function dessiner(){
-    var d=BG.DEFIS[e.defi];
+    var d=BG.DEFIS[e.defi],ouvert=!!d&&e.phase==='chercher',h;
     $('titre').textContent='Table '+moi.t;$('sous').textContent=d?'Question '+e.defi+' · '+d.court:'';$('changer').hidden=apercu;
-    m.className=d&&e.phase==='chercher'?'large':'';
-    if(d&&e.phase==='chercher'){
+    m.hidden=true;$('poste').hidden=false;if(!$('diapo').src)$('diapo').src='projection.html?suivi=1';taille();
+    $('sousecran').innerHTML=BG.typo(ouvert?'<div class="rappel">'+d.scene.map(function(x){return '<p><b>'+x[0]+'</b>'+x[1]+'</p>';}).join('')+'</div>':'<p class="suivre">Suivez les explications ici ou sur le grand écran.</p>');
+    function zone(ferme,titre,quoi,place){return '<div class="zone'+(ferme?' ferme':'')+'"><h2>'+titre+'</h2><p class="quoi">'+quoi+'</p><textarea id="txt" maxlength="200" aria-label="La réponse commune de votre table"'+(ferme?' disabled':'')+' placeholder="'+(place||'')+'"></textarea>';}
+    if(ouvert){
       texteServeur=e.texte||'';sale=false;
-      met('<h1>'+d.q+'</h1><div class="feuille"><div><div class="bloc">'+d.scene.map(function(x){return '<p><b>'+x[0]+'</b>'+x[1]+'</p>';}).join('')+'</div><div class="bloc"><b>Pour vous aider</b><ul>'+d.pistes.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div><div class="bloc ex"><b>Un exemple de réponse, avec un vélo</b>'+d.ex+'</div></div>'
-        +'<div><div class="zone"><h2>Écrivez ici</h2><p class="quoi">Votre réponse commune : '+d.but+'.</p><textarea id="txt" maxlength="200" aria-label="La réponse commune de votre table"></textarea><div class="bas"><button type="button" class="go" id="envoyer">Envoyer notre réponse</button><p class="etat" id="etat" role="status"></p></div></div>'
-        +'</div></div>');
+      $('cote').innerHTML=BG.typo(zone(false,'Écrivez ici','Votre réponse commune : '+d.but+'.',apercu?'Cette table n’a encore rien écrit.':'')+'<div class="bas"><button type="button" class="go" id="envoyer">Envoyer notre réponse</button><p class="etat" id="etat" role="status"></p></div></div><p class="exemple"><b>Un exemple de réponse, avec un vélo</b>'+d.ex+'</p>');
       $('txt').value=texteServeur;
-      if(apercu){$('txt').readOnly=true;$('envoyer').disabled=true;$('txt').placeholder='Cette table n’a encore rien écrit.';return;}
-      $('txt').focus();if(texteServeur)dire('ok');
-    }else if(d&&e.phase==='commun')met('<h1>Comparez vos réponses avec celles des autres tables.</h1><p class="notre"><b>Votre réponse</b>'+(e.texte?esc(e.texte):'Votre table n’a pas envoyé de réponse. Donnez-la à l’oral.')+'</p><p class="geste">À discuter tous ensemble : '+d.comp+'</p>');
-    else if(d&&e.phase==='scene')attendre('Regardez le grand écran.','Le formateur présente la situation. L’espace pour écrire s’ouvrira ici juste après.');
-    else if(e.phase==='accueil')attendre('Vous êtes connectés.','La séance va commencer. Gardez cette page ouverte.');
-    else if(e.phase==='devinette')attendre('Discutez à votre table.','Prenez le stylo en main. Pour cette question, il n’y a rien à écrire.');
-    else attendre('Regardez le grand écran.','La suite s’affichera ici toute seule.');
+      if(apercu){$('txt').readOnly=true;$('envoyer').disabled=true;return;}
+      $('txt').focus();if(texteServeur)dire('ok');return;
+    }
+    if(d&&e.phase!=='scene'){h=zone(true,'Votre réponse',e.texte?'Comparez-la avec celles des autres tables.':'Votre table n’a pas envoyé de réponse. Donnez-la à l’oral.');}
+    else{
+      var n=S.slice(e.scene).filter(function(x){return x.phase==='chercher';})[0];
+      h=zone(true,'Votre espace pour écrire',!n?'Vous avez répondu aux cinq questions. Merci à tous.':e.phase==='scene'?'Écoutez la situation. Vous pourrez écrire juste après.':e.phase==='devinette'?'Pour cette question, on discute à la table. Il n’y a rien à écrire.':'Rien à écrire pour l’instant. Cet espace s’ouvrira à la question '+n.q+'.');
+    }
+    $('cote').innerHTML=BG.typo(h+'</div>');$('txt').value=d&&e.phase!=='scene'?e.texte||'':'';
   }
   function dire(k){var x=$('etat');if(!x)return;x.className='etat '+k;x.textContent={ok:'Réponse enregistrée. Vous pouvez encore la modifier.',non:'La réponse n’est pas partie. Cliquez à nouveau sur « Envoyer ».',fini:'Le temps de réponse est terminé.',vide:'Écrivez d’abord votre réponse.','':''}[k]||'';}
   function envoyer(main){
@@ -76,8 +87,8 @@ main.large{max-width:1320px;padding:24px 26px 30px}main.large h1{font-size:clamp
     if(!v){if(main)dire('vide');return;}if(!sale&&!main)return;if(envoi){minuteur=setTimeout(envoyer,400);return;}
     envoi=true;sale=false;BG.api('bg_repondre',{p_seance:e.id,p_table:moi.t,p_defi:e.defi,p_texte:v}).then(function(ok){if(!sale)dire(ok?'ok':'fini');}).catch(function(){sale=true;dire('non');}).then(function(){envoi=false;});
   }
-  m.addEventListener('input',function(x){if(x.target.id==='txt'){sale=true;dire('');clearTimeout(minuteur);minuteur=setTimeout(envoyer,1200);}});
-  m.addEventListener('click',function(x){
+  document.addEventListener('input',function(x){if(x.target.id==='txt'){sale=true;dire('');clearTimeout(minuteur);minuteur=setTimeout(envoyer,1200);}});
+  document.addEventListener('click',function(x){
     var b=x.target.closest('button');if(!b)return;
     if(b.dataset.t){moi={t:+b.dataset.t,j:4,s:e.id};garder();cle='';lire();}
     else if(b.id==='envoyer')envoyer(true);
@@ -89,7 +100,7 @@ main.large{max-width:1320px;padding:24px 26px 30px}main.large h1{font-size:clamp
       if(x.origin!==location.origin||!x.data||!x.data.etat)return;
       e=x.data.etat;moi={t:x.data.table,j:4,s:e.id};
       var r=(e.reponses||[]).filter(function(y){return y.t===moi.t&&y.d===e.defi;})[0];e.texte=r?r.x:'';fin=e.reste==null?0:performance.now()+e.reste;
-      var k=[e.id,e.phase,e.defi,moi.t,e.texte].join();if(k!==cle){cle=k;dessiner();}
+      var k=[e.id,e.scene,e.phase,e.defi,moi.t,e.texte].join();if(k!==cle){cle=k;dessiner();}pousser();
     });
     parent.postMessage('bg_table_prete',location.origin);
   }
@@ -100,9 +111,10 @@ main.large{max-width:1320px;padding:24px 26px 30px}main.large h1{font-size:clamp
       if(moi&&(moi.s!==e.id||moi.t>e.tables)){moi=null;garder();}
       if(!moi){if(cle!=='accueil'+e.id+e.tables){cle='accueil'+e.id+e.tables;accueil();}return;}
       fin=e.reste===null?0:performance.now()+e.reste;
-      var k=[e.id,e.phase,e.defi,moi.t,moi.j].join();
+      var k=[e.id,e.scene,e.phase,e.defi,moi.t,moi.j].join();
       if(k!==cle){cle=k;dessiner();}
       else if(e.phase==='chercher'&&!sale&&!envoi&&$('txt')&&document.activeElement!==$('txt')&&(e.texte||'')!==texteServeur){texteServeur=e.texte||'';$('txt').value=texteServeur;}
+      pousser();
     }).catch(function(){if(++echecs>=2)$('coupure').hidden=false;});
   }
   setInterval(function(){

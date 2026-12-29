@@ -14,7 +14,7 @@ button.p{background:#C2185B;border-color:#C2185B;color:#fff}button:focus-visible
 </style></head>
 <body>
 <div id="vue" aria-label="Animation du stylo vu de l’intérieur"><canvas id="c"></canvas><span class="zone" style="top:8px">Le stylo entier</span><span class="zone" id="z2">Le mécanisme, de près</span></div>
-<div class="bas"><p id="txt" aria-live="polite">Chargement du stylo…</p><button type="button" class="p" id="clic">Appuyer</button><button type="button" id="vite" aria-pressed="false">Vitesse réelle</button><a class="b" href="https://claude.ai/artifact/Jxu1DPCZF2SHaT7fMM2i8w" target="_blank" rel="noopener">Maquette 3D ↗</a></div>
+<div class="bas"><p id="txt" aria-live="polite">Chargement du stylo…</p><button type="button" class="p" id="clic">Appuyer</button><button type="button" id="vite" aria-pressed="false">Vitesse réelle</button><a class="b" id="m3d" href="https://claude.ai/artifact/Jxu1DPCZF2SHaT7fMM2i8w" target="_blank" rel="noopener">Maquette 3D ↗</a></div>
 <script type="module">
 import * as T from './three.module.min.js';
 const $=i=>document.getElementById(i),vue=$('vue');
@@ -72,4 +72,5 @@ if(document.fonts)document.fonts.ready.then(()=>{sale=true;});
 $('txt').textContent='La pointe est rentrée. Regardez la pièce jaune.';attente=performance.now()+2500;poser();requestAnimationFrame(tic);
 window.stylo={etat,poser,dessiner,lancer,rendu,scene,cams,pieces};
 </script>
+<script>if(/[?&]stagiaire/.test(location.search))document.getElementById('m3d').remove();</script>
 </body></html>

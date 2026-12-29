@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <title>Projection — Vous savez. Et vos élèves ?</title>
-<link rel="stylesheet" href="jeu.css?v=7"></head>
+<link rel="stylesheet" href="jeu.css?v=8"></head>
 <body>
 <div class="jeu ink" id="jeu">
 <div class="alerte" id="gAlerte" role="alert" hidden><span id="gAlerteT"></span><button type="button" id="gSeul" hidden>Continuer sans les ordinateurs</button></div>
@@ -13,11 +13,11 @@
 <div class="g-pen off" id="gPen"><svg viewBox="0 0 1100 80" aria-hidden="true"><g stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none"><path d="M14 40 L70 25 V55 Z" fill="currentColor"/><path d="M70 18 L130 8 H1010 V72 H130 L70 62 Z"/><path d="M130 8 V72"/><path d="M1010 18 h28 v44 h-28 M1038 28 h34 a8 8 0 0 1 8 8 v8 a8 8 0 0 1 -8 8 h-34"/></g><rect x="142" y="25" width="856" height="30" rx="6" fill="currentColor" opacity=".18"/><rect id="gEncre" x="142" y="25" width="856" height="30" rx="6" fill="var(--ac)"/></svg><output id="gSec"></output></div>
 <div class="g-ctl"><button type="button" id="gPrev">← Retour</button><button type="button" id="gPause">Pause</button><span class="sp"></span><span class="aide">Flèches : changer d’écran · Espace : pause</span><button type="button" class="main" id="gNext">Suivant →</button></div>
 </div>
-<script src="commun.js?v=7"></script>
+<script src="commun.js?v=8"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);},jeu=$('jeu'),stage=$('gStage'),pen=$('gPen');
-  var apercu=/[?&]apercu/.test(location.search);if(apercu)document.body.className='apercu';
+  var suivi=/[?&]suivi/.test(location.search),apercu=suivi||/[?&]apercu/.test(location.search);if(apercu)document.body.className='apercu';
   var local=+new URLSearchParams(location.search).get('tables')||0,code=BG.code();
   var S=BG.scenes(!!local),e={tables:local},pos=-1,html='',seance=null;
   var marche=false,fin=0,reste=0,duree=0,raf=0,dernier=0,sonne=false,occupe=false,echecs=0,vague=0;
@@ -46,11 +46,11 @@
   }
   addEventListener('resize',ajuster);if(document.fonts)document.fonts.ready.then(ajuster);
   function info(){
-    var s=S[pos],t='';if(!local&&s){
+    var s=S[pos],t='';if(!local&&!suivi&&s){
       if(s.phase==='chercher')t='Réponses reçues : '+(e.reponses||[]).filter(function(x){return x.d===s.defi;}).length+' sur '+e.tables;
     }$('gInfo').textContent=t;
   }
-  function peins(neuf){var h=BG.typo(S[pos].h(e));if(neuf||h!==html){html=h;stage.innerHTML=h;if(neuf)stage.scrollTop=0;ajuster();}info();}
+  function peins(neuf){var h=BG.typo(S[pos].h(e));if(suivi)h=h.replace('stylo-3d/index.html','stylo-3d/index.html?stagiaire=1');if(neuf||h!==html){html=h;stage.innerHTML=h;if(neuf)stage.scrollTop=0;ajuster();}info();}
   function montrer(i){
     var s=S[i];pos=i;jeu.className='jeu '+s.c;$('gNom').textContent=s.nom;
     [].forEach.call(document.querySelectorAll('.dots i'),function(x,k){x.classList.toggle('on',k<s.pas);});
@@ -69,6 +69,11 @@
   }
   addEventListener('hashchange',function(){if(recevoir())lire();});
 
+  function appliquer(x){
+    e=x;var i=Math.min(x.scene,S.length-1),neuf=i!==pos||x.id!==seance;seance=x.id;
+    if(neuf)montrer(i);else peins(false);
+    if(S[pos].d&&x.reste!==null){if(neuf||x.pause===marche&&x.reste>0||Math.abs(x.reste-reste)>700)chrono(x.reste,x.pause);}
+  }
   /* Mode connecté : la base fait foi, cet écran la suit */
   function lire(){
     if(local||!code)return Promise.resolve();
@@ -77,9 +82,7 @@
       if(v!==vague||local)return;if(echecs>2)alerte('');echecs=0;
       if(!x.id){if(html!=='attente'){html='attente';pos=-1;$('gNext').style.visibility=$('gPrev').style.visibility=$('gPause').style.visibility='hidden';stage.innerHTML='<h2 class="big m2">La séance va commencer.</h2><p class="sub">Formateur : sur la page d’administration, cliquez sur « Ouvrir la séance ». Cet écran suivra tout seul.</p>';ajuster();}return;}
       if(!$('gAlerte').hidden)alerte('');
-      e=x;var i=Math.min(x.scene,S.length-1),neuf=i!==pos||x.id!==seance;seance=x.id;
-      if(neuf)montrer(i);else peins(false);
-      if(S[pos].d&&x.reste!==null){if(neuf||x.pause===marche&&x.reste>0||Math.abs(x.reste-reste)>700)chrono(x.reste,x.pause);}
+      appliquer(x);
     }).catch(function(x){
       if(x.code==='code'){BG.code(null);demander('Ce code ne correspond pas. Vérifiez la saisie.');return;}
       if(++echecs===3)alerte('Connexion perdue. Nouvel essai en cours…',pos>=0);
@@ -108,6 +111,7 @@
   });
   document.addEventListener('keyup',function(x){if(x.key===' '&&x.target.tagName!=='INPUT')x.preventDefault();});
   if(!apercu)try{navigator.wakeLock.request('screen').catch(function(){});}catch(x){}
+  if(suivi){addEventListener('message',function(x){if(x.origin===location.origin&&x.data&&x.data.etat)appliquer(x.data.etat);});parent.postMessage('bg_vue_prete',location.origin);return;}
   if(local){local=Math.max(2,Math.min(10,local));e.tables=local;montrer(0);}else{recevoir();if(!code)demander();boucle();}
 })();
 </script>

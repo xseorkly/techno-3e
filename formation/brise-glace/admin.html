@@ -39,6 +39,7 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
 .dire{background:#FFF5D9;border-left:8px solid var(--yel);border-radius:12px;padding:16px 20px;margin:0 0 14px;font-size:22px;line-height:1.42;font-weight:600}.dire b,.faire b,.plus b{display:block;font:800 15px Archivo,sans-serif;color:#6B4B00;margin-bottom:4px}
 .faire{background:#E2EFEE;border-left:8px solid var(--teal);border-radius:12px;padding:12px 18px;margin:0 0 14px;font-size:18px}.faire b{color:#0A5A58}
 .plus{border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 14px;font-size:18px}.plus b{color:var(--mag)}.plus ul{margin:0;padding-left:20px}.plus li{margin:3px 0}
+.ouvre{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px;font-weight:600}.ouvre p{margin:0;flex:1 1 260px}.ouvre div{display:flex;gap:8px;flex-wrap:wrap}
 .rep{border-top:3px solid var(--ink);padding-top:14px;margin-top:20px}
 @media(max-width:700px){.barre{grid-template-columns:1fr 1fr}.barre select{grid-column:1/-1}}
 </style></head>
@@ -52,7 +53,7 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
 <div class="barre"><button class="b" id="debut" type="button">Revenir au début</button><button class="b" id="prev" type="button">← Retour</button><select id="liste" aria-label="Aller à une diapositive"></select><button class="b p" id="next" type="button">Suivant →</button><div class="chr" id="chr"><output id="sec"></output><button class="b s" id="pause" type="button">Pause</button><button class="b s" id="plus" type="button">+ 30 s</button><span>pour répondre</span></div></div>
 <div class="cotes">
 <section class="cartouche"><div class="vue"><h2>Le grand écran</h2><div class="apercu"><iframe id="vgrand" title="Aperçu du grand écran" tabindex="-1"></iframe></div></div>
-<div class="vue"><h2><span>L’ordinateur de la table <span id="numt">1</span></span><span class="choixt" id="choixt" role="group" aria-label="Table à regarder"></span></h2><div class="apercu"><iframe id="vtable" title="Aperçu de l’ordinateur d’une table" tabindex="-1"></iframe></div></div></section>
+<div class="vue"><h2><span>L’ordinateur de la table <span id="numt">1</span></span><span class="choixt" id="choixt" role="group" aria-label="Table à regarder"></span></h2><div class="apercu"><iframe id="vtable" title="Aperçu de l’espace où écrit une table" tabindex="-1"></iframe></div><div class="ouvre" id="ouvre"></div></div></section>
 <section class="cartouche"><div class="act" id="act"></div><p class="puis" id="puis"></p><div id="texte"></div>
 <div class="rep"><h2>Ce que les tables ont écrit</h2><div class="ong" id="ong"></div><p id="rappel" style="margin:0 0 8px;font-weight:600"></p><div class="def"><table><thead><tr><th>Table</th><th>Réponse</th><th></th></tr></thead><tbody id="lig"></tbody></table></div></div></section>
 </div>
@@ -61,7 +62,7 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
 <section class="cartouche" id="autres" style="margin-top:20px"><h2>Autres ateliers d’ouverture</h2><p style="margin:0 0 12px">Les anciens ateliers, gardés comme autres propositions. Ils n’apparaissent pas sur la page des stagiaires.</p><p style="margin:0 0 12px"><b>Le stylo tourne, version cartes</b> · 20 à 25 min · sans ordinateur, tables de 6. Chacun se présente en répondant à une carte tirée au sort : 16 questions, 2 jokers, pistes de relance.</p><a class="b" href="version-cartes.html">Ouvrir la version cartes</a><p style="margin:20px 0 12px"><b>Le stylo tourne, six questions</b> · 25 à 30 min · à projeter. Six questions courtes sur le stylo, puis on situe chacune en 5e, 4e ou 3e.</p><a class="b" href="six-questions.html" target="_blank" rel="noopener">Projeter les six questions</a></section>
 </div>
 </main>
-<script src="commun.js?v=7"></script>
+<script src="commun.js?v=8"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);},S=BG.scenes(false),D=BG.DEFIS,esc=BG.esc,code=BG.code(),e=null,vu=1,suivre=true,table=1,occupe=false,fin=0,vague=0,tourne=false,memo={};
@@ -78,7 +79,10 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
   function ouvrirVues(){[['vgrand','projection.html'],['vtable','table.html']].forEach(function(v){var f=$(v[0]);if(!f.src)f.src=v[1]+'?apercu=1';});}
   function taille(){['vgrand','vtable'].forEach(function(i){$(i).style.transform='scale('+$(i).parentNode.clientWidth/1280+')';});}
   if(window.ResizeObserver)new ResizeObserver(taille).observe($('vgrand').parentNode);else addEventListener('resize',taille);
-  function montrerTable(){if(e&&e.id&&$('vtable').contentWindow)$('vtable').contentWindow.postMessage({etat:Object.assign({},e,{reste:fin?Math.max(0,e.pause?e.reste:fin-performance.now()):null}),table:table},location.origin);}
+  /* Question en cours, ou prochaine question, et la diapositive où les tables écrivent */
+  function feuille(){var s=S[e.scene]||S[0],i=S.indexOf(s),q=s.q||(S.slice(i).filter(function(x){return x.q;})[0]||{q:D.length-1}).q;return {q:q,i:S.findIndex(function(x){return x.q===q&&x.phase==='chercher';}),ouvert:s.phase==='chercher'};}
+  function montrerTable(){if(!e||!e.id||!$('vtable').contentWindow)return;$('vtable').contentWindow.postMessage({etat:Object.assign({},e,{reste:e.reste==null?null:e.pause?e.reste:Math.max(0,fin-performance.now())}),table:table},location.origin);}
+  $('ouvre').addEventListener('click',function(x){var b=x.target.closest('[data-va]');if(b)aller(+b.dataset.va);});
   addEventListener('message',function(x){if(x.origin===location.origin&&x.data==='bg_table_prete')montrerTable();});
   $('choixt').addEventListener('click',function(x){var b=x.target.closest('[data-c]');if(b){table=+b.dataset.c;dessiner();}});
   /* Liste de toutes les diapositives, rangées par partie */
@@ -98,6 +102,7 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
     met('texte',BG.typo('<div class="dire"><b>À dire</b>'+s.dire+'</div><div class="faire"><b>À faire</b>'+s.faire+'</div>'+(s.relance?'<div class="plus"><b>Si une table est bloquée, demandez</b>'+liste(s.relance)+'</div>':'')+(s.attendu?'<div class="plus"><b>Ce que vous risquez d’entendre</b>'+liste(s.attendu)+'</div>':'')));
     ouvrirVues();if(document.activeElement!==$('liste'))$('liste').value=i;$('debut').disabled=$('prev').disabled=!i||occupe;$('next').disabled=!n||occupe;$('chr').hidden=!s.d;$('pause').textContent=e.pause?'Reprendre':'Pause';
     $('numt').textContent=table;var c='';for(var k=1;k<=e.tables;k++)c+='<button type="button" class="b s'+(s.q&&e.reponses.some(function(x){return x.t===k&&x.d===s.q;})?' ecrit':'')+'" data-c="'+k+'" aria-pressed="'+(k===table)+'" aria-label="Table '+k+'">'+k+'</button>';met('choixt',c);montrerTable();
+    var f=feuille();met('ouvre','<p>'+(f.ouvert?'Les tables écrivent en ce moment. Leur texte s’affiche ici.':'Rien à écrire pour l’instant. '+(i<f.i?'Les tables écriront à la diapositive '+(f.i+1)+'.':'Les tables ont écrit à la diapositive '+(f.i+1)+'.'))+'</p><div>'+(f.ouvert?'':'<button type="button" class="b s" data-va="'+f.i+'">Aller à la diapositive '+(f.i+1)+'</button>')+'<a class="b s" href="table.html" target="_blank" rel="noopener">Essayer comme un stagiaire</a></div>');
     met('ong',D.slice(1).map(function(d,i){return '<button type="button" class="b s" data-o="'+(i+1)+'" aria-pressed="'+(vu===i+1)+'">'+(i+1)+'. '+d.court+'</button>';}).join(''));
     $('rappel').textContent=D[vu].q;
     var h='';for(var t=1;t<=e.tables;t++){
