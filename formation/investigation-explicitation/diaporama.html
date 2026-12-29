@@ -15,7 +15,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 
 .bar a{color:var(--teal2);font-weight:600}
 .deck{max-width:max(320px,min(96vw,calc((100vh - 150px)*1.7778)));margin:1.4vh auto 0;padding:0 8px}
 .stage{container-type:inline-size}
-.slide{display:none;aspect-ratio:16/9;background:#fff;border-radius:22px;box-shadow:0 16px 38px rgba(20,48,44,.09);border-top:10px solid var(--teal);padding:4.2cqw 5cqw 3.4cqw;flex-direction:column;overflow:hidden;font-size:clamp(13px,2cqw,44px);line-height:1.38}
+.slide{display:none;aspect-ratio:16/9;background:#fff;border-radius:22px;box-shadow:0 16px 38px rgba(20,48,44,.09);border-top:10px solid var(--teal);padding:4.2cqw 5cqw 3.4cqw;flex-direction:column;overflow:hidden;font-size:clamp(var(--fmin,9px),2cqw,44px);line-height:1.38}
 .slide.on{display:flex}
 .slide h1,.slide h2,.slide h3,.k{font-family:Archivo,"Segoe UI",system-ui,sans-serif}
 .k{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mag);font-size:.62em}
@@ -71,6 +71,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset
 @media(max-width:700px){.slide{aspect-ratio:auto;min-height:70vh;font-size:15px;padding:22px}.row{grid-auto-flow:row}}
 @media print{.bar,.controls,.hint,.notes{display:none}.deck{margin:0;padding:0;max-width:none}.slide{display:flex!important;box-shadow:none;break-after:page;border-radius:0;width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Notes : la diapo se réduit pour que les notes restent à l'écran */
+.notes{margin:10px auto 0;padding:0;max-width:none}.notes div{max-height:150px;overflow:auto;padding:10px 16px}.notes p{margin:4px 0 0}
+body.avec-notes .deck{max-width:max(320px,min(96vw,calc((100vh - 325px)*1.7778)))}
+@media(min-width:701px){.notes,.controls{width:min(94vw,1100px);margin-left:calc(50% - min(47vw,550px))}.notes div{font-size:15.5px;line-height:1.45}}
+/* Plein écran : la diapo seule */
+body.plein{background:#0B1F22;overflow:hidden}
+body.plein .bar,body.plein .controls,body.plein .hint,body.plein .notes{display:none}
+body.plein .deck{position:fixed;inset:0;margin:auto;padding:0;max-width:none;width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
+body.plein .slide{border-radius:0;box-shadow:none;cursor:pointer}
+@media(max-width:700px){.notes div{max-height:none}body.plein{overflow:auto}body.plein .deck{position:static;width:auto;height:auto}body.plein .slide{min-height:100vh}}
+@media print{.notes{display:none!important}}
 </style>
 </head>
 <body>
@@ -280,10 +291,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset
 <p><a href="index.html"><strong>Ouvrir la fiche de référence : énoncé, corrigé, séance complète et sources →</strong></a></p>
 </section>
 </div>
-<nav class="controls" aria-label="Navigation du diaporama"><button id="prev">← Précédent</button><span id="count" aria-live="polite"></span><button id="next">Suivant →</button><button class="ghost" id="notesBtn" aria-pressed="false">Notes sous la diapo (N)</button><button class="ghost" id="winBtn">Fenêtre formateur (F)</button><button class="ghost" onclick="window.print()">Imprimer / PDF</button></nav>
-<p class="hint">Flèches ← → pour naviguer · F : notes dans une fenêtre séparée, à garder sur votre écran · N : notes sous la diapo.</p>
-</main>
 <aside class="notes" id="notes"><div><b>Notes du formateur</b><p id="notesText"></p></div></aside>
+<nav class="controls" aria-label="Navigation du diaporama"><button id="prev">← Précédent</button><span id="count" aria-live="polite"></span><button id="next">Suivant →</button><button class="ghost" id="pleinBtn">Plein écran (P)</button><button class="ghost" id="notesBtn" aria-pressed="false">Notes sous la diapo (N)</button><button class="ghost" id="winBtn">Fenêtre formateur (F)</button><button class="ghost" onclick="window.print()">Imprimer / PDF</button></nav>
+<p class="hint">Flèches ← → pour naviguer · P : plein écran, Échap pour en sortir · N : notes sous la diapo · F : notes dans une fenêtre séparée.</p>
+</main>
 <script>
 (function(){
 var s=[].slice.call(document.querySelectorAll('.slide')),n=0,notes=document.getElementById('notes'),btn=document.getElementById('notesBtn'),w=null;
@@ -299,9 +310,16 @@ document.getElementById('prev').disabled=n===0;document.getElementById('next').d
 document.getElementById('notesText').textContent=s[n].getAttribute('data-notes')||'';try{history.replaceState(null,'','#'+(n+1))}catch(e){}maj()}
 function go(d){n=Math.max(0,Math.min(s.length-1,n+d));show()}
 document.getElementById('prev').onclick=function(){go(-1)};document.getElementById('next').onclick=function(){go(1)};
-btn.onclick=function(){var on=notes.classList.toggle('on');btn.setAttribute('aria-pressed',on)};
+btn.onclick=function(){var on=notes.classList.toggle('on');document.body.classList.toggle('avec-notes',on);btn.setAttribute('aria-pressed',on)};
+function estPlein(){return document.body.classList.contains('plein')}
+function quitter(){document.body.classList.remove('plein');if(document.fullscreenElement)document.exitFullscreen()}
+function plein(){if(estPlein()){quitter();return}document.body.classList.add('plein');window.scrollTo(0,0);
+var d=document.documentElement;if(d.requestFullscreen){var q=d.requestFullscreen();if(q&&q.catch)q.catch(function(){})}}
+document.getElementById('pleinBtn').onclick=function(){this.blur();plein()};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.body.classList.remove('plein')});
+document.getElementById('stage').addEventListener('click',function(e){if(estPlein()&&!e.target.closest('a,button'))go(1)});
 document.getElementById('winBtn').onclick=ouvrir;
-document.addEventListener('keydown',function(e){clavier(e);if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='n'||e.key==='N')btn.click();if(e.key==='f'||e.key==='F')ouvrir()});
+document.addEventListener('keydown',function(e){clavier(e);if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape'&&estPlein())quitter();if(e.key==='p'||e.key==='P')plein();if((e.key==='n'||e.key==='N')&&!estPlein())btn.click();if(e.key==='f'||e.key==='F')ouvrir()});
 var h=parseInt((location.hash||'').slice(1),10);if(h>0&&h<=s.length)n=h-1;show();
 window.addEventListener('hashchange',function(){var k=parseInt((location.hash||'').slice(1),10);if(k>0&&k<=s.length&&k-1!==n){n=k-1;show()}});
 })();
