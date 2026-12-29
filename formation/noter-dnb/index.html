@@ -71,9 +71,13 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 .quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}.quatre div{background:var(--pale);border-radius:12px;padding:1.8cqw 1.5cqw;font-size:.88em;line-height:1.3}.quatre b{display:block;font:700 1.15em Archivo,sans-serif;color:var(--teal2);margin-bottom:.3em}
 .barre{display:flex;font:700 .95em Archivo,sans-serif;color:#fff;border-radius:10px;overflow:hidden}.barre span{flex:0 0 90%;background:var(--teal);padding:.75em 1em}.barre em{flex:1;font-style:normal;background:var(--mag);padding:.75em .4em;text-align:center;white-space:nowrap}
 .dia:fullscreen{border:0;border-radius:0;display:flex;align-items:center;background:#fff}.dia:fullscreen .sl{width:100%;min-height:100vh}
-.cmd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.cmd span{font-weight:700;min-width:52px;text-align:center}.cmd #dpe{margin-left:auto}
-.det{min-width:680px}.det td:first-child{width:150px}
-@container (max-width:600px){.duo{grid-template-columns:1fr;gap:12px}.duo>div{padding:14px}.quatre{grid-template-columns:1fr 1fr;gap:10px}.quatre div{padding:12px}.sl{padding:24px 20px;gap:14px;min-height:0}.barre span{flex-basis:78%}}
+.cmd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.cmd span{font-weight:700;min-width:52px;text-align:center}.cmd .dpe{margin-left:auto}
+.sl table{width:100%;border-collapse:collapse;font-size:.86em;line-height:1.3}.sl th,.sl td{border:1px solid var(--line);padding:.55em .7em;text-align:left;vertical-align:top;background:#fff}.sl th{background:var(--pale);font-family:Archivo,sans-serif;color:var(--teal2)}
+.sl td b{color:var(--mag);font:700 1.25em Archivo,sans-serif;display:block}.sl tr.som td{background:#edf7f6;font-weight:700}.sl tr.som b{color:var(--teal2)}
+.sl.serre{padding:2.4cqw 4cqw;gap:1.1cqw}.sl.serre h3{font-size:max(22px,3cqw)}.sl.serre table{font-size:max(14.5px,.8em);line-height:1.25}.sl.serre th,.sl.serre td{padding:.38em .6em}.sl.serre td b{display:inline;margin-right:.45em}.sl.serre th:first-child{white-space:nowrap}.sl.serre2{padding-block:3cqw;gap:1.6cqw}.sl.serre2 h3{font-size:max(23px,3.5cqw)}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}.trois>div{border:1px solid var(--line);border-radius:12px;background:#f5f8f8;padding:1.7cqw 1.8cqw;font-size:.92em;line-height:1.36}.trois b{display:block;font:700 1.12em/1.25 Archivo,sans-serif;color:var(--teal2);margin-bottom:.4em}.trois p+p{margin-top:.6em}
+.sl .ex{background:var(--amberp);border-radius:10px;padding:.7em 1em}
+@container (max-width:600px){.trois{grid-template-columns:1fr;gap:10px}.trois>div{padding:14px}.sl .tb{overflow-x:auto}.sl .tb table{min-width:560px}.duo{grid-template-columns:1fr;gap:12px}.duo>div{padding:14px}.quatre{grid-template-columns:1fr 1fr;gap:10px}.quatre div{padding:12px}.sl{padding:24px 20px;gap:14px;min-height:0}.barre span{flex-basis:78%}}
 @media print{.sl{display:flex;min-height:0;break-inside:avoid;border-bottom:1px solid #ccc}}
 .grille{min-width:820px}.grille th:first-child,.grille td:first-child{width:120px}.grille td{font-size:15px;line-height:1.4}.grille td:first-child{font-size:16px}
 .choix{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.choix label{font-weight:700;font-size:14px;border:1px solid #a9babc;border-radius:8px;padding:5px 9px;cursor:pointer;background:#fff;white-space:nowrap}
@@ -95,9 +99,9 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 <nav class="pas" aria-label="Étapes de l’activité">
 <button type="button">1 · Comprendre<small>5 min</small></button>
 <button type="button">2 · Lire<small>5 min</small></button>
-<button type="button">3 · Noter<small>10 min</small></button>
+<button type="button">3 · Noter<small>8 min</small></button>
 <button type="button">4 · S’accorder<small>10 min</small></button>
-<button type="button">5 · Retenir<small>5 min</small></button>
+<button type="button">5 · Faire le bilan<small>7 min</small></button>
 </nav>
 
 <section class="etape card"><h2>Pourquoi cette activité ?</h2>
@@ -127,7 +131,7 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 <div><b>Évaluer</b><p>Poser des questions en deux temps, demander une justification rédigée et utiliser la grille officielle de la langue.</p></div></div>
 <p class="fort">Dans cette activité, vous passez de l’autre côté : vous corrigez trois copies et vous décidez ce qui mérite des points.</p></div>
 </div>
-<div class="cmd noprint"><button type="button" class="btn outline" id="dp">← Précédente</button><span id="dn" aria-live="polite"></span><button type="button" class="btn outline" id="ds">Suivante →</button><button type="button" class="btn primary" id="dpe">Projeter en plein écran</button></div>
+<div class="cmd noprint"><button type="button" class="btn outline dp">← Précédente</button><span class="dn" aria-live="polite"></span><button type="button" class="btn outline ds">Suivante →</button><button type="button" class="btn primary dpe">Projeter en plein écran</button></div>
 <p class="small">Le sujet de référence prépare les équipes ; ce n’est pas un sujet d’examen. La technologie est l’une des trois disciplines possibles : deux sont retenues chaque année.</p>
 </section>
 
@@ -172,7 +176,7 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 </section>
 
 <section class="etape card"><h2>Comment donner les points ?</h2>
-<p class="but"><strong>Ce que vous faites :</strong> lisez la grille de correction, notez à nouveau les trois copies ensemble, attribuez à part le point de langue, puis tranchez les trois cas.</p>
+<p class="but"><strong>Ce que vous faites :</strong> lisez la grille de correction, notez à nouveau les trois copies ensemble, puis attribuez à part le point de langue.</p>
 <h3>Évaluer une copie en quatre gestes</h3>
 <ol class="ret"><li><strong>Corriger une question à la fois</strong>, dans les trois copies, plutôt qu’une copie entière.</li>
 <li><strong>Donner les points de ce qui est juste</strong>, même si la réponse est inachevée.</li>
@@ -196,8 +200,7 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 <li><strong>Copie 1.</strong> Orthographe : très satisfaisant. Syntaxe et lexique : satisfaisant, car les mots techniques relevés sont justes. Organisation : insuffisant, car la justification tient en deux phrases très courtes, sans lien logique. Il y a peu de texte à évaluer : 0,5 se défend.</li>
 <li><strong>Copie 2.</strong> Orthographe, syntaxe et organisation : très satisfaisant. Lexique : satisfaisant, car les mots sont techniques mais « énergie » est employé à tort pour le capteur. La tendance est nette : 1 point, même si l’explication est fausse.</li>
 <li><strong>Copie 3.</strong> Orthographe et syntaxe : insuffisant. Lexique et organisation : satisfaisant, car « capteur », « carte » et « chaîne d’information » sont bien employés, et « donc » conclut le raisonnement. Deux lignes tirent vers le bas, deux vers le haut : 0,5.</li></ul></div></details>
-<h3>Trois cas à trancher</h3>
-<div id="cas"></div>
+<details><summary>S’il reste du temps : trois cas à trancher</summary><div id="cas"></div></details>
 <details><summary>Voir une lecture possible des trois copies</summary><div>
 <div class="table-wrap"><table class="lu"><thead><tr><th>Copie</th><th>Question 1<br>sur 1</th><th>Question 2<br>sur 2</th><th>Question 3<br>sur 2</th><th>Contenu<br>sur 5</th><th>Langue, à part<br>sur 1</th></tr></thead><tbody>
 <tr><td>1</td><td>1</td><td>0,5</td><td>0,5</td><td><strong>2</strong></td><td>0,5</td></tr><tr><td>2</td><td>0,5</td><td>1</td><td>0</td><td><strong>1,5</strong></td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td><td>2</td><td><strong>5</strong></td><td>0,5</td></tr></tbody></table></div>
@@ -205,14 +208,53 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 <p class="small">Copie 1 : le peu qui est écrit est correct, mais il y a très peu de texte à juger. C’est une raison de demander une vraie rédaction dans la question 3.</p></div></details>
 </section>
 
-<section class="etape card"><h2>À retenir</h2>
-<p class="but"><strong>Ce que vous faites :</strong> chaque groupe annonce son plus grand écart de notes et la ligne de la grille qui l’a réduit.</p>
-<ol class="ret"><li><strong>Une chaîne imparfaite vaut des points.</strong> Quelques constituants bien ordonnés montrent déjà un savoir.</li>
+<section class="etape card"><h2>Bilan de l’activité</h2>
+<p class="but"><strong>Ce que vous faites :</strong> comparez votre notation à la correction, puis choisissez ce que vous changerez dans votre prochaine séquence.</p>
+<div class="dia" id="bilan" tabindex="0" role="region" aria-label="Diaporama : bilan de l’activité">
+<div class="sl titre on"><span class="k">Bilan</span><h3>Nos élèves devront écrire, construire et justifier</h3>
+<p>Les questions seront plus ouvertes et demanderont plus de rédaction. Cela se prépare toute l’année, à chaque séquence.</p>
+<p class="fort">D’abord la correction des trois copies. Ensuite, ce qu’elle change dans nos cours.</p></div>
+<div class="sl serre"><span class="k">La correction</span><h3>Les points, question par question</h3>
+<div class="tb"><table><thead><tr><th></th><th>Copie 1</th><th>Copie 2</th><th>Copie 3</th></tr></thead><tbody>
+<tr><th>Question 1, sur 1</th><td><b>1</b>Les six constituants, aucun intrus.</td><td><b>0,5</b>Deux intrus : le capteur et la carte.</td><td><b>1</b>Les six constituants. L’orthographe ne retire rien ici.</td></tr>
+<tr><th>Question 2, sur 2</th><td><b>0,5</b>Ordre logique, mais chaîne incomplète, sans fonctions ni énergies.</td><td><b>1</b>Deux blocs en trop ; les autres fonctions et énergies sont justes.</td><td><b>2</b>Chaîne complète et ordonnée, tout est juste.</td></tr>
+<tr><th>Question 3, sur 2</th><td><b>0,5</b>« Non », une idée juste, sans explication.</td><td><b>0</b>« Oui » : le capteur ne fournit pas l’énergie.</td><td><b>2</b>« Non », avec les deux idées expliquées.</td></tr>
+<tr class="som"><th>Contenu, sur 5</th><td><b>2</b></td><td><b>1,5</b></td><td><b>5</b></td></tr>
+<tr class="som"><th>Langue, à part, sur 1</th><td><b>0,5</b></td><td><b>1</b></td><td><b>0,5</b></td></tr></tbody></table></div></div>
+<div class="sl"><span class="k">Lire les erreurs</span><h3>Trois copies, trois besoins différents</h3>
+<div class="trois"><div><b>Copie 1 · Il a compris, il n’a pas développé</b><p>À faire : terminer le schéma, puis prolonger sa phrase avec « car » et « donc ».</p></div>
+<div><b>Copie 2 · Il écrit bien, il confond deux notions</b><p>À faire : trier les constituants, énergie d’un côté, information de l’autre, puis corriger son propre texte.</p></div>
+<div><b>Copie 3 · Il a tout compris, sa langue est fragile</b><p>À faire : réécrire ses phrases avec la grille de langue sous les yeux.</p></div></div>
+<p class="fort">La note dit où en est l’élève. L’erreur dit quoi retravailler.</p></div>
+<div class="sl"><span class="k">Ce qui attend nos élèves</span><h3>Le sujet de référence demande surtout de produire</h3>
+<div class="tb"><table><thead><tr><th>L’élève doit…</th><th>Ce qu’il produit</th></tr></thead><tbody>
+<tr><td>Identifier et représenter</td><td>Un schéma bloc de la chaîne d’énergie, sans modèle</td></tr>
+<tr><td>Choisir et justifier</td><td>Une hélice et un moteur, à partir de plusieurs documents</td></tr>
+<tr><td>Proposer un protocole</td><td>Un schéma, une liste de matériel et un texte explicatif</td></tr>
+<tr><td>Compléter</td><td>La fin d’un programme</td></tr></tbody></table></div>
+<p class="fort">Une seule question sur quatre reste à compléter. Un élève qui n’a fait que compléter pendant l’année sera démuni devant les trois autres.</p></div>
+<div class="sl serre2"><span class="k">Ce qui change en classe · 1</span><h3>La trace écrite : l’élève écrit d’abord, on améliore ensuite</h3>
+<div class="duo"><div><b>À réduire</b><p>Le professeur rédige le bilan ; les élèves recopient ou remplissent des trous.</p></div>
+<div class="neuf"><b>À installer</b><p>Chacun écrit trois phrases, seul. On compare deux propositions, on les améliore ensemble, puis chacun corrige la sienne.</p></div></div>
+<p class="ex"><strong>Exemple en fin de séance :</strong> « Expliquez en trois phrases comment la carte électronique arrête le moteur du volet. Utilisez les mots information, relais et énergie. »</p></div>
+<div class="sl"><span class="k">Ce qui change en classe · 2</span><h3>La question ouverte : garder l’exigence, retirer les aides</h3>
+<p>« Le capteur fournit-il l’énergie du volet ? » La même question, avec de moins en moins d’aide :</p>
+<div class="trois"><div><b>Beaucoup d’aide</b><p>Le début de la phrase est donné : « Non, le capteur ne fournit pas l’énergie, car… »</p></div>
+<div><b>Un peu d’aide</b><p>Des mots sont imposés : capteur, information, panneau solaire, énergie.</p></div>
+<div><b>Comme au DNB</b><p>« Rédigez une réponse justifiée. » L’élève organise seul son raisonnement.</p></div></div>
+<p class="fort">Beaucoup d’aide en 5e, moins en 4e, presque plus en 3e.</p></div>
+<div class="sl"><span class="k">Dès la prochaine séquence</span><h3>Quatre habitudes à prendre</h3>
+<div class="quatre"><div><b>Une question ouverte</b>dans chaque évaluation, avec une réponse rédigée</div><div><b>Une trace écrite</b>rédigée par l’élève avant la mise en commun</div><div><b>Une grille</b>écrite avant de corriger et expliquée aux élèves</div><div><b>Une réécriture</b>après la correction, sur un seul point à améliorer</div></div>
+<p class="fort">Écrire s’apprend aussi en technologie. Plus nos élèves s’entraînent, moins le DNB les surprendra.</p></div>
+</div>
+<div class="cmd noprint"><button type="button" class="btn outline dp">← Précédente</button><span class="dn" aria-live="polite"></span><button type="button" class="btn outline ds">Suivante →</button><button type="button" class="btn primary dpe">Projeter en plein écran</button></div>
+<details><summary>L’essentiel à garder</summary><div><ol class="ret"><li><strong>Une chaîne imparfaite vaut des points.</strong> Quelques constituants bien ordonnés montrent déjà un savoir.</li>
 <li><strong>Deux temps, deux niveaux.</strong> Repérer est accessible ; représenter est l’attendu de 3e.</li>
 <li><strong>La grille s’écrit avant de corriger.</strong> Des points par question ne suffisent pas : il faut dire ce qui en donne une partie.</li>
 <li><strong>La langue a son propre point.</strong> Il est attribué une seule fois, pour toute la copie. On ne retire rien ailleurs pour une faute, et une belle phrase ne rachète pas une idée fausse.</li>
-<li><strong>Deux notes proches peuvent cacher deux besoins.</strong> C’est l’erreur, plus que le total, qui dit quoi retravailler.</li></ol>
-<label class="lab" for="change">Dans notre prochaine évaluation de 3e, nous changerons…</label>
+<li><strong>Deux notes proches peuvent cacher deux besoins.</strong> C’est l’erreur, plus que le total, qui dit quoi retravailler.</li>
+<li><strong>Écrire s’apprend toute l’année.</strong> Traces écrites rédigées par les élèves, questions ouvertes et réécritures préparent aux questions du DNB.</li></ol></div></details>
+<label class="lab" for="change">Dans notre prochaine séquence de 3e : quelle question ouverte, et quelle trace écrite rédigée par les élèves ?</label>
 <textarea id="change" data-k="change"></textarea>
 <details><summary>Pour aller plus loin : transformer une consigne</summary><div>
 <p>Réécrivez cette consigne pour que l’élève construise tout le schéma, avec une première étape accessible à tous.</p>
@@ -222,11 +264,11 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 <p><strong>Un exemple :</strong> « a) Relevez dans le texte les constituants de la chaîne d’énergie. b) Représentez cette chaîne par un schéma bloc, avec la fonction de chaque constituant et l’énergie transmise. »</p></div></details>
 <details><summary>Pour le formateur</summary><div>
 <p><strong>À préparer :</strong> des groupes de trois ou quatre, un ordinateur par groupe, une feuille blanche par personne. Les trois copies peuvent être imprimées.</p>
-<ul><li><strong>Étape 1.</strong> Projetez les cinq diapositives. Demandez ensuite : « Dans votre dernière évaluation de 3e, l’élève complétait-il ou construisait-il ? »</li>
+<ul><li><strong>Étape 1.</strong> Projetez les cinq premières diapositives. Demandez ensuite : « Dans votre dernière évaluation de 3e, l’élève complétait-il ou construisait-il ? »</li>
 <li><strong>Étape 2.</strong> Demandez où les élèves hésiteront. Réponse fréquente : la carte électronique, qui commande mais ne transmet pas l’énergie du moteur.</li>
 <li><strong>Étape 3.</strong> Tenez au temps de notation individuelle : sans lui, le groupe s’aligne sur la première note annoncée. Les points par question sont donnés ; la grille détaillée n’arrive qu’à l’étape 4, pour que chacun voie ce qu’elle change.</li>
 <li><strong>Étape 4.</strong> C’est le cœur de l’activité. Demandez toujours : « Quelle ligne de la grille appliquez-vous, et quelle preuve voyez-vous dans la copie ? » Si le temps manque, limitez la grille de langue à la copie 3.</li>
-<li><strong>Étape 5.</strong> Relevez au tableau les lignes de la grille que les groupes ont changées. Cherchez ce qu’elles ont en commun.</li></ul></div></details>
+<li><strong>Étape 5.</strong> Projetez les sept diapositives du bilan. Sur la correction, passez vite : demandez seulement quelle note a le plus surpris. Gardez du temps pour la trace écrite et la question ouverte : « Quand vos élèves ont-ils écrit trois phrases seuls pour la dernière fois ? » Chaque groupe termine par un changement concret.</li></ul></div></details>
 <details><summary>Sources</summary><div><ul>
 <li><a href="https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20de%20technologie%20du%20cycle%204-368016.pdf">Programme de technologie du cycle 4</a></li>
 <li><a href="https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-technologie-serie-generale-n01-129676.pdf">Sujet de référence de technologie</a>, Éduscol</li>
@@ -278,13 +320,15 @@ function voir(n,def){cur=Math.max(0,Math.min(E.length-1,n));E.forEach(function(x
 P.forEach(function(b,i){b.addEventListener('click',function(){voir(i,true)})});
 $('#prec').addEventListener('click',function(){voir(cur-1,true)});$('#suiv').addEventListener('click',function(){voir(cur+1,true)});
 var arme=false;$('#vider').addEventListener('click',function(){var b=this;if(!arme){arme=true;b.textContent='Confirmer l’effacement';setTimeout(function(){arme=false;b.textContent='Effacer nos réponses'},4000);return}st={};garder();remplir();arme=false;b.textContent='Effacer nos réponses'});
-var S=$$('.sl'),sc=0,D=$('#dia');
-function dia(n){sc=Math.max(0,Math.min(S.length-1,n));S.forEach(function(x,i){x.classList.toggle('on',i===sc)});$('#dn').textContent=(sc+1)+' / '+S.length;$('#dp').disabled=sc===0;$('#ds').disabled=sc===S.length-1}
-$('#dp').addEventListener('click',function(){dia(sc-1)});$('#ds').addEventListener('click',function(){dia(sc+1)});
-D.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();dia(sc+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();dia(sc-1)}});
-D.addEventListener('click',function(){if(document.fullscreenElement===D)dia(sc+1)});
-if(D.requestFullscreen)$('#dpe').addEventListener('click',function(){D.requestFullscreen().then(function(){D.focus()}).catch(function(){})});else $('#dpe').style.display='none';
-dia(0);
+$$('.dia').forEach(function(D){
+ var S=[].slice.call(D.querySelectorAll('.sl')),c=D.nextElementSibling,av=c.querySelector('.dp'),ap=c.querySelector('.ds'),pe=c.querySelector('.dpe'),sc=0;
+ function dia(n){sc=Math.max(0,Math.min(S.length-1,n));S.forEach(function(x,i){x.classList.toggle('on',i===sc)});c.querySelector('.dn').textContent=(sc+1)+' / '+S.length;av.disabled=sc===0;ap.disabled=sc===S.length-1}
+ av.addEventListener('click',function(){dia(sc-1)});ap.addEventListener('click',function(){dia(sc+1)});
+ D.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();dia(sc+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();dia(sc-1)}});
+ D.addEventListener('click',function(){if(document.fullscreenElement===D)dia(sc+1)});
+ if(D.requestFullscreen)pe.addEventListener('click',function(){D.requestFullscreen().then(function(){D.focus()}).catch(function(){})});else pe.style.display='none';
+ dia(0);
+});
 remplir();voir(0,false);
 })();
 </script>

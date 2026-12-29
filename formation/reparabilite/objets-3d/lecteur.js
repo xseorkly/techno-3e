@@ -8,20 +8,40 @@ const charger=n=>cache[n]||(cache[n]=self.PIECES3D?Promise.resolve(self.PIECES3D
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e};
 const doux=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)},svg=t=>document.createElementNS('http://www.w3.org/2000/svg',t);
 
+const lireS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const simple=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ');
+const TITRES={lampe:'Lampe',ecouteurs:'Écouteurs',bouilloire:'Bouilloire',robot:'Robot'};
+
 export function monter(hote,nom,C,mode){
   const OBJ=C.obj,BL=C.blocs,BIL=C.bilan,tot=Object.keys(OBJ).length;
   const deQui={};for(const k in OBJ)for(const p of OBJ[k].p)deQui[p]=k;
   const chaineDe={};for(const [c,,l] of C.chaines)for(const k of l)chaineDe[k]=c;
   const classe=o=>chaineDe[OBJ[o].b[0]];
+  /* réponses des stagiaires : gardées dans le navigateur, et envoyées avec le reste de la page */
+  const CLE='rep3d_'+nom+'_',cas=mode!=='bilan',cases={};let range=cas?lireS(CLE+'range',{}):{},marques=cas?lireS(CLE+'marques',{}):{};
   hote.classList.add('e3');if(C.haut)hote.classList.add('haut');hote.innerHTML='';
   const vue=el('div','vue'),cv=el('canvas'),tr=svg('svg'),info=el('p','info3'),dit=el('div','dit'),outils=el('div','outils'),barre=el('div','onglets');
   tr.setAttribute('class','traits');tr.setAttribute('aria-hidden','true');cv.setAttribute('aria-hidden','true');info.hidden=true;dit.setAttribute('aria-live','polite');vue.append(cv,tr,info);
-  let onglet=mode==='bilan'?'bilan':'objet',sel=null,piece=null,iv=0,ouvert=true,casse=null,test=null,etape=0,range={},horloge=mode==='bilan'?0:-1,finie=false;
+  let onglet=mode==='bilan'?'bilan':'objet',sel=null,piece=null,iv=0,ouvert=true,casse=null,test=null,etape=0,horloge=mode==='bilan'?0:-1,finie=false;
   if(mode!=='bilan'){for(const [k,n] of [['objet','1. L’objet'],['panne','2. La panne']]){const b=el('button','',n);b.dataset.o=k;b.onclick=()=>{onglet=k;sel=casse=test=null;change(0);ouvert=true;horloge=-1;maj()};barre.append(b)}hote.append(barre)}
   hote.append(vue,dit,outils);
   const blocs={};
-  for(const [c,n,l] of C.chaines){const d=el('div','ch '+c+' n'+l.length,`<p>${n}</p>`);if(l.length){const r=el('div','rang');l.forEach((k,i)=>{if(i&&c!=='hs')r.append(el('i','','→'));const b=el('button','bloc',`<span data-n="${l.length>1&&c!=='hs'?i+1+'. ':''}">${BL[k].n}</span><small></small>`);b.onclick=()=>clicBloc(k);blocs[k]=b;r.append(b)});d.append(r)}hote.append(d)}
+  for(const [c,n,l] of C.chaines){const d=el('div','ch '+c+' n'+l.length,`<p>${n}</p>`);if(l.length){const r=el('div','rang');l.forEach((k,i)=>{if(i&&c!=='hs')r.append(el('i','','→'));const num=`<span data-n="${l.length>1&&c!=='hs'?i+1+'. ':''}">${BL[k].n}</span>`,b=el('div','bloc',cas?`<button type="button" class="t">${num}</button>`:num+'<small></small>');blocs[k]=b;
+    if(cas){const t=el('textarea','case');t.rows=1;t.placeholder='À remplir';t.setAttribute('aria-label',`${TITRES[nom]} · ${c==='hs'?'Hors chaîne':n} · ${BL[k].n}`);t.value=lireS(CLE+k,'');cases[k]=t;b.append(t,el('em','m'));
+      t.addEventListener('input',()=>{garder(CLE+k,t.value);tailler(t);b.classList.toggle('plein',!!t.value.trim())});t.addEventListener('change',()=>reconnaitre(k));
+      const prend=()=>onglet==='panne'||(sel&&!range[sel]);b.addEventListener('mousedown',e=>{if(prend())e.preventDefault()});b.addEventListener('click',e=>{if(prend()||e.target!==t)clicBloc(k)})}
+    r.append(b)});d.append(r)}hote.append(d)}
   hote.append(el('div','pied','<span>Objet simplifié, sans marque. Faites glisser pour tourner.</span>'+(self.PIECES3D||/objets-3d\//.test(location.pathname)?'':`<a href="${new URL('index.html',ICI)}#${nom}" target="_blank" rel="noopener">Afficher seul, pour projeter</a>`)+(C.maquette?`<a href="${C.maquette}" target="_blank" rel="noopener">Maquette Claude 3D Builds ↗</a>`:'')));
+  /* champ relevé par l'envoi au formateur : ce qui est jugé suspect ou hors de cause */
+  const bilanMarques=el('textarea');bilanMarques.hidden=true;if(cas){bilanMarques.setAttribute('aria-label',TITRES[nom]+' · La panne, bloc par bloc');hote.append(bilanMarques)}
+  const tailler=t=>{t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+2+'px'};
+  const ecrire=(k,v)=>{cases[k].value=v;garder(CLE+k,v)};
+  function placer(o){range[o]=1;garder(CLE+'range',range);for(const k of OBJ[o].b){const v=cases[k].value.trim();if(!simple(v).includes(simple(OBJ[o].n)))ecrire(k,v?v+', '+OBJ[o].n[0].toLowerCase()+OBJ[o].n.slice(1):OBJ[o].n)}}
+  /* ce qui est écrit à la main compte aussi */
+  function reconnaitre(k){const v=simple(cases[k].value);let ok=[],non=null;for(const o in OBJ){if(range[o])continue;if(!OBJ[o].n.split(/ et |, /).some(m=>v.includes(simple(m).replace(/s$/,''))))continue;if(OBJ[o].b.includes(k)){placer(o);ok.push(o)}else non=non||o}
+    if(ok.length){sel=null;maj(ok.map(o=>`<p><b>Oui. ${OBJ[o].n}.</b> ${OBJ[o].d}</p>`).join('')+suite())}else if(non)maj(`<p><b>${OBJ[non].n} : à revoir dans « ${BL[k].n} ».</b> ${OBJ[non].i}</p>`)}
+  function marquer(k,m){if(marques[k]===m)delete marques[k];else marques[k]=m;garder(CLE+'marques',marques);maj()}
+  dit.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&casse)marquer(casse,b.dataset.m)});
   /* ---- textes et boutons ---- */
   const dire=h=>{h=h.replace(/ ([?!:;»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(dit.innerHTML!==h)dit.innerHTML=h};
   const nbR=()=>Object.keys(range).length,V=()=>C.vues[iv];
@@ -32,15 +52,15 @@ export function monter(hote,nom,C,mode){
     if(onglet==='objet'){
       bouton(ouvert?'Refermer':'Ouvrir',()=>{ouvert=!ouvert;maj()},ouvert?'':'p');
       C.vues.forEach((v,i)=>{if(i!==iv)bouton(v.nom,()=>{change(i);ouvert=true;sel=V().elem||null;piece=null;maj()})});
-      if(nbR())bouton('Recommencer',()=>{range={};sel=null;maj()});
+      if(nbR()||Object.values(cases).some(t=>t.value.trim()))bouton('Recommencer',()=>{range={};garder(CLE+'range',range);for(const k in cases)ecrire(k,'');sel=null;maj()});
       if(msg)dire(msg);
-      else if(sel)dire((V().detail&&piece?`<p><b>${V().detail[piece][0]}.</b> ${V().detail[piece][1]}</p>`:'')+`<p><b>${OBJ[sel].n}.</b> `+(range[sel]?OBJ[sel].d:'Dans quel bloc fonctionnel rangez-vous cet élément ? Touchez ce bloc.')+'</p>');
-      else dire(nbR()===tot?`<p><b>Tout est rangé.</b> ${C.fin}</p>`:`<p><b>Rangez les ${tot} éléments dans leurs blocs fonctionnels.</b> Touchez un composant, puis son bloc. ${nbR()?nbR()+' sur '+tot+'.':C.but}</p>`);
+      else if(sel)dire((V().detail&&piece?`<p><b>${V().detail[piece][0]}.</b> ${V().detail[piece][1]}</p>`:'')+`<p><b>${OBJ[sel].n}.</b> `+(range[sel]?OBJ[sel].d:'Dans quel bloc fonctionnel rangez-vous cet élément ? Touchez sa case.')+'</p>');
+      else dire(nbR()===tot?`<p><b>Tout est rangé.</b> ${C.fin}</p>`:`<p><b>Rangez les ${tot} éléments dans leurs blocs fonctionnels.</b> Touchez un composant, puis sa case. Ou écrivez directement dans les cases. ${nbR()?nbR()+' sur '+tot+'.':C.but}</p>`);
     }else if(onglet==='panne'){
       bouton('▶ Voir la panne',()=>{horloge=0;finie=false;casse=test=null;ouvert=false;maj()},'p');
       C.tests.forEach((t,i)=>bouton(t.n,()=>{test=i;tt=0;casse=null;horloge=-1;ouvert=false;maj()},'',b=>b.setAttribute('aria-pressed',test===i)));
       if(test!=null)dire(`<p>${C.tests[test].r}</p><p>${C.tests[test].q}</p>`);
-      else if(casse)dire(`<p><b>Si le bloc « ${BL[casse].n} » lâche :</b> ${BL[casse].e}</p><p>Est-ce ce que l’on observe ici ? Notez ce bloc comme suspect, ou hors de cause.</p>`);
+      else if(casse)dire(`<p><b>Si le bloc « ${BL[casse].n} » lâche :</b> ${BL[casse].e}</p><p>Est-ce ce que l’on observe ici ?</p><p class="marq">${['Suspect','Hors de cause'].map(m=>`<button type="button" data-m="${m}" aria-pressed="${marques[casse]===m}">${m}</button>`).join('')}</p>`);
       else if(horloge<0)dire('<p><b>Et si ce bloc lâchait, que verrait-on ?</b> Touchez un bloc fonctionnel et comparez avec la panne. Choisissez ensuite votre premier test.</p>');
       else dire(C.panne.debut);
     }else{
@@ -48,10 +68,11 @@ export function monter(hote,nom,C,mode){
       bouton('← Avant',()=>{etape--;horloge=0;maj()},'',b=>b.disabled=!etape);bouton(etape<BIL.length-1?'Suite →':'Revoir depuis le début',()=>{etape=(etape+1)%BIL.length;horloge=0;maj()},'p');dire(`<p>${p.t}</p>`);
     }
     const bi=onglet==='bilan'?BIL[etape]:null;
-    for(const k in blocs){const b=blocs[k],l=Object.keys(OBJ).filter(o=>OBJ[o].b.includes(k)&&(bi||range[o])).map(o=>OBJ[o].n);
-      b.querySelector('small').textContent=l.map((n,i)=>i&&!/^(LED|USB)/.test(n)?n[0].toLowerCase()+n.slice(1):n).join(', ').replace(/icrocontr/g,'icro\u00adcontr')||(onglet==='objet'?'?':'');
-      b.classList.toggle('plein',onglet==='objet'&&l.length>0);b.classList.toggle('ici',!!bi&&bi.b.includes(k));b.classList.toggle('casse',casse===k||!!(bi&&bi.hs===k));
-      if(bi){b.tabIndex=-1;b.style.pointerEvents='none'}}
+    for(const k in blocs){const b=blocs[k];
+      if(bi)b.querySelector('small').textContent=Object.keys(OBJ).filter(o=>OBJ[o].b.includes(k)).map(o=>OBJ[o].n).map((n,i)=>i&&!/^(LED|USB)/.test(n)?n[0].toLowerCase()+n.slice(1):n).join(', ').replace(/icrocontr/g,'icro\u00adcontr');
+      else{const t=cases[k],m=marques[k]||'';t.tabIndex=onglet==='panne'?-1:0;tailler(t);b.classList.toggle('plein',!!t.value.trim());const e=b.querySelector('.m');e.textContent=onglet==='panne'?m:'';e.className='m'+(m==='Suspect'?' s':'')}
+      b.classList.toggle('ici',!!bi&&bi.b.includes(k));b.classList.toggle('casse',casse===k||!!(bi&&bi.hs===k))}
+    if(cas)bilanMarques.value=['Suspect','Hors de cause'].map(m=>[m,Object.keys(BL).filter(k=>marques[k]===m).map(k=>BL[k].n)]).filter(x=>x[1].length).map(x=>x[0]+' : '+x[1].join(', ')).join('\n');
     for(const k in noms){const o=noms[k].o;noms[k].b.className='nom'+((onglet!=='objet'||range[o])&&!noms[k].det?' '+classe(o):'')+(sel===o&&(!noms[k].det||piece===k)?' sel':'')}
     sale=true;
   }
@@ -59,11 +80,11 @@ export function monter(hote,nom,C,mode){
   function clicBloc(k){
     if(onglet==='panne'){casse=k;test=null;horloge=-1;ouvert=true;change(0);maj();return}
     if(onglet!=='objet')return;
-    if(!sel||range[sel]){const d=Object.keys(range).filter(o=>OBJ[o].b.includes(k));sel=null;maj(d.length?d.map(o=>`<p><b>${OBJ[o].n}.</b> ${OBJ[o].d}</p>`).join(''):'<p>Touchez d’abord un composant, puis son bloc fonctionnel.</p>');return}
+    if(!sel||range[sel]){const d=Object.keys(range).filter(o=>OBJ[o].b.includes(k));sel=null;maj(d.length?d.map(o=>`<p><b>${OBJ[o].n}.</b> ${OBJ[o].d}</p>`).join(''):`<p><b>${BL[k].n}.</b> Écrivez dans la case, ou touchez d’abord un composant.</p>`);if(!d.length)cases[k].focus({preventScroll:true});return}
     const o=sel;if(!OBJ[o].b.includes(k)){maj(`<p><b>${OBJ[o].n} : pas dans « ${BL[k].n} ».</b> ${OBJ[o].i}</p>`);return}
-    range[o]=1;const reste=Object.keys(OBJ).filter(x=>!range[x]);
-    maj(`<p><b>Oui. ${OBJ[o].n} : ${OBJ[o].b.map(x=>BL[x].n.toLowerCase()).join(' et ')}.</b> ${OBJ[o].d}</p>`+(reste.length?`<p>${nbR()} sur ${tot}.${reste.length===1?' Il reste : '+OBJ[reste[0]].n[0].toLowerCase()+OBJ[reste[0]].n.slice(1)+'.':''}</p>`:`<p><b>Tout est rangé.</b> ${C.fin}</p>`));
+    placer(o);maj(`<p><b>Oui. ${OBJ[o].n} : ${OBJ[o].b.map(x=>BL[x].n.toLowerCase()).join(' et ')}.</b> ${OBJ[o].d}</p>`+suite());
   }
+  function suite(){const reste=Object.keys(OBJ).filter(x=>!range[x]);return reste.length?`<p>${nbR()} sur ${tot}.${reste.length===1?' Il reste : '+OBJ[reste[0]].n[0].toLowerCase()+OBJ[reste[0]].n.slice(1)+'.':''}</p>`:`<p><b>Tout est rangé.</b> ${C.fin}</p>`}
   /* ---- étiquettes ---- */
   const noms={};
   function etiq(id,t,o,det,v){const b=el('button','nom',t);b.onclick=()=>choisir(o,det?id:null);b.hidden=true;const l=svg('line');l.setAttribute('stroke','#7C9092');l.setAttribute('stroke-width','1.2');tr.append(l);vue.append(b);noms[id]={b,l,o,det,v}}
@@ -161,7 +182,7 @@ export function monter(hote,nom,C,mode){
   vue.addEventListener('pointerup',e=>{const c=tire;tire=null;if(!c||c[4]||onglet!=='objet'||!cam)return;const r=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/L*2-1,1-(e.clientY-r.top)/H*2),cam);
     const h=ray.intersectObjects(Object.values(P).filter(p=>p.o.visible).map(p=>p.o))[0];if(!h)return;if(!ouvert){ouvert=true;maj();return}const id=h.object.userData.id;if(V().detail)choisir(V().elem,id);else if(deQui[id])choisir(deQui[id])});
   maj();
-  new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v&&!vis){vis=true;if(!cam){if(!rendu)demarrer()}else boucler()}else if(!v)vis=false},{rootMargin:'150px'}).observe(vue);
+  new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v&&!vis){vis=true;for(const k in cases)tailler(cases[k]);if(!cam){if(!rendu)demarrer()}else boucler()}else if(!v)vis=false},{rootMargin:'150px'}).observe(vue);
 }
 /* <div data-objet3d="ecouteurs" data-mode="cas"></div> */
 const FICHES=self.FICHES3D||{lampe:()=>import('./lampe.js'),ecouteurs:()=>import('./ecouteurs.js'),bouilloire:()=>import('./bouilloire.js'),robot:()=>import('./robot.js')};
