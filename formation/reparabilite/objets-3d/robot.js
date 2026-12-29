@@ -16,6 +16,7 @@ const avance=(h,d)=>Math.max(0,Math.min(1,(h-.3)/d));
 const tournent=(X,g=1)=>{for(const c of['g','d'])for(const k of['roue_','pneu_'])X.tourne(k+c,[c==='g'?50.5:-50.5,30,30],[1,0,0],X.t*2.2*(c==='g'?g:1))};
 const compense=(X,h)=>{if(h<4.6){rouler(X,true,0,avance(h,3.6));X.info('Couloir : tout droit')}else{rouler(X,false,-1,avance(h-4.6,3.6));X.info('Table : il dévie à droite')}};
 export default {
+ maquette:'https://claude.ai/artifact/TG4oZ73dLDpBi9jxdNjVHr',
  haut:true,k:.86,telx:.56,bille:3.4,metal:/moteur|yeux|roulette/,
  but:'Vous reconstruisez ainsi les deux chaînes.',fin:'Les deux moteurs reçoivent la même consigne. Qu’est-ce qui peut quand même différer entre la gauche et la droite ?',
  vues:[{nom:'Le robot',az:-.5,elv:.42,pc:'cote',tel:'cote'}],

@@ -3,6 +3,7 @@ const appui=(X,k)=>X.tourne('interrupteur',[96,0,52],[0,1,0],.16*k);
 const allume=(X,oui)=>{if(oui){X.teinte('voyant','#FFB020');X.lueur('voyant','#FF9500',.9)}};
 const chauffe=(X,k)=>{X.teinte('resistance','#FF4A12',k);X.lueur('resistance','#FF3A00',.75*k)};
 export default {
+ maquette:'https://claude.ai/artifact/H9gERa5sAgKTtaivj1gDSD',
  haut:true,k:.78,bille:4.2,metal:/cuve|platine|connecteur|contacts/,
  but:'Une seule chaîne ici : l’information se limite au voyant.',fin:'Si le voyant est allumé, quels blocs fonctionnels marchent forcément ?',
  vues:[{nom:'La bouilloire',az:-.42,elv:.3,pc:'cote',tel:'cote'}],

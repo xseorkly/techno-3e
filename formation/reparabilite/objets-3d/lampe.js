@@ -6,6 +6,7 @@ const eclaire=(X,k)=>{X.lueur('diffuseur','#FFDF7A',.95*k);X.lueur('leds','#FFC2
 const vacille=X=>X.calme?.4:.55+.45*Math.sin(X.t*6)*Math.cos(X.t*2.3);
 const D=22;
 export default {
+ maquette:'https://claude.ai/artifact/Cq3ZYvikidFGz6cKv2cyYM',
  haut:true,bille:3,metal:/radiateur|bras|broches/,
  eclate:{bloc_bas:[D,0,0],bloc_haut:[D,0,88],broches:[D,-26,0],transformateur:[D,0,54],carte_bloc:[D,0,28],carte_bloc_c:[D,0,28],cable:[D,0,0],fiche:[13,0,0]},
  but:'Une seule chaîne ici : la chaîne d’énergie.',fin:'Où passe l’énergie qui ne devient pas de la lumière ?',

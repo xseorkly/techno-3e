@@ -1,6 +1,7 @@
 /* Les écouteurs sans fil : contenu de l'objet, de la panne et du bilan */
 const ondes=(X,oui)=>{for(let i=0;i<3;i++){const o=X.creer('onde'+i,T=>{const m=new T.Mesh(new T.TorusGeometry(1,.07,8,48),new T.MeshBasicMaterial({color:X.IN,transparent:true}));m.rotation.y=Math.PI/2-.21;return m}),u=(X.t*.8+i/3)%1,e=X.P.embout,s=3+u*7;o.visible=oui;o.position.set(e.c.x+e.e.x*X.ouv+6+u*13,e.c.y,e.c.z+e.e.z*X.ouv+1+u*2.8);o.scale.set(s,s,s);o.material.opacity=.85*(1-u)}};
 export default {
+ maquette:'https://claude.ai/artifact/893VhZdUaQp5sPXhpx9CtK',
  metal:/aimant|batterie$|contacts|prise|grille/,
  but:'Vous reconstruisez ainsi les deux chaînes.',fin:'Quel composant est dans les deux chaînes ? Que devient la chaîne d’information quand la batterie est vide ?',
  vues:[{nom:'Revenir à l’écouteur',grp:['ecouteur'],az:-.55,elv:.28,pc:'bandes',tel:'cote',couche:true},

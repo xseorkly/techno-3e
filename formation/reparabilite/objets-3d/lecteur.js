@@ -21,7 +21,7 @@ export function monter(hote,nom,C,mode){
   hote.append(vue,dit,outils);
   const blocs={};
   for(const [c,n,l] of C.chaines){const d=el('div','ch '+c+' n'+l.length,`<p>${n}</p>`);if(l.length){const r=el('div','rang');l.forEach((k,i)=>{if(i&&c!=='hs')r.append(el('i','','→'));const b=el('button','bloc',`<span data-n="${l.length>1&&c!=='hs'?i+1+'. ':''}">${BL[k].n}</span><small></small>`);b.onclick=()=>clicBloc(k);blocs[k]=b;r.append(b)});d.append(r)}hote.append(d)}
-  hote.append(el('div','pied','<span>Objet simplifié, sans marque. Faites glisser pour tourner.</span>'+(self.PIECES3D||/objets-3d\//.test(location.pathname)?'':`<a href="${new URL('index.html',ICI)}#${nom}" target="_blank" rel="noopener">Afficher seul, pour projeter</a>`)));
+  hote.append(el('div','pied','<span>Objet simplifié, sans marque. Faites glisser pour tourner.</span>'+(self.PIECES3D||/objets-3d\//.test(location.pathname)?'':`<a href="${new URL('index.html',ICI)}#${nom}" target="_blank" rel="noopener">Afficher seul, pour projeter</a>`)+(C.maquette?`<a href="${C.maquette}" target="_blank" rel="noopener">Maquette Claude 3D Builds ↗</a>`:'')));
   /* ---- textes et boutons ---- */
   const dire=h=>{h=h.replace(/ ([?!:;»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(dit.innerHTML!==h)dit.innerHTML=h};
   const nbR=()=>Object.keys(range).length,V=()=>C.vues[iv];
