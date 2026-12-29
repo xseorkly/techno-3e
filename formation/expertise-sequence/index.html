@@ -2,7 +2,7 @@
 <html lang="fr"><head><script src="../garde.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Expertiser une séquence</title>
-<meta name="claude:search" content="Atelier de formation de 2 heures pour professeurs de technologie : pronostiquer, faire la tâche de l’élève, enquêter sur trois traces, discuter des idées reçues (Maslow, Bloom), réécrire une consigne avec des arguments didactiques, la mettre à l’épreuve, nommer les repères et transférer à sa propre séance. Page web à étapes avec minuteur, fiche à remplir, boîte à concepts et conducteur du formateur.">
+<meta name="claude:search" content="Atelier de formation de 1 h 30 pour professeurs de technologie : pronostiquer, lire trois fiches d’élèves, vérifier trois idées sur l’apprentissage dans la séance, réécrire une consigne et la faire relire, expertiser la séquence entière, puis transférer à sa propre séance. Page web à étapes avec minuteur, fiche à remplir et conducteur du formateur.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Patrick+Hand&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -105,8 +105,9 @@ main>section{scroll-margin-top:200px}
 .dos .lien{cursor:pointer}
 @media(max-width:480px){.vigs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vig .im{height:150px;padding:10px 10px 0}}
 @media print{#vue,.vigs{display:none!important}}
+#formateur td:first-child{white-space:nowrap}
 </style></head><body>
-<div class="haut"><div><a href="../index.html">← Formation enseignants</a><span id="etat">Atelier de 2 heures · Fehmi KLABI</span></div></div>
+<div class="haut"><div><a href="../index.html">← Formation enseignants</a><span id="etat">Atelier de 1 h 30 · Fehmi KLABI</span></div></div>
 <nav class="pas" aria-label="Étapes de l’atelier"><ol id="pas"></ol></nav>
 <div class="dos" id="dos" hidden><div><b><span data-d="titre"></span><br><small data-d="ref" style="font-weight:400"></small></b><span data-liens style="display:contents"></span><button id="ouvre">Voir les 3 fiches</button></div></div>
 <dialog id="dlg" aria-label="Fiches complétées par trois élèves"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h2>Trois fiches complétées</h2><p class="exact" data-d="exact" style="margin:8px 0"></p><p class="note" style="margin:0">C’est la vraie fiche d’activité de l’académie de Bordeaux. Les réponses manuscrites sont écrites pour la formation, avec des erreurs, certaines bien cachées.</p></div></div><div class="colle"><div id="onglets"></div><button id="ferme" autofocus>Fermer</button></div><div id="trois"></div></dialog>
@@ -116,128 +117,94 @@ main>section{scroll-margin-top:200px}
  <h1>Expertiser une séquence</h1>
  <p style="font:600 24px/1.3 Archivo,sans-serif;color:var(--teal2)">Ils ont fini. Ont-ils appris ?</p>
  <div class="obj"><h2>Objectif de l’atelier</h2><p>Savoir expertiser une séquence : dire, preuves à l’appui, ce qui y fait vraiment apprendre les élèves, ce qu’il faut renforcer, et proposer une amélioration.</p></div>
- <p style="font-size:19px"><b>Pourquoi ?</b> Un collègue, un manuel ou un site académique vous transmet une séquence. Elle peut sembler réussie parce que les élèves terminent leurs fiches. Mais ont-ils appris ? C’est ce que vous allez vérifier avant de la mener avec vos classes.</p>
- <div class="deux"><div class="bloc"><h3>À la fin, vous saurez</h3><ul style="margin:6px 0 0;padding-left:20px"><li>lire une séquence dans son ensemble, puis choisir où regarder de près ;</li><li>distinguer, dans une fiche d’élève, ce qui est compris de ce qui est recopié ou deviné ;</li><li>donner un verdict argumenté sur une séquence et proposer une amélioration.</li></ul></div>
- <div class="bloc"><h3>Votre groupe aura produit</h3><ul style="margin:6px 0 0;padding-left:20px"><li>un verdict sur la séquence, question par question, avec le point à renforcer en premier ;</li><li>une consigne réécrite, relue par un autre groupe, avec trois arguments ;</li><li>une consigne améliorée pour une de vos propres séances.</li></ul></div></div>
- <div class="bloc"><h3>Le déroulement : 9 étapes, 2 heures</h3><div class="dem"><div><b>La séquence entière</b><small>Étape 1</small></div><div><b>Une séance à la loupe</b><small>Étapes 2 à 6</small></div><div><b>Retour à la séquence</b><small>Étapes 7 à 9</small></div></div><ol class="der" id="der"></ol></div>
+ <p style="font-size:19px"><b>Pourquoi ?</b> Une séquence transmise par un collègue, un manuel ou un site académique peut sembler réussie parce que les élèves terminent leurs fiches. Mais ont-ils appris ? C’est ce que vous allez vérifier avant de la mener avec vos classes.</p>
+ <p><b>Vous repartirez avec :</b> un verdict argumenté sur une séquence, une consigne réécrite et relue par un autre groupe, et une consigne améliorée pour l’une de vos séances.</p>
  <fieldset class="choix" id="choix"><legend style="font:700 24px/1.25 Archivo,sans-serif;padding-top:14px">Pour commencer : quelle séquence votre groupe reçoit-il ?</legend></fieldset><p id="alerte" role="status" style="color:#94103f;font-weight:700"></p>
- <div class="bloc"><h3>Un travail entre collègues</h3><p style="margin:0">Vous travaillez en groupe, sur un seul ordinateur, et vous vous organisez comme vous le souhaitez. Vos expériences de classe comptent autant que les documents. Un désaccord argumenté a sa place dans vos réponses.</p><p class="note" style="margin:10px 0 0">Les réponses restent enregistrées dans le navigateur de cet ordinateur.</p></div>
+ <div class="bloc"><h3>Le déroulement : 7 étapes, 1 h 30</h3><ol class="der" id="der"></ol></div>
+ <p class="note">Vous travaillez en groupe, sur un seul ordinateur, et vous vous organisez comme vous le souhaitez. Un désaccord argumenté a sa place dans vos réponses. Elles restent enregistrées dans le navigateur de cet ordinateur.</p>
 </section>
 
-<section id="parier"><div class="tete"><div><span class="qui">En groupe</span><h2>Votre pronostic commun</h2></div><button class="chrono" data-min="12"></button></div>
- <p>Découvrez d’abord la séquence entière. Lisez ensuite une séance de près, avec trois fiches d’élèves, puis confrontez vos lectures. À partir de votre expérience, que resterait-il de cette séance une semaine plus tard ? Vous reviendrez sur ce pronostic à la fin.</p>
+<section id="parier"><div class="tete"><div><span class="qui">En groupe</span><h2>Votre pronostic commun</h2></div><button class="chrono" data-min="10"></button></div>
  <p class="exact"><b>Vous travaillez sur : </b><span data-d="exact"></span></p>
- <div class="bloc"><h3>1 · La séquence en un coup d’œil</h3><p style="margin:0"><b>La question posée aux élèves : </b><span data-q></span></p><ol class="fil" data-fil></ol><p class="note" style="margin:0">La fiche du professeur, juste en dessous, présente toute la séquence.</p></div>
- <div class="bloc"><h3>2 · La séance à la loupe : ce que les élèves ont fait</h3><p data-d="situation"></p><ol data-taches></ol><div class="vigs" data-vigs></div><p class="note" style="margin:0">N1 à N4 : les numéros des consignes sur la fiche de l’élève.</p></div>
- <div class="bloc"><h3>3 · Ce que vous avez ramassé</h3><p style="margin:0">24 élèves sur 28 ont rendu leur fiche. En voici trois, complétées à la main, dont une inachevée. Cliquez sur un élève pour lire sa fiche entière.</p><div class="vigs" data-vigeleves></div></div>
- <div class="bloc"><h3>4 · Ce qu’ils devaient apprendre</h3><p style="margin:0" data-d="savoir"></p></div>
- <div class="bloc"><h3>5 · La question que vous leur posez une semaine plus tard</h3><p style="font-size:19px;margin:0 0 8px" data-d="test"></p><p class="note" style="margin:0">Les élèves répondent par écrit, sans leur cahier et sans avoir été prévenus.</p></div>
- <label class="f"><b>Combien d’élèves sur 28 y répondront correctement, avec une explication ?</b><small>Si vos estimations divergent, notez l’écart : il est instructif.</small><input type="number" min="0" max="28" id="p_nb" data-f="p_nb" aria-label="Notre pronostic : nombre d’élèves sur 28" style="max-width:130px;margin-top:6px"></label>
+ <div class="bloc"><h3>1 · La séquence en un coup d’œil</h3><p style="margin:0"><b>La question posée aux élèves : </b><span data-q></span></p><ol class="fil" data-fil></ol></div>
+ <div class="bloc"><h3>2 · La séance à la loupe : ce que les élèves ont fait</h3><p data-d="situation"></p><ol data-taches></ol><p><b>Ce qu’ils devaient apprendre : </b><span data-d="savoir"></span></p><div class="vigs" data-vigs></div><p class="note" style="margin:0">N1 à N4 : les numéros des consignes sur la fiche de l’élève.</p></div>
+ <div class="bloc"><h3>3 · Ce que vous avez ramassé</h3><p style="margin:0">24 élèves sur 28 ont rendu leur fiche. En voici trois, complétées à la main, dont une inachevée. Parcourez-les rapidement : vous les analyserez à l’étape 2.</p><div class="vigs" data-vigeleves></div></div>
+ <div class="bloc"><h3>4 · La question que vous leur posez une semaine plus tard</h3><p style="font-size:19px;margin:0 0 8px" data-d="test"></p><p class="note" style="margin:0">Les élèves répondent par écrit, sans leur cahier et sans avoir été prévenus.</p></div>
+ <label class="f"><b>Combien d’élèves sur 28 y répondront correctement, avec une explication ?</b><small>Vous reviendrez sur ce nombre à la fin.</small><input type="number" min="0" max="28" id="p_nb" data-f="p_nb" aria-label="Notre pronostic : nombre d’élèves sur 28" style="max-width:130px;margin-top:6px"></label>
  <label class="f"><b>Qu’est-ce qui vous fait dire ce nombre ?</b><small>Une consigne de la fiche, une réponse d’élève, une situation comparable dans vos classes.</small><textarea id="p_pq" data-f="p_pq" aria-label="Ce qui justifie notre pronostic"></textarea></label>
- <label class="f"><b>La première chose que vous changeriez dans cette séance</b><small>Vous relirez cette phrase à la fin.</small><textarea id="p_mod" data-f="p_mod" aria-label="Notre première idée de modification"></textarea></label>
 </section>
 
-<section id="faire"><div class="tete"><div><span class="qui">En groupe</span><h2>La tâche, vue de l’intérieur</h2></div><button class="chrono" data-min="10"></button></div>
- <p>Traitez les consignes N3 et N4 de la fiche élève. L’enjeu n’est pas de réussir l’exercice : c’est de repérer ce que votre expertise vous fait faire sans y penser, et qu’un élève de 3e n’a pas encore.</p>
- <p class="exact"><b>Vous travaillez sur : </b><span data-d="exact"></span></p>
- <div class="bloc"><p data-d="situation"></p><ol data-taches></ol><div class="vigs" data-vigs></div><p class="note" style="margin:0">Consignes résumées : la fiche de l’académie de Bordeaux fait foi.</p></div>
- <label class="f"><b>Ce que nous avons utilisé et que la séance n’apporte pas</b><small>Un mot, une méthode, un réflexe de technicien : ce que vous savez sans y penser et que vos élèves n’ont pas encore.</small><textarea id="f_exp" data-f="f_exp" aria-label="Connaissances utilisées que la séance n’apporte pas"></textarea></label>
- <label class="f"><b>Les moments où l’on peut répondre sans réfléchir</b><small>Recopier, repérer, éliminer, suivre l’exemple.</small><textarea id="f_auto" data-f="f_auto" aria-label="Moments où l’on répond sans réfléchir"></textarea></label>
-</section>
-
-<section id="enqueter"><div class="tete"><div><span class="qui">En groupe</span><h2>Trois élèves, une même séance</h2></div><button class="chrono" data-min="24"></button></div>
- <p class="exact"><b>Vous travaillez sur : </b><span data-d="exact"></span></p>
+<section id="enqueter"><div class="tete"><div><span class="qui">En groupe</span><h2>Trois élèves, une même séance</h2></div><button class="chrono" data-min="20"></button></div>
  <p><b>Savoir visé :</b> <span data-d="savoir"></span></p>
- <h3>Analyser les trois fiches (12 min)</h3>
- <p>Analysez les trois fiches comme vous le feriez en équipe : ce que l’élève sait, ce qui le gêne, ce que la fiche ne permet pas de savoir. Cliquez sur une page pour l’agrandir. Le corrigé est disponible plus bas, quand vous voudrez confronter votre lecture.</p>
- <p><b>Une erreur ne prouve pas que l’élève n’a rien appris.</b> Demandez-vous chaque fois si elle touche le savoir visé.</p>
+ <h3>Lire les trois fiches (12 min)</h3>
+ <p>Cliquez sur une page pour l’agrandir. <b>Une erreur ne prouve pas que l’élève n’a rien appris :</b> demandez-vous chaque fois si elle touche le savoir visé.</p>
  <div id="eleves"></div>
- <details class="nop"><summary>Corrigé des trois fiches</summary><div class="trois" id="corrige"></div><div class="vigs une" id="off"></div><p class="note" style="margin-top:12px">Les fautes d’orthographe et les cases vides sont volontaires. Les dates de la frise sont celles du corrigé officiel. Celle du fax (1966) se discute : le principe est né au XIXe siècle.</p></details>
- <div class="part"><h3>Ensuite, en analyser un à fond (12 min)</h3><p>Choisissez l’élève qui vous divise le plus. Quatre questions, du savoir jusqu’à la classe.</p></div>
+ <details class="nop"><summary>Corrigé des trois fiches, à ouvrir après votre lecture</summary><div class="trois" id="corrige"></div><div class="vigs une" id="off"></div><p class="note" style="margin-top:12px">Les fautes d’orthographe et les cases vides sont volontaires.<span id="nfrise"> Les dates de la frise sont celles du corrigé officiel. Celle du fax (1966) se discute : le principe est né au XIXe siècle.</span></p></details>
+ <div class="part"><h3>Comprendre un élève à fond (8 min)</h3><p>Choisissez celui qui vous divise le plus.</p></div>
+ <label class="f"><b>Quelle idée rend sa réponse logique pour lui ?</b><small>Son prénom, puis l’idée qui marche ailleurs et qui le gêne ici.</small><textarea id="a_obs" data-f="a_obs" aria-label="L’élève choisi et l’idée derrière sa réponse"></textarea></label>
+ <label class="f"><b>Quelle consigne lui a permis de répondre sans réfléchir ?</b><small>Recopier, repérer, éliminer, suivre l’exemple. Si aucune ne pose problème, dites pourquoi la séance tient.</small><textarea id="e_cons" data-f="e_cons" aria-label="La consigne qui permet de répondre sans réfléchir"></textarea></label>
  <details class="nop"><summary>Revoir les consignes de la séance</summary><ol data-taches></ol></details>
- <label class="f"><b>L’élève choisi</b><input type="text" id="a_qui" data-f="a_qui" aria-label="Élève analysé" style="max-width:260px"></label>
- <label class="f"><b>Le savoir · Quelle idée rend sa réponse logique pour lui ?</b><small>Cherchez l’idée qui marche ailleurs et qui le gêne ici, plutôt que ce qui lui manque.</small><textarea id="a_obs" data-f="a_obs" aria-label="Le savoir — idée ou obstacle derrière la réponse"></textarea></label>
- <label class="f"><b>La tâche · Quelle consigne lui a permis cette stratégie, et quel petit changement la rendrait insuffisante ?</b><small>Citez la consigne. Si aucune ne pose problème, dites pourquoi la séance tient.</small><textarea id="e_cons" data-f="e_cons" aria-label="La tâche — consigne et changement possible"></textarea></label>
- <label class="f"><b>Le professeur · Que lui dites-vous, là, tout de suite, sans donner la réponse ?</b><small>La phrase que vous prononceriez.</small><textarea id="e_quest" data-f="e_quest" aria-label="Le professeur — phrase adressée à l’élève"></textarea></label>
- <label class="f"><b>La classe · Quelle phrase, valable pour un autre objet, tout le monde écrit-il à la fin ?</b><textarea id="a_trace" data-f="a_trace" aria-label="La classe — savoir à écrire"></textarea></label>
- <details class="nop"><summary>Éclairages, à confronter à votre analyse</summary><div id="eclair"></div></details>
- <details class="nop"><summary>Quatre concepts pour relire votre séance</summary><div class="cartes" id="apports"></div><p class="note">Lequel éclaire le mieux votre cas ?</p></details>
+ <details class="nop"><summary>Une lecture possible, à confronter à la vôtre</summary><div id="eclair"></div></details>
 </section>
 
-<section id="evidences"><div class="tete"><div><span class="qui">En groupe</span><h2>Nos évidences à l’épreuve</h2></div><button class="chrono" data-min="10"></button></div>
- <p>Quatre idées que l’on entend souvent en salle des professeurs. Où vous situez-vous, au vu de votre expérience ? Confrontez ensuite votre position à ce que dit la recherche.</p>
+<section id="idees"><div class="tete"><div><span class="qui">En groupe</span><h2>Trois idées à vérifier dans votre séance</h2></div><button class="chrono" data-min="10"></button></div>
+ <p>On les entend souvent en salle des professeurs. Pour chacune : donnez votre position, cherchez un indice dans la séance, puis ouvrez ce que dit la recherche. Comptez trois minutes par idée.</p>
+ <details class="nop"><summary>Revoir les consignes de la séance</summary><ol data-taches></ol></details>
  <div id="evi"></div>
- <label class="f"><b>Ce que cela change pour notre élève et notre séance</b><textarea id="v_ch" data-f="v_ch" aria-label="Ce que ces apports changent pour notre séance"></textarea></label>
+ <label class="f"><b>Ce que nous allons changer dans la consigne</b><small>Une seule phrase. Elle vous servira de point de départ à l’étape suivante.</small><textarea id="v_ch" data-f="v_ch" aria-label="Ce que nous allons changer dans la consigne"></textarea></label>
 </section>
 
-<section id="decider"><div class="tete"><div><span class="qui">En groupe</span><h2>Une consigne à transformer et à défendre</h2></div><button class="chrono" data-min="17"></button></div>
- <p>Pas une activité de plus : une consigne transformée, écrite comme l’élève la lira.</p>
+<section id="reecrire"><div class="tete"><div><span class="qui">En groupe, puis deux groupes échangent leurs places</span><h2>Une consigne réécrite, puis relue</h2></div><button class="chrono" data-min="18"></button></div>
+ <div class="bloc" id="depuis" hidden><b>Ce que vous vouliez changer : </b><span id="depuis_t"></span></div>
+ <h3>Réécrire (11 min)</h3>
+ <p>Pas une activité de plus : une seule consigne transformée, écrite comme l’élève la lira.</p>
  <details class="nop"><summary>Revoir les consignes de la séance</summary><ol data-taches></ol></details>
  <div class="deux"><label class="f"><b>La consigne actuelle</b><textarea id="d_av" data-f="d_av" aria-label="Consigne actuelle"></textarea></label>
  <label class="f"><b>Votre consigne, mot pour mot</b><textarea id="d_ap" data-f="d_ap" aria-label="Notre nouvelle consigne"></textarea></label></div>
- <label class="f"><b>Ce qu’écrirait maintenant <span id="prenom"></span></b><small>Prédisez sa réponse. Si elle ne change pas, reprenez la consigne.</small><textarea id="d_pred" data-f="d_pred" aria-label="Réponse prédite de l’élève"></textarea></label>
- <label class="f"><b>Ce que cette consigne coûte</b><small>Du temps, du matériel, un élève qu’elle met en difficulté. Que retirez-vous pour lui faire de la place ?</small><textarea id="d_cout" data-f="d_cout" aria-label="Coût de la modification"></textarea></label>
- <div class="part"><h3>Trois arguments pour la défendre</h3><p>Ceux que vous donneriez à un collègue ou à un inspecteur. Un concept n’est utile que s’il éclaire votre choix.</p></div>
- <label class="f"><b>Didactique</b><small>Quel obstacle visez-vous ? Quelle variable changez-vous ?</small><textarea id="g_d" data-f="g_d" aria-label="Argument didactique"></textarea></label>
- <div class="deux"><label class="f"><b>Pédagogique</b><small>Qui décide de quoi ? Quelle aide, et quand la retirez-vous ?</small><textarea id="g_p" data-f="g_p" aria-label="Argument pédagogique"></textarea></label>
- <label class="f"><b>Cognitif</b><small>Quelle difficulté gardez-vous ? Laquelle retirez-vous ?</small><textarea id="g_c" data-f="g_c" aria-label="Argument cognitif"></textarea></label></div>
- <h3>Des appuis, si vous en voulez</h3>
- <details class="nop"><summary>Une question</summary><p>À quel moment l’élève doit-il se prononcer avant de connaître le résultat ?</p></details>
- <details class="nop"><summary>Quatre leviers</summary><p>Faire prédire avant d’essayer, retirer une information fournie, demander ce qu’on écarte et pourquoi, changer d’objet.</p></details>
- <details class="nop"><summary>Un exemple sur un autre objet</summary><p>Thermostat. Avant : « Règle le seuil à 20 °C et observe. » Après : « Écris ce que fera le chauffage à 19,9 °C, puis à 20,1 °C. Règle ensuite le seuil et compare. »</p></details>
-</section>
-
-<section id="eprouver"><div class="tete"><div><span class="qui">Deux groupes échangent leurs places</span><h2>Votre consigne, lue par un autre groupe</h2></div><button class="chrono" data-min="12"></button></div>
- <p><b>5 min :</b> vous découvrez la consigne d’un autre groupe, à son ordinateur. Comment un élève pourrait-il y répondre en évitant le savoir visé ?</p>
- <p><b>Savoir visé :</b> <span data-d="savoir"></span></p>
+ <p class="note">Relisez-la à la place de <span id="prenom"></span> : sa réponse change-t-elle vraiment ?</p>
+ <label class="f"><b>Votre argument pour la défendre</b><small>Devant un collègue ou un inspecteur : quel obstacle visez-vous, quelle aide gardez-vous ou retirez-vous, quel effort demandez-vous à l’élève ?</small><textarea id="g_d" data-f="g_d" aria-label="Notre argument pour défendre la consigne"></textarea></label>
+ <details class="nop"><summary>Des appuis, si vous en voulez</summary><p><b>Une question.</b> À quel moment l’élève doit-il se prononcer avant de connaître le résultat ?</p><p><b>Quatre leviers.</b> Faire prédire avant d’essayer, retirer une information fournie, demander ce qu’on écarte et pourquoi, changer d’objet.</p><p><b>Un exemple sur un autre objet.</b> Thermostat. Avant : « Règle le seuil à 20 °C et observe. » Après : « Écris ce que fera le chauffage à 19,9 °C, puis à 20,1 °C. Règle ensuite le seuil et compare. »</p></details>
+ <div class="part"><h3>Faire relire (7 min)</h3><p><b>4 min :</b> vous découvrez la consigne d’un autre groupe, à son ordinateur. Comment un élève pourrait-il y répondre sans avoir compris ?</p></div>
  <div class="grand" id="grand"></div>
- <div class="deux"><label class="f"><b>Visiteurs : notre chemin de contournement</b><small>Copier, éliminer, attendre le voisin, demander à une IA…</small><textarea id="x_cont" data-f="x_cont" aria-label="Visiteurs — chemin de contournement"></textarea></label>
- <label class="f"><b>Visiteurs : ce qui résiste</b><small>Ce que l’élève ne peut pas éviter de penser.</small><textarea id="x_tient" data-f="x_tient" aria-label="Visiteurs — ce qui résiste"></textarea></label></div>
- <p><b>7 min :</b> chaque groupe revient à sa table, lit, discute et décide.</p>
- <fieldset class="verd"><legend style="width:100%">Après cette épreuve</legend><label><input type="radio" name="x_dec" id="x1" value="garde">Nous gardons la consigne</label><label><input type="radio" name="x_dec" id="x2" value="ajuste">Nous l’ajustons</label><label><input type="radio" name="x_dec" id="x3" value="change">Nous changeons de levier</label></fieldset>
- <label class="f"><b>Consigne finale</b><textarea id="x_fin" data-f="x_fin" aria-label="Consigne finale"></textarea></label>
+ <label class="f"><b>Les visiteurs écrivent : le chemin de contournement, et ce qui résiste</b><small>Copier, éliminer, attendre le voisin, demander à une IA… et ce que l’élève ne peut pas éviter de penser.</small><textarea id="x_cont" data-f="x_cont" aria-label="Visiteurs : chemin de contournement et ce qui résiste"></textarea></label>
+ <p><b>3 min :</b> chaque groupe revient à sa table, lit et décide.</p>
+ <label class="f"><b>Votre consigne finale</b><small>Si vous ne changez rien, laissez cette case vide.</small><textarea id="x_fin" data-f="x_fin" aria-label="Consigne finale"></textarea></label>
 </section>
 
-<section id="nommer"><div class="tete"><div><span class="qui">En groupe, puis tous ensemble</span><h2>Votre expertise de la séquence</h2></div><button class="chrono" data-min="14"></button></div>
- <p><b>9 min en groupe :</b> vous connaissez une séance de l’intérieur. Reprenez maintenant la séquence entière et donnez votre verdict. <b>5 min tous ensemble :</b> chaque groupe annonce un point solide, le point à renforcer en premier et l’indice qui le montre.</p>
+<section id="nommer"><div class="tete"><div><span class="qui">En groupe, puis tous ensemble</span><h2>Votre expertise de la séquence</h2></div><button class="chrono" data-min="12"></button></div>
+ <p>Vous connaissez une séance de l’intérieur. Reprenez maintenant la séquence entière, dans sa version d’origine, et donnez votre verdict. <b>8 min en groupe, 4 min tous ensemble :</b> chaque groupe annonce un point solide, le point à renforcer en premier et l’indice qui le montre.</p>
  <div class="bloc"><h3>La séquence à expertiser</h3><p style="margin:0"><b>La question posée aux élèves : </b><span data-q></span></p><ol class="fil" data-fil></ol><div class="vigs une" data-vigfiche></div></div>
- <div class="part" id="verdicts"><h3>Six questions, un verdict</h3><p>Cherchez la réponse dans toute la séquence, pas seulement dans la séance étudiée. Jugez la version d’origine, avant votre modification.</p><div id="vq"></div></div>
+ <div class="part" id="verdicts"><h3>Six questions, un verdict</h3><div id="vq"></div></div>
  <label class="f"><b>Ce qui est solide, et l’indice qui le montre</b><small>Une séance, une consigne, un document, une évaluation.</small><textarea id="v_so" data-f="v_so" aria-label="Point solide de la séquence, avec l’indice"></textarea></label>
- <label class="f"><b>Le point à renforcer en premier, et l’indice qui le montre</b><small>Une séance, une consigne, un document ou une fiche d’élève.</small><textarea id="v_pr" data-f="v_pr" aria-label="Point à renforcer en premier, avec l’indice"></textarea></label>
- <label class="f"><b>Avant de reprendre une séquence que je n’ai pas conçue, je me demande d’abord…</b><textarea id="n_q" data-f="n_q" aria-label="Question primordiale du groupe"></textarea></label>
- <details class="nop"><summary>À l’écran du formateur : les questions des groupes</summary><div class="deux" id="collect"></div></details>
+ <label class="f"><b>Le point à renforcer en premier, et l’indice qui le montre</b><textarea id="v_pr" data-f="v_pr" aria-label="Point à renforcer en premier, avec l’indice"></textarea></label>
 </section>
 
 
-<section id="transferer"><div class="tete"><div><span class="qui">En groupe</span><h2>Et dans l’une de vos séquences ?</h2></div><button class="chrono" data-min="9"></button></div>
- <p>Partez d’une séance réelle de l’un d’entre vous, là où une consigne ne produit pas ce que vous en attendez. Le regard du groupe est à votre disposition. À la fin, le groupe envoie sa fiche au formateur.</p>
- <label class="f"><b>La séance choisie par le groupe</b><small>Titre, classe, date, et prénom du collègue qui la mènera.</small><input type="text" id="t_s" data-f="t_s" aria-label="Séance choisie par le groupe"></label>
- <div class="deux"><label class="f"><b>La consigne à changer</b><textarea id="t_av" data-f="t_av" aria-label="Sa consigne actuelle"></textarea></label>
- <label class="f"><b>Sa nouvelle version</b><textarea id="t_ap" data-f="t_ap" aria-label="Sa nouvelle consigne"></textarea></label></div>
- <label class="f"><b>La trace que vous lirez chez chaque élève</b><small>Trois réponses anonymes pourront nourrir notre prochain échange, si vous le souhaitez.</small><textarea id="t_tr" data-f="t_tr" aria-label="Trace individuelle recueillie"></textarea></label>
- <div class="bloc"><h3>Votre pronostic du début</h3><div id="relire"></div></div>
- <label class="f"><b>Ce que vous souhaitez essayer dans vos classes</b><small>Facultatif.</small><textarea id="t_ch" data-f="t_ch" aria-label="Ce que nous souhaitons essayer dans nos classes"></textarea></label>
- <label class="f"><b>Qu’est-ce qui a bougé ?</b><small>Dans votre pronostic, dans votre première idée, ou entre vous.</small><textarea id="t_b" data-f="t_b" aria-label="Ce qui a bougé"></textarea></label>
+<section id="transferer"><div class="tete"><div><span class="qui">En groupe</span><h2>Et dans l’une de vos séquences ?</h2></div><button class="chrono" data-min="5"></button></div>
+ <p>Partez d’une séance réelle de l’un d’entre vous, là où une consigne ne produit pas ce que vous en attendez.</p>
+ <div class="deux"><label class="f"><b>La consigne à changer</b><small>Avec le titre de la séance et la classe.</small><textarea id="t_av" data-f="t_av" aria-label="Notre séance et sa consigne actuelle"></textarea></label>
+ <label class="f"><b>Sa nouvelle version</b><small>Écrite comme l’élève la lira.</small><textarea id="t_ap" data-f="t_ap" aria-label="Sa nouvelle consigne"></textarea></label></div>
+ <div class="bloc"><h3>Votre pronostic du début</h3><div id="relire"></div><p class="note" style="margin:0">Diriez-vous le même nombre maintenant ?</p></div>
  <p class="nop"><button onclick="print()">Imprimer ou enregistrer en PDF</button> <button id="raz">Effacer nos réponses</button> <span id="razm" class="note"></span></p>
 </section>
 
 <section id="formateur"><h2>Conducteur du formateur</h2>
  <p style="margin:10px 0 18px"><a class="lien" style="font-size:19px;padding:14px 24px" href="diaporama.html" target="_blank" rel="noopener">Projeter le diaporama du bilan ↗</a></p>
- <p>En accès libre, comme le reste. Vous animez une réflexion entre professionnels volontaires : vous tenez le temps, vous apportez des éclairages, vous laissez les groupes s’organiser.</p>
- <p><b>À préparer :</b> un ordinateur par groupe de trois ou quatre, et les trois fiches d’élèves imprimées pour chaque groupe (PDF à l’étape 1). Le papier évite de lire à plusieurs sur un même écran.</p>
+ <p>Vous animez une réflexion entre professionnels volontaires : vous tenez le temps, vous apportez des éclairages, vous laissez les groupes s’organiser.</p>
+ <p><b>À préparer :</b> un ordinateur par groupe de trois ou quatre, et les trois fiches d’élèves imprimées pour chaque groupe (PDF à l’étape 1).</p>
  <div class="scroll"><table><thead><tr><th>Étape</th><th>Ce que vous faites</th><th>Ce que vous évitez</th></tr></thead><tbody>
- <tr><td>1 · Prévoir<br>12 min</td><td>Présenter l’enjeu, puis laisser lire et discuter. Relever les pronostics et les écarts, sans commenter.</td><td>Annoncer les concepts ou les six repères.</td></tr>
- <tr><td>2 · Faire<br>10 min</td><td>Rappeler l’enjeu : retrouver le regard d’un débutant. Relancer si besoin : « Où un élève s’arrêterait-il ? »</td><td>Présenter l’étape comme un exercice à réussir.</td></tr>
- <tr><td>3 · Enquêter<br>24 min</td><td>Circuler, écouter, s’intéresser aux désaccords. Demander ce que la fiche ne permet pas de savoir. Vers 12 min, proposer de se concentrer sur un seul élève. À la fin, projeter un concept par dossier et demander : « Qu’est-ce qu’il vous fait voir ? »</td><td>Nommer le concept avant que le groupe ait décrit le phénomène.</td></tr>
- <tr><td>4 · Évidences<br>10 min</td><td>Partir de leur expérience avant d’ouvrir la recherche. S’arrêter sur Maslow : que garde-t-on, que laisse-t-on ? Demander un contre-exemple de classe.</td><td>Présenter ces idées comme des fautes. Elles contiennent toutes une part utile.</td></tr>
- <tr><td>5 · Décider<br>17 min</td><td>Demander : « Qu’est-ce qui change pour l’élève ? » Puis : « Quel est votre argument didactique ? »</td><td>Accepter un terme savant à la place d’une explication.</td></tr>
- <tr><td>6 · Éprouver<br>12 min</td><td>Annoncer que les visiteurs cherchent une faille dans la consigne, pas chez les collègues. Rappeler le retour à 5 min.</td><td>Laisser les auteurs défendre leur consigne pendant la visite.</td></tr>
- <tr><td>7 · Expertiser<br>14 min</td><td>Faire remonter de la séance à la séquence : « Ce que vous avez vu ici, le retrouvez-vous dans les autres séances ? » À 9 min, chaque groupe annonce en une minute un point solide et le point à renforcer en premier.</td><td>Accepter un verdict sans indice. Juger les auteurs de la séquence.</td></tr>
- <tr><td>8 · Transférer<br>9 min</td><td>Protéger ce temps : commencer à la 99e minute, quoi qu’il arrive. Convenir ensemble de la date de l’échange suivant.</td><td>En faire un engagement obligatoire.</td></tr>
- <tr><td>9 · Bilan<br>12 min</td><td>Relire l’objectif, puis projeter le <a href="diaporama.html" target="_blank" rel="noopener">diaporama du bilan</a> (flèches du clavier, F pour le plein écran). Chaque question s’affiche seule : faire parler les groupes, puis avancer pour montrer les exemples, et enfin le concept. Les détails sont dans la page Bilan.</td><td>Lire la page ligne par ligne. Présenter la consigne en exemple comme la bonne réponse.</td></tr></tbody></table></div>
- <details open><summary>Selon le nombre de participants</summary><p><b>2 ou 3 :</b> une seule séquence. À l’étape 6, le formateur joue le visiteur. <b>4 à 7 :</b> deux groupes, qui se visitent. <b>8 à 16 :</b> trois ou quatre groupes, en rotation. Au-delà, donner le même dossier à deux groupes et comparer leurs consignes.</p></details>
- <details><summary>En 90 minutes</summary><p>Prévoir 10, enquêter 18, évidences 8 (deux idées sur quatre), décider 13, éprouver 11, expertiser 12, transférer 8, bilan 10. L’étape 2 se fait avant la séance : chaque groupe arrive avec sa feuille remplie.</p></details>
- <details><summary>Après la formation</summary><p>Trois ou quatre semaines plus tard, 45 minutes en visio : chacun montre ses trois traces anonymes et le groupe refait l’étape 3 dessus. Si l’équipe est locale, chacun peut observer cette séance chez un collègue.</p></details>
+ <tr><td>Accueil<br>3 min</td><td>Lire l’objectif, attribuer une séquence à chaque groupe.</td><td>Détailler les sept étapes.</td></tr>
+ <tr><td>1 · Prévoir<br>10 min</td><td>Laisser lire et discuter. Relever les pronostics et les écarts, sans commenter.</td><td>Annoncer les concepts ou les six questions.</td></tr>
+ <tr><td>2 · Enquêter<br>20 min</td><td>Circuler, écouter, s’intéresser aux désaccords. Demander ce que la fiche ne permet pas de savoir. À 12 min, proposer de se concentrer sur un seul élève.</td><td>Nommer un concept avant que le groupe ait décrit ce qu’il voit.</td></tr>
+ <tr><td>3 · Vérifier<br>10 min</td><td>Demander l’indice : « Où le voyez-vous dans la séance ? » Faire ouvrir la recherche ensuite. À 9 min, demander la phrase qui servira à l’étape 4.</td><td>Ouvrir un débat général sur l’école. Présenter ces idées comme des fautes.</td></tr>
+ <tr><td>4 · Réécrire<br>18 min</td><td>Demander : « Qu’est-ce qui change pour l’élève ? » À 11 min, faire échanger les places. Les visiteurs cherchent une faille dans la consigne, pas chez les collègues. À 15 min, chacun revient à sa table.</td><td>Accepter un terme savant à la place d’une explication. Laisser les auteurs défendre leur consigne pendant la visite.</td></tr>
+ <tr><td>5 · Expertiser<br>12 min</td><td>Faire remonter de la séance à la séquence : « Ce que vous avez vu ici, le retrouvez-vous dans les autres séances ? » À 8 min, chaque groupe annonce en une minute un point solide et le point à renforcer en premier.</td><td>Accepter un verdict sans indice. Juger les auteurs de la séquence.</td></tr>
+ <tr><td>6 · Bilan<br>12 min</td><td>Relire l’objectif, puis projeter le <a href="diaporama.html" target="_blank" rel="noopener">diaporama du bilan</a> (flèches du clavier, F pour le plein écran). Chaque question s’affiche seule : faire parler les groupes, puis avancer pour montrer les exemples, et enfin le concept.</td><td>Lire les diapositives ligne par ligne. Présenter la consigne en exemple comme la bonne réponse.</td></tr>
+ <tr><td>7 · Transférer<br>5 min</td><td>Protéger ce temps : commencer à la 85e minute, quoi qu’il arrive. Rappeler l’envoi de la fiche du groupe.</td><td>En faire un engagement obligatoire.</td></tr></tbody></table></div>
+ <details open><summary>Si le temps manque</summary><p>À l’étape 3, ne garder que l’idée 1 (4 min). C’est elle qui prépare le mieux la réécriture de la consigne. Ne raccourcissez ni l’étape 2 ni l’étape 4.</p></details>
+ <details><summary>Si vous avez deux heures</summary><p>Avant l’étape 2, faire traiter les consignes N3 et N4 par les stagiaires (10 min) : ils repèrent ce que leur expertise leur fait faire sans y penser. Donner ensuite 5 min de plus aux étapes 2 et 4, et 10 min de plus à l’étape 7.</p></details>
+ <details><summary>Selon le nombre de participants</summary><p><b>2 ou 3 :</b> une seule séquence, et le formateur joue le visiteur à l’étape 4. <b>4 à 7 :</b> deux groupes, qui se visitent. <b>8 à 16 :</b> trois ou quatre groupes, en rotation. Au-delà, donner le même dossier à deux groupes et comparer leurs consignes.</p></details>
+ <details><summary>Après la formation</summary><p>Trois ou quatre semaines plus tard, 45 minutes en visio : chacun apporte trois réponses anonymes de ses élèves et le groupe refait l’étape 2 dessus.</p></details>
  <details><summary>Limite des trois fiches</summary><p>Les réponses sont écrites pour séparer « finir » et « apprendre ». Dites-le : en classe, les deux vont souvent ensemble. Dès que possible, remplacez-les par de vraies traces anonymes.</p></details>
 </section>
 <section id="bilan"><div class="tete"><div><span class="qui">Tous ensemble</span><h2>Bilan : que vaut cette séquence, et comment le savoir ?</h2></div><button class="chrono" data-min="12"></button></div>
@@ -259,17 +226,15 @@ main>section{scroll-margin-top:200px}
 <script src="bilan.js"></script>
 <script src="sequences.js"></script>
 <script>
-{const A=ATELIER,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='expertise_v2_fiche';
-const E=[['depart','Départ'],['parier','1 Prévoir',12,''],['faire','2 Faire',10,''],['enqueter','3 Enquêter',24,''],['evidences','4 Évidences',10,''],['decider','5 Décider',17,''],['eprouver','6 Éprouver',12,''],['nommer','7 Expertiser',14,'g'],['transferer','8 Transférer',9,''],['bilan','9 Bilan',12,'t'],['formateur','Formateur']],FIN=9,
-BUT={parier:'Découvrir la séquence entière, puis lire de près une séance et les fiches de trois élèves. Estimer ce qu’il en restera une semaine plus tard.',
-faire:'Répondre vous-mêmes à une partie de la fiche élève, pour repérer ce que la séquence suppose connu sans l’apporter.',
-enqueter:'Lire de près les trois fiches, pour distinguer ce que chaque élève a compris de ce qu’il a recopié ou deviné.',
-evidences:'Comparer quatre idées courantes sur l’apprentissage avec votre expérience et avec la recherche.',
-decider:'Réécrire une seule consigne de la séance, pour que l’élève ne puisse plus y répondre sans réfléchir, et justifier ce choix.',
-eprouver:'Faire lire votre consigne par un autre groupe, qui cherche comment un élève pourrait y répondre sans avoir compris.',
-nommer:'Revenir à la séquence entière et donner votre verdict : ce qui est solide, ce qui est à renforcer, avec un indice pour chaque point.',
-transferer:'Appliquer cette démarche à l’une de vos séquences, en commençant par une consigne.',
-bilan:'Revenir à l’objectif, comprendre ce que l’atelier a montré et mettre un nom sur chaque idée.'};
+{const A=ATELIER,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='expertise_v3_fiche';
+const E=[['depart','Départ'],['parier','1 Prévoir',10,''],['enqueter','2 Enquêter',20,''],['idees','3 Vérifier',10,''],['reecrire','4 Réécrire',18,'d'],['nommer','5 Expertiser',12,'g'],['bilan','6 Bilan',12,'t'],['transferer','7 Transférer',5,''],['formateur','Formateur']],FIN=7,
+BUT={parier:'Découvrir la séquence entière et une séance de près, puis estimer ce qu’il en restera une semaine plus tard.',
+enqueter:'Distinguer, dans trois fiches d’élèves, ce qui est compris de ce qui est recopié ou deviné.',
+idees:'Confronter trois idées courantes à votre séance, puis à la recherche, pour décider ce que vous allez changer.',
+reecrire:'Réécrire une seule consigne, pour que l’élève ne puisse plus y répondre sans réfléchir, puis la faire relire par un autre groupe.',
+nommer:'Revenir à la séquence entière et donner votre verdict : ce qui est solide, ce qui est à renforcer, avec un indice pour chaque point.',
+bilan:'Comprendre ce que l’atelier a montré et mettre un nom sur chaque idée.',
+transferer:'Appliquer cette démarche à l’une de vos séances, en commençant par une consigne.'};
 let st={},ici='depart';try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));$('#etat').textContent='Enregistré à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#etat').textContent='Enregistrement impossible dans ce navigateur'}};
 /* Aperçus : images des pages officielles, dans apercus/<dossier>-<document>-<page>.webp (v : vignette) */
@@ -284,7 +249,7 @@ function lireDoc(k){const x=docs.find(x=>x[0]===k),n=PAGES[DS.id][k];$('#vut').t
 const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
 const D=()=>A.dossiers.find(d=>d.id===st.dossier)||A.dossiers[0];
 $('#l_page').href=A.page;
-E.forEach(([id,nom,m,c])=>{const li=el('li'),b=el('button',nom);b.dataset.go=id;b.onclick=()=>va(id);li.append(b);$('#pas').append(li);if(m){const l=el('li'),t=el('b',nom.replace(' ',' · '));t.append(el('small',m+' min · '+(c==='t'?'tous ensemble':c==='g'?'groupe, puis tous':id==='eprouver'?'deux groupes':'en groupe')));l.append(t,el('span',BUT[id]));$('#der').append(l);const q=el('p','','but');q.append(el('b','Objectif de l’étape : '),BUT[id]);if(id!=='bilan')$('#'+id+' .tete').after(q)}});
+E.forEach(([id,nom,m,c])=>{const li=el('li'),b=el('button',nom);b.dataset.go=id;b.onclick=()=>va(id);li.append(b);$('#pas').append(li);if(m){const l=el('li'),t=el('b',nom.replace(' ',' · '));t.append(el('small',m+' min · '+(c==='t'?'tous ensemble':c==='g'?'groupe, puis tous':c==='d'?'groupe, puis relecture':'en groupe')));l.append(t,el('span',BUT[id]));$('#der').append(l);const q=el('p','','but');q.append(el('b','Objectif de l’étape : '),BUT[id]);if(id!=='bilan')$('#'+id+' .tete').after(q)}});
 A.dossiers.forEach(d=>{const l=el('label'),r=el('input');r.type='radio';r.name='dossier';r.value=d.id;r.id='do_'+d.id;r.checked=st.dossier===d.id;r.onchange=()=>{st.dossier=d.id;bd='';save();dossier();$('#alerte').textContent=''};const Q=A.sequences[d.id];l.append(r,el('b',Q.titre),' ',el('span',d.ref.split(' · ')[0]+' · '+Q.seances.length+' séances. À la loupe : '+Q.seances[Q.loupe][0].replace(/^S(.*?) · /,'s$1, «\u00a0')+' ».'));$('#choix').append(l)});
 const V=[['oui','A appris'],['non','N’a pas encore appris'],['nsp','On ne peut pas savoir']];
 const src=(d,i,k)=>'copies/'+d.id+'/'+d.eleves[i].id+'-'+k+'.webp',nb=d=>d.pages+(d.frise?1:0);
@@ -299,19 +264,21 @@ function dossier(){const d=D();$$('[data-d]').forEach(n=>n.textContent=d[n.datas
  $('#eleves').replaceChildren(...d.eleves.map((e,i)=>{const k=d.id+'_'+i,a=el('div',null,'eleve'),c=copie(d,i),q=el('div');
   const f=el('fieldset',null,'verd'),lg=el('legend','Selon vous, '+e.n);lg.style.width='100%';f.append(lg);
   V.forEach(([v,t])=>{const l=el('label'),r=el('input');r.type='radio';r.name='v_'+k;r.id='v_'+k+v;r.checked=st['v_'+k]===v;r.onchange=()=>{st['v_'+k]=v;save()};l.append(r,t);f.append(l)});
-  const l=el('label',null,'f'),x=el('textarea');x.id='i_'+k;x.setAttribute('aria-label',e.n+' — l’indice qui le montre');x.value=st['i_'+k]||'';x.oninput=()=>{st['i_'+k]=x.value;save()};l.append(el('b','L’indice qui le montre'),x);const m=el('label',null,'f'),z=el('textarea');z.id='er_'+k;z.setAttribute('aria-label',e.n+' — erreurs repérées');z.value=st['er_'+k]||'';z.oninput=()=>{st['er_'+k]=z.value;save()};m.append(el('b','Les erreurs que vous repérez'),el('small','Et ce qu’elles vous disent de sa compréhension.'),z);q.append(m,f,l);a.append(c,q);return a}));
+  const l=el('label',null,'f'),x=el('textarea');x.id='i_'+k;x.setAttribute('aria-label',e.n+' : ce qui vous le fait dire');x.value=st['i_'+k]||'';x.oninput=()=>{st['i_'+k]=x.value;save()};l.append(el('b','Ce qui vous le fait dire'),el('small','Une réponse précise de la fiche : ce qu’elle montre, ou l’erreur qui touche le savoir visé.'),x);q.append(f,l);a.append(c,q);return a}));
  const p=(b,t)=>{const n=el('p');n.append(el('b',b+' '),t);return n};
- $('#corrige').replaceChildren(...d.eleves.map((e,i)=>{const n=el('div',null,'carte');n.append(el('h3',e.n));A.erreurs[d.id][i].forEach(([z,s,x])=>{const y=el('p');y.append(el('span',z==='f'?'Visible':'Discrète','tag '+z),el('span',s?'Touche le savoir visé':'À côté du savoir visé','tag'),el('br'),x);n.append(y)});return n}));
- $('#eclair').replaceChildren(...d.eleves.map(e=>p(e.n+'.',e.l)),p('Le savoir : un obstacle possible.',d.obstacle),p('La tâche : ce que la séance permet.',d.permis),p('Une variable à changer.',d.variable),p('Le professeur : une relance possible.',d.regul),p('La classe : une phrase à garder.',d.noter),p('Ce que la séance réussit déjà.',d.garder),p('À vérifier dans les documents.',d.attention),el('p','Ces trois traces sont construites pour séparer « finir » et « apprendre ». En classe, les deux vont souvent ensemble.','note'));
- $('#apports').replaceChildren(...d.concepts.map(([k,x])=>carte(CC[k],x)));
+ $('#corrige').replaceChildren(...d.eleves.map((e,i)=>{const n=el('div',null,'carte');n.append(el('h3',e.n),el('p',e.l));A.erreurs[d.id][i].forEach(([z,s,x])=>{const y=el('p');y.append(el('span',z==='f'?'Visible':'Discrète','tag '+z),el('span',s?'Touche le savoir visé':'À côté du savoir visé','tag'),el('br'),x);n.append(y)});return n}));
+ $('#nfrise').hidden=!d.frise;
+ $('#eclair').replaceChildren(p('Une idée qui peut le gêner.',d.obstacle),p('Ce que la séance permet.',d.permis),p('Une relance possible.',d.regul),p('Ce que la séance réussit déjà.',d.garder),p('À vérifier dans les documents.',d.attention));
+ A.idees.forEach((x,i)=>{$('#pi_'+i).textContent=x[4][d.id]});
  $('#prenom').textContent=d.eleves.find(e=>/terminée|complet|complète/.test(e.etat)).n}
 const CC=Object.fromEntries(A.concepts.map(c=>[c[0],c]));
 function carte(c,ici){const n=el('div',null,'carte'),q=(b,x)=>{const y=el('p');y.append(el('b',b+' '),x);return y};n.append(el('h3',c[2]),el('p',c[3],'a'),el('p',c[4]));if(ici)n.append(q('Dans votre séance.',ici));n.append(q('À se demander.',c[5]));if(!ici)n.append(q('Attention.',c[6]));return n}
 ['Didactique','Pédagogique','Cognitive'].forEach(f=>{const g=el('div',null,'cartes');g.append(...A.concepts.filter(c=>c[1]===f).map(c=>carte(c)));$('#tous').append(el('h3','Lunette '+f.toLowerCase()),g)});
 A.sources.forEach(([x,u])=>{const l=el('li'),a=el('a',x);a.href=u;a.target='_blank';a.rel='noopener';l.append(a);$('#src').append(l)});
-A.evidences.forEach(([x,v,ps,q],i)=>{const n=el('div',null,'evi'),f=el('fieldset',null,'verd'),lg=el('legend','Votre position');lg.style.width='100%';lg.setAttribute('data-i',i);f.append(lg);
- ['Plutôt vrai','À nuancer','Plutôt faux'].forEach((y,j)=>{const l=el('label'),r=el('input');r.type='radio';r.name='ev_'+i;r.id='ev_'+i+j;r.value=j;r.checked=st['ev_'+i]===j;r.onchange=()=>{st['ev_'+i]=j;save()};l.append(r,y);f.append(l)});
- const dt=el('details',null,'nop'),w=el('p');w.append(el('b','Dans votre séance. '),q);dt.append(el('summary','Ce que dit la recherche'),el('p',v+'.'),...ps.map(p=>el('p',p)),w);dt.children[1].style.fontWeight=700;lg.textContent='Votre position sur l’idée '+(i+1);n.append(el('h3',x),f,dt);$('#evi').append(n)});
+A.idees.forEach(([x,v,ps,q],i)=>{const n=el('div',null,'evi'),f=el('fieldset',null,'verd'),lg=el('legend','Votre position sur l’idée '+(i+1));lg.style.width='100%';f.append(lg);
+ ['Plutôt d’accord','Partagés','Plutôt pas d’accord'].forEach((y,j)=>{const l=el('label'),r=el('input');r.type='radio';r.name='id_'+i;r.id='id_'+i+j;r.value=j;r.checked=st['id_'+i]===j;r.onchange=()=>{st['id_'+i]=j;save()};l.append(r,y);f.append(l)});
+ const l=el('label',null,'f'),z=el('textarea');z.id='ix_'+i;z.dataset.f='ix_'+i;z.style.minHeight='52px';z.setAttribute('aria-label','Idée '+(i+1)+' : l’indice dans notre séance');l.append(el('b',q),z);
+ const dt=el('details',null,'nop'),w=el('p'),s=el('span');s.id='pi_'+i;w.append(el('b','Une lecture possible de votre séance. '),s);const vd=el('p',v);vd.style.fontWeight=700;dt.append(el('summary','Ce que dit la recherche'),vd,...ps.map(p=>el('p',p)),w);n.append(el('h3',(i+1)+' · '+x),f,l,dt);$('#evi').append(n)});
 A.reperes.forEach(([,c,t,a],i)=>{const f=el('fieldset',null,'verd'),g=el('legend',t),z=el('p',a+(i===4?' Ici, « solide » veut dire que l’effort de l’élève va bien au savoir visé.':''),'note');g.style.width='100%';z.style.cssText='width:100%;margin:-6px 0 2px;max-width:none';f.append(g,z);['Solide','À renforcer','Absent'].forEach((y,j)=>{const l=el('label'),r=el('input');r.type='radio';r.name='vd_'+i;r.id='vd_'+i+j;r.value=j;r.checked=st['vd_'+i]===j;r.onchange=()=>{st['vd_'+i]=j;save()};l.append(r,y);f.append(l)});$('#vq').append(f)});
 const VB={oui:['Le raisonnement est là','#17552f','#d6ecdc'],non:['L’essentiel n’y est pas encore','#8a0f3c','#fbe0ea'],nsp:['On ne peut pas savoir','#6d4b00','#fbefcf']};let bd='';
 const CS={savon:'#0e6e6b',mbot:'#245d8a',livreur:'#8a4b00',telephone:'#6a4a9c'};
@@ -341,21 +308,19 @@ function bilan(){onglets();if(!bd)return commun();const d=A.dossiers.find(x=>x.i
  $('#b_autres').replaceChildren(...d.concepts.filter(([k])=>!A.chaine.some(c=>c[3]===k)).map(([k,x])=>carte(CC[k],x)))}
 $('#b_imp').onclick=()=>{document.body.classList.add('pb');print();document.body.classList.remove('pb')};
 const vide=t=>el('p',t,'vide');
-function maj(){$('#grand').textContent=(st.x_fin||st.d_ap||'').trim()||'La consigne écrite à l’étape 5 s’affichera ici.';
- const r=$('#relire');r.replaceChildren();if(!st.p_nb&&!st.p_mod&&!st.p_pq)r.append(vide('Il apparaîtra ici si le groupe a rempli l’étape 1.'));else{if(st.p_nb)r.append(el('p',st.p_nb+' élèves sur 28. '+(st.p_pq||'')));if(st.p_mod)r.append(el('p','Première idée : '+st.p_mod))}
+function maj(){$('#grand').textContent=(st.d_ap||'').trim()||'Votre nouvelle consigne s’affichera ici.';const vc=(st.v_ch||'').trim();$('#depuis').hidden=!vc;$('#depuis_t').textContent=vc;
+ const r=$('#relire');r.replaceChildren();if(!st.p_nb&&!st.p_pq)r.append(vide('Il apparaîtra ici si le groupe a rempli l’étape 1.'));else{r.append(el('p',(st.p_nb?st.p_nb+' élèves sur 28. ':'')+(st.p_pq||'')))}
 }
 [$('#ouvre'),...$$('[data-copies]')].forEach(b=>b.onclick=()=>voir(0));$('#ferme').onclick=()=>$('#dlg').close();$('#vuf').onclick=()=>$('#vue').close();$('#vue').onclick=e=>{if(e.target===$('#vue'))$('#vue').close()};
-for(let i=1;i<5;i++){const l=el('label',null,'f'),x=el('input');x.type='text';x.id='c_'+i;x.dataset.f='c_'+i;x.setAttribute('aria-label','Question du groupe '+i);l.append(el('b','Groupe '+i),x);$('#collect').append(l)}
-$$('[data-f]').forEach(x=>{x.value=st[x.dataset.f]||'';x.oninput=()=>{st[x.dataset.f]=x.value;save();if(x.dataset.f==='x_fin')maj()}});
-$$('[name=x_dec]').forEach(r=>{r.checked=st.x_dec===r.value;r.onchange=()=>{st.x_dec=r.value;save()}});
-function va(id,haut=true){if(!st.dossier&&/^(parier|faire|enqueter|evidences|decider|eprouver|transferer)$/.test(id)){va('depart',haut);$('#alerte').textContent='Choisissez d’abord une séquence ci-dessus.';return}$('#alerte').textContent='';ici=id;$$('main>section').forEach(s=>s.classList.toggle('on',s.id===id));$$('#pas button').forEach(b=>{const o=b.dataset.go===id;o?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');if(o){const l=b.closest('ol');l.scrollLeft=b.offsetLeft-l.clientWidth/2+b.clientWidth/2}});
- const i=E.findIndex(e=>e[0]===id);$('#prec').style.visibility=i?'visible':'hidden';$('#suiv').style.visibility=i<FIN?'visible':'hidden';document.body.classList.toggle('fin',id==='nommer'||id==='transferer');maj();if(id==='bilan')bilan();if(haut){scrollTo(0,0);try{history.replaceState(null,'','#'+id)}catch(e){}}}
+$$('[data-f]').forEach(x=>{x.value=st[x.dataset.f]||'';x.oninput=()=>{st[x.dataset.f]=x.value;save();if(x.dataset.f==='d_ap')maj()}});
+function va(id,haut=true){if(!st.dossier&&/^(parier|enqueter|idees|reecrire|nommer)$/.test(id)){va('depart',haut);$('#alerte').textContent='Choisissez d’abord une séquence ci-dessus.';return}$('#alerte').textContent='';ici=id;$$('main>section').forEach(s=>s.classList.toggle('on',s.id===id));$$('#pas button').forEach(b=>{const o=b.dataset.go===id;o?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');if(o){const l=b.closest('ol');l.scrollLeft=b.offsetLeft-l.clientWidth/2+b.clientWidth/2}});
+ const i=E.findIndex(e=>e[0]===id);$('#prec').style.visibility=i?'visible':'hidden';$('#suiv').style.visibility=i<FIN?'visible':'hidden';document.body.classList.toggle('fin',id==='transferer');maj();if(id==='bilan')bilan();if(haut){scrollTo(0,0);try{history.replaceState(null,'','#'+id)}catch(e){}}}
 $('#prec').onclick=()=>va(E[E.findIndex(e=>e[0]===ici)-1][0]);$('#suiv').onclick=()=>va(E[E.findIndex(e=>e[0]===ici)+1][0]);
 $$('.chrono').forEach(b=>{const T=b.dataset.min*60;let fin=0,reste=T,t=0;const f=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),r=()=>b.textContent=(t?'Pause ':'Lancer ')+f(reste);r();
  b.onclick=()=>{if(b.classList.contains('fin')){b.classList.remove('fin');reste=T;return r()}if(t){clearInterval(t);t=0;b.classList.remove('run');return r()}
  fin=Date.now()+reste*1000;b.classList.add('run');t=setInterval(()=>{reste=Math.max(0,Math.round((fin-Date.now())/1000));if(!reste){clearInterval(t);t=0;b.classList.replace('run','fin');b.textContent='Temps écoulé';return}r()},500);r()}});
 let sur=0;$('#raz').onclick=()=>{if(!sur){sur=1;$('#razm').textContent='Tout sera effacé sur cet appareil. Appuyez encore pour confirmer.';return}try{localStorage.removeItem(K)}catch(e){}st={};sur=0;$$('[data-f]').forEach(x=>x.value='');$$('input[type=radio]').forEach(x=>x.checked=false);dossier();maj();$('#razm').textContent='Réponses effacées.'};
-dossier();const cible=()=>{const h=location.hash.slice(1);if(h==='concepts')$('#concepts').open=true;return h==='concepts'?'bilan':h},h=cible();va(E.some(e=>e[0]===h)?h:'depart',false);addEventListener('hashchange',()=>{const h=cible();if(E.some(e=>e[0]===h))va(h)});
+dossier();const cible=()=>{const h=location.hash.slice(1);if(h==='concepts')$('#concepts').open=true;return {concepts:'bilan',faire:'enqueter',evidences:'idees',decider:'reecrire',eprouver:'reecrire'}[h]||h},h=cible();va(E.some(e=>e[0]===h)?h:'depart',false);addEventListener('hashchange',()=>{const h=cible();if(E.some(e=>e[0]===h))va(h)});
 }
 </script>
 <script defer src="../envoi-formateur.js" data-activite="FORMATION — Expertiser une séquence"></script>

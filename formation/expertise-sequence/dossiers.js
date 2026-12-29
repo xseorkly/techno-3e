@@ -107,47 +107,52 @@ window.ATELIER={
   ['Cognitive','#8a5e00','Qu’est-ce qui surcharge ?','Outils nouveaux, vocabulaire, consignes longues : qu’est-ce qui détourne du savoir visé ?'],
   ['Cognitive','#8a5e00','Quelle preuve qu’il a appris ?','Quelle trace individuelle le montre, et saura-t-il le réutiliser sur un autre objet ?']
  ],
- evidences:[
- [
-  "La pyramide de Maslow : un élève doit d’abord avoir satisfait ses besoins de base avant de pouvoir apprendre.",
-  "À nuancer",
-  [
-   "Maslow a bien décrit une hiérarchie des besoins, mais il n’a jamais dessiné de pyramide. La figure est née dans le monde du management (Bridgman, Cummings et Ballard, 2019).",
-   "Une étude menée dans 123 pays confirme l’importance de ces besoins, mais chacun compte en grande partie indépendamment des autres. Elle porte sur le bien-être, pas sur l’apprentissage scolaire (Tay et Diener, 2011).",
-   "À garder : l’attention à la sécurité, au climat de classe et à la reconnaissance. À éviter : attendre que tout soit réglé pour proposer un vrai défi.",
-   "Plus utile pour une séance : l’autodétermination (Deci et Ryan), avec trois besoins : compétence, autonomie, appartenance. Une méta-analyse de 144 échantillons place le sentiment de compétence en tête (Bureau et ses collègues, 2022 ; données corrélationnelles)."
-  ],
-  "Quand votre élève termine sa fiche, qu’est-ce qui nourrit son sentiment de compétence : avoir suivi, ou avoir compris ?"
- ],
- [
-  "Les niveaux N1 à N4, inspirés de Bloom, se franchissent dans l’ordre : connaître, comprendre, appliquer, maîtriser.",
-  "À nuancer",
-  [
-   "La taxonomie de 1956 supposait une hiérarchie où chaque niveau contient les précédents. Les données recueillies ensuite ne confirment pas toujours cet emboîtement.",
-   "La révision de 2001 (Anderson et Krathwohl) est un tableau à deux entrées : le type de connaissance et l’opération mentale demandée. Ce n’est pas un escalier.",
-   "À garder : varier les demandes et repérer une séance qui reste au rappel. À éviter : réserver le raisonnement aux élèves rapides, ceux qui arrivent au N4."
-  ],
-  "Dans votre séance, que se passerait-il si l’on commençait par la question N3 ou N4 ?"
- ],
+ /* idée, verdict, recherche, question sur la séance, lecture possible par séance (écrite pour la formation) */
+ idees:[
  [
   "Il faut expliquer la notion avant de faire chercher les élèves.",
-  "À nuancer",
+  "Pas toujours.",
   [
-   "Une synthèse de 53 études donne l’avantage à la recherche d’un problème suivie d’une explication, pour comprendre et transférer (Sinha et Kapur, 2021).",
-   "Trois conditions comptent : des connaissances préalables suffisantes, un problème bien choisi et une vraie explication ensuite. Chez les élèves plus jeunes (7 à 11 ans environ), la tendance s’inverse.",
-   "Pour un débutant sans repères, une recherche peu guidée reste coûteuse. La bonne question n’est donc pas « chercher ou expliquer ? », mais « chercher quoi, avec quels acquis, et suivi de quelle explication ? »"
+   "Une synthèse de 53 études donne un avantage moyen à l’ordre inverse : chercher d’abord, puis recevoir l’explication (Sinha et Kapur, 2021). Cet avantage se voit au collège et au lycée, pas chez les plus jeunes.",
+   "Deux conditions : un problème à la portée des élèves, et une vraie explication ensuite."
   ],
-  "Dans votre séance, où est l’explication qui devrait suivre la recherche ?"
+  "Dans votre séance, qu’est-ce que l’élève cherche avant d’avoir l’explication ?",
+  {
+   "savon": "La vidéo et la plaque d’essai passent avant la panne. L’élève cherche ensuite une cause, mais les photos lui montrent déjà le test à faire.",
+   "mbot": "Les consignes N1 à N3 font nommer, relier et compléter. Le premier problème à résoudre, le robot chargé qui peine à avancer, n’arrive qu’en N4a.",
+   "livreur": "Le vocabulaire des matériaux passe en premier. L’élève pourrait d’abord proposer un matériau, puis découvrir pourquoi son choix tient ou non.",
+   "telephone": "Les définitions sont traitées dès N1 et N2. En N3, les réponses sont imprimées dans deux listes : il reste peu à chercher."
+  }
  ],
  [
-  "Une aide efficace pour un élève en difficulté l’est aussi pour les autres.",
-  "Plutôt faux",
+  "Les niveaux N1 à N4 se montent dans l’ordre : le raisonnement vient à la fin.",
+  "Plutôt faux.",
   [
-   "Un guidage utile à un débutant peut devenir inutile, voire gênant, pour un élève qui maîtrise déjà : c’est le renversement dû à l’expertise (Kalyuga, 2007).",
-   "L’effet n’est pas symétrique : aider les débutants compte davantage que retirer l’aide aux plus avancés. En cas de doute, mieux vaut donc aider, puis retirer.",
-   "Conséquence : une aide disponible à la demande, en plusieurs degrés, vaut mieux qu’une aide imprimée sur la fiche de tous."
+   "Cette idée vient de la taxonomie de Bloom, où il fallait maîtriser un niveau avant de passer au suivant. La version révisée a assoupli cette règle : les niveaux vont du plus simple au plus complexe, mais ils se chevauchent (Krathwohl, 2002).",
+   "Le risque en classe : seuls les élèves rapides arrivent au N4, donc au raisonnement."
   ],
-  "Quelle aide de votre séance est donnée à tous, alors qu’elle ne sert qu’à quelques-uns ?"
+  "Dans votre séance, quelle question de N3 ou N4 pourrait ouvrir la séance ?",
+  {
+   "savon": "L’hypothèse demandée en N3a. L’élève a déjà vu un appareil en panne : il peut se prononcer avant de définir la plaque d’essai.",
+   "mbot": "La question N4a, sur le robot chargé. Elle donne une raison de s’intéresser aux engrenages avant de les nommer.",
+   "livreur": "La question N4, dire ce que l’on accepte de perdre. Posée au début, elle donne un but à toute la comparaison.",
+   "telephone": "La rupture est le premier objectif affiché, mais aucune consigne ne la demande. La question « Lequel de ces objets a tout changé ? » pourrait ouvrir la séance."
+  }
+ ],
+ [
+  "Quand les élèves découvrent, il faut beaucoup les aider, puis retirer l’aide.",
+  "Plutôt vrai.",
+  [
+   "Une synthèse de 60 études va dans ce sens : les élèves qui débutent apprennent mieux avec beaucoup d’aide, ceux qui maîtrisent déjà apprennent mieux avec peu d’aide (Tetzlaff et ses collègues, 2025).",
+   "On oublie souvent la seconde moitié de la phrase : retirer l’aide. Et aider n’est pas répondre à la place : on peut faire chercher et soutenir en même temps."
+  ],
+  "Dans votre séance, quelle aide est donnée à tous, et quand est-elle retirée ?",
+  {
+   "savon": "Les photos des branchements et la première phrase en « si… alors » sont données à tous. Elles pourraient devenir une aide à demander.",
+   "mbot": "Piles, câbles et moteur sont déjà imprimés sur les schémas de tous les élèves. Une version sans ces mots suffirait à ceux qui sont à l’aise.",
+   "livreur": "L’application trie les matériaux pour tout le monde, jusqu’à la fin. Elle pourrait servir à vérifier un choix déjà fait.",
+   "telephone": "Les deux listes d’innovations et de besoins sont données à tous. On pourrait les réserver à ceux qui en ont besoin, ou y glisser un intrus."
+  }
  ]
 ],
  concepts:[
@@ -289,14 +294,6 @@ window.ATELIER={
 ],
  sources:[
  [
-  "Bridgman, Cummings et Ballard (2019), « Who built Maslow’s pyramid? »",
-  "https://doi.org/10.5465/amle.2017.0351"
- ],
- [
-  "Tay et Diener (2011), « Needs and subjective well-being around the world »",
-  "https://doi.org/10.1037/a0023779"
- ],
- [
   "Bureau, Howard, Chong et Guay (2022), « Pathways to student motivation »",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935530"
  ],
@@ -309,11 +306,7 @@ window.ATELIER={
   "https://doi.org/10.3102/00346543211019105"
  ],
  [
-  "Kalyuga (2007), « Expertise reversal effect »",
-  "https://doi.org/10.1007/s10648-007-9054-3"
- ],
- [
-  "Tetzlaff et ses collègues, méta-analyse sur le renversement dû à l’expertise",
+  "Tetzlaff et ses collègues (2025), méta-analyse sur le renversement dû à l’expertise",
   "https://d-nb.info/1398457086/34"
  ],
  [
