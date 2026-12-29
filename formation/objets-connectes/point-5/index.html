@@ -51,7 +51,7 @@
 <section class="section" id="demarrer">
 <h2>3. Créer le champ de commande dans ThingSpeak</h2>
 <div class="steps">
-<div class="step"><div class="num">01</div><h3>Ajouter un champ « Commande »</h3><p>Ouvrez votre canal ThingSpeak, puis <strong>Channel Settings</strong>. Nommez un champ libre, par exemple <strong>Field 4 — Commande actionneur</strong>. Enregistrez.</p></div>
+<div class="step"><div class="num">01</div><h3>Ajouter un champ « Commande »</h3><p>Ouvrez votre canal ThingSpeak, puis <strong>Channel Settings</strong>. Utilisez de préférence un <strong>canal réservé aux commandes</strong> : si une station y envoie aussi ses mesures, la limite de 15 secondes par canal fera refuser une partie des ordres. Nommez son premier champ <strong>Field 1 — Commande</strong>. Enregistrez.</p></div>
 <div class="step"><div class="num">02</div><h3>Choisir une convention simple</h3><p>Nous utiliserons : <strong>0 = arrêt</strong> et <strong>1 = marche</strong>. Cette convention constitue déjà un mini‑protocole de commande.</p></div>
 <div class="step"><div class="num">03</div><h3>Repérer les clés API</h3><p>Dans <strong>API Keys</strong>, repérez la <strong>Write API Key</strong> pour écrire la commande et la <strong>Read API Key</strong> si votre canal est privé.</p></div>
 </div>
@@ -78,15 +78,24 @@ button { border:0; border-radius:10px; padding:14px 18px; margin:6px;
 .off { background:#c0392b; color:white; }</pre>
 <h3>JavaScript</h3>
 <pre>const WRITE_KEY = "VOTRE_WRITE_API_KEY";
-const FIELD = 4;
+const FIELD = 1;
 
 function envoyer(valeur) {
   const url =
     "https://api.thingspeak.com/update?api_key=" +
-    WRITE_KEY + "&field" + FIELD + "=" + valeur;
+    WRITE_KEY + "&amp;field" + FIELD + "=" + valeur;
 
   const xhr = new XMLHttpRequest();
+  const etat = document.getElementById("etat");
+  etat.textContent = "Envoi en cours…";
   xhr.open("GET", url, true);
+  xhr.onload = function () {
+    // ThingSpeak répond 0 si l'envoi est refusé (moins de 15 s, clé fausse)
+    etat.textContent = xhr.responseText.trim() === "0"
+      ? "Refusé : attendez 15 secondes, puis recommencez."
+      : (valeur === 1 ? "Ordre MARCHE enregistré." : "Ordre ARRÊT enregistré.");
+  };
+  xhr.onerror = function () { etat.textContent = "Pas de réponse du serveur."; };
   xhr.send();
 }</pre>
 </div>
@@ -94,18 +103,20 @@ function envoyer(valeur) {
 </section>
 
 <section class="section">
-<h2>5. Ajouter l’extension MakeCode expérimentale</h2>
+<h2>5. Télécharger le programme</h2>
 <div class="grid">
 <div class="card">
-<h3>Extension ThingSpeak RX — V0.1</h3>
-<p>Cette extension complète l’extension Cytron ESP8266 avec un bloc de lecture de la dernière valeur d’un champ ThingSpeak.</p>
-<a class="btn secondary" href="pxt-thingspeak-read-cytron-v0.1.0.zip">Télécharger l’extension</a>
-<p class="mini"><strong>Important :</strong> cette extension est expérimentale. Vérifiez la lecture sur votre Grove WiFi 8266 avant d’aller plus loin (test C). Selon le firmware ESP‑AT, une petite adaptation peut être nécessaire.</p>
+<h3>Projet MakeCode complet</h3>
+<p>Le fichier contient le bloc de lecture d’un champ ThingSpeak, l’extension Cytron ESP8266 et la logique de sécurité de la section 6. L’actionneur est une LED sur P0.</p>
+<a class="btn secondary" href="commande-thingspeak.hex" download>Télécharger le projet (.hex)</a>
+<p class="mini"><strong>Ne le copiez pas directement sur la carte.</strong> Importez-le dans makecode.microbit.org, renseignez le nom du réseau, le mot de passe, le Channel ID et la Read API Key dans « au démarrage », puis cliquez sur Télécharger.</p>
+<p class="mini"><strong>État de vérification :</strong> projet compilé avec MakeCode, logique testée par simulation. Pas encore essayé sur un module réel : commencez par le test C.</p>
 </div>
 <div class="card">
-<h3>Bloc principal</h3>
-<p><code>lire ThingSpeak canal [ID] champ [1..8] clé lecture [KEY]</code></p>
-<p>Le bloc interroge la dernière valeur du champ puis renvoie un nombre. Un autre bloc indique si la lecture a réussi.</p>
+<h3>Le bloc principal</h3>
+<p><code>lire ThingSpeak canal … champ … clé de lecture …</code></p>
+<p>Il interroge la dernière valeur du champ et renvoie un nombre, ou −1 en cas d’échec. Le bloc « lecture ThingSpeak réussie » indique si la valeur est fiable.</p>
+<p class="mini">Pour réutiliser ce bloc dans un autre projet : <a href="commande-thingspeak-custom.ts" download>code source du bloc</a>, à coller dans un fichier custom.ts.</p>
 </div>
 </div>
 </section>
@@ -116,36 +127,36 @@ function envoyer(valeur) {
 <h3>Logique générale (version de classe sécurisée)</h3>
 <p>La version « simple » (lire, puis activer ou arrêter) a un défaut : <strong>si la lecture échoue, le dernier ordre reste actif</strong>. Un moteur lancé peut donc continuer à tourner quand le Wi‑Fi tombe ou que ThingSpeak ne répond plus. La version ci-dessous prévoit un état de repli, un délai maximal et un arrêt manuel.</p>
 <pre>AU DÉMARRAGE
+  arrêter l’actionneur            (état de repli = arrêt)
+  armé ← faux                     (on n’accepte « 1 » qu’après avoir lu « 0 »)
   initialiser ESP8266 : Tx P16 / Rx P15 / 115200
   se connecter au Wi‑Fi
-  arrêter l’actionneur            (état de repli = arrêt)
-  échecs ← 0
-  armé ← faux                     (on n’accepte « 1 » qu’après avoir lu « 0 »)
 
-TOUJOURS
-  SI bouton A pressé
-      arrêter l’actionneur ; armé ← faux     (arrêt manuel, prioritaire)
+QUAND le bouton A est pressé      (événement : prioritaire, sans attendre le réseau)
+  armé ← faux ; arrêter l’actionneur
 
-  commande ← lire ThingSpeak canal ID champ 4 clé READ_API_KEY
-
+TOUJOURS (lecture de l’ordre)
+  commande ← lire ThingSpeak canal ID champ 1 clé READ_API_KEY
   SI lecture réussie
       échecs ← 0
       SI commande = 0
-          arrêter l’actionneur ; armé ← vrai
+          armé ← vrai ; arrêter l’actionneur
       SINON SI commande = 1 ET armé
-          activer l’actionneur ; (relancer un minuteur de 10 s)
+          armé ← faux             (le même « 1 » ne servira qu’une fois)
+          activer l’actionneur ; fin de l’ordre ← maintenant + 10 s
   SINON
       échecs ← échecs + 1
       SI échecs ≥ 3
-          arrêter l’actionneur ; afficher « ! » sur la matrice
+          armé ← faux ; arrêter l’actionneur ; afficher « ! »
+  attendre 2 secondes
 
-  SI le minuteur de 10 s est écoulé
-      arrêter l’actionneur ; armé ← faux     (une commande doit être renouvelée)
-
-  afficher l’état réel de l’actionneur sur la matrice
-  attendre 2 secondes</pre>
-<div class="callout"><strong>Pourquoi ces ajouts ?</strong> <em>État de repli</em> : en cas de doute, l’actionneur s’arrête. <em>Armement</em> : un « 1 » oublié dans le champ depuis la veille ne relance pas le moteur au démarrage. <em>Délai maximal</em> : une commande « marche » n’est valable que 10 secondes, il faut la renouveler. <em>Retour d’état</em> : la matrice affiche ce que fait vraiment l’actionneur, pas ce que demande le cloud. <em>Arrêt manuel</em> : le bouton A coupe toujours, sans dépendre d’Internet.</div>
-<p class="small">Traduisez cette logique en blocs, puis testez-la couche par couche (section 8). Pour la classe, gardez aussi une <strong>alternative hors cloud</strong> (commande locale par boutons ou par radio entre deux micro:bit), car l’extension est expérimentale.</p>
+TOUJOURS (surveillance du délai)
+  SI en marche ET fin de l’ordre dépassée
+      arrêter l’actionneur
+  attendre 50 ms</pre>
+<figure class="capture" style="margin:16px 0"><a href="commande-thingspeak.jpg" target="_blank" rel="noopener"><img src="commande-thingspeak.svg" alt="Programme MakeCode : commande d’un actionneur depuis ThingSpeak" loading="lazy" style="max-width:100%;height:auto"></a><figcaption class="small">Le programme dans MakeCode (cliquez pour agrandir).</figcaption></figure>
+<div class="callout"><strong>Pourquoi ces ajouts ?</strong> <em>État de repli</em> : en cas de doute, l’actionneur s’arrête. <em>Armement</em> : un « 1 » oublié dans le champ depuis la veille ne relance pas le moteur au démarrage. <em>Délai maximal</em> : une commande « marche » ne dure que 10 secondes. Pour relancer, envoyez ARRÊT puis MARCHE, en attendant 15 secondes entre les deux. <em>Retour d’état</em> : la matrice affiche ce que fait vraiment l’actionneur, pas ce que demande le cloud. <em>Arrêt manuel</em> : le bouton A est un événement : il coupe même pendant une lecture réseau. <em>Point technique</em> : le bloc de lecture fait de courtes pauses pendant qu’il attend la réponse. Sans elles, la micro:bit resterait bloquée plusieurs secondes quand le Wi‑Fi tombe, et le bouton ne répondrait plus.</div>
+<p class="small">Testez le programme couche par couche (section 8). Pour la classe, gardez aussi une <strong>alternative hors cloud</strong> (commande locale par boutons ou par radio entre deux micro:bit).</p>
 </div>
 </section>
 
@@ -154,9 +165,9 @@ TOUJOURS
 <div class="tablewrap"><table>
 <thead><tr><th>Actionneur</th><th>Port recommandé</th><th>Commande</th><th>Usage</th></tr></thead>
 <tbody>
-<tr><td>Moteur DC</td><td><strong>M1</strong></td><td>1 → moteur avant ; 0 → frein/arrêt</td><td>Premier test conseillé : le driver moteur est intégré à la REKA:BIT.</td></tr>
-<tr><td>LED / entrée logique d’un relais 3,3 V</td><td><strong>P0</strong> sur Grove P0:P1</td><td>1 → P0 HIGH ; 0 → P0 LOW</td><td>Visualiser immédiatement la commande.</td></tr>
-<tr><td>Servo</td><td><strong>S1</strong></td><td>1 → 90° ; 0 → 0°</td><td>Simuler une vanne, une barrière, un volet.</td></tr>
+<tr><td>Moteur DC</td><td><strong>M1</strong></td><td>1 → moteur avant ; 0 → frein/arrêt</td><td>Le driver moteur est intégré à la REKA:BIT. Ajoutez l’extension <strong>REKA:BIT</strong> de Cytron, puis remplacez dans « activer » et « arreter » le bloc de la broche P0 par « run motor M1 » et « brake motor M1 ».</td></tr>
+<tr><td>LED / entrée logique d’un relais 3,3 V</td><td><strong>P0</strong> sur Grove P0:P1</td><td>1 → P0 HIGH ; 0 → P0 LOW</td><td>Premier test conseillé : c’est l’actionneur du programme fourni.</td></tr>
+<tr><td>Servo</td><td><strong>S1</strong></td><td>1 → 90° ; 0 → 0°</td><td>Même extension REKA:BIT. Simuler une vanne, une barrière, un volet.</td></tr>
 </tbody></table></div>
 </section>
 
@@ -167,7 +178,7 @@ TOUJOURS
 <div class="step"><div class="num">B</div><h3>ThingSpeak</h3><p>Écrivez manuellement 0 puis 1 dans le champ et vérifiez l’historique.</p></div>
 <div class="step"><div class="num">C</div><h3>Lecture</h3><p>Affichez d’abord la valeur 0 ou 1 sur la matrice micro:bit.</p></div>
 <div class="step"><div class="num">D</div><h3>Action</h3><p>Seulement après, branchez M1, P0 ou S1 et testez le comportement.</p></div>
-<div class="step"><div class="num">E</div><h3>Panne</h3><p>Moteur en marche, coupez le Wi‑Fi (ou débranchez la box). L’actionneur doit s’arrêter au bout de quelques secondes et la matrice doit afficher « ! ». Appuyez aussi sur le bouton A : arrêt immédiat. Premiers essais <strong>roues ou hélice levées</strong>.</p></div>
+<div class="step"><div class="num">E</div><h3>Panne</h3><p>Actionneur en marche, coupez le Wi‑Fi (ou débranchez la box). Il doit s’arrêter au plus tard 10 secondes après l’ordre, puis la matrice affiche « ! » après trois lectures manquées. Appuyez aussi sur le bouton A : arrêt immédiat. Premiers essais <strong>roues ou hélice levées</strong>.</p></div>
 </div>
 </section>
 
@@ -175,10 +186,10 @@ TOUJOURS
 <h2>9. Ce que cette expérimentation permet de comprendre</h2>
 <div class="grid">
 <div class="card"><h3>Un IoT bidirectionnel</h3><p>Le cloud n’est plus seulement un lieu où l’on envoie des mesures : il devient aussi une source de consigne.</p></div>
-<div class="card"><h3>Donnée, information, commande</h3><p>Une température mesurée et une valeur 0/1 sont toutes deux des données, mais elles n’ont pas le même rôle dans le système.</p></div>
+<div class="card"><h3>Donnée, information, commande</h3><p>Une température mesurée et une valeur 0/1 sont toutes deux des données, mais elles n’ont pas le même rôle dans le système. « 22 » est une donnée ; « 22 °C dans la salle à 10 h » est une information : la donnée avec son sens et son contexte.</p></div>
 <div class="card"><h3>API REST</h3><p>Une URL devient concrètement un moyen d’écrire ou de lire une valeur distante.</p></div>
-<div class="card"><h3>Protocole</h3><p>La convention 0/1 est un protocole minimal. Elle peut être enrichie : vitesse, angle, intensité, mode de fonctionnement.</p></div>
-<div class="card"><h3>Latence et temps réel</h3><p>Vous pouvez mesurer le délai entre le clic et l’action et comprendre pourquoi tous les systèmes connectés ne sont pas temps réel.</p></div>
+<div class="card"><h3>Protocole</h3><p>La convention 0/1 est un code partagé, première brique d’un protocole. Un protocole complet fixe aussi le format des messages, l’ordre des échanges et la conduite à tenir en cas d’erreur (ici : ARRÊT avant MARCHE, trois échecs = arrêt). Elle peut être enrichie : vitesse, angle, intensité, mode de fonctionnement.</p></div>
+<div class="card"><h3>Latence et temps réel</h3><p>Vous pouvez mesurer le délai entre le clic et l’action et comprendre pourquoi ce système n’est pas temps réel : « temps réel » ne veut pas dire « rapide », mais « délai maximal garanti ». Ici, rien ne le garantit.</p></div>
 <div class="card"><h3>Chaîne d’information / chaîne d’énergie</h3><p>La valeur numérique commande l’action, mais la puissance nécessaire au moteur est fournie par une autre chaîne.</p></div>
 <div class="card"><h3>Cybersécurité</h3><p>La Read API Key et la Write API Key n’accordent pas les mêmes droits. Une clé d’écriture exposée permettrait de commander le système.</p></div>
 <div class="card"><h3>Diagnostic</h3><p>Cloud, Wi‑Fi, UART, programme, port, actionneur : chaque couche peut être testée séparément.</p></div>

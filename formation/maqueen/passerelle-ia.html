@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-famille="robot"><head><script src="../garde.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passerelle IA → micro:bit — Maqueen · Formation enseignants</title>
+<link rel="stylesheet" href="../formation.css">
+<style>
+.p-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.p-champ{display:block;margin:10px 0;font-weight:600}.p-champ input,.p-champ select{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-weight:400;padding:10px;border:1px solid #c9d6d6;border-radius:9px;background:#fff}
+.p-ligne{display:grid;grid-template-columns:1fr 1.2fr 58px;gap:10px;align-items:center;margin:8px 0}.p-ligne progress{width:100%;height:14px}
+.p-etat{font-weight:600;padding:10px 14px;border-radius:10px;background:#f3f7f7;margin:10px 0}.p-ordre{font:700 34px Archivo,Arial,sans-serif;margin:6px 0}
+#camera canvas{width:100%;max-width:320px;height:auto;border-radius:12px}
+.p-stop{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important;font-size:1.15em}
+</style></head>
+<body><main class="page"><nav class="topbar" aria-label="Navigation"><a href="19-robot-ia.html">← Activité 19</a><a href="depannage.html">Besoin d’aide ?</a></nav>
+<h1>Passerelle : de l’IA au robot</h1>
+<p>Cette page fait le lien entre un modèle d’images Teachable Machine et le micro:bit du robot (programme de l’activité 18). Les images de la webcam restent dans ce navigateur : elles ne sont pas envoyées.</p>
+<section class="section"><div class="card"><h2>1. Charger le modèle</h2>
+<label class="p-champ">Adresse du modèle (Teachable Machine → Exporter → Importer mon modèle)<input id="adresse" type="url" placeholder="https://teachablemachine.withgoogle.com/models/…/"></label>
+<button class="btn primary" id="charger" type="button">Charger le modèle et la webcam</button>
+<p class="p-etat" id="etat-modele" role="status">Aucun modèle chargé.</p>
+</div></section>
+<section class="section"><div class="card"><h2>2. Connecter le robot</h2>
+<p>Chrome ou Edge, Bluetooth activé, micro:bit programmé avec « No Pairing Required ».</p>
+<button class="btn primary" id="connecter" type="button">Connecter le micro:bit</button>
+<p class="p-etat" id="etat-ble" role="status">Robot non connecté.</p>
+</div></section>
+<section class="section"><div class="card"><h2>3. Associer chaque classe à un ordre</h2>
+<div class="p-grille"><div><div id="camera"></div></div><div id="classes"><p>Les classes apparaîtront ici.</p></div></div>
+<label class="p-champ">Confiance minimale : <span id="seuil-txt">85 %</span><input id="seuil" type="range" min="50" max="99" value="85"></label>
+<p class="small">En dessous de ce niveau, ou si deux images de suite ne donnent pas la même classe, la passerelle envoie STOP. Le pourcentage indique la préférence du modèle entre ses classes, pas la probabilité d’avoir raison : devant un objet inconnu, il peut afficher 95 % et se tromper.</p>
+<p class="p-ordre">Ordre : <span id="ordre">S (stop)</span></p>
+<label><input type="checkbox" id="actif"> Envoyer les ordres au robot (roues levées pour le premier essai)</label>
+<p><button class="btn p-stop" id="stop" type="button">STOP</button></p>
+</div></section>
+<footer class="footer"><a href="index.html">Sommaire</a> · <a href="19-robot-ia.html">Activité 19</a> · <a href="../index.html">Formation</a></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (i) { return document.getElementById(i); };
+  var SERVICE = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
+  var ORDRES = { S: "stop", F: "avancer", B: "reculer", L: "gauche", R: "droite" };
+  var modele = null, webcam = null, ecriture = null, ordreClasse = [], precedente = -1, occupe = false, dernier = "", dernierEnvoi = 0;
+
+  function dire(id, t) { $(id).textContent = t; }
+
+  async function envoyer(lettre, force) {
+    if (!ecriture || occupe) return;
+    // un ordre identique est répété toutes les 500 ms, un ordre nouveau part aussitôt
+    if (!force && lettre === dernier && Date.now() - dernierEnvoi < 500) return;
+    occupe = true;
+    try {
+      await ecriture.writeValue(new TextEncoder().encode(lettre + "\n"));
+      dernier = lettre; dernierEnvoi = Date.now();
+    } catch (e) { dire("etat-ble", "Envoi impossible : " + e.message); }
+    occupe = false;
+  }
+
+  function montrerOrdre(l) { dire("ordre", l + " (" + ORDRES[l] + ")"); }
+
+  function deviner(nom) {
+    var n = nom.toLowerCase();
+    if (/avan|forward/.test(n)) return "F";
+    if (/recul|arri|back/.test(n)) return "B";
+    if (/gauche|left/.test(n)) return "L";
+    if (/droit|right/.test(n)) return "R";
+    return "S";
+  }
+
+  function afficherClasses(noms) {
+    var z = $("classes"); z.textContent = "";
+    ordreClasse = noms.map(deviner);
+    noms.forEach(function (nom, i) {
+      var d = document.createElement("div"); d.className = "p-ligne";
+      var s = document.createElement("span"); s.textContent = nom;
+      var sel = document.createElement("select"); sel.setAttribute("aria-label", "Ordre pour la classe " + nom);
+      Object.keys(ORDRES).forEach(function (l) { var o = document.createElement("option"); o.value = l; o.textContent = l + " : " + ORDRES[l]; sel.appendChild(o); });
+      sel.value = ordreClasse[i]; sel.onchange = function () { ordreClasse[i] = sel.value; };
+      var p = document.createElement("progress"); p.max = 1; p.value = 0; p.id = "conf-" + i; p.setAttribute("aria-label", "Confiance pour " + nom);
+      d.append(s, sel, p); z.appendChild(d);
+    });
+  }
+
+  async function boucle() {
+    if (!modele) return;
+    try {
+      webcam.update();
+      var r = await modele.predict(webcam.canvas), max = 0;
+      r.forEach(function (c, i) { $("conf-" + i).value = c.probability; if (c.probability > r[max].probability) max = i; });
+      var sur = r[max].probability * 100 >= +$("seuil").value && max === precedente;
+      precedente = max;
+      var l = sur ? ordreClasse[max] : "S";
+      montrerOrdre(l);
+      if ($("actif").checked) envoyer(l);
+    } catch (e) { dire("etat-modele", "Reconnaissance arrêtée : " + e.message); envoyer("S", true); return; }
+    setTimeout(boucle, 100);
+  }
+
+  $("charger").onclick = async function () {
+    var u = $("adresse").value.trim();
+    if (!/^https:\/\//.test(u)) return dire("etat-modele", "Collez l’adresse complète du modèle (elle commence par https://).");
+    if (!/\/$/.test(u)) u += "/";
+    if (!window.tmImage) return dire("etat-modele", "Les bibliothèques d’IA ne sont pas chargées : vérifiez la connexion Internet.");
+    dire("etat-modele", "Chargement…"); this.disabled = true;
+    try {
+      var m = await tmImage.load(u + "model.json", u + "metadata.json");
+      if (!webcam) { webcam = new tmImage.Webcam(224, 224, true); await webcam.setup(); await webcam.play(); $("camera").appendChild(webcam.canvas); }
+      var premier = !modele; modele = m;
+      afficherClasses(m.getClassLabels()); precedente = -1;
+      dire("etat-modele", "Modèle prêt : " + m.getTotalClasses() + " classes.");
+      if (premier) boucle();
+    } catch (e) { dire("etat-modele", "Chargement impossible : " + e.message); }
+    this.disabled = false;
+  };
+
+  $("connecter").onclick = async function () {
+    if (!navigator.bluetooth) return dire("etat-ble", "Ce navigateur ne gère pas le Bluetooth : utilisez Chrome ou Edge sur ordinateur.");
+    try {
+      dire("etat-ble", "Recherche…");
+      var app = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "BBC micro:bit" }], optionalServices: [SERVICE] });
+      app.addEventListener("gattserverdisconnected", function () { ecriture = null; dernier = ""; $("actif").checked = false; dire("etat-ble", "Robot déconnecté : il s’arrête tout seul."); });
+      var s = await (await app.gatt.connect()).getPrimaryService(SERVICE);
+      // On choisit la caractéristique qui accepte l’écriture, sans dépendre de son numéro.
+      var c = (await s.getCharacteristics()).find(function (x) { return x.properties.write || x.properties.writeWithoutResponse; });
+      if (!c) throw Error("aucune caractéristique d’écriture trouvée");
+      ecriture = c; dire("etat-ble", "Connecté à " + app.name + "."); envoyer("S", true);
+    } catch (e) { dire("etat-ble", "Connexion impossible : " + e.message); }
+  };
+
+  async function arret() { $("actif").checked = false; montrerOrdre("S"); for (var i = 0; i < 20 && occupe; i++) await new Promise(function (r) { setTimeout(r, 25); }); envoyer("S", true); }
+  $("stop").onclick = arret;
+  $("actif").onchange = function () { if (!this.checked) arret(); };
+  $("seuil").oninput = function () { dire("seuil-txt", this.value + " %"); };
+  document.addEventListener("visibilitychange", function () { if (document.hidden) arret(); });
+})();
+</script>
+</body></html>
