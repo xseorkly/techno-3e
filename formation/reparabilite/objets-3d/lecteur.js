@@ -9,6 +9,7 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const doux=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)},svg=t=>document.createElementNS('http://www.w3.org/2000/svg',t);
 
 const lireS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let appui=false;addEventListener('pointerdown',()=>{appui=true},true);for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>setTimeout(()=>{appui=false},60),true);
 const simple=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ');
 const TITRES={lampe:'Lampe',ecouteurs:'Écouteurs',bouilloire:'Bouilloire',robot:'Robot'};
 
@@ -28,18 +29,33 @@ export function monter(hote,nom,C,mode){
   const blocs={};
   for(const [c,n,l] of C.chaines){const d=el('div','ch '+c+' n'+l.length,`<p>${n}</p>`);if(l.length){const r=el('div','rang');l.forEach((k,i)=>{if(i&&c!=='hs')r.append(el('i','','→'));const num=`<span data-n="${l.length>1&&c!=='hs'?i+1+'. ':''}">${BL[k].n}</span>`,b=el('div','bloc',cas?`<button type="button" class="t">${num}</button>`:num+'<small></small>');blocs[k]=b;
     if(cas){const t=el('textarea','case');t.rows=1;t.placeholder='À remplir';t.setAttribute('aria-label',`${TITRES[nom]} · ${c==='hs'?'Hors chaîne':n} · ${BL[k].n}`);t.value=lireS(CLE+k,'');cases[k]=t;b.append(t,el('em','m'));
-      t.addEventListener('input',()=>{garder(CLE+k,t.value);tailler(t);b.classList.toggle('plein',!!t.value.trim())});t.addEventListener('change',()=>reconnaitre(k));
-      const prend=()=>onglet==='panne'||(sel&&!range[sel]);b.addEventListener('mousedown',e=>{if(prend())e.preventDefault()});b.addEventListener('click',e=>{if(prend()||e.target!==t)clicBloc(k)})}
+      t.addEventListener('input',()=>{sel=null;garder(CLE+k,t.value);tailler(t);b.classList.toggle('plein',!!t.value.trim())});t.addEventListener('change',()=>reconnaitre(k));
+      b.append(el('small','lu'));t.addEventListener('focus',()=>{if(!appui)ouvrirCase(k)});b.addEventListener('click',e=>{if(onglet==='panne'||e.target!==t||(sel&&!range[sel]))clicBloc(k);else ouvrirCase(k)})}
     r.append(b)});d.append(r)}hote.append(d)}
   hote.append(el('div','pied','<span>Objet simplifié, sans marque. Faites glisser pour tourner.</span>'+(self.PIECES3D||/objets-3d\//.test(location.pathname)?'':`<a href="${new URL('index.html',ICI)}#${nom}" target="_blank" rel="noopener">Afficher seul, pour projeter</a>`)+(C.maquette?`<a href="${C.maquette}" target="_blank" rel="noopener">Maquette Claude 3D Builds ↗</a>`:'')));
   /* champ relevé par l'envoi au formateur : ce qui est jugé suspect ou hors de cause */
   const bilanMarques=el('textarea');bilanMarques.hidden=true;if(cas){bilanMarques.setAttribute('aria-label',TITRES[nom]+' · La panne, bloc par bloc');hote.append(bilanMarques)}
+  /* aide placée juste sous la chaîne : message, puis composants à choisir pour la case ouverte */
+  let ouverte=null;
+  /* pendant un clic, rien ne bouge ; ensuite, la case touchée reste à la même place à l'écran */
+  const fixe=(k,f)=>{const y=blocs[k].getBoundingClientRect().top;f();const d=blocs[k].getBoundingClientRect().top-y;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})};
+  const apresAppui=f=>appui?setTimeout(()=>apresAppui(f),40):f();
+  const ouvrirCase=k=>{if(onglet!=='objet')return;fixe(k,()=>{ouverte=k;aider()});montrerAide()};
+  const aide=el('div','aide');aide.hidden=true;
+  function aider(msg){aide.hidden=!ouverte||onglet!=='objet';if(aide.hidden)return;const zone=blocs[ouverte].closest('.ch');if(aide.parentNode!==zone)zone.append(aide);
+    const l=Object.keys(OBJ).filter(o=>!range[o]);for(const k in blocs)blocs[k].classList.toggle('active',k===ouverte);
+    aide.innerHTML=(msg||`<p><b>${BL[ouverte].n} :</b> écrivez dans la case${l.length?', ou choisissez un composant':''}.</p>`).replace(/ ([?!:;»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0')+(l.length?`<p class="choix">${l.map(o=>`<button type="button" data-c="${o}">${OBJ[o].n}</button>`).join('')}</p>`:'')}
+  aide.addEventListener('mousedown',e=>{if(e.target.closest('[data-c]'))e.preventDefault()});
+  aide.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b&&ouverte)ranger(b.dataset.c,ouverte)});
+  function ranger(o,k){let m;if(OBJ[o].b.includes(k)){placer(o);sel=null;m=`<p><b>Oui. ${OBJ[o].n} : ${OBJ[o].b.map(x=>BL[x].n.toLowerCase()).join(' et ')}.</b> ${OBJ[o].d}</p>`+suite()}else{sel=o;m=`<p><b>${OBJ[o].n} : pas dans « ${BL[k].n} ».</b> ${OBJ[o].i}</p>`}fixe(k,()=>{ouverte=k;maj(m);aider(m)});montrerAide()}
+  const montrerAide=()=>setTimeout(()=>{const a=aide.getBoundingClientRect(),z=ouverte&&blocs[ouverte].getBoundingClientRect();if(a.height&&z)scrollBy({top:Math.max(0,Math.min(a.bottom+12-innerHeight,z.top-12)),behavior:'instant'})},80);
   const tailler=t=>{t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+2+'px'};
   const ecrire=(k,v)=>{cases[k].value=v;garder(CLE+k,v)};
-  function placer(o){range[o]=1;garder(CLE+'range',range);for(const k of OBJ[o].b){const v=cases[k].value.trim();if(!simple(v).includes(simple(OBJ[o].n)))ecrire(k,v?v+', '+OBJ[o].n[0].toLowerCase()+OBJ[o].n.slice(1):OBJ[o].n)}}
+  function placer(o,sauf){range[o]=1;garder(CLE+'range',range);for(const k of OBJ[o].b){if(k===sauf)continue;const v=cases[k].value.trim();if(!simple(v).includes(simple(OBJ[o].n)))ecrire(k,v?v+', '+OBJ[o].n[0].toLowerCase()+OBJ[o].n.slice(1):OBJ[o].n)}}
   /* ce qui est écrit à la main compte aussi */
-  function reconnaitre(k){const v=simple(cases[k].value);let ok=[],non=null;for(const o in OBJ){if(range[o])continue;if(!OBJ[o].n.split(/ et |, /).some(m=>v.includes(simple(m).replace(/s$/,''))))continue;if(OBJ[o].b.includes(k)){placer(o);ok.push(o)}else non=non||o}
-    if(ok.length){sel=null;maj(ok.map(o=>`<p><b>Oui. ${OBJ[o].n}.</b> ${OBJ[o].d}</p>`).join('')+suite())}else if(non)maj(`<p><b>${OBJ[non].n} : à revoir dans « ${BL[k].n} ».</b> ${OBJ[non].i}</p>`)}
+  function reconnaitre(k){const v=simple(cases[k].value);let ok=[],non=null;for(const o in OBJ){if(range[o])continue;if(!OBJ[o].n.split(/ et |, /).some(m=>v.includes(simple(m).replace(/s$/,''))))continue;if(OBJ[o].b.includes(k)){placer(o,k);ok.push(o)}else non=non||o}
+    const m=ok.length?ok.map(o=>`<p><b>Oui. ${OBJ[o].n}.</b> ${OBJ[o].d}</p>`).join('')+suite():non?`<p><b>${OBJ[non].n} : à revoir dans « ${BL[k].n} ».</b> ${OBJ[non].i}</p>`:'';
+    if(m){if(ok.length)sel=null;apresAppui(()=>{const a=document.activeElement&&document.activeElement.closest('.bloc'),v=Object.keys(blocs).find(x=>blocs[x]===a)||k;fixe(v,()=>{maj(m);if(ouverte===k)aider(m)})})}}
   function marquer(k,m){if(marques[k]===m)delete marques[k];else marques[k]=m;garder(CLE+'marques',marques);maj()}
   dit.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&casse)marquer(casse,b.dataset.m)});
   /* ---- textes et boutons ---- */
@@ -52,10 +68,10 @@ export function monter(hote,nom,C,mode){
     if(onglet==='objet'){
       bouton(ouvert?'Refermer':'Ouvrir',()=>{ouvert=!ouvert;maj()},ouvert?'':'p');
       C.vues.forEach((v,i)=>{if(i!==iv)bouton(v.nom,()=>{change(i);ouvert=true;sel=V().elem||null;piece=null;maj()})});
-      if(nbR()||Object.values(cases).some(t=>t.value.trim()))bouton('Recommencer',()=>{range={};garder(CLE+'range',range);for(const k in cases)ecrire(k,'');sel=null;maj()});
+      if(nbR()||Object.values(cases).some(t=>t.value.trim()))bouton('Recommencer',()=>{range={};garder(CLE+'range',range);for(const k in cases)ecrire(k,'');sel=ouverte=null;maj()});
       if(msg)dire(msg);
-      else if(sel)dire((V().detail&&piece?`<p><b>${V().detail[piece][0]}.</b> ${V().detail[piece][1]}</p>`:'')+`<p><b>${OBJ[sel].n}.</b> `+(range[sel]?OBJ[sel].d:'Dans quel bloc fonctionnel rangez-vous cet élément ? Touchez sa case.')+'</p>');
-      else dire(nbR()===tot?`<p><b>Tout est rangé.</b> ${C.fin}</p>`:`<p><b>Rangez les ${tot} éléments dans leurs blocs fonctionnels.</b> Touchez un composant, puis sa case. Ou écrivez directement dans les cases. ${nbR()?nbR()+' sur '+tot+'.':C.but}</p>`);
+      else if(sel)dire((V().detail&&piece?`<p><b>${V().detail[piece][0]}.</b> ${V().detail[piece][1]}</p>`:'')+`<p><b>${OBJ[sel].n}.</b> `+(range[sel]?OBJ[sel].d:'Dans quel bloc fonctionnel rangez-vous cet élément ? Touchez sa case, plus bas.')+'</p>');
+      else dire(nbR()===tot?`<p><b>Tout est rangé.</b> ${C.fin}</p>`:`<p><b>Rangez les ${tot} éléments dans leurs blocs fonctionnels.</b> Cliquez dans une case : écrivez, ou choisissez un composant. ${nbR()?nbR()+' sur '+tot+'.':C.but}</p>`);
     }else if(onglet==='panne'){
       bouton('▶ Voir la panne',()=>{horloge=0;finie=false;casse=test=null;ouvert=false;maj()},'p');
       C.tests.forEach((t,i)=>bouton(t.n,()=>{test=i;tt=0;casse=null;horloge=-1;ouvert=false;maj()},'',b=>b.setAttribute('aria-pressed',test===i)));
@@ -70,8 +86,9 @@ export function monter(hote,nom,C,mode){
     const bi=onglet==='bilan'?BIL[etape]:null;
     for(const k in blocs){const b=blocs[k];
       if(bi)b.querySelector('small').textContent=Object.keys(OBJ).filter(o=>OBJ[o].b.includes(k)).map(o=>OBJ[o].n).map((n,i)=>i&&!/^(LED|USB)/.test(n)?n[0].toLowerCase()+n.slice(1):n).join(', ').replace(/icrocontr/g,'icro\u00adcontr');
-      else{const t=cases[k],m=marques[k]||'';t.tabIndex=onglet==='panne'?-1:0;tailler(t);b.classList.toggle('plein',!!t.value.trim());const e=b.querySelector('.m');e.textContent=onglet==='panne'?m:'';e.className='m'+(m==='Suspect'?' s':'')}
+      else{const t=cases[k],m=marques[k]||'';t.hidden=onglet==='panne';tailler(t);b.querySelector('.lu').textContent=onglet==='panne'?t.value:'';b.classList.toggle('plein',!!t.value.trim());const e=b.querySelector('.m');e.textContent=onglet==='panne'?m:'';e.className='m'+(m==='Suspect'?' s':'')}
       b.classList.toggle('ici',!!bi&&bi.b.includes(k));b.classList.toggle('casse',casse===k||!!(bi&&bi.hs===k))}
+    if(cas)aider();
     if(cas)bilanMarques.value=['Suspect','Hors de cause'].map(m=>[m,Object.keys(BL).filter(k=>marques[k]===m).map(k=>BL[k].n)]).filter(x=>x[1].length).map(x=>x[0]+' : '+x[1].join(', ')).join('\n');
     for(const k in noms){const o=noms[k].o;noms[k].b.className='nom'+((onglet!=='objet'||range[o])&&!noms[k].det?' '+classe(o):'')+(sel===o&&(!noms[k].det||piece===k)?' sel':'')}
     sale=true;
@@ -80,9 +97,8 @@ export function monter(hote,nom,C,mode){
   function clicBloc(k){
     if(onglet==='panne'){casse=k;test=null;horloge=-1;ouvert=true;change(0);maj();return}
     if(onglet!=='objet')return;
-    if(!sel||range[sel]){const d=Object.keys(range).filter(o=>OBJ[o].b.includes(k));sel=null;maj(d.length?d.map(o=>`<p><b>${OBJ[o].n}.</b> ${OBJ[o].d}</p>`).join(''):`<p><b>${BL[k].n}.</b> Écrivez dans la case, ou touchez d’abord un composant.</p>`);if(!d.length)cases[k].focus({preventScroll:true});return}
-    const o=sel;if(!OBJ[o].b.includes(k)){maj(`<p><b>${OBJ[o].n} : pas dans « ${BL[k].n} ».</b> ${OBJ[o].i}</p>`);return}
-    placer(o);maj(`<p><b>Oui. ${OBJ[o].n} : ${OBJ[o].b.map(x=>BL[x].n.toLowerCase()).join(' et ')}.</b> ${OBJ[o].d}</p>`+suite());
+    if(sel&&!range[sel]){ranger(sel,k);cases[k].focus({preventScroll:true});return}
+    const d=Object.keys(range).filter(o=>OBJ[o].b.includes(k));sel=null;const m=d.map(o=>`<p><b>${OBJ[o].n}.</b> ${OBJ[o].d}</p>`).join('');fixe(k,()=>{ouverte=k;maj(m);aider(m)});if(!m)cases[k].focus({preventScroll:true});montrerAide()
   }
   function suite(){const reste=Object.keys(OBJ).filter(x=>!range[x]);return reste.length?`<p>${nbR()} sur ${tot}.${reste.length===1?' Il reste : '+OBJ[reste[0]].n[0].toLowerCase()+OBJ[reste[0]].n.slice(1)+'.':''}</p>`:`<p><b>Tout est rangé.</b> ${C.fin}</p>`}
   /* ---- étiquettes ---- */
