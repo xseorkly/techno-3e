@@ -1,0 +1,24 @@
+.e3{display:flex;flex-direction:column;--en:#A64B00;--in:#1D4ED8;--hs:#5A6C71;margin:16px 0;border:1px solid #D2DEDE;border-radius:14px;background:#fff;color:#14262B;overflow:hidden;font:400 17px/1.4 "Source Sans 3",system-ui,sans-serif}
+.e3 *{box-sizing:border-box}.e3 [hidden]{display:none!important}
+.e3 button{font:600 16px/1.25 "Source Sans 3",system-ui,sans-serif;color:#14262B;background:#fff;border:1px solid #B9C9C9;border-radius:10px;padding:9px 13px;min-height:44px;cursor:pointer;text-align:left}
+.e3 button:focus-visible{outline:3px solid #C2185B;outline-offset:2px}
+.e3 button[aria-pressed=true]{background:#14262B;border-color:#14262B;color:#fff}
+.e3 .onglets{display:flex;gap:8px;padding:12px 12px 0;flex-wrap:wrap}.e3 .onglets button{flex:1 1 130px}
+.e3 .vue{position:relative;height:430px;margin:12px 12px 0;background:#E9F0F0;border-radius:12px;overflow:hidden;touch-action:pan-y;cursor:grab}
+.e3 canvas,.e3 .traits{position:absolute;inset:0;width:100%;height:100%;display:block}.e3 .traits{pointer-events:none}
+.e3 .vue .nom{position:absolute;left:0;top:0;min-height:0;padding:4px 9px;font:600 15px/1.2 "Source Sans 3",sans-serif;border-radius:8px;border:1px solid #9FB3B3;background:#fff;white-space:nowrap}
+.e3 .vue .nom:after{content:"";position:absolute;inset:-5px 0}
+.e3 .vue .nom.sel{outline:3px solid #14262B;outline-offset:1px}.e3 .nom.en{border-color:var(--en);color:var(--en)}.e3 .nom.in{border-color:var(--in);color:var(--in)}.e3 .nom.hs{color:var(--hs)}
+.e3 .info3{position:absolute;left:10px;top:10px;margin:0;padding:6px 11px;border-radius:8px;background:#14262B;color:#fff;font:700 18px/1.25 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+.e3 .outils{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 0}
+.e3 .dit{margin:10px 12px 0;padding:12px 14px;border-radius:10px;background:#F4F7F7;min-height:72px}.e3 .dit b{font-weight:700}.e3 .dit p{margin:0 0 6px;font-size:17px;line-height:1.4}.e3 .dit p:last-child{margin:0}
+.e3 .ch{padding:12px 12px 0}.e3 .ch>p{margin:0 0 6px;font:700 16px/1.2 Archivo,system-ui,sans-serif}.e3 .ch.en>p{color:var(--en)}.e3 .ch.in>p{color:var(--in)}.e3 .ch.hs>p{color:var(--hs)}
+.e3 .rang{display:flex;gap:6px;align-items:stretch}.e3 .rang i{align-self:center;font-style:normal;color:#5A6C71}
+.e3 .bloc{flex:1 1 0;min-width:0;border-width:2px!important}.e3 .ch.en .bloc{border-color:var(--en)}.e3 .ch.in .bloc{border-color:var(--in)}.e3 .ch.hs .bloc{border-color:#8DA0A3}
+.e3 .bloc small{display:block;font-weight:400;font-size:15px;line-height:1.25;color:#46585C;}.e3 .bloc[aria-pressed=true] small{color:#fff}
+.e3 .ch.en .bloc.plein{background:#FDF1E6}.e3 .ch.in .bloc.plein{background:#EAF0FE}.e3 .ch.hs .bloc.plein{background:#EEF2F2}.e3 .ch .bloc.ici{background:#14262B;border-color:#14262B!important;color:#fff}.e3 .bloc.ici small{color:#fff}
+.e3 .bloc.casse{border-style:dashed;background:#FCE8F0!important;color:#14262B!important;border-color:#C2185B!important}.e3 .bloc.casse small{color:#14262B!important}
+.e3 .pied{padding:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:15px;color:#46585C}.e3 .pied a{color:#0A5A58;font-weight:600}
+.e3 button.p{background:#0E6E6B;border-color:#0E6E6B;color:#fff}.e3 button:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){.e3 .vue{height:390px;margin:10px 8px 0}.e3[data-o=bilan] .vue{height:430px}.e3 .rang{display:grid;grid-template-columns:1fr 1fr}.e3 .ch.in .rang{grid-template-columns:1fr .75fr 1.1fr}.card .e3{margin-left:-12px;margin-right:-12px}.e3 .ch.hs .rang{grid-template-columns:1fr}.e3 .bloc{padding:6px 9px}.e3 .ch.in .bloc{padding:6px;font-size:15px}.e3 .ch{padding-top:9px}.e3 .ch>p{margin-bottom:4px}.e3 .vue .nom{padding:3px 8px}.e3[data-o=objet] .outils{order:5}.e3[data-o=objet] .pied{order:6}.e3 .dit{min-height:88px;margin-top:8px;padding:9px 12px}.e3 .rang i{display:none}.e3 .ch,.e3 .outils{padding-left:8px;padding-right:8px}.e3 .dit{margin-left:8px;margin-right:8px}.e3 .outils button{flex:1 1 40%}.e3 .ch.en .bloc span:before{content:attr(data-n)}}
+@media print{.e3{display:none}}
