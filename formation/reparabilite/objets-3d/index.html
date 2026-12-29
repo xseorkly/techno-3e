@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr"><head><script src="../../garde.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les objets de l’atelier en 3D</title>
+<link rel="stylesheet" href="../../formation.css"><link rel="stylesheet" href="lecteur.css"></head>
+<body><nav class="fnav" aria-label="Navigation Formation"><a href="../index.html#etape-3">← Retour à l’atelier</a></nav><main class="page"><h1 id="t" style="margin:6px 0 12px"></h1><p id="choix" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"></p><div id="zone"></div></main>
+<script type="module">
+import {poser} from './lecteur.js';
+const N={lampe:'La lampe LED',ecouteurs:'Les écouteurs',bouilloire:'La bouilloire',robot:'Le robot'},$=i=>document.getElementById(i);
+function montrer(k){if(!N[k])k='lampe';$('t').textContent=N[k]+' en 3D';document.title=N[k]+' en 3D';
+ $('choix').querySelectorAll('button').forEach(b=>{const o=b.dataset.k===k;b.setAttribute('aria-pressed',o);b.className='btn '+(o?'primary':'outline')});
+ $('zone').innerHTML=`<div id="cas" data-objet3d="${k}" data-mode="cas"></div><details><summary>Mise en commun : le bilan animé</summary><div id="bil" data-objet3d="${k}" data-mode="bilan"></div></details>`;poser($('zone'))}
+$('choix').innerHTML=Object.keys(N).map(k=>`<button type="button" data-k="${k}">${N[k]}</button>`).join('');
+$('choix').onclick=e=>{const b=e.target.closest('button');if(b){try{history.replaceState(null,'','#'+b.dataset.k)}catch(_){}montrer(b.dataset.k)}};
+addEventListener('hashchange',()=>montrer(location.hash.slice(1)));montrer(location.hash.slice(1));
+</script></body></html>
