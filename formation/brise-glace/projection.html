@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <title>Projection — Vous savez. Et vos élèves ?</title>
-<link rel="stylesheet" href="jeu.css?v=6"></head>
+<link rel="stylesheet" href="jeu.css?v=7"></head>
 <body>
 <div class="jeu ink" id="jeu">
 <div class="alerte" id="gAlerte" role="alert" hidden><span id="gAlerteT"></span><button type="button" id="gSeul" hidden>Continuer sans les ordinateurs</button></div>
@@ -13,7 +13,7 @@
 <div class="g-pen off" id="gPen"><svg viewBox="0 0 1100 80" aria-hidden="true"><g stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none"><path d="M14 40 L70 25 V55 Z" fill="currentColor"/><path d="M70 18 L130 8 H1010 V72 H130 L70 62 Z"/><path d="M130 8 V72"/><path d="M1010 18 h28 v44 h-28 M1038 28 h34 a8 8 0 0 1 8 8 v8 a8 8 0 0 1 -8 8 h-34"/></g><rect x="142" y="25" width="856" height="30" rx="6" fill="currentColor" opacity=".18"/><rect id="gEncre" x="142" y="25" width="856" height="30" rx="6" fill="var(--ac)"/></svg><output id="gSec"></output></div>
 <div class="g-ctl"><button type="button" id="gPrev">← Retour</button><button type="button" id="gPause">Pause</button><span class="sp"></span><span class="aide">Flèches : changer d’écran · Espace : pause</span><button type="button" class="main" id="gNext">Suivant →</button></div>
 </div>
-<script src="commun.js?v=6"></script>
+<script src="commun.js?v=7"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);},jeu=$('jeu'),stage=$('gStage'),pen=$('gPen');
@@ -47,7 +47,7 @@
   addEventListener('resize',ajuster);if(document.fonts)document.fonts.ready.then(ajuster);
   function info(){
     var s=S[pos],t='';if(!local&&s){
-      if(s.phase==='chercher')t=(e.reponses||[]).filter(function(x){return x.d===s.defi;}).length+' tables sur '+e.tables+' ont écrit';
+      if(s.phase==='chercher')t='Réponses reçues : '+(e.reponses||[]).filter(function(x){return x.d===s.defi;}).length+' sur '+e.tables;
     }$('gInfo').textContent=t;
   }
   function peins(neuf){var h=BG.typo(S[pos].h(e));if(neuf||h!==html){html=h;stage.innerHTML=h;if(neuf)stage.scrollTop=0;ajuster();}info();}

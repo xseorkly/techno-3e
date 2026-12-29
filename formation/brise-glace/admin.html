@@ -30,6 +30,17 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
 .apercu{position:relative;overflow:hidden;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:12px;background:var(--ink);margin-bottom:14px}.apercu iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none}
 .note{background:#FFF5D9;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-weight:600}
 @media(max-width:1050px){.cotes,.trois{grid-template-columns:minmax(0,1fr)}}
+/* Barre de commande, aperçus empilés, texte à dire */
+.barre{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:auto auto minmax(180px,1fr) auto;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:20px;box-shadow:0 8px 24px rgba(20,38,43,.22)}
+.barre .b{min-height:50px;font-size:17px;justify-content:center;white-space:nowrap}.barre select{width:100%;min-height:50px;font:700 17px Archivo,sans-serif;text-overflow:ellipsis}
+.barre .chr{grid-column:1/-1;margin:0}.barre .chr[hidden]{display:none}
+.vue+.vue{margin-top:22px}.vue h2{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.vue .apercu{margin:0}.choixt{display:flex;gap:6px;flex-wrap:wrap}.choixt .b{min-width:40px;justify-content:center;gap:5px}.choixt .b[aria-pressed=true]{background:var(--ink);color:#fff}.choixt .b.ecrit::after{content:"✓";color:#148A5B;font-weight:900}.choixt .b[aria-pressed=true].ecrit::after{color:#8FE3BC}
+.dire{background:#FFF5D9;border-left:8px solid var(--yel);border-radius:12px;padding:16px 20px;margin:0 0 14px;font-size:22px;line-height:1.42;font-weight:600}.dire b,.faire b,.plus b{display:block;font:800 15px Archivo,sans-serif;color:#6B4B00;margin-bottom:4px}
+.faire{background:#E2EFEE;border-left:8px solid var(--teal);border-radius:12px;padding:12px 18px;margin:0 0 14px;font-size:18px}.faire b{color:#0A5A58}
+.plus{border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 14px;font-size:18px}.plus b{color:var(--mag)}.plus ul{margin:0;padding-left:20px}.plus li{margin:3px 0}
+.rep{border-top:3px solid var(--ink);padding-top:14px;margin-top:20px}
+@media(max-width:700px){.barre{grid-template-columns:1fr 1fr}.barre select{grid-column:1/-1}}
 </style></head>
 <body>
 <header><h1>Administration : Vous savez. Et vos élèves ?</h1><span class="sp"></span><span id="tete"></span><span id="etatNet" class="err" role="alert"></span></header>
@@ -38,21 +49,22 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
 <div id="corps" hidden>
 <section class="cartouche" id="creer" style="margin-bottom:20px"><h2 id="creerT">Ouvrir une séance</h2><form id="fCreer" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label>Nombre de tables <input id="nb" type="number" min="1" max="10" value="6" required style="width:84px"></label><button class="b p" id="bCreer">Ouvrir la séance</button><button class="b" type="button" id="annuler" hidden>Annuler</button><span id="creerN"></span></form></section>
 <div id="jeu" hidden>
+<div class="barre"><button class="b" id="debut" type="button">Revenir au début</button><button class="b" id="prev" type="button">← Retour</button><select id="liste" aria-label="Aller à une diapositive"></select><button class="b p" id="next" type="button">Suivant →</button><div class="chr" id="chr"><output id="sec"></output><button class="b s" id="pause" type="button">Pause</button><button class="b s" id="plus" type="button">+ 30 s</button><span>pour répondre</span></div></div>
 <div class="cotes">
-<section class="cartouche"><div class="tetec"><h2>Ce que voient les stagiaires</h2><div class="vues" role="group" aria-label="Choix de l’écran"><button type="button" class="b s" data-vue="grand" aria-pressed="true">Grand écran</button><button type="button" class="b s" data-vue="table" aria-pressed="false">Ordinateur d’une table</button></div></div>
-<div class="apercu" id="apercu"><iframe id="vgrand" title="Aperçu du grand écran" tabindex="-1"></iframe><iframe id="vtable" title="Aperçu de l’ordinateur d’une table" tabindex="-1" hidden></iframe></div>
-<div class="cmd"><button class="b" id="prev" type="button">← Retour</button><button class="b p" id="next" type="button">Suivant →</button></div><div class="chr" id="chr"><output id="sec"></output><button class="b s" id="pause" type="button">Pause</button><button class="b s" id="plus" type="button">+ 30 s</button></div></section>
-<section class="cartouche"><h2>Votre côté formateur</h2><div class="act" id="act"></div><p class="puis" id="puis"></p><p class="note" id="note"></p><div class="ong" id="ong"></div><div class="att" id="att"></div><div class="def"><table><thead><tr><th>Table</th><th>Réponse</th><th></th></tr></thead><tbody id="lig"></tbody></table></div><p id="saut" style="margin:14px 0 0"><button class="b" type="button" id="sauter">Projeter cette question maintenant</button></p></section>
+<section class="cartouche"><div class="vue"><h2>Le grand écran</h2><div class="apercu"><iframe id="vgrand" title="Aperçu du grand écran" tabindex="-1"></iframe></div></div>
+<div class="vue"><h2><span>L’ordinateur de la table <span id="numt">1</span></span><span class="choixt" id="choixt" role="group" aria-label="Table à regarder"></span></h2><div class="apercu"><iframe id="vtable" title="Aperçu de l’ordinateur d’une table" tabindex="-1"></iframe></div></div></section>
+<section class="cartouche"><div class="act" id="act"></div><p class="puis" id="puis"></p><div id="texte"></div>
+<div class="rep"><h2>Ce que les tables ont écrit</h2><div class="ong" id="ong"></div><p id="rappel" style="margin:0 0 8px;font-weight:600"></p><div class="def"><table><thead><tr><th>Table</th><th>Réponse</th><th></th></tr></thead><tbody id="lig"></tbody></table></div></div></section>
 </div>
-<div class="trois"><section class="cartouche"><h2>Écrans</h2><p style="margin:0 0 12px">Mettez votre ordinateur en mode « écran étendu » : la projection au vidéoprojecteur, cette page sur votre écran.</p><a class="b p" id="ouvrir" href="projection.html" target="bg_projection">Ouvrir la projection</a></section><section class="cartouche"><h2>Après la séance</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="vieux" aria-label="Séance à télécharger"></select><button class="b" type="button" id="csv">Télécharger les réponses</button></div><p style="margin:16px 0 0"><button class="b s" type="button" id="nouvelle">Ouvrir une nouvelle séance</button></p></section><section class="cartouche"><h2>À préparer</h2><ul class="prep"><li>Un ordinateur connecté par table.</li><li>Un stylo rétractable par table, qui se démonte.</li><li>Un numéro visible sur chaque table.</li></ul></section></div>
+<div class="trois"><section class="cartouche"><h2>Écrans</h2><p style="margin:0 0 12px">Mettez votre ordinateur en mode « écran étendu » : la projection au vidéoprojecteur, cette page sur votre écran.</p><a class="b p" id="ouvrir" href="projection.html" target="bg_projection">Ouvrir la projection</a></section><section class="cartouche"><h2>Après la séance</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="vieux" aria-label="Séance à télécharger"></select><button class="b" type="button" id="csv">Télécharger les réponses</button></div><p style="margin:16px 0 0"><button class="b s" type="button" id="nouvelle">Ouvrir une nouvelle séance</button></p></section><section class="cartouche"><h2>À préparer</h2><ul class="prep"><li>Un ordinateur connecté par table.</li><li>Un stylo rétractable par table, qui se démonte.</li><li>Pour vous : deux équerres en carton.</li><li>Un numéro visible sur chaque table.</li></ul></section></div>
 </div>
 <section class="cartouche" id="autres" style="margin-top:20px"><h2>Autres ateliers d’ouverture</h2><p style="margin:0 0 12px">Les anciens ateliers, gardés comme autres propositions. Ils n’apparaissent pas sur la page des stagiaires.</p><p style="margin:0 0 12px"><b>Le stylo tourne, version cartes</b> · 20 à 25 min · sans ordinateur, tables de 6. Chacun se présente en répondant à une carte tirée au sort : 16 questions, 2 jokers, pistes de relance.</p><a class="b" href="version-cartes.html">Ouvrir la version cartes</a><p style="margin:20px 0 12px"><b>Le stylo tourne, six questions</b> · 25 à 30 min · à projeter. Six questions courtes sur le stylo, puis on situe chacune en 5e, 4e ou 3e.</p><a class="b" href="six-questions.html" target="_blank" rel="noopener">Projeter les six questions</a></section>
 </div>
 </main>
-<script src="commun.js?v=6"></script>
+<script src="commun.js?v=7"></script>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i);},S=BG.scenes(false),D=BG.DEFIS,esc=BG.esc,code=BG.code(),e=null,vu=1,suivre=true,base=function(){return vu;},occupe=false,fin=0,vague=0,tourne=false,memo={};
+  var $=function(i){return document.getElementById(i);},S=BG.scenes(false),D=BG.DEFIS,esc=BG.esc,code=BG.code(),e=null,vu=1,suivre=true,table=1,occupe=false,fin=0,vague=0,tourne=false,memo={};
   function met(id,h){if(memo[id]!==h){memo[id]=h;$(id).innerHTML=h;}}
   function refuse(t){BG.code(null);code='';$('porte').hidden=false;$('corps').hidden=true;$('eCode').textContent=t||'';$('code').focus();}
   function appel(f,a){a=a||{};a.p_code=code;vague++;return BG.api(f,a);}
@@ -63,32 +75,43 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
   }
   function boucle(){tourne=true;lire().then(function(){if(code)setTimeout(boucle,1000);else tourne=false;});}
   /* Aperçus : le vrai grand écran et le vrai ordinateur d'une table, en réduction */
-  function ouvrirVues(){['grand','table'].forEach(function(v){var f=$('v'+v);if(!f.src&&!f.hidden)f.src=(v==='grand'?'projection.html':'table.html')+'?apercu=1';});}
-  function taille(){var k=$('apercu').clientWidth/1280;['vgrand','vtable'].forEach(function(i){$(i).style.transform='scale('+k+')';});}
-  if(window.ResizeObserver)new ResizeObserver(taille).observe($('apercu'));else addEventListener('resize',taille);
-  document.querySelector('.vues').addEventListener('click',function(x){var b=x.target.closest('[data-vue]');if(!b)return;[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b);});$('vgrand').hidden=b.dataset.vue!=='grand';$('vtable').hidden=b.dataset.vue!=='table';ouvrirVues();});
+  function ouvrirVues(){[['vgrand','projection.html'],['vtable','table.html']].forEach(function(v){var f=$(v[0]);if(!f.src)f.src=v[1]+'?apercu=1';});}
+  function taille(){['vgrand','vtable'].forEach(function(i){$(i).style.transform='scale('+$(i).parentNode.clientWidth/1280+')';});}
+  if(window.ResizeObserver)new ResizeObserver(taille).observe($('vgrand').parentNode);else addEventListener('resize',taille);
+  function montrerTable(){if(e&&e.id&&$('vtable').contentWindow)$('vtable').contentWindow.postMessage({etat:Object.assign({},e,{reste:fin?Math.max(0,e.pause?e.reste:fin-performance.now()):null}),table:table},location.origin);}
+  addEventListener('message',function(x){if(x.origin===location.origin&&x.data==='bg_table_prete')montrerTable();});
+  $('choixt').addEventListener('click',function(x){var b=x.target.closest('[data-c]');if(b){table=+b.dataset.c;dessiner();}});
+  /* Liste de toutes les diapositives, rangées par partie */
+  (function(){var h='',g='';S.forEach(function(s,i){var p=s.nom.split(' · '),t=p.length>1?p[0]:'';if(t!==g){h+=(g?'</optgroup>':'')+(t?'<optgroup label="'+esc(/^Question/.test(t)?t+' : '+D[s.q].court:t)+'">':'');g=t;}h+='<option value="'+i+'">'+(i+1)+' / '+S.length+' · '+esc(t&&!/^Question/.test(t)?p[1]:s.nom)+'</option>';});$('liste').innerHTML=h+(g?'</optgroup>':'');})();
+  $('liste').addEventListener('change',function(){aller(+this.value);this.blur();});
+  $('debut').addEventListener('click',function(){aller(0);});
+  function liste(l){return '<ul>'+l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';}
   function dessiner(){
     var ouvert=!!e.id;$('jeu').hidden=!ouvert;if(!ouvert)$('creer').hidden=false;else if(!$('creer').dataset.force)$('creer').hidden=true;
     if(!ouvert){$('tete').textContent='';return;}
     var s=S[e.scene]||S[0],n=S[e.scene+1];if(suivre)vu=s.q===undefined?vu:s.q;
     var la=e.presences.filter(function(p){return p.la;});
-    $('tete').textContent=la.length+' tables connectées sur '+e.tables;
-    $('act').textContent=s.nom;$('puis').textContent='Environ '+s.m+' min. '+(n?'Ensuite : '+n.nom:'Dernière diapositive');$('note').textContent=s.note||'';$('note').hidden=!s.note;ouvrirVues();$('prev').disabled=!e.scene||occupe;$('next').disabled=!n||occupe;$('chr').style.visibility=s.d?'visible':'hidden';$('pause').textContent=e.pause?'Reprendre':'Pause';
+    if(table>e.tables)table=1;
+    $('tete').textContent=la.length+' tables connectées sur '+e.tables+(e.cree_le?' · séance ouverte le '+new Date(e.cree_le).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'');
+    var i=S.indexOf(s),reste=Math.round(S.slice(i).reduce(function(a,x){return a+x.m;},0)),min=s.m<1?'30 secondes':String(s.m).replace('.5',' min 30')+(s.m%1?'':' min');
+    $('act').textContent=(i+1)+'. '+s.nom;$('puis').textContent='Comptez '+min+'. '+(n?'Il reste environ '+reste+' min en tout. Ensuite : '+n.nom:'C’est la dernière diapositive.');
+    met('texte',BG.typo('<div class="dire"><b>À dire</b>'+s.dire+'</div><div class="faire"><b>À faire</b>'+s.faire+'</div>'+(s.relance?'<div class="plus"><b>Si une table est bloquée, demandez</b>'+liste(s.relance)+'</div>':'')+(s.attendu?'<div class="plus"><b>Ce que vous risquez d’entendre</b>'+liste(s.attendu)+'</div>':'')));
+    ouvrirVues();if(document.activeElement!==$('liste'))$('liste').value=i;$('debut').disabled=$('prev').disabled=!i||occupe;$('next').disabled=!n||occupe;$('chr').hidden=!s.d;$('pause').textContent=e.pause?'Reprendre':'Pause';
+    $('numt').textContent=table;var c='';for(var k=1;k<=e.tables;k++)c+='<button type="button" class="b s'+(s.q&&e.reponses.some(function(x){return x.t===k&&x.d===s.q;})?' ecrit':'')+'" data-c="'+k+'" aria-pressed="'+(k===table)+'" aria-label="Table '+k+'">'+k+'</button>';met('choixt',c);montrerTable();
     met('ong',D.slice(1).map(function(d,i){return '<button type="button" class="b s" data-o="'+(i+1)+'" aria-pressed="'+(vu===i+1)+'">'+(i+1)+'. '+d.court+'</button>';}).join(''));
-    var d=D[vu];met('att',BG.typo((d.q?'<b>'+d.q+'</b>':'<b>'+d.court+'</b>')+(d.comp?'<p>À demander à la salle : '+d.comp+'</p>':'')+(d.r?'<p>Correction : '+(d.cor||d.r)+'</p>':'')+(d.aide?'<p>À savoir : '+d.aide+'</p>':'')));
+    $('rappel').textContent=D[vu].q;
     var h='';for(var t=1;t<=e.tables;t++){
-      var p=e.presences.filter(function(x){return x.t===t;})[0],r=e.reponses.filter(function(x){return x.t===t&&x.d===base();})[0];
+      var p=e.presences.filter(function(x){return x.t===t;})[0],r=e.reponses.filter(function(x){return x.t===t&&x.d===vu;})[0];
       h+='<tr'+''+'><td class="t"><i class="pt '+(p&&p.la?'ok':'')+'" title="'+(p&&p.la?'connectée':'non connectée')+'"></i>Table '+t+'</td><td class="x'+(r&&r.m?' m':'')+'">'+(r?esc(r.x):'<span class="vide">pas encore de réponse</span>')+'</td><td class="v">'+(r?'<button type="button" class="b s" data-m="'+t+'" data-e="'+(r.m?0:1)+'">'+(r.m?'Réafficher':'Masquer')+'</button>':'')+'</td></tr>';}
-    met('lig',h);$('saut').hidden=s.q===vu;
+    met('lig',h);
   }
   function aller(i){if(occupe||!e||!S[i])return;occupe=true;suivre=true;dessiner();var s=S[i];appel('bg_admin_aller',{p_scene:i,p_defi:s.defi,p_phase:s.phase,p_duree:s.d||0}).catch(function(){$('etatNet').textContent='La diapositive n’a pas changé. Réessayez.';}).then(function(){occupe=false;return lire();});}
   function agir(f,a){appel(f,a).then(lire).catch(function(){$('etatNet').textContent='Action non enregistrée. Réessayez.';});}
   $('prev').addEventListener('click',function(){aller(e.scene-1);});$('next').addEventListener('click',function(){aller(e.scene+1);});
   $('pause').addEventListener('click',function(){agir('bg_admin_chrono',{p_action:'pause'});});$('plus').addEventListener('click',function(){agir('bg_admin_chrono',{p_action:'plus'});});
-  $('sauter').addEventListener('click',function(){aller(S.findIndex(function(s){return s.q===vu;}));});
   $('ouvrir').addEventListener('click',function(){this.href='projection.html#'+encodeURIComponent(code);});
   $('ong').addEventListener('click',function(x){var b=x.target.closest('[data-o]');if(b){vu=+b.dataset.o;suivre=S[e.scene].q===vu;dessiner();}});
-  $('lig').addEventListener('click',function(x){var b=x.target.closest('button');if(!b)return;agir('bg_admin_masquer',{p_defi:base(),p_table:+b.dataset.m,p_masque:b.dataset.e==='1'});});
+  $('lig').addEventListener('click',function(x){var b=x.target.closest('button');if(!b)return;agir('bg_admin_masquer',{p_defi:vu,p_table:+b.dataset.m,p_masque:b.dataset.e==='1'});});
   $('fCode').addEventListener('submit',function(x){x.preventDefault();code=$('code').value.replace(/\s/g,'').toUpperCase();$('eCode').textContent='';lire().then(function(){if(code&&e){BG.code(code);$('code').value='';seances();if(!tourne)boucle();}});});
   $('nouvelle').addEventListener('click',function(){$('creer').dataset.force='1';$('creer').hidden=false;$('creerT').textContent='Ouvrir une nouvelle séance';$('creerN').textContent='La séance en cours s’arrête. Ses réponses restent enregistrées.';$('annuler').hidden=false;$('creer').scrollIntoView();$('nb').focus();});
   $('annuler').addEventListener('click',function(){delete $('creer').dataset.force;dessiner();});

@@ -24,12 +24,19 @@ textarea{width:100%;min-height:150px;font:600 25px/1.35 "Source Sans 3",sans-ser
 button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline-offset:3px}header button:focus-visible{outline-color:#fff}
 .attente{padding-top:9vh}.attente h1{font-size:clamp(34px,6vw,60px)}
 .coupure{background:var(--yel);padding:10px 26px;font-weight:700}.coupure[hidden]{display:none}
+/* Feuille de travail : la question et l'aide à gauche, l'espace pour écrire à droite */
+main.large{max-width:1320px;padding:24px 26px 30px}main.large h1{font-size:clamp(26px,3vw,38px);margin-bottom:18px;max-width:none}
+.feuille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.bloc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 16px;margin-bottom:10px;font-size:18px;line-height:1.36}.bloc b{display:block;color:#0A5A58;font:700 17px Archivo,sans-serif;margin-bottom:2px}.bloc p{margin:0 0 5px}.bloc p:last-child{margin:0}.bloc ul{margin:0;padding-left:20px}.bloc.ex{background:#E2EFEE;border:0}
+.zone{background:#fff;border:3px solid var(--mag);border-radius:16px;padding:18px 20px}.zone h2{margin:0 0 4px;font-size:26px;color:var(--mag)}.zone .quoi{font-weight:600;font-size:21px;margin-bottom:12px}.zone textarea{min-height:210px}
+.notre{background:#fff;border-left:8px solid var(--mag);border-radius:12px;padding:16px 20px;font-weight:600;font-size:25px;max-width:none}.notre b{display:block;font:700 17px Archivo,sans-serif;color:var(--mag)}
+@media(max-width:820px){.feuille{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header><b id="titre">Vous savez. Et vos élèves ?</b><span id="sous"></span><span class="sp"></span><span class="sec" id="sec"></span><button type="button" id="changer" hidden>Changer de table</button></header>
 <div class="coupure" id="coupure" role="alert" hidden>Connexion perdue. Nouvel essai en cours, votre texte est gardé.</div>
 <main id="m" aria-live="polite"></main>
-<script src="commun.js?v=6"></script>
+<script src="commun.js?v=7"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);},m=$('m'),esc=BG.esc;
@@ -47,13 +54,20 @@ button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline
   function attendre(t,s){met('<div class="attente"><h1>'+t+'</h1><p class="geste">'+s+'</p></div>');}
   function dessiner(){
     var d=BG.DEFIS[e.defi];
-    $('titre').textContent=apercu?'Écran d’une table':'Table '+moi.t;$('sous').textContent='';$('changer').hidden=apercu;
-    if(e.phase==='chercher'){
+    $('titre').textContent='Table '+moi.t;$('sous').textContent=d?'Question '+e.defi+' · '+d.court:'';$('changer').hidden=apercu;
+    m.className=d&&e.phase==='chercher'?'large':'';
+    if(d&&e.phase==='chercher'){
       texteServeur=e.texte||'';sale=false;
-      met('<h1>'+d.q+'</h1>'+(d.obj?'<p class="geste"><b>L’objectif</b> '+d.obj+'</p><p class="geste"><b>'+(d.lab||'En classe')+'</b> '+d.sit+'</p>':'<p class="geste">'+d.faire+'</p>')+(d.ex?'<p class="exemple"><b>Exemple avec un vélo</b> '+d.ex+'</p>':'')+'<p class="but">À écrire ensemble : '+d.but+'.</p><textarea id="txt" maxlength="200" aria-label="La réponse commune de votre table"></textarea><div class="bas"><button type="button" class="go" id="envoyer">Envoyer notre réponse</button><p class="etat" id="etat" role="status"></p></div>');
-      if(apercu){$('txt').disabled=$('envoyer').disabled=true;$('txt').placeholder='La table écrit ici sa réponse commune.';return;}$('txt').value=texteServeur;$('txt').focus();if(texteServeur)dire('ok');
-    }else if(e.phase==='commun')attendre('Comparez les réponses.',d.comp);
-    else if(e.phase==='accueil')attendre('Vous êtes connectés.','La séance va commencer.');
+      met('<h1>'+d.q+'</h1><div class="feuille"><div><div class="bloc">'+d.scene.map(function(x){return '<p><b>'+x[0]+'</b>'+x[1]+'</p>';}).join('')+'</div><div class="bloc"><b>Pour vous aider</b><ul>'+d.pistes.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div><div class="bloc ex"><b>Un exemple de réponse, avec un vélo</b>'+d.ex+'</div></div>'
+        +'<div><div class="zone"><h2>Écrivez ici</h2><p class="quoi">Votre réponse commune : '+d.but+'.</p><textarea id="txt" maxlength="200" aria-label="La réponse commune de votre table"></textarea><div class="bas"><button type="button" class="go" id="envoyer">Envoyer notre réponse</button><p class="etat" id="etat" role="status"></p></div></div>'
+        +'</div></div>');
+      $('txt').value=texteServeur;
+      if(apercu){$('txt').readOnly=true;$('envoyer').disabled=true;$('txt').placeholder='Cette table n’a encore rien écrit.';return;}
+      $('txt').focus();if(texteServeur)dire('ok');
+    }else if(d&&e.phase==='commun')met('<h1>Comparez vos réponses avec celles des autres tables.</h1><p class="notre"><b>Votre réponse</b>'+(e.texte?esc(e.texte):'Votre table n’a pas envoyé de réponse. Donnez-la à l’oral.')+'</p><p class="geste">À discuter tous ensemble : '+d.comp+'</p>');
+    else if(d&&e.phase==='scene')attendre('Regardez le grand écran.','Le formateur présente la situation. L’espace pour écrire s’ouvrira ici juste après.');
+    else if(e.phase==='accueil')attendre('Vous êtes connectés.','La séance va commencer. Gardez cette page ouverte.');
+    else if(e.phase==='devinette')attendre('Discutez à votre table.','Prenez le stylo en main. Pour cette question, il n’y a rien à écrire.');
     else attendre('Regardez le grand écran.','La suite s’affichera ici toute seule.');
   }
   function dire(k){var x=$('etat');if(!x)return;x.className='etat '+k;x.textContent={ok:'Réponse enregistrée. Vous pouvez encore la modifier.',non:'La réponse n’est pas partie. Cliquez à nouveau sur « Envoyer ».',fini:'Le temps de réponse est terminé.',vide:'Écrivez d’abord votre réponse.','':''}[k]||'';}
@@ -70,11 +84,19 @@ button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline
   });
   $('changer').addEventListener('click',function(){moi=null;garder();cle='';lire();});
 
+  if(apercu){
+    addEventListener('message',function(x){
+      if(x.origin!==location.origin||!x.data||!x.data.etat)return;
+      e=x.data.etat;moi={t:x.data.table,j:4,s:e.id};
+      var r=(e.reponses||[]).filter(function(y){return y.t===moi.t&&y.d===e.defi;})[0];e.texte=r?r.x:'';fin=e.reste==null?0:performance.now()+e.reste;
+      var k=[e.id,e.phase,e.defi,moi.t,e.texte].join();if(k!==cle){cle=k;dessiner();}
+    });
+    parent.postMessage('bg_table_prete',location.origin);
+  }
   function lire(){
-    return BG.api('bg_etat',moi&&!apercu?{p_table:moi.t,p_joueurs:moi.j}:{}).then(function(x){
+    return BG.api('bg_etat',moi?{p_table:moi.t,p_joueurs:moi.j}:{}).then(function(x){
       echecs=0;$('coupure').hidden=true;e=x;
       if(!e){if(cle!=='rien'){cle='rien';$('changer').hidden=true;$('sec').textContent='';attendre('En attente du formateur.','Le formateur doit d’abord ouvrir la séance. Laissez cette page ouverte : le choix de la table s’affichera tout seul.');}return;}
-      if(apercu)moi={t:1,j:4,s:e.id};
       if(moi&&(moi.s!==e.id||moi.t>e.tables)){moi=null;garder();}
       if(!moi){if(cle!=='accueil'+e.id+e.tables){cle='accueil'+e.id+e.tables;accueil();}return;}
       fin=e.reste===null?0:performance.now()+e.reste;
@@ -87,7 +109,7 @@ button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline
     if(!moi||!e||!fin||e.phase!=='chercher'){$('sec').textContent='';return;}
     var r=Math.max(0,Math.ceil((e.pause?e.reste:fin-performance.now())/1000));$('sec').textContent=e.pause?'Pause':Math.floor(r/60)+':'+('0'+r%60).slice(-2);if(!r&&sale)envoyer();
   },250);
-  (function boucle(){lire().then(function(){setTimeout(boucle,1100+Math.random()*300);});})();
+  if(!apercu)(function boucle(){lire().then(function(){setTimeout(boucle,1100+Math.random()*300);});})();
 })();
 </script>
 </body></html>
