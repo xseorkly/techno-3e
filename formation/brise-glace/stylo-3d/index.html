@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr"><head><script src="../../garde.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le stylo vu de l’intérieur</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#fff;color:#14262B;font-family:Archivo,"Source Sans 3",system-ui,sans-serif;overflow:hidden}
+#vue{flex:1;min-height:0;position:relative;touch-action:none;cursor:grab}canvas{display:block;width:100%;height:100%}
+.nom{position:absolute;font-weight:700;font-size:clamp(12px,1.5vw,20px);transform:translate(-50%,0);white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.88);padding:0 .35em;border-radius:5px}
+.zone{position:absolute;left:14px;font-weight:700;font-size:clamp(12px,1.3vw,18px);color:#52656A;pointer-events:none}
+.bas{display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:2px solid #D2DEDE}
+#txt{flex:1;margin:0;font-weight:800;font-size:clamp(16px,2.3vw,32px);line-height:1.15;min-height:2.3em;display:flex;align-items:center}
+button,a.b{font-family:inherit;font-weight:700;font-size:clamp(14px,1.4vw,19px);line-height:1.2;border:2px solid #14262B;background:#fff;color:#14262B;border-radius:10px;padding:.5em .9em;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+button.p{background:#C2185B;border-color:#C2185B;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
+@media(max-width:700px){.bas{flex-wrap:wrap}#txt{flex-basis:100%}}
+</style></head>
+<body>
+<div id="vue" aria-label="Animation du stylo vu de l’intérieur"><canvas id="c"></canvas><span class="zone" style="top:8px">Le stylo entier</span><span class="zone" id="z2">Le mécanisme, de près</span></div>
+<div class="bas"><p id="txt" aria-live="polite">Chargement du stylo…</p><button type="button" class="p" id="clic">Appuyer</button><button type="button" id="vite" aria-pressed="false">Vitesse réelle</button><a class="b" href="https://claude.ai/artifact/Jxu1DPCZF2SHaT7fMM2i8w" target="_blank" rel="noopener">Maquette 3D ↗</a></div>
+<script type="module">
+import * as T from './three.module.min.js';
+const $=i=>document.getElementById(i),vue=$('vue');
+/* Mouvements relevés sur la maquette 3D. a : bouton (mm), c : pièce jaune et cartouche (mm), r : rotation (degrés) */
+const ALLER=[[2,{a:-8.1,c:-8.1,r:0},'Vous appuyez : le bouton pousse la pièce jaune.'],[1,{a:-8.1,c:-7.275,r:15},'La pièce jaune sort des rainures et commence à tourner.'],[1.4,{a:-5.5,c:-7.15,r:15},'Vous lâchez : le bouton remonte.'],[1.4,{a:-5.5,c:-5.5,r:45},'La pièce jaune finit de tourner et s’accroche : la pointe reste dehors.']];
+const RETOUR=[[2,{a:-8.1,c:-8.1,r:45},'Vous appuyez encore : la pièce jaune se décroche.'],[1,{a:-8.1,c:-7.275,r:60},'Elle recommence à tourner.'],[1.4,{a:-5.5,c:-7.15,r:60},'Vous lâchez : le bouton remonte.'],[1.2,{a:-5.5,c:-5.5,r:90},'La pièce jaune se retrouve face à une rainure.'],[1.4,{a:0,c:0,r:90},'Elle glisse dedans : le ressort ramène la pointe.']];
+let rendu;
+try{rendu=new T.WebGLRenderer({canvas:$('c'),antialias:true});}catch(e){$('txt').textContent='Cet ordinateur ne peut pas afficher la 3D. Le schéma suivant explique le mécanisme.';throw e;}
+rendu.setPixelRatio(Math.min(devicePixelRatio,2));rendu.setClearColor(0xffffff);rendu.setScissorTest(true);
+const scene=new T.Scene();scene.add(new T.HemisphereLight(0xffffff,0x9fb0b2,2.1));
+const l1=new T.DirectionalLight(0xffffff,2.2);l1.position.set(40,90,120);scene.add(l1);const l2=new T.DirectionalLight(0xffffff,.8);l2.position.set(-80,-30,60);scene.add(l2);
+/* La pointe à gauche, le bouton à droite, l’ouverture du corps vers nous */
+const axe=new T.Group(),base=new T.Group();base.matrixAutoUpdate=false;base.matrix.set(0,0,1,-67,-1,0,0,0,0,-1,0,0,0,0,0,1);axe.add(base);scene.add(axe);
+const lire=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer);};
+const pieces=[];
+const donnees=await(await fetch('stylo.json')).json(),formes={};
+for(const k in donnees.formes){const f=donnees.formes[k],g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(lire(f.p,Float32Array),3));g.setAttribute('normal',new T.BufferAttribute(lire(f.n,Float32Array),3));g.setIndex(new T.BufferAttribute(lire(f.i,Uint32Array),1));formes[k]=g;}
+for(const p of donnees.pieces){
+  const n=p.nom,m=new T.MeshStandardMaterial({color:p.c,roughness:.5,metalness:/cone|bague|bille|pointe/.test(n)?.35:0,side:T.DoubleSide});
+  if(/^corps/.test(n)){m.transparent=true;m.opacity=.2;m.depthWrite=false;}
+  if(/^nervures/.test(n)){m.transparent=true;m.opacity=.42;m.depthWrite=false;}
+  if(/^cone/.test(n)){m.transparent=true;m.opacity=.45;m.depthWrite=false;}
+  const o=new T.Mesh(formes[p.f],m);o.matrixAutoUpdate=false;o.renderOrder=m.transparent?2:1;base.add(o);
+  const s=/^spires\D*(\d+)/.exec(n);pieces.push({o,n,m0:new T.Matrix4().fromArray(p.m),k:s?(2*+s[1]+1)/32:0});
+}
+const etat={a:0,c:0,r:0},tr=new T.Matrix4(),ro=new T.Matrix4();
+function poser(){for(const p of pieces){let dz=0,r=0;if(/^bouton/.test(p.n))dz=etat.a;else if(/^(came|repere)/.test(p.n)){dz=etat.c;r=etat.r;}else if(/^(cartouche|pointe|bille|haut_ressort)/.test(p.n))dz=etat.c;else if(p.k)dz=etat.c*p.k;
+  tr.makeTranslation(0,0,dz);ro.makeRotationZ(r*Math.PI/180);p.o.matrix.copy(tr).multiply(ro).multiply(p.m0);p.o.matrixWorldNeedsUpdate=true;}}
+const cams=[new T.OrthographicCamera(),new T.OrthographicCamera()];cams.forEach(c=>{c.position.set(0,0,200);c.near=1;c.far=400;});
+/* Noms des pièces, placés sur la vue rapprochée et la vue entière */
+const noms=[['bouton',0,()=>129+etat.a,-1],['ressort',0,31,1],['cartouche',0,62,1],['pointe',0,4,1],['pièce jaune',1,()=>105+etat.c,1],['rainures',1,117,-1],['bouton',1,()=>127+etat.a,1]].map(x=>{const e=document.createElement('span');e.className='nom';e.textContent=x[0];vue.append(e);return{e,v:x[1],z:x[2],s:x[3]};});
+let L=0,H=0;
+function dessiner(){
+  L=vue.clientWidth;H=vue.clientHeight;rendu.setSize(L,H,false);const h1=Math.round(H*.4),h2=H-h1;$('z2').style.top=(h1+8)+'px';
+  const lh=noms[0].e.offsetHeight||18,vues=[[0,h1,Math.max(154,12.6*L/Math.max(40,h1-2*lh-16)),0],[h1,h2,Math.max(48,12.6*L/Math.max(40,h2-2*lh-16)),45]];
+  vues.forEach((v,i)=>{const c=cams[i],w=v[2],h=w*v[1]/L;c.left=-w/2;c.right=w/2;c.top=h/2;c.bottom=-h/2;c.position.x=v[3];c.updateProjectionMatrix();
+    rendu.setViewport(0,H-v[0]-v[1],L,v[1]);rendu.setScissor(0,H-v[0]-v[1],L,v[1]);rendu.setClearColor(i?0xF4F7F7:0xffffff);rendu.clear();rendu.render(scene,c);});
+  for(const n of noms){const v=vues[n.v],z=(typeof n.z==='function'?n.z():n.z)-67,x=(z-v[3])/v[2]*L+L/2,R=6.2/v[2]*L,y=v[0]+v[1]/2;n.e.style.left=x+'px';n.e.style.top=(n.s>0?y+R+3:y-R-n.e.offsetHeight-3)+'px';n.e.hidden=x<30||x>L-30;}
+}
+let sortie=false,file=[],de=null,t0=0,vitesse=1,auto=true,attente=0,sale=true;
+function lancer(){if(file.length)return;file=(sortie?RETOUR:ALLER).slice();sortie=!sortie;suivant();}
+function suivant(){if(!file.length){de=null;$('clic').disabled=false;$('clic').textContent=sortie?'Appuyer encore':'Appuyer';if(!sortie)etat.r=0;attente=performance.now()+3500;return;}de={...etat};t0=performance.now();$('clic').disabled=true;$('txt').textContent=file[0][2];}
+function tic(t){
+  if(de){const [d,vers]=file[0],k=Math.min(1,(t-t0)/(d*1000*vitesse)),q=k*k*(3-2*k);for(const x in vers)etat[x]=de[x]+(vers[x]-de[x])*q;poser();sale=true;if(k>=1&&t-t0>(d+(vitesse===1?1.1:0))*1000*vitesse){file.shift();suivant();}}
+  else if(auto&&t>attente)lancer();
+  if(sale||L!==vue.clientWidth||H!==vue.clientHeight){sale=false;dessiner();}
+  requestAnimationFrame(tic);
+}
+$('clic').addEventListener('click',()=>{auto=false;lancer();});
+$('vite').addEventListener('click',function(){vitesse=vitesse===1?.12:1;this.setAttribute('aria-pressed',vitesse!==1);this.textContent=vitesse===1?'Vitesse réelle':'Au ralenti';});
+let tire=null;vue.addEventListener('pointerdown',e=>{tire=[e.clientY,axe.rotation.x];vue.setPointerCapture(e.pointerId);});vue.addEventListener('pointermove',e=>{if(tire){axe.rotation.x=tire[1]+(e.clientY-tire[0])*.012;sale=true;}});vue.addEventListener('pointerup',()=>{tire=null;});
+/* Les flèches du clavier continuent de changer de diapositive */
+addEventListener('keydown',e=>{if(parent!==window&&/^(Arrow(Left|Right)|Page(Up|Down))$/.test(e.key)){e.preventDefault();parent.document.dispatchEvent(new KeyboardEvent('keydown',{key:e.key,bubbles:true}));}});
+if(document.fonts)document.fonts.ready.then(()=>{sale=true;});
+$('txt').textContent='La pointe est rentrée. Regardez la pièce jaune.';attente=performance.now()+2500;poser();requestAnimationFrame(tic);
+window.stylo={etat,poser,dessiner,lancer,rendu,scene,cams,pieces};
+</script>
+</body></html>

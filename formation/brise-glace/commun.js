@@ -1,4 +1,4 @@
-/* Le stylo tourne : contenu des diapositives et accès à la base.
+/* Vous savez. Et vos élèves ? : contenu des diapositives et accès à la base.
    Utilisé par projection.html, admin.html et table.html. */
 var BG=(function(){
   /* ---------- Base de données ---------- */
@@ -15,7 +15,7 @@ var BG=(function(){
 
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   /* Espaces insécables devant la ponctuation, tirets insécables */
-  function typo(h){return h.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-(elle|il|ce|t|on)(?=[ ,?\u00a0-])/g,'\u2011$1').replace(/(\d) (secondes|joueurs|tables)/g,'$1\u00a0$2');}
+  function typo(h){return h.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-(elle|il|ce|t|on|vous)(?=[ ,?\u00a0-])/g,'\u2011$1').replace(/(\d) (secondes|tables)/g,'$1\u00a0$2');}
 
   /* ---------- Schémas ---------- */
   var ENC='#14262B',MAG='#C2185B',JAU='#FFC72C',SAR='#0E6E6B',GRI='#9FB0B2';
@@ -31,149 +31,158 @@ var BG=(function(){
       +'<path d="M388 28 V42 M388 92 V78" stroke-width="12" stroke="'+(sorti?SAR:GRI)+'"/><path d="M'+(388+d)+' 60 H500" stroke-width="10"/><rect x="'+(484+d*.6)+'" y="42" width="40" height="36" rx="8" fill="#fff"/>'
       +mot(168,126,'ressort '+(sorti?'serré':'détendu'),MAG)+mot(sorti?372:398,126,'pièce '+(sorti?'accrochée':'décrochée')));
   }
-  function gorge(perce){
-    return svg('460 170',perce?'Capuchon percé : l’air passe':'Capuchon plein : l’air est bloqué',
-      '<path d="M20 40 H440 M20 124 H440" stroke="'+GRI+'" stroke-width="8"/>'+(perce?'<path d="M178 46 H270 Q290 46 290 60 V74 M178 118 H270 Q290 118 290 104 V90 M178 46 V118" /><path d="M178 46 H270 Q290 46 290 60 V74 H178 Z M178 90 H290 V104 Q290 118 270 118 H178 Z" fill="'+JAU+'"/>':'<path d="M178 46 H270 Q290 46 290 60 V104 Q290 118 270 118 H178 Z" fill="'+JAU+'"/>')
-      +(perce?'<path d="M50 82 H400 M382 68 L400 82 L382 96" stroke="'+SAR+'" stroke-width="7"/>':'<path d="M50 82 H140 M122 68 L140 82 L122 96" stroke="'+MAG+'" stroke-width="7"/><path d="M330 62 L370 102 M370 62 L330 102" stroke="'+MAG+'" stroke-width="7"/>')
-      +mot(230,156,perce?'l’air passe':'l’air est bloqué',perce?SAR:MAG,22));
-  }
-  function moule(k){
-    var s='';
-    if(k===1)s='<path d="M60 24 H260 V66 H230 V58 H90 V66 H60 Z" fill="'+GRI+'"/><path d="M60 116 H260 V74 H230 V82 H90 V74 H60 Z" fill="'+GRI+'"/><path d="M30 34 V56 M22 48 L30 58 L38 48 M30 106 V84 M22 92 L30 82 L38 92"/>';
-    if(k===2)s='<path d="M60 24 H260 V70 H230 V58 H90 V70 H60 Z" fill="'+GRI+'"/><path d="M60 116 H260 V70 H230 V82 H90 V70 H60 Z" fill="'+GRI+'"/><rect x="90" y="58" width="140" height="24" fill="'+JAU+'"/><path d="M160 4 V56 M150 44 L160 56 L170 44" stroke="'+MAG+'" stroke-width="7"/>';
-    if(k===3)s='<rect x="60" y="52" width="200" height="36" rx="4" fill="'+JAU+'"/><path d="M60 70 H260" stroke="'+SAR+'" stroke-width="4"/><circle cx="160" cy="56" r="7" fill="'+MAG+'" stroke="'+MAG+'"/>'+mot(160,34,'le point',MAG,20)+mot(160,118,'la ligne',SAR,20);
-    return svg('320 140',['','Les deux moitiés du moule se ferment','Le plastique fondu entre dans le moule','La pièce sortie du moule porte un point et une ligne'][k],s);
-  }
-  function panne(k){
-    var s='';
-    if(k===1)s='<rect x="24" y="48" width="230" height="30" rx="6" fill="#fff"/><rect x="26" y="50" width="26" height="26" fill="'+MAG+'" stroke="none"/><path d="M24 50 L4 63 L24 76"/>'+mot(150,112,'presque vide',MAG,20);
-    if(k===2)s='<path d="M150 20 L96 74 L82 92 L100 78 L154 24"/><circle cx="82" cy="92" r="9" fill="'+MAG+'"/><path d="M100 112 c10 -18 20 14 30 0 s20 14 30 0 s20 14 30 0 s20 14 30 0"/>'+mot(44,72,'la bille',MAG,20);
-    if(k===3)s='<rect x="14" y="44" width="250" height="38" rx="6" fill="#fff"/><circle cx="140" cy="63" r="9" fill="'+ENC+'"/><path d="M140 8 V44 M130 34 L140 46 L150 34" stroke="'+SAR+'"/>'+mot(172,30,'l’air',SAR,20)+mot(140,112,'le petit trou',ENC,20);
-    return svg('280 126',['','Cartouche presque vide','La bille au bout de la pointe','Le petit trou sur le corps du stylo'][k],s);
-  }
-  function autour(){
-    return svg('1070 330','Un stylo qui écrit, avec la main, le papier, la table, la gravité et l’air',
-      '<rect x="250" y="252" width="500" height="22" fill="'+GRI+'"/><path d="M330 250 L650 250 L620 232 H360 Z" fill="#fff"/><path d="M400 241 c8 -9 14 5 22 0 s14 5 22 0 s14 5 22 0"/>'
-      +'<path d="M468 240 L486 208 L600 58 L622 74 L508 226 Z" fill="'+JAU+'"/><path d="M468 240 L486 208 L508 226 Z" fill="'+ENC+'"/><circle cx="566" cy="124" r="6" fill="'+ENC+'"/>'
-      +'<path d="M330 120 H520 M504 108 L522 120 L504 132" stroke="'+MAG+'" stroke-width="6"/>'+mot(316,112,'1. La main',MAG,30,'end')+mot(316,142,'tient et appuie',ENC,23,'end')
-      +'<path d="M690 124 H586 M602 112 L584 124 L602 136" stroke="'+SAR+'" stroke-width="6"/>'+mot(704,112,'5. L’air, souvent oublié',SAR,30,'start')+mot(704,142,'entre par le petit trou',ENC,23,'start')+mot(704,170,'et laisse l’encre descendre',ENC,23,'start')
-      +mot(236,214,'2. Le papier',ENC,30,'end')+mot(236,242,'reçoit l’encre',ENC,23,'end')+'<path d="M248 220 L344 240" stroke-width="3"/>'
-      +mot(236,288,'3. La table',ENC,30,'end')+mot(236,316,'soutient le papier',ENC,23,'end')
-      +'<path d="M680 40 V84 M668 72 L680 86 L692 72" stroke-width="6"/>'+mot(704,46,'4. La gravité',ENC,30,'start')+mot(704,74,'tire l’encre vers le bas',ENC,23,'start'));
-  }
-  function pieces(metal){
-    var a=metal?.22:1,b=metal?1:.22;
-    return svg('460 110',metal?'La pointe et la bille du stylo':'Le corps, la cartouche et le capuchon du stylo',
-      '<g opacity="'+a+'"><rect x="110" y="34" width="250" height="42" rx="6" fill="'+JAU+'"/><rect x="126" y="48" width="220" height="14" rx="4" fill="'+MAG+'"/><path d="M372 32 H430 Q446 32 446 55 Q446 78 430 78 H372 Z" fill="'+JAU+'"/></g><g opacity="'+b+'"><path d="M110 40 L44 50 V60 L110 70 Z" fill="'+GRI+'"/><circle cx="34" cy="55" r="11" fill="'+ENC+'"/></g>');
-  }
-
   /* ---------- Contenu ---------- */
-  var T={1:['teal','#0E6E6B','Thème 1 : les usages et les interactions des objets'],2:['mag','#C2185B','Thème 2 : la structure et le fonctionnement des objets'],3:['yel','#FFC72C','Thème 3 : la conception et la réalisation d’objets']};
-  var DESSINS={"01": "<svg viewBox=\"56 16 250 112\" aria-hidden=\"true\"><g stroke=\"#14262B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"110\" y=\"56\" width=\"140\" height=\"40\" rx=\"20\" fill=\"#fff\"/><rect x=\"104\" y=\"60\" width=\"22\" height=\"32\" rx=\"5\" fill=\"#F5D68A\"/><circle cx=\"222\" cy=\"76\" r=\"7\" fill=\"#14262B\"/><path d=\"M222 50 q-10 -7 0 -14 q10 -7 0 -14\" fill=\"none\"/><path d=\"M216 26 l6 -6 l6 6\" fill=\"none\"/><path d=\"M200 112 q8 8 16 0 q8 -8 16 0\" fill=\"none\"/></g></svg>", "04": "<svg viewBox=\"56 16 250 112\" aria-hidden=\"true\"><g stroke=\"#14262B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M177 72 L100 72 M177 72 L140 114 M177 72 L214 114 M177 72 L254 72 M177 72 L177 30\" fill=\"none\"/><rect x=\"142\" y=\"62\" width=\"62\" height=\"20\" rx=\"4\" fill=\"#fff\"/><path d=\"M204 62 l18 10 l-18 10\" fill=\"#fff\"/><circle cx=\"100\" cy=\"72\" r=\"12\" fill=\"#F5D68A\"/><circle cx=\"140\" cy=\"114\" r=\"12\" fill=\"#fff\"/><circle cx=\"214\" cy=\"114\" r=\"12\" fill=\"#F5D68A\"/><circle cx=\"254\" cy=\"72\" r=\"12\" fill=\"#fff\"/><circle cx=\"177\" cy=\"30\" r=\"12\" fill=\"#F5D68A\"/></g></svg>", "07": "<svg viewBox=\"56 16 250 112\" aria-hidden=\"true\"><g stroke=\"#14262B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M88 96 l22 -30 v30 l22 -30 v30 l22 -30 v30 l22 -30 v30 l22 -30 v30 l22 -30 v30 l22 -30 v30 z\" fill=\"#fff\"/><rect x=\"88\" y=\"96\" width=\"154\" height=\"16\" rx=\"2\" fill=\"#F5D68A\"/><path d=\"M276 44 v34 M268 70 l8 8 l8 -8\" fill=\"none\"/><path d=\"M262 100 a14 14 0 1 0 14 -14\" fill=\"none\"/><path d=\"M270 80 l6 6 l-6 6\" fill=\"none\"/></g></svg>", "09": "<svg viewBox=\"56 16 250 112\" aria-hidden=\"true\"><g stroke=\"#14262B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"72\" y=\"62\" width=\"30\" height=\"28\" rx=\"6\" fill=\"#F5D68A\"/><polygon points=\"96,64 166,64 158,76 168,88 96,88\" fill=\"#fff\" transform=\"rotate(-6 130 76)\"/><polygon points=\"186,70 254,70 282,82 254,94 194,94 184,82\" fill=\"#fff\" transform=\"rotate(5 230 82)\"/><path d=\"M174 46 l4 -10 M182 50 l10 -6 M168 112 l-4 10 M178 108 l8 8\" fill=\"none\"/></g></svg>", "11": "<svg viewBox=\"56 16 250 112\" aria-hidden=\"true\"><g stroke=\"#14262B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"72\" y=\"62\" width=\"180\" height=\"24\" rx=\"5\" fill=\"#fff\"/><path d=\"M252 62 l26 12 l-26 12\" fill=\"#fff\"/><circle cx=\"200\" cy=\"72\" r=\"32\" fill=\"#fff\" fill-opacity=\"0.85\"/><line x1=\"172\" y1=\"74\" x2=\"228\" y2=\"74\" stroke-dasharray=\"5 5\"/><circle cx=\"198\" cy=\"66\" r=\"5\" fill=\"#F5D68A\"/><line x1=\"223\" y1=\"95\" x2=\"250\" y2=\"122\" stroke-width=\"9\"/></g></svg>", "14": "<svg viewBox=\"56 16 250 112\" aria-hidden=\"true\"><g stroke=\"#14262B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M147.3 40.3 A42 42 0 0 1 206.7 40.3\"/><path d=\"M198 34 l9 6 l-5 10\"/><path d=\"M217.6 59.1 A42 42 0 0 1 187.9 110.6\"/><path d=\"M198 114 l-10 -3 l3 -10\"/><path d=\"M166.1 110.6 A42 42 0 0 1 136.4 59.1\"/><path d=\"M130 66 l6 -8 l9 6\"/><rect x=\"152\" y=\"64\" width=\"44\" height=\"14\" rx=\"3\" fill=\"#F5D68A\"/><path d=\"M196 64 l12 7 l-12 7\" fill=\"#fff\"/></g></svg>"};
+  function bulles(l){return '<div class="cols" style="--n:'+l.length+'">'+l.map(function(c){return '<figure><blockquote>'+c[0]+'</blockquote><figcaption><b>'+c[1]+'</b>'+c[2]+'</figcaption></figure>';}).join('')+'</div>';}
+  /* Vraies images de la maquette 3D, avec une flèche */
+  function etape(k,t,p){
+    var f=k<3?'<path d="M880 220 H806 M826 200 L804 220 L826 240"/>':'<path d="M86 168 C52 188 52 246 84 270 M58 266 L88 273 L90 242"/>';
+    return '<div><svg viewBox="0 92 900 256" role="img" aria-label="'+esc(t)+'"><image href="stylo-3d/etape'+k+'.png" width="900" height="440"/><g fill="none" stroke="'+(k<3?'#fff':MAG)+'" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">'+f+'</g></svg><p><b>'+t+'</b>'+p+'</p></div>';
+  }
+  function equerre(k){
+    if(k===3)return svg('310 170','La pente enroulée autour d’un tube','<path d="M100 36 V128 Q155 156 210 128 V36" fill="'+SAR+'"/><path d="M100 100 C135 116 180 98 210 62 V128 Q155 156 100 128 Z" fill="'+JAU+'"/><ellipse cx="155" cy="36" rx="55" ry="15" fill="#fff"/><path d="M70 118 C76 170 232 172 240 122 M224 138 L241 118 L254 140" stroke="'+MAG+'" stroke-width="7"/>');
+    var a=k===1?0:36,b=k===1?-26:-5;
+    return svg('310 170',k===1?'Deux équerres posées pente contre pente':'L’équerre du bas part sur le côté','<path d="M20 154 H296" stroke="'+GRI+'" stroke-width="7"/><path d="M'+(70+a)+' 148 H'+(190+a)+' V78 Z" fill="'+JAU+'"/><path d="M115 '+(146+b)+' L235 '+(76+b)+' H115 Z" fill="'+SAR+'"/>'
+      +(k===1?'<path d="M150 6 V36 M138 24 L150 38 L162 24" stroke="'+MAG+'" stroke-width="7"/>':'<path d="M150 10 V56 M138 44 L150 58 L162 44" stroke="'+MAG+'" stroke-width="7"/><path d="M244 124 H284 M272 112 L286 124 L272 136" stroke="'+MAG+'" stroke-width="7"/>'));
+  }
+  /* Symboles plans des liaisons : vue de côté à gauche, vue de bout à droite. Corps en vert, pièce jaune en orange. */
+  function liaison(k){
+    var P='#D98E00',v='stroke="'+SAR+'" stroke-width="6"',o='stroke="'+P+'" stroke-width="6"';
+    return svg('310 150',['','Symbole de la liaison glissière','Symbole de la liaison pivot glissant','Symbole de la liaison hélicoïdale'][k],
+      '<path d="M12 70 H178" '+o+'/><rect x="42" y="42" width="106" height="56" '+v+'/>'
+      +(k===3?'<path d="M66 96 C84 96 82 44 95 44 S106 96 124 96" '+o+'/>':'')
+      +(k===1?'<rect x="216" y="42" width="56" height="56" '+v+'/><path d="M220 46 L268 94 M268 46 L220 94" '+o+'/>':'<circle cx="244" cy="70" r="29" '+v+'/>')
+      +(k===2?'<circle cx="244" cy="70" r="6" fill="'+P+'" '+o+'/>':'')+(k===3?'<path d="M244 55 A15 15 0 1 1 229 70" '+o+'/>':'')
+      +mot(95,132,'vue de côté',ENC,17)+mot(244,132,'vue de bout',ENC,17));
+  }
+  /* Schéma cinématique plan, pointe rentrée. 0 corps, 1 bouton, 2 pièce jaune, 3 cartouche et pointe */
+  function cinematique(){
+    var J='#D98E00',B='#2C4C9C',V=SAR,y=120;
+    function c(d,k,w){return '<path d="'+d+'" stroke="'+k+'" stroke-width="'+(w||6)+'"/>';}
+    function b(x,l,k){return '<rect x="'+x+'" y="'+(y-26)+'" width="'+l+'" height="52" stroke="'+k+'" stroke-width="6"/>';}
+    function bati(x){return c('M'+x+' '+(y+26)+' V222',ENC);}
+    var h='';for(var x=60;x<1030;x+=26)h+='M'+x+' 222 l-14 16 ';
+    var z='M344 72',n=8;for(var i=1;i<n;i++)z+=' L'+(344+66*i/n).toFixed(0)+' '+(i%2?58:86);z+=' L410 72';
+    return svg('1070 330','Schéma cinématique du stylo rétractable',
+      c('M40 222 H1036',ENC)+c(h,ENC,3)
+      +c('M66 '+y+' H410 V178 H474 V'+(y+26),B)+'<path d="M66 '+(y-13)+' L34 '+y+' L66 '+(y+13)+' Z" fill="'+B+'" stroke="'+B+'"/>'+c('M410 '+y+' V72',B)
+      +b(210,96,ENC)+bati(258)+c('M306 94 H344 V72',ENC)+c(z,MAG,5)
+      +b(444,60,B)+c('M430 '+y+' H730',J)+c('M430 '+(y-15)+' V'+(y+15)+' M518 '+(y-15)+' V'+(y+15),J)
+      +b(556,84,ENC)+bati(598)
+      +b(672,84,V)+c('M684 '+(y+24)+' C700 '+(y+24)+' 698 '+(y-22)+' 712 '+(y-22)+' S726 '+(y+24)+' 744 '+(y+24),J,5)
+      +c('M756 '+y+' H980 M980 '+(y-24)+' V'+(y+24),V)+b(820,96,ENC)+bati(868)
+      +c('M1052 '+y+' H1000 M1016 '+(y-14)+' L1000 '+y+' L1016 '+(y+14),MAG)
+      +mot(258,66,'pivot glissant',ENC,20)+mot(377,40,'ressort',MAG,20)+mot(474,72,'pivot',ENC,20)+mot(598,72,'glissière *',ENC,20)+mot(714,40,'hélicoïdale',ENC,20)+mot(868,72,'glissière',ENC,20)
+      +mot(130,104,'3',B,26)+mot(538,108,'2',J,26)+mot(788,108,'1',V,26)+mot(1010,212,'0',ENC,26)
+      +mot(40,284,'0 : corps, cône, rainures',ENC,21,'start')+mot(370,284,'1 : bouton',V,21,'start')+mot(550,284,'2 : pièce jaune',J,21,'start')+mot(780,284,'3 : cartouche et pointe',B,21,'start')
+      +mot(40,318,'* Pointe rentrée. Quand on appuie à fond, cette glissière devient un pivot glissant : la pièce jaune peut tourner.',ENC,18,'start'));
+  }
+  /* Toutes les tables répondent aux cinq mêmes questions. */
   var DEFIS=[null,
-    {carte:'07',t:2,n:5,court:'Le bouton du stylo',
-     geste:'Prenez le stylo rétractable. Appuyez plusieurs fois sur le bouton.',
-     q:'On appuie toujours dans le même sens. Pourquoi la pointe sort-elle, puis rentre-t-elle ?',
-     but:'ce qui bouge à l’intérieur, et ce qui retient la pointe quand elle est sortie',
-     r:'Une petite pièce tourne d’un cran à chaque clic.',
-     schema:function(){return cartes([[coupe(true),'1er clic : la pointe sort','La pièce jaune tourne d’un cran et s’accroche. Elle retient la pointe dehors.'],[coupe(false),'2e clic : la pointe rentre','La pièce tourne encore d’un cran et se décroche. Le ressort repousse la pointe vers l’intérieur.']]);},
-     rep:'Associer des solutions techniques à une ou des fonctions techniques',
-     clair:'Dire quelle pièce fait quoi. Ici, la pièce jaune retient la pointe et le ressort la fait rentrer.',
-     cl:'Avant de démonter le stylo, comment leur faire imaginer ce qu’il y a dedans ?',
-     aide:'En mécanique, la pièce jaune s’appelle une came rotative.'},
-    {carte:'09',t:2,n:3,court:'Le stylo en panne',
-     geste:'Observez le Bic : la pointe, la cartouche d’encre et le corps.',
-     q:'Un stylo à bille n’écrit plus. Pourquoi ?',
-     but:'trois causes possibles, et comment vérifier chacune',
-     r:'Trois causes possibles, trois vérifications.',
-     schema:function(){return cartes([[panne(1),'Il n’y a plus d’encre','On regarde le niveau dans la cartouche.'],[panne(2),'La bille est bloquée','On gribouille sur une feuille : la bille doit rouler.'],[panne(3),'Le petit trou est bouché','L’air n’entre plus, l’encre ne descend plus. On débouche le trou et on réessaie.']]);},
-     rep:'Formuler des hypothèses expliquant le dysfonctionnement d’un objet technique',
-     clair:'Proposer des causes possibles à une panne, avant de démonter ou de réparer.',
-     cl:'Quelle cause vérifieraient-ils en premier, et comment leur faire justifier cet ordre ?',
-     aide:'On vérifie une seule cause à la fois, en commençant par la plus facile à voir.'},
-    {carte:'01',t:1,n:4,court:'Le trou du capuchon',
-     geste:'Prenez le capuchon du Bic. Regardez le bout : il est percé.',
-     q:'Pourquoi le fabricant a-t-il percé le bout du capuchon ?',
-     but:'la raison, en complétant la phrase « Le capuchon doit… »',
-     r:'Pour laisser passer l’air si quelqu’un avale le capuchon.',
-     schema:function(){return cartes([[gorge(false),'Sans trou','Le capuchon coincé dans la gorge empêche de respirer.'],[gorge(true),'Avec un trou','Un peu d’air continue de passer, le temps d’être secouru.']]);},
-     rep:'Repérer et expliquer les contraintes, exigences prises en compte pour répondre aux attentes des utilisateurs',
-     clair:'Expliquer à quelle obligation répond un détail de l’objet. Ici : « Le capuchon doit laisser passer l’air. »',
-     cl:'Comment leur faire trouver le rôle du trou sans leur donner la réponse ?',
-     aide:'La norme de sécurité ISO 11540 encadre les capuchons de stylo.'},
-    {carte:'04',t:1,n:5,court:'Ce qui agit sur le stylo',
-     geste:'Écrivez une phrase avec le Bic. Observez tout ce qui touche le stylo ou agit sur lui.',
-     q:'Qu’est-ce qui agit sur le stylo quand on écrit ?',
-     but:'cinq éléments extérieurs au stylo, dont un que l’on oublie souvent',
-     r:'Cinq éléments agissent sur le stylo.',
-     schema:function(){return '<div class="large">'+autour()+'</div>';},
-     rep:'Faire la liste des interacteurs extérieurs d’un objet ou système technique',
-     clair:'Lister tout ce qui agit sur l’objet : personnes, autres objets, environnement. Le programme appelle cela les « interacteurs extérieurs ».',
-     cl:'Quel élément oublieraient-ils, et comment le leur faire découvrir ?',
-     aide:'D’autres réponses sont recevables : la poche, la règle, la température…'},
-    {carte:'11',t:2,n:4,court:'Les traces de fabrication',
-     geste:'Regardez de près le corps en plastique du stylo. Cherchez un petit point et une fine ligne.',
-     q:'Comment cette pièce en plastique a-t-elle été fabriquée ?',
-     but:'le procédé de fabrication, et ce que prouvent le point et la ligne',
-     r:'On a injecté du plastique fondu dans un moule.',
-     schema:function(){return cartes([[moule(1),'On ferme le moule','Il est fait de deux moitiés.'],[moule(2),'On injecte le plastique','Il est fondu et remplit tout le moule.'],[moule(3),'On sort la pièce','Le point : là où le plastique est entré. La ligne : là où les deux moitiés se touchaient.']]);},
-     rep:'Mettre en relation la forme d’une pièce avec le procédé de réalisation',
-     clair:'Retrouver comment une pièce a été fabriquée en observant sa forme. Ici : le moulage par injection.',
-     cl:'Quels autres objets de votre salle montrent le même point et la même ligne ?',
-     aide:'Noms techniques : le point d’injection et le plan de joint.'},
-    {carte:'14',t:3,n:3,court:'Un stylo en un seul plastique',
-     geste:'Regardez en quoi est faite chaque pièce du Bic.',
-     q:'Peut-on fabriquer ce stylo avec un seul plastique, pour le recycler sans le démonter ?',
-     but:'les pièces qui posent problème, et ce que l’on perdrait',
-     r:'Presque : la pointe et la bille posent problème.',
-     schema:function(){return cartes([[pieces(false),'Corps, cartouche, capuchon : possible','Un même plastique peut convenir. On risque de perdre la transparence du corps.'],[pieces(true),'Pointe et bille : difficile','Elles sont en métal. En plastique, elles s’useraient vite et le trait serait moins net.']]);},
-     rep:'Choisir un matériau constitutif d’un objet et/ou d’un système technique',
-     clair:'Choisir une matière en expliquant ce que l’on gagne et ce que l’on perd. Ici : un recyclage plus simple, mais un stylo qui dure moins longtemps.',
-     cl:'Quel mini-projet pourriez-vous leur proposer à partir de cette question ?',
-     aide:'On accepte toute réponse qui oppose un gain (recyclage) et une perte (durée de vie, confort, netteté).'},
-    {t:0,court:'À vous',q:'Quel objet simple de votre salle, et quelle question poser à vos élèves ?',geste:'Mettez-vous d’accord à votre table.',but:'un objet, une question, et la classe visée (5e, 4e ou 3e)',aide:'Chaque table présente sa proposition en une phrase.'}
+    {c:'ink',court:'La rotation',lab:'À observer',
+     obj:'Expliquer comment une poussée toute droite devient une rotation.',
+     sit:'Le doigt pousse le bouton tout droit. Pourtant, à chaque clic, la pièce jaune tourne.',
+     q:'On pousse tout droit. Pourquoi la pièce jaune tourne-t-elle ?',
+     ex:'« Le pied pousse la pédale vers le bas. La manivelle transforme cette poussée en rotation. »',
+     but:'« Elle tourne parce que… »',
+     comp:'Cette question, la poseriez-vous telle quelle à vos élèves ?',
+     r:'Que se passe-t-il quand on appuie ?',
+     schema:function(){return '<div class="etapes3d">'+etape(1,'1. Elle est coincée','Le bouton vert pousse la pièce jaune. Les rainures grises l’empêchent de tourner : elle avance tout droit.')+etape(2,'2. Elle sort des rainures','Poussée plus loin, elle n’est plus coincée. Elle peut maintenant tourner.')+etape(3,'3. Elle tourne','Le ressort la serre contre le bouton. Leurs dents sont en biais : elle glisse, et le repère noir descend.')+'</div>';},
+     r2:'Pourquoi glisser sur une pente fait-il tourner ?',
+     schema2:function(){return cartes([[equerre(1),'1. Prenez deux équerres','Posez-les pente contre pente sur la table.'],[equerre(2),'2. Appuyez sur celle du haut','Vous poussez vers le bas. Celle du bas part sur le côté.'],[equerre(3),'3. Enroulez la pente sur un tube','Sur un tube, partir sur le côté, c’est faire le tour : la pièce tourne.']]);},
+     r3:'La même pièce change de liaison mécanique',
+     schema3:function(){return cartes([[liaison(1),'Dans les rainures : glissière','Entre la pièce jaune et le corps. Elle avance, elle ne tourne pas.'],[liaison(2),'Hors des rainures : pivot glissant','Entre la pièce jaune et le corps. Elle avance et elle peut tourner.'],[liaison(3),'Dent contre dent : hélicoïdale','Entre la pièce jaune et le bouton. Glisser et tourner vont ensemble.']]);},
+     schema4:cinematique,
+     bilan3:'Un seul clic, trois liaisons. C’est ce changement qui fait marcher le stylo.',
+     bilan:'On pousse tout droit. La pente change le sens du mouvement : la pièce jaune tourne.',
+     aide:'Faites l’expérience devant la salle avec deux équerres en carton : c’est ce qui parle le plus. La pièce jaune tourne un peu pendant l’appui, puis finit de tourner contre le bord des rainures quand on lâche. La toupie à piston utilise la même idée. Liaisons : le contact entre les dents est modélisé par une hélicoïdale, c’est une simplification. Ces symboles sont pour les professeurs : avec les élèves, on parle de translation et de rotation. Le ressort se déforme : il n’appartient à aucun groupe de pièces.'},
+    {c:'mag',court:'La connaissance',
+     obj:'Choisir ce que vos élèves doivent retenir.',
+     sit:'La panne est trouvée. Avant de ranger, chaque élève note une phrase dans son cahier.',
+     q:'Quelle phrase vos élèves doivent-ils retenir ?',
+     ex:'« La chaîne entraîne la roue. Si elle casse, le vélo n’avance plus. »',
+     but:'la phrase à retenir, avec des mots d’élève',
+     comp:'Demain, une lampe de poche est en panne. Cette phrase aide-t-elle encore l’élève ?',
+     r:'Partir du stylo, pour une idée qui sert ailleurs.',
+     schema:function(){return bulles([['« Dans ce stylo, la pièce jaune est usée. »','Elle règle la panne du stylo','C’est juste. Mais devant une lampe en panne, l’élève ne peut pas s’en servir.'],['« Chaque pièce a un rôle. En cas de panne, je cherche quel rôle n’est plus rempli. »','Elle sert aussi ailleurs','Devant une lampe en panne, l’élève sait quoi chercher.']]);},
+     bilan:'La connaissance, c’est ce qui reste quand on enlève le stylo.',
+     aide:'La première phrase est utile comme exemple. Relance : « Et sans le stylo, que reste-t-il ? »'},
+    {c:'teal',court:'La compétence',
+     obj:'Choisir ce que vos élèves vont apprendre à faire.',
+     sit:'Chaque groupe a le stylo en panne, un stylo identique qui marche et des outils.',
+     q:'Que font vos élèves avec ces stylos, et quelle compétence travaillent-ils ?',
+     ex:'Ils comptent les tours de roue pour un tour de pédale. Compétence : mesurer.',
+     but:'ce que font les élèves, puis la compétence (un verbe)',
+     comp:'Dans cette activité, que fait l’élève lui-même ?',
+     r:'Le même stylo en panne, trois compétences possibles.',
+     schema:function(){return bulles([['« Dessinez l’intérieur du stylo. Expliquez le rôle de chaque pièce. »','Décrire le fonctionnement','L’élève observe, dessine et explique.'],['« Trouvez la pièce qui ne fait plus son travail. Prouvez‑le. »','Identifier une panne','L’élève propose des causes, puis les teste.'],['« La pièce n’est plus vendue. Fabriquez‑en une nouvelle. »','Concevoir et réaliser','L’élève mesure, modélise, fabrique, puis essaie.']]);},
+     bilan:'Choisissez d’abord la compétence. Elle décide de ce que l’élève fait avec le stylo.',
+     aide:'Compétences du programme : « Décrire et caractériser l’organisation interne d’un objet », « Identifier un dysfonctionnement d’un objet technique et y remédier », « Imaginer, concevoir et réaliser une ou des solutions ».'},
+    {c:'yel',court:'L’erreur',
+     obj:'Faire chercher vos élèves, sans leur donner la réponse.',
+     sit:'Vos élèves essaient le stylo en panne et disent : « C’est le ressort qui est cassé. » C’est faux.',
+     q:'Ils accusent le ressort, à tort. Quelle question leur posez-vous ?',
+     ex:'Un élève dit : « Le vélo n’avance plus, c’est le pneu. » Question : « Quand tu pédales, est-ce que la roue tourne ? »',
+     but:'votre question, mot pour mot',
+     comp:'Après cette question, l’élève sait-il quoi observer sur le stylo ?',
+     r:'Une question qui envoie l’élève vérifier sur le stylo.',
+     schema:function(){return bulles([['« Non, ce n’est pas le ressort. »','Vous donnez la réponse','L’élève vous croit. Il n’a rien vérifié.'],['« Vous êtes sûrs ? »','L’élève devine','Il change d’avis, mais il ne sait pas pourquoi.'],['« Quand on lâche le bouton, qu’est-ce qui fait rentrer la pointe ? »','L’élève vérifie','C’est le ressort. Il marche donc : la panne est ailleurs.']]);},
+     bilan:'L’élève apprend quand il compare ce qu’il pensait avec ce qu’il observe.',
+     aide:'La pointe rentre dès qu’on lâche : le ressort fait bien son travail. C’est la pièce jaune, ou l’endroit où elle s’accroche, qui ne retient plus la pointe.'},
+    {c:'mag',court:'La preuve',
+     obj:'Savoir si chaque élève a compris, et pas seulement son groupe.',
+     sit:'Le groupe a changé la pièce. Le stylo marche. Les élèves sont contents.',
+     q:'Comment savez-vous que chaque élève a compris ?',
+     ex:'Chaque élève explique par écrit pourquoi le vélo n’avançait plus.',
+     but:'ce que vous demandez à chaque élève',
+     comp:'Un élève qui n’a rien compris peut-il quand même réussir ce que vous demandez ?',
+     r:'Un stylo réparé ne prouve pas que chacun a compris.',
+     schema:function(){return bulles([['« Bravo, le stylo marche ! »','Le stylo est réparé','Un seul élève a peut-être tout fait.'],['« Vous avez compris ? »','Tout le monde dit oui','Un élève peut répondre oui sans avoir compris.'],['« Seul, dessine le stylo et explique pourquoi la pointe ne restait pas dehors. »','Chacun montre ce qu’il sait','Vous voyez qui a compris, et ce qu’il faut reprendre.']]);},
+     bilan:'Pour savoir ce qu’un élève a compris, il faut lui demander de l’expliquer seul.',
+     aide:'C’est la question centrale de la formation : « Ils ont fini. Ont-ils appris ? » Annoncez que l’on y reviendra.'}
+  ];
+  var FORMATION=[
+    ['Qu’est-ce qui change entre la 5e, la 4e et la 3e ?','Atelier d’ouverture'],
+    ['Quand la difficulté aide-t-elle à apprendre ?','Trois ateliers, une question'],
+    ['Que faut-il montrer, que faut-il laisser chercher ?','Enseignement explicite, démarche implicite'],
+    ['Ils ont fini. Ont-ils appris ?','Expertiser une séquence'],
+    ['Quand évaluer, et pour quoi faire ?','Évaluer pour faire apprendre'],
+    ['Quand ils réparent, qu’apprennent-ils ?','Réparer, est-ce apprendre ?'],
+    ['Comment construire une situation qui fait réfléchir ?','Concevoir une situation'],
+    ['Que doit faire l’élève lui-même, sans l’IA ?','L’IA en technologie']
   ];
 
   /* ---------- Diapositives ---------- */
   function regle(t,l){return '<h2 class="big m3">'+t+'</h2><dl class="regle">'+l.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('')+'</dl>';}
-  function nbj(e,t){var p=(e.presences||[]).filter(function(x){return x.t===t;})[0];return p?p.j:0;}
-  function rep(e,d){return (e.reponses||[]).filter(function(x){return x.d===d;});}
+  function idees(l){return '<div class="idees'+(l.length<3?' peu':'')+'">'+l.map(function(x){return '<div><b>Table '+x.t+'</b>'+esc(x.x)+'</div>';}).join('')+'</div>';}
 
+  /* defi, phase : enregistrés dans la base. q : question affichée. pas : avancement. m : durée conseillée. */
   function scenes(local){
     var S=[];function a(o){S.push(o);}
-    a({phase:'accueil',defi:0,c:'ink',nom:'Connexion',h:function(e){
-      if(local)return '<h2 class="big m2">Installez-vous par quatre.</h2><p class="sub">Sur chaque table : <em>un Bic avec son capuchon</em> et <em>un stylo rétractable</em>.</p>';
-      var g='';for(var i=1;i<=e.tables;i++){var p=(e.presences||[]).filter(function(x){return x.t===i;})[0];g+='<span class="'+(p?'ok':'')+'"><b>Table '+i+'</b>'+(p?p.j+' joueurs':'en attente')+'</span>';}
-      return regle('Un ordinateur par table',[['1. Ouvrez','le site de formation, puis « Le stylo tourne ».'],['2. Cliquez','sur « Rejoindre ma table » et choisissez le numéro de votre table.'],['3. Répartissez','les numéros : joueur 1, joueur 2, joueur 3, joueur 4. Gardez le vôtre.']])+'<div class="tables">'+g+'</div>';}});
-    a({phase:'presentation',defi:0,c:'ink',nom:'Présentations',d:60,h:function(){return '<h2 class="big m2">Présentez-vous à votre table.</h2><p class="sub">Votre prénom, votre établissement, et <em>l’objet qui vous a donné envie d’enseigner la technologie</em>.</p><p class="sub">15 secondes par personne.</p>';}});
-    a({phase:'regle',defi:0,c:'ink',nom:'La règle',h:function(){return regle('Six questions sur un stylo, en trois étapes',local?
-      [['1. Chercher','Votre table cherche la réponse, stylo en main. 60 secondes.'],['2. Discuter','Une table tirée au sort donne sa réponse. On en parle tous ensemble.'],['3. Situer','Cette question se travaille en 5e, en 4e ou en 3e ? Chacun lève 5, 4 ou 3 doigts.']]:
-      [['1. Chercher','Votre table écrit une réponse sur l’ordinateur. 60 secondes.'],['2. Discuter','Le site tire une table au sort. On lit sa réponse et on en parle tous ensemble.'],['3. Situer','Cette question se travaille en 5e, en 4e ou en 3e ? Chaque joueur donne son avis.']]);}});
-    for(var k=1;k<=6;k++)(function(k){
-      var d=DEFIS[k],c=T[d.t][0],n='Question '+k+' sur 6 · ';
-      a({phase:'chercher',defi:k,c:c,nom:n+'Chercher',d:60,h:function(){return '<div class="defi"><div><p class="sub">'+d.geste+'</p><h2 class="big m3">'+d.q+'</h2><p class="trouver">'+(local?'À trouver':'À écrire')+' : '+d.but+'.</p></div><div class="dessin">'+(DESSINS[d.carte]||'')+'</div></div>';}});
-      a({phase:'discuter',defi:k,c:c,nom:n+'Discuter',h:function(e){
-        var t=e.tirages&&e.tirages[k];
-        if(local)return '<p class="sub">'+d.q+'</p><h2 class="big">Table '+t+', votre réponse ?</h2>';
-        var x=rep(e,k).filter(function(y){return y.t===t&&!y.m;})[0];
-        if(!x)return '<p class="sub">'+d.q+'</p><h2 class="big m2">Quelle table veut proposer sa réponse ?</h2>';
-        return '<p class="sub">'+d.q+'</p><div class="citation"><b>Table '+t+'</b><p>'+esc(x.x)+'</p></div><p class="sub">Vous êtes d’accord ? Que faut-il préciser ?</p>';}});
-      a({phase:'reponse',defi:k,c:c,nom:n+'La réponse',h:function(){return '<h2 class="big m3">'+d.r+'</h2>'+d.schema();}});
-      a({phase:'situer',defi:k,c:'ink',nom:n+'Situer',d:30,h:function(){return '<p class="sub">Dans quelle classe apprend-on à faire cela ?</p><h2 class="big m3">'+d.clair.split(/(?<=[.»]) (?=Ici|Le programme)/)[0]+'</h2><p class="mini">Texte du programme : « '+d.rep+' »</p>'+(local?'<p class="choix"><span>5e<small>5 doigts</small></span><span>4e<small>4 doigts</small></span><span>3e<small>3 doigts</small></span></p>':'<p class="choix c"><span class="c5">5e</span><span class="c4">4e</span><span class="c3">3e</span></p><p class="sub">Chaque joueur clique sur son choix, sur l’ordinateur de sa table.</p>');}});
-      if(!local)a({phase:'votes',defi:k,c:'ink',nom:n+'Vos avis',h:function(e){
-        var v={},m=1;(e.votes||[]).forEach(function(x){if(x[0]===k){v[x[1]+'-'+x[2]]=x[3];m=Math.max(m,x[2]);}});
-        (e.presences||[]).forEach(function(p){m=Math.max(m,p.j);});
-        var h='<h2 class="big m3">5e, 4e ou 3e : vos avis</h2><table class="votes"><thead><tr><td></td>';for(var j=1;j<=m;j++)h+='<th scope="col">Joueur '+j+'</th>';h+='</tr></thead><tbody>';
-        for(var t=1;t<=e.tables;t++){h+='<tr><th scope="row">Table '+t+'</th>';for(j=1;j<=m;j++){var x=v[t+'-'+j];h+='<td>'+(x?'<span class="c'+x+'">'+x+'e</span>':(j<=nbj(e,t)?'<span class="vide">–</span>':''))+'</td>';}h+='</tr>';}
-        return h+'</tbody></table>';}});
-      a({phase:'programme',defi:k,c:c,nom:n+'Au programme',h:function(){return '<div class="gprog"><h2 class="big">'+d.n+'e</h2><dl><dt>Ce que l’on apprend</dt><dd>'+d.clair+'</dd><dt>Texte du programme</dt><dd>« '+d.rep+' »</dd><dt>Partie du programme</dt><dd>'+T[d.t][2]+'</dd></dl></div><p class="classe"><b>Et vos élèves ?</b> '+d.cl+'</p>';}});
-    })(k);
-    a({phase:'bilan',defi:0,c:'ink',nom:'Bilan',h:function(){return '<h2 class="big m3">Avec un simple stylo, on travaille les trois thèmes et les trois classes.</h2><div class="recap">'+DEFIS.slice(1,7).map(function(d){return '<div style="--k:'+T[d.t][1]+(d.t===3?';--f:#14262B':'')+'"><b>'+d.n+'e</b><span>'+d.court+'<br><small>'+T[d.t][2]+'</small></span></div>';}).join('')+'</div>';}});
-    a({phase:'chercher',defi:7,c:'ink',nom:'À vous',d:90,h:function(){var d=DEFIS[7];return '<h2 class="big m2">À vous : quel objet, quelle question ?</h2><p class="sub">Choisissez un objet simple de votre salle et une question à poser à vos élèves.</p><p class="trouver">'+(local?'À préparer':'À écrire')+' : '+d.but+'.</p>';}});
-    a({phase:'commun',defi:0,c:'ink',nom:'Mise en commun',h:function(e){
-      var l=rep(e,7).filter(function(x){return !x.m;});
-      if(local||!l.length)return '<h2 class="big m2">Une phrase par table.</h2><p class="sub">Notre objet, notre question, la classe visée.</p>';
-      return '<h2 class="big m3">Vos idées pour la classe</h2><div class="idees">'+l.map(function(x){return '<div><b>Table '+x.t+'</b>'+esc(x.x)+'</div>';}).join('')+'</div>';}});
+    function visibles(e,d){return (e.reponses||[]).filter(function(x){return x.d===d&&!x.m;}).sort(function(x,y){return x.t-y.t;});}
+    function question(k){
+      var d=DEFIS[k],n='Question '+k+' · ';
+      a({phase:'chercher',defi:k,q:k,pas:k,c:d.c,nom:n+'Travail de groupe',d:180,m:3,h:function(){return regle(d.q,[['L’objectif',d.obj],[d.lab||'En classe',d.sit],[local?'À trouver':'À écrire',d.but.charAt(0).toUpperCase()+d.but.slice(1)]]);}});
+      a({phase:'commun',defi:k,q:k,pas:k,c:d.c,nom:n+'Mise en commun',m:2,h:function(e){
+        var l=visibles(e,k);
+        return '<h2 class="big m4">'+d.q+'</h2>'+(l.length?idees(l):'<p class="sub">Chaque table donne sa réponse.</p>')+'<p class="retenir"><b>À toute la salle</b>'+d.comp+'</p>';}});
+      a({phase:'reponse',defi:k,q:k,pas:k,c:d.c+(d.schema2?' plein':''),nom:n+(d.schema2?'Correction':'Correction et bilan'),m:1,h:function(){return d.schema2?'<h2 class="big m3">'+d.r+'</h2>'+d.schema():'<h2 class="big m3">'+d.r+'</h2>'+d.schema()+'<p class="retenir"><b>Bilan</b>'+d.bilan+'</p>';}});
+      if(d.schema2)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Bilan',m:1,h:function(){return '<h2 class="big m3">'+d.r2+'</h2>'+d.schema2()+'<p class="retenir"><b>Bilan</b>'+d.bilan+'</p>';}});
+      if(d.schema3)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Les liaisons mécaniques',m:1,h:function(){return '<h2 class="big m3">'+d.r3+'</h2>'+d.schema3()+'<p class="retenir"><b>Pour les professeurs</b>'+d.bilan3+'</p>';}});
+      if(d.schema4)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Schéma cinématique',m:1,h:function(){return '<h2 class="big m3">Le schéma cinématique du stylo</h2><div class="large">'+d.schema4()+'</div>';}});
+    }
+    a({phase:'accueil',defi:0,pas:0,c:'ink',nom:'Connexion',m:2,h:function(e){
+      if(local)return '<h2 class="big m2">Installez-vous par quatre.</h2><p class="sub">Sur chaque table : <em>un stylo rétractable</em>.</p>';
+      var g='';for(var i=1;i<=e.tables;i++){var p=(e.presences||[]).some(function(x){return x.t===i;});g+='<span class="'+(p?'ok':'')+'"><b>Table '+i+'</b>'+(p?'connectée':'en attente')+'</span>';}
+      return regle('Un ordinateur par table',[['1. Ouvrez','le site de formation, puis « Vous savez. Et vos élèves ? ».'],['2. Cliquez','sur « Rejoindre ma table », puis sur le numéro de votre table.']])+'<div class="tables">'+g+'</div>';}});
+    a({phase:'objectif',defi:0,pas:0,c:'ink',nom:'L’objectif',m:1,h:function(){return regle('Notre objectif : réfléchir ensemble à la façon dont vos élèves apprennent',[['Pourquoi ?','Savoir une chose ne suffit pas pour la faire apprendre.'],['Comment ?','Avec un simple stylo et cinq questions, travaillées en groupe.'],['À la fin','Nous aurons les questions qui vont nous guider pendant toute la formation.']]);}});
+    a({phase:'devinette',defi:0,pas:0,c:'ink',nom:'À votre table',d:60,m:1,h:function(){return '<p class="sub"><em>À votre table, stylo en main</em></p><h2 class="big m2">Qu’est-ce qui retient la pointe dehors quand on lâche le bouton ?</h2><p class="sub">Et pourquoi rentre-t-elle quand on appuie encore ?</p>';}});
+    a({phase:'stylo',defi:0,pas:0,c:'ink plein',nom:'Le stylo vu de l’intérieur',m:2,h:function(){return '<h2 class="big m4">Regardez bien la pièce jaune : que fait-elle ?</h2><iframe class="stylo3d" src="stylo-3d/index.html" title="Animation du stylo vu de l’intérieur"></iframe>';}});
+    question(1);
+    a({phase:'stylo',defi:0,pas:1,c:'ink',nom:'Ce qu’il faut savoir',m:1,h:function(){return cartes([[coupe(true),'1er clic : la pointe sort','La pièce jaune tourne un peu et s’accroche. Elle retient la pointe dehors.'],[coupe(false),'2e clic : la pointe rentre','La pièce jaune tourne encore et se décroche. Le ressort ramène la pointe.']])+'<h2 class="big m3">Maintenant, vous le savez. <em>Comment le faire comprendre à vos élèves ?</em></h2>';}});
+    a({phase:'situation',defi:0,pas:1,c:'ink',nom:'La situation-problème',m:1,h:function(){return '<p class="sub"><em>La situation-problème posée à vos élèves</em></p><h2 class="big m2">Un stylo de la classe est en panne.</h2><p class="sub">On appuie : la pointe sort. On lâche : elle rentre aussitôt. Impossible d’écrire.</p><p class="trouver">D’où vient la panne, et peut-on réparer ce stylo ?</p>';}});
+    a({phase:'activite',defi:0,pas:1,c:'ink',nom:'Votre travail',m:1,h:function(){return regle('Vous préparez cette séance pour vos élèves',[['Le but','Vos élèves comprennent comment fonctionne le stylo pour trouver la panne.'],['La classe','Des groupes d’élèves, pendant une heure.'],['Le matériel','Par groupe : le stylo en panne, un stylo identique qui marche, des outils.'],['Votre travail','Quatre questions, les mêmes pour toutes les tables. Une réponse commune par table.']]);}});
+    [2,3,4,5].forEach(question);
+    a({phase:'bilan',defi:0,pas:6,c:'ink',nom:'Bilan',m:2,h:function(){return '<h2 class="big m3">Les questions que nous allons nous poser ensemble</h2><div class="parcours">'+FORMATION.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('')+'</div><p class="sub">À votre table : <em>laquelle vous intéresse le plus ?</em></p>';}});
     return S;
   }
   return {api:api,code:code,esc:esc,typo:typo,DEFIS:DEFIS,scenes:scenes};

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><script src="../garde.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le stylo tourne — Brise-glace</title>
+<title>Vous savez. Et vos élèves ?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,500..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style id="navbar-css">.fnav{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:4px 14px;background:transparent;font:500 13px/1.3 "Source Sans 3",Arial,sans-serif}.fnav a{color:#5b6b6a!important;text-decoration:none!important;padding:2px 0;background:none;border-radius:0}.fnav a:hover,.fnav a:focus-visible{color:#0f6b66!important;text-decoration:underline!important}@media print{.fnav{display:none}}</style>
@@ -30,34 +30,25 @@ h1,h2,h3{font-family:Archivo,sans-serif}
 
 /* Accueil du jeu */
 .launch{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px;position:relative;z-index:1}
-.launch label{display:flex;align-items:center;gap:9px;font-weight:600}
-.launch input{width:78px;min-height:52px;font:700 22px Archivo,sans-serif;text-align:center;border:2px solid var(--ink);border-radius:10px;color:var(--ink);background:#fff}
 .go-btn{background:var(--mag);color:#fff;font:800 21px Archivo,sans-serif;padding:13px 24px;min-height:52px}
 .go-btn:hover{background:#A3134B}
-.btn:focus-visible,.launch input:focus-visible,.jeu button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .etapes div{background:#fff;border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:14px;padding:16px 18px}
 .etapes b{display:block;font:700 23px Archivo,sans-serif;margin-bottom:4px}.etapes p{margin:0}
-.prep{margin:10px 0 0;padding-left:20px}.prep li{margin:5px 0}
-.plan{width:100%;border-collapse:collapse;background:#fff;margin-top:16px}
-.plan th,.plan td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}.plan th{font:700 14px Archivo,sans-serif;color:var(--muted)}
-.plan td:nth-child(2){font:700 18px Archivo,sans-serif;white-space:nowrap}.plan i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
 @media(max-width:760px){.etapes{grid-template-columns:1fr}}
 @media print{.launch{display:none!important}}
 
 </style></head>
 <body><nav class="fnav" aria-label="Navigation Formation"><a href="../index.html">← Formation enseignants</a></nav><main class="page">
-<header class="hero"><div class="top"><span class="brand">Formation enseignants · Brise-glace · 25 à 30 minutes</span><span class="badge">Tables de 4</span></div>
-<h1>Le stylo tourne</h1>
-<p class="lead">Six questions de technologie sur un simple stylo. Votre table écrit sa réponse, la salle en discute, puis chacun dit dans quelle classe cela s’apprend : 5e, 4e ou 3e.</p>
+<header class="hero"><div class="top"><span class="brand">Formation enseignants · Pour commencer · 40 minutes</span><span class="badge">Tables de 4</span></div>
+<h1>Vous savez. Et vos élèves ?</h1>
+<p class="lead">Vous savez comment fonctionne un stylo. Comment le faire comprendre à vos élèves ? Cinq questions à travailler en groupe.</p>
 <div class="launch"><a class="btn go-btn" href="table.html">Rejoindre ma table</a><a class="btn outline" href="admin.html">Administration</a></div></header>
 
-<section class="section" id="regle"><h2 style="margin:0">Pour chaque question, trois étapes</h2>
-<div class="etapes"><div><b>1. Chercher</b><p>Stylo en main, votre table écrit une réponse sur l’ordinateur. 60 secondes.</p></div><div><b>2. Discuter</b><p>Le site tire une table au sort. On lit sa réponse au grand écran et on en parle.</p></div><div><b>3. Situer</b><p>5e, 4e ou 3e ? Chaque joueur donne son avis, puis on découvre ce que dit le programme.</p></div></div></section>
+<section class="section" id="questions"><h2 style="margin:0">Un stylo est en panne : préparez la séance pour vos élèves</h2>
+<div class="etapes" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><b>1. La rotation</b><p>On pousse tout droit. Pourquoi une pièce tourne-t-elle&nbsp;?</p></div><div><b>2. La connaissance</b><p>Que doivent retenir vos élèves&nbsp;?</p></div><div><b>3. La compétence</b><p>Que vont-ils apprendre à faire&nbsp;?</p></div><div><b>4. L’erreur</b><p>Ils se trompent. Quelle question leur posez-vous&nbsp;?</p></div><div><b>5. La preuve</b><p>Comment savez-vous que chacun a compris&nbsp;?</p></div></div></section>
 
-<section class="section"><div class="card-s"><h3 style="margin-top:0">Pas d’ordinateurs dans la salle ?</h3><p>Le jeu se projette aussi seul : une table répond à voix haute et chacun lève 5, 4 ou 3 doigts.</p>
-<form class="launch" style="margin-top:0" action="projection.html" target="bg_projection"><label for="nb">Nombre de tables <input id="nb" name="tables" type="number" min="2" max="10" value="6" required></label><button class="btn outline" type="submit">Projeter sans ordinateurs</button></form></div></section>
-
-<div class="footer">Repères tirés du programme de technologie du cycle 4, <a href="https://www.education.gouv.fr/media/160767/download" target="_blank" rel="noopener">BO n° 9 du 29 février 2024</a>. Inspiré du défi « De quoi est fait mon stylo ? » de la Fondation La main à la pâte (Fête de la science 2026).<br><a href="../index.html">← Retour à la formation</a></div>
+<div class="footer"><a href="../index.html">← Retour à la formation</a></div>
 </main>
 </body></html>
