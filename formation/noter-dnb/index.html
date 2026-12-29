@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><script src="../garde.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Combien de points ? · Noter les nouvelles questions du DNB</title>
+<title>Évaluer aux exigences du DNB 2027 · Technologie 3e</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Caveat:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../formation.css">
@@ -40,6 +40,7 @@ table.notes{margin-top:12px}.notes td,.notes th{text-align:center}.notes td:firs
 .bareme td:last-child,.bareme th:last-child{width:110px;text-align:center}.bareme td:first-child{width:auto}
 .bareme select{font:600 18px "Source Sans 3",sans-serif;padding:7px 8px;border:1px solid #a9babc;border-radius:8px;background:#fff;min-width:78px}
 body:not(.fin) .envoi-formateur{display:none}
+.btn:disabled{opacity:.4;cursor:default}
 .tot{font:700 18px Archivo,sans-serif;color:var(--teal2)}
 .cas{border-top:1px solid var(--line);padding:18px 0 6px}.cas p{margin:0 0 10px}.cas b.t{font:700 18px/1.35 Archivo,sans-serif;display:block;margin-bottom:4px}
 .cas label{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}.cas label:has(input:checked){border-color:var(--teal);background:#edf7f6}
@@ -48,6 +49,25 @@ details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background
 details>div{padding:0 18px 14px}
 textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border-radius:10px;padding:11px;resize:vertical;background:#fff}
 .lab{display:block;font-weight:700;margin:16px 0 5px}
+.sous{margin:0 0 4px!important}.hero h1{font-size:clamp(30px,4.6vw,46px)}
+.dia{position:relative;container-type:inline-size;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.dia:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.sl{display:none;min-height:56.25cqw;padding:4.6cqw 5.4cqw;flex-direction:column;justify-content:center;gap:2cqw;font-size:max(16px,2.15cqw);line-height:1.42}
+.sl.on{display:flex}.sl .k{font:700 max(12px,1.45cqw) Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mag)}
+.sl h3{font:700 max(23px,4cqw)/1.15 Archivo,sans-serif;margin:0;color:var(--teal2);text-wrap:balance}
+.sl p{margin:0;max-width:none}.sl .fort{font-weight:700;color:var(--teal2);border-left:.4em solid var(--mag);padding-left:.8em}
+.sl.titre{background:var(--teal2);color:#fff}.sl.titre h3,.sl.titre p,.sl.titre .fort{color:#fff}.sl.titre .k{color:#bfe3e0}.sl.titre .fort{border-color:#fff}
+.sl ol{margin:0;padding-left:1.4em}.sl li{margin:.55em 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.duo>div{border:1px solid var(--line);border-radius:12px;padding:2cqw 2.2cqw;background:#f5f8f8}.duo .neuf{border:2px solid var(--teal);background:#edf7f6}.duo b{font:700 1.05em Archivo,sans-serif;display:block;margin-bottom:.35em}
+.mini{display:flex;gap:.5em;margin-top:.8em;font-size:.82em}.mini i,.mini u{flex:1;min-height:2.3em;display:flex;align-items:center;justify-content:center;border:2px solid #8a9ca0;border-radius:6px;font-style:normal;text-decoration:none;background:#fff}.mini u{border-style:dashed}
+.mini.vide{justify-content:center;align-items:center;border:2px solid var(--teal);border-radius:6px;background:#fff;min-height:2.6em;color:var(--muted)}
+.quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}.quatre div{background:var(--pale);border-radius:12px;padding:1.8cqw 1.5cqw;font-size:.88em;line-height:1.3}.quatre b{display:block;font:700 1.15em Archivo,sans-serif;color:var(--teal2);margin-bottom:.3em}
+.barre{display:flex;font:700 .95em Archivo,sans-serif;color:#fff;border-radius:10px;overflow:hidden}.barre span{flex:0 0 90%;background:var(--teal);padding:.75em 1em}.barre em{flex:1;font-style:normal;background:var(--mag);padding:.75em .4em;text-align:center;white-space:nowrap}
+.dia:fullscreen{border:0;border-radius:0;display:flex;align-items:center;background:#fff}.dia:fullscreen .sl{width:100%;min-height:100vh}
+.cmd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.cmd span{font-weight:700;min-width:52px;text-align:center}.cmd #dpe{margin-left:auto}
+.det{min-width:680px}.det td:first-child{width:150px}
+@container (max-width:600px){.duo{grid-template-columns:1fr;gap:12px}.duo>div{padding:14px}.quatre{grid-template-columns:1fr 1fr;gap:10px}.quatre div{padding:12px}.sl{padding:24px 20px;gap:14px;min-height:0}.barre span{flex-basis:78%}}
+@media print{.sl{display:flex;min-height:0;break-inside:avoid;border-bottom:1px solid #ccc}}
 .grille{min-width:820px}.grille th:first-child,.grille td:first-child{width:120px}.grille td{font-size:15px;line-height:1.4}.grille td:first-child{font-size:16px}
 .choix{display:flex;gap:6px;margin-top:9px}.choix label{font-weight:700;font-size:14px;border:1px solid #a9babc;border-radius:8px;padding:5px 9px;cursor:pointer;background:#fff;white-space:nowrap}
 .choix input{position:absolute;opacity:0;width:1px;height:1px}.choix label{position:relative}.choix label:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}.choix label:has(input:focus-visible){outline:3px solid var(--mag);outline-offset:2px}
@@ -60,18 +80,49 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 </style></head><body><main class="page">
 <p class="retour"><a href="../index.html">← Formation enseignants</a></p>
 <header class="hero"><span class="brand">Activité · 35 minutes</span>
-<h1>Combien de points ?</h1>
-<div class="obj"><b>Objectif de l’activité</b><p>Savoir donner des points justes quand l’élève construit lui-même son schéma et rédige son explication.</p></div>
-<p class="lead"><strong>Pourquoi ?</strong> Un schéma à compléter se corrige en une minute : c’est juste ou faux. Sur une feuille blanche, deux élèves ne rendent jamais la même chose. Que vaut une chaîne inachevée ? Une belle phrase qui dit faux ? Une idée juste mal écrite ?</p>
+<h1>Évaluer aux exigences du DNB 2027</h1>
+<p class="lead sous">Schéma construit, réponse rédigée, maîtrise de la langue</p>
+<div class="obj"><b>Objectif de l’activité</b><p>Savoir préparer et évaluer vos élèves de 3e avec les mêmes exigences que le DNB, pour qu’ils ne les découvrent pas en juin.</p></div>
 </header>
 
 <nav class="pas" aria-label="Étapes de l’activité">
-<button type="button">1 · Lire<small>5 min</small></button>
-<button type="button">2 · Noter<small>10 min</small></button>
-<button type="button">3 · S’accorder<small>10 min</small></button>
-<button type="button">4 · Transformer<small>5 min</small></button>
+<button type="button">1 · Comprendre<small>5 min</small></button>
+<button type="button">2 · Lire<small>5 min</small></button>
+<button type="button">3 · Noter<small>10 min</small></button>
+<button type="button">4 · S’accorder<small>10 min</small></button>
 <button type="button">5 · Retenir<small>5 min</small></button>
 </nav>
+
+<section class="etape card"><h2>Pourquoi cette activité ?</h2>
+<div class="dia" id="dia" tabindex="0" role="region" aria-label="Diaporama : pourquoi cette activité">
+<div class="sl titre on"><span class="k">Le point de départ</span><h3>En juin 2027, nos élèves passeront un DNB plus exigeant</h3>
+<p>Le nouveau programme de 3e s’applique depuis la rentrée 2026. Éduscol a publié de nouveaux sujets de référence pour accompagner le « renforcement du niveau d’exigence aux examens ».</p>
+<p class="fort">Si nos évaluations de l’année restent des schémas à compléter, les élèves découvriront la vraie demande le jour de l’épreuve.</p></div>
+
+<div class="sl"><span class="k">Ce qui change · 1</span><h3>Hier, compléter. Aujourd’hui, construire.</h3>
+<div class="duo"><div><b>DNB 2026, Asie</b><p>Sur un document réponses, compléter la chaîne d’énergie et la chaîne d’information d’un vélo hydrofoil.</p><div class="mini"><i>Alimenter</i><u></u><i>Distribuer</i><u></u></div></div>
+<div class="neuf"><b>Sujet de référence 2027</b><p>Identifier les constituants dans un texte, puis représenter la chaîne d’énergie par un schéma bloc.</p><div class="mini vide">Feuille blanche</div></div></div>
+<p>C’est le niveau attendu en 3e : l’élève <strong>élabore</strong> le schéma. Le programme informatique, lui, reste à compléter.</p></div>
+
+<div class="sl"><span class="k">Ce qui change · 2</span><h3>La maîtrise de la langue compte dans toutes les épreuves</h3>
+<div class="quatre"><div><b>Orthographe</b>accords, conjugaison</div><div><b>Syntaxe</b>des phrases construites</div><div><b>Lexique</b>les mots techniques justes</div><div><b>Organisation</b>un raisonnement qui se suit</div></div>
+<p>Au moins <strong>2 points</strong> par épreuve. En sciences, 1 point par discipline, donc <strong>1 point sur 10 en technologie</strong>.</p>
+<p>Conséquence : l’élève doit écrire de vraies phrases, avec « car » et « donc », pas seulement des mots dans des cases.</p></div>
+
+<div class="sl"><span class="k">Comment on évalue</span><h3>10 points en technologie : 9 pour le contenu, 1 pour la langue</h3>
+<div class="barre"><span>Contenu technique</span><em>Langue</em></div>
+<ol><li><strong>Deux temps.</strong> Repérer les constituants est accessible à tous ; représenter la chaîne montre le niveau de 3e.</li>
+<li><strong>Tout ce qui est juste compte.</strong> Les essais et les démarches non abouties sont pris en compte.</li>
+<li><strong>La langue se note à part.</strong> On situe la copie sur la grille : quatre lignes, quatre paliers. Puis on décide des points.</li></ol></div>
+
+<div class="sl"><span class="k">Ce que cela nous demande</span><h3>Préparer et évaluer toute l’année comme au DNB</h3>
+<div class="duo"><div><b>Préparer</b><p>Donner de moins en moins : un schéma à critiquer, des constituants à organiser, puis un texte et une feuille blanche.</p></div>
+<div><b>Évaluer</b><p>Poser des questions en deux temps, demander une justification rédigée et utiliser la grille officielle de la langue.</p></div></div>
+<p class="fort">Dans cette activité, vous passez de l’autre côté : vous corrigez trois copies et vous décidez ce qui mérite des points.</p></div>
+</div>
+<div class="cmd noprint"><button type="button" class="btn outline" id="dp">← Précédente</button><span id="dn" aria-live="polite"></span><button type="button" class="btn outline" id="ds">Suivante →</button><button type="button" class="btn primary" id="dpe">Projeter en plein écran</button></div>
+<p class="small">Le sujet de référence prépare les équipes ; ce n’est pas un sujet d’examen. En métropole, l’épreuve de sciences a lieu le lundi 28 juin 2027 ; vérifiez la date de votre centre à l’étranger. La technologie est l’une des trois disciplines possibles : deux sont retenues chaque année.</p>
+</section>
 
 <section class="etape card"><h2>La question posée aux élèves</h2>
 <p class="but"><strong>Ce que vous faites :</strong> lisez l’exercice, tracez rapidement votre schéma sur une feuille, puis repérez l’endroit où vos élèves hésiteront.</p>
@@ -107,11 +158,24 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 <p class="small">L’écart est la différence entre la note la plus haute et la plus basse. Un grand écart n’est pas un problème : il montre où votre groupe a besoin d’une règle commune.</p>
 </section>
 
-<section class="etape card"><h2>Pour quoi donne-t-on les points ?</h2>
-<p class="but"><strong>Ce que vous faites :</strong> répartissez ensemble les 5 points, situez la langue des copies 2 et 3 sur la grille du DNB, puis tranchez les trois cas.</p>
+<section class="etape card"><h2>Comment donner les points ?</h2>
+<p class="but"><strong>Ce que vous faites :</strong> lisez la méthode, répartissez ensemble les 5 points, situez la langue des copies 2 et 3 sur la grille du DNB, puis tranchez les trois cas.</p>
+<h3>Évaluer une copie en quatre gestes</h3>
+<ol class="ret"><li><strong>Regarder un critère à la fois</strong>, dans les trois copies, plutôt qu’une copie entière.</li>
+<li><strong>Donner les points de ce qui est juste</strong>, même si la réponse est inachevée.</li>
+<li><strong>Noter la langue à part</strong>, avec la grille, sans rien retirer ailleurs.</li>
+<li><strong>Additionner, puis nommer le besoin de l’élève.</strong> La note seule ne dit pas quoi retravailler.</li></ol>
+<h3>Votre barème</h3>
 <div class="table-wrap"><table class="bareme"><thead><tr><th>Ce que l’on regarde</th><th>Nos points</th></tr></thead><tbody id="bareme"></tbody></table></div>
 <p class="tot" id="total" aria-live="polite"></p>
-<details><summary>Voir une répartition possible</summary><div><p>Repérer : 1 · Organiser : 1 · Fonctions et énergies : 1 · Expliquer : 1,5 · Langue : 0,5.</p><p class="small">La langue vaut 1 point sur 10 en technologie au DNB, soit 0,5 sur un exercice de 5 points. Au brevet, le barème est fixé par le sujet et ses corrigés ; celui-ci est une proposition de formation.</p></div></details>
+<details><summary>Voir un barème détaillé : ce qui donne 0, une partie ou tous les points</summary><div>
+<div class="table-wrap"><table class="lu det"><thead><tr><th>Critère</th><th>Aucun point</th><th>Une partie</th><th>Tous les points</th></tr></thead><tbody>
+<tr><td>Repérer<br>1 point</td><td>Énergie et information ne sont pas distinguées.</td><td><b>0,5</b> · Un oubli, ou un à deux intrus.</td><td><b>1</b> · Tous les constituants, aucun intrus.</td></tr>
+<tr><td>Organiser<br>1 point</td><td>Aucun ordre logique.</td><td><b>0,5</b> · L’ordre est logique, mais il manque des blocs ou il y en a en trop.</td><td><b>1</b> · Chaîne complète, dans le bon ordre.</td></tr>
+<tr><td>Fonctions et énergies<br>1 point</td><td>Absentes ou fausses.</td><td><b>0,5</b> · Incomplètes, ou justes en partie.</td><td><b>1</b> · Justes pour chaque bloc.</td></tr>
+<tr><td>Expliquer<br>1,5 point</td><td>La réponse est fausse.</td><td><b>0,5 ou 1</b> · Réponse juste, justification courte ou incomplète.</td><td><b>1,5</b> · Réponse juste : le capteur informe, le panneau fournit l’énergie.</td></tr>
+<tr><td>Langue<br>0,5 point</td><td>La grille penche vers l’insuffisant.</td><td>Pas de quart de point : on tranche.</td><td><b>0,5</b> · La grille penche vers le satisfaisant.</td></tr></tbody></table></div>
+<p class="small">La langue vaut 1 point sur 10 en technologie au DNB, soit 0,5 sur cet exercice de 5 points. Au brevet, le barème est fixé par le sujet et ses corrigés ; celui-ci est une proposition de formation.</p></div></details>
 <h3>La langue : la grille du DNB</h3>
 <p>Dans chaque ligne, choisissez un palier pour la copie 2 et un pour la copie 3.</p>
 <div class="table-wrap"><table class="grille"><thead><tr><th></th><th>Très insuffisant</th><th>Insuffisant</th><th>Satisfaisant</th><th>Très satisfaisant</th></tr></thead><tbody id="grille"></tbody></table></div>
@@ -131,14 +195,6 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 <p class="small">Copie 1 : le peu qui est écrit est correct, mais il y a très peu de texte à juger. C’est une raison de demander une vraie rédaction dans la question 3.</p></div></details>
 </section>
 
-<section class="etape card"><h2>Une consigne à transformer</h2>
-<p class="but"><strong>Ce que vous faites :</strong> réécrivez cette consigne pour que l’élève construise tout le schéma, avec une première étape accessible à tous.</p>
-<p class="avap">« Complétez le schéma bloc : alimenter → stocker → distribuer → convertir. »</p>
-<label class="lab" for="consigne">Votre nouvelle consigne, et ce qui rapporte des points</label>
-<textarea id="consigne" data-k="consigne"></textarea>
-<details><summary>Voir un exemple</summary><div><p>« a) Relevez dans le texte les constituants de la chaîne d’énergie. b) Représentez cette chaîne par un schéma bloc, avec la fonction de chaque constituant et l’énergie transmise. »</p><p>Le a) permet à chacun de gagner des points. Le b) montre qui sait construire. Pour y préparer les élèves, on fournit un peu moins à chaque séance : un schéma à critiquer, des constituants en vrac à organiser, puis un texte seul.</p></div></details>
-</section>
-
 <section class="etape card"><h2>À retenir</h2>
 <p class="but"><strong>Ce que vous faites :</strong> chaque groupe annonce son plus grand écart de notes et la règle qui l’a réduit.</p>
 <ol class="ret"><li><strong>Une chaîne imparfaite vaut des points.</strong> Quelques constituants bien ordonnés montrent déjà un savoir.</li>
@@ -147,17 +203,25 @@ textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border
 <li><strong>Deux notes proches peuvent cacher deux besoins.</strong> C’est l’erreur, plus que le total, qui dit quoi retravailler.</li></ol>
 <label class="lab" for="change">Dans notre prochaine évaluation de 3e, nous changerons…</label>
 <textarea id="change" data-k="change"></textarea>
+<details><summary>Pour aller plus loin : transformer une consigne</summary><div>
+<p>Réécrivez cette consigne pour que l’élève construise tout le schéma, avec une première étape accessible à tous.</p>
+<p class="avap">« Complétez le schéma bloc : alimenter → stocker → distribuer → convertir. »</p>
+<label class="lab" for="consigne">Votre nouvelle consigne, et ce qui rapporte des points</label>
+<textarea id="consigne" data-k="consigne"></textarea>
+<p><strong>Un exemple :</strong> « a) Relevez dans le texte les constituants de la chaîne d’énergie. b) Représentez cette chaîne par un schéma bloc, avec la fonction de chaque constituant et l’énergie transmise. »</p></div></details>
 <details><summary>Pour le formateur</summary><div>
 <p><strong>À préparer :</strong> des groupes de trois ou quatre, un ordinateur par groupe, une feuille blanche par personne. Les trois copies peuvent être imprimées.</p>
-<ul><li><strong>Étape 1.</strong> Demandez où les élèves hésiteront. Réponse fréquente : la carte électronique, qui commande mais ne transmet pas l’énergie du moteur.</li>
-<li><strong>Étape 2.</strong> Tenez au temps de notation individuelle : sans lui, le groupe s’aligne sur la première note annoncée.</li>
-<li><strong>Étape 3.</strong> C’est le cœur de l’activité. Demandez toujours : « Quelle preuve voyez-vous dans la copie ? » Si le temps manque, limitez la grille de langue à la copie 3</li>
-<li><strong>Étape 5.</strong> Relevez les règles des groupes au tableau. Cherchez ce qu’elles ont en commun.</li></ul>
-<p><strong>En 30 minutes :</strong> proposez l’étape 4 comme prolongement.</p></div></details>
+<ul><li><strong>Étape 1.</strong> Projetez les cinq diapositives. Demandez ensuite : « Dans votre dernière évaluation de 3e, l’élève complétait-il ou construisait-il ? »</li>
+<li><strong>Étape 2.</strong> Demandez où les élèves hésiteront. Réponse fréquente : la carte électronique, qui commande mais ne transmet pas l’énergie du moteur.</li>
+<li><strong>Étape 3.</strong> Tenez au temps de notation individuelle : sans lui, le groupe s’aligne sur la première note annoncée.</li>
+<li><strong>Étape 4.</strong> C’est le cœur de l’activité. Demandez toujours : « Quelle preuve voyez-vous dans la copie ? » Si le temps manque, limitez la grille de langue à la copie 3.</li>
+<li><strong>Étape 5.</strong> Relevez les règles des groupes au tableau. Cherchez ce qu’elles ont en commun.</li></ul></div></details>
 <details><summary>Sources</summary><div><ul>
 <li><a href="https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20de%20technologie%20du%20cycle%204-368016.pdf">Programme de technologie du cycle 4</a>, BO n° 9 du 29 février 2024</li>
 <li><a href="https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-technologie-serie-generale-n01-129676.pdf">Sujet de référence de technologie</a>, Éduscol</li>
 <li><a href="https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2623228N">Définition des épreuves du DNB à compter de 2027</a>, note de service</li>
+<li><a href="https://eduscol.education.gouv.fr/5607/les-epreuves-du-dnb">Les épreuves du DNB</a>, Éduscol</li>
+<li><a href="https://svt.ac-besancon.fr/dnb-2026-asie/">Sujet du DNB 2026, Asie</a>, académie de Besançon</li>
 <li><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2623195N">Maîtrise de la langue aux examens, avec la grille</a>, note de service</li>
 <li><a href="../rencontre-inspection-generale/index.html">Rencontre avec l’inspecteur général</a>, compte rendu du 2 décembre 2026</li></ul>
 <p class="small">L’exercice et les trois copies ont été écrits pour cette formation.</p></div></details>
@@ -201,8 +265,15 @@ function voir(n,def){cur=Math.max(0,Math.min(E.length-1,n));E.forEach(function(x
 P.forEach(function(b,i){b.addEventListener('click',function(){voir(i,true)})});
 $('#prec').addEventListener('click',function(){voir(cur-1,true)});$('#suiv').addEventListener('click',function(){voir(cur+1,true)});
 var arme=false;$('#vider').addEventListener('click',function(){var b=this;if(!arme){arme=true;b.textContent='Confirmer l’effacement';setTimeout(function(){arme=false;b.textContent='Effacer nos réponses'},4000);return}st={};garder();remplir();arme=false;b.textContent='Effacer nos réponses'});
+var S=$$('.sl'),sc=0,D=$('#dia');
+function dia(n){sc=Math.max(0,Math.min(S.length-1,n));S.forEach(function(x,i){x.classList.toggle('on',i===sc)});$('#dn').textContent=(sc+1)+' / '+S.length;$('#dp').disabled=sc===0;$('#ds').disabled=sc===S.length-1}
+$('#dp').addEventListener('click',function(){dia(sc-1)});$('#ds').addEventListener('click',function(){dia(sc+1)});
+D.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();dia(sc+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();dia(sc-1)}});
+D.addEventListener('click',function(){if(document.fullscreenElement===D)dia(sc+1)});
+if(D.requestFullscreen)$('#dpe').addEventListener('click',function(){D.requestFullscreen().then(function(){D.focus()}).catch(function(){})});else $('#dpe').style.display='none';
+dia(0);
 remplir();voir(0,false);
 })();
 </script>
-<script defer src="../envoi-formateur.js" data-activite="FORMATION — Combien de points ? · Noter les questions du DNB"></script>
+<script defer src="../envoi-formateur.js" data-activite="FORMATION — Évaluer aux exigences du DNB 2027"></script>
 </body></html>
