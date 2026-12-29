@@ -4,100 +4,200 @@
 <title>Évaluer pour faire apprendre · Atelier technologie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../expertise-sequence/formation.css">
-
+<link rel="stylesheet" href="../formation.css">
 <style>
-.hero{padding-bottom:26px}.obj{background:var(--teal2);color:#fff;border-radius:14px;padding:18px 22px;margin:18px 0}.obj h2{font:700 17px Archivo,sans-serif;margin:0 0 6px;color:#d5ebe9}.obj p{font:600 clamp(20px,2.6vw,25px)/1.35 Archivo,sans-serif;margin:0;color:#fff;max-width:none}.hero .but2{margin:18px 0;gap:14px}.but2>div{background:#f5faf9;border:1px solid var(--line);border-radius:12px;padding:16px 18px}.but2 h3,.dt{font:700 19px/1.25 Archivo,sans-serif;margin:0 0 8px}.but2 ul{margin:0;padding-left:20px}.but2 li{margin:6px 0}.der{list-style:none;margin:0;padding:0}.der li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 16px;padding:10px 0;margin:0;border-top:1px solid var(--line)}.der b{font:700 16px/1.4 Archivo,sans-serif;color:var(--teal2)}.der small{display:block;font:400 14.5px/1.4 "Source Sans 3",sans-serif;color:var(--muted)}.but{background:var(--pale);border-left:5px solid var(--teal);border-radius:6px;padding:12px 16px;font-size:18px;margin:0 0 14px;color:var(--ink)}@media(max-width:600px){.der li{grid-template-columns:minmax(0,1fr)}.der small{display:inline;margin-left:8px}}
-.hero h1{font-size:clamp(33px,5vw,52px)}.hero .lead{max-width:76ch}.nav{position:sticky;top:0;background:#f4f7f7;z-index:3;padding:8px 0;border-bottom:1px solid var(--line)}.nav a{font-size:14px}.kicker{display:block;margin-bottom:5px}.timing{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.timing div{padding:12px;background:#f5faf9;border:1px solid var(--line);border-radius:11px}.timing strong{display:block;color:var(--teal2)}.timing span{font-size:14px;color:var(--muted)}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choices label{cursor:pointer;display:block;border:2px solid var(--line);border-radius:12px;padding:12px;background:white}.choices label:has(input:checked){border-color:var(--teal);background:#edf7f6}.choices strong{display:block}.choices small{color:var(--muted);display:block}.sourcebox a{color:var(--teal2);font-weight:600}.sourcebox li{margin:5px 0}.field{margin:16px 0}.field label{display:block;font-weight:700;font-size:17px;margin-bottom:4px}.hint{font-size:15px;color:var(--muted);margin:4px 0 8px}.field textarea,.field input,.field select,.eval input,.eval select,.eval textarea{width:100%;border:1px solid #b9c9ca;background:#fff;border-radius:9px;padding:10px;font:inherit}.field textarea,.eval textarea{min-height:85px;resize:vertical}.eval{border:1px solid var(--line);border-left:5px solid var(--teal);padding:14px;border-radius:12px;margin:12px 0;background:#fbfdfd}.eval h3{margin:0 0 10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.eval .field{margin:8px 0}.example{background:#eaf3fb;border-left:4px solid var(--blue);border-radius:8px;padding:12px 15px;margin:12px 0;font-size:15.5px}.actions{display:flex;flex-wrap:wrap;gap:9px}.actions button{font:inherit}.tot{font-size:18px;color:var(--teal2);font-weight:700}.warn{color:#8c3c21}.pill{background:var(--pale);color:var(--teal2);padding:3px 9px;border-radius:9px;font-weight:700;font-size:13px}.small{font-size:14px;color:var(--muted)}.status{font-weight:700;color:var(--teal2)}#printArea{display:none}@media(max-width:760px){.timing,.choices,.two{grid-template-columns:1fr}}@media print{.noprint{display:none!important}body{background:#fff}.page{max-width:none;padding:0}#printArea{display:block}.print-sheet{font-size:12px;line-height:1.3}.print-sheet h1{font-size:23px}.print-sheet h2{font-size:16px;margin:12px 0 5px}.print-sheet h3{font-size:14px;margin:8px 0 3px}.print-sheet p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}.print-sheet section{break-inside:avoid;border-bottom:1px solid #ccc;padding-bottom:7px}}
-</style></head><body><main class="page"><div class="noprint">
-<p><a href="../index.html">← Formation enseignants</a></p>
-<header class="hero"><span class="brand">Atelier transversal · 1 heure · Professeurs de technologie</span>
+.page{max-width:1000px}
+.brand{position:relative;z-index:1}.retour{margin:0 0 14px}.retour a{color:var(--teal2);font-weight:700}
+.hero h1{font-size:clamp(30px,4.6vw,46px)}
+.obj{background:var(--teal2);color:#fff;border-radius:14px;padding:18px 22px;margin:18px 0;position:relative;z-index:1}
+.obj b{display:block;font:700 16px Archivo,sans-serif;color:#d5ebe9;margin-bottom:6px}
+.obj p{font:600 clamp(19px,2.5vw,24px)/1.35 Archivo,sans-serif;margin:0}
+.hero .lead{margin:0;max-width:none}.hero .lead+.lead{margin-top:10px}.hero .lead strong{color:var(--ink)}
+.pas{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.pas button{flex:1 1 150px;text-align:left;font:600 16px/1.3 "Source Sans 3",sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 13px;cursor:pointer}
+.pas small{display:block;color:var(--muted);font-weight:400;font-size:14px}
+.pas button[aria-current=step]{background:var(--teal);border-color:var(--teal);color:#fff}.pas button[aria-current=step] small{color:#dcefed}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.etape{display:none}.etape.vu{display:block}
+.card h2{font-size:27px;margin:4px 0 12px}.card h3{font-size:19px;margin:28px 0 8px}.card p{color:var(--ink)}
+.but{background:var(--pale);border-radius:10px;padding:13px 17px;margin:0 0 18px;max-width:none!important}
+fieldset{border:0;padding:0;margin:0}legend{font:700 19px/1.25 Archivo,sans-serif;padding:0;margin-bottom:10px}
+.seqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.seqs label{display:block;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;font-weight:700}
+.seqs label:has(input:checked){border-color:var(--teal);background:#edf7f6}
+.seqs label:has(input:focus-visible){outline:3px solid var(--mag);outline-offset:3px}
+.seqs input{accent-color:var(--teal);margin:0 8px 0 0}
+.seances{margin:12px 0 0;padding:0 0 0 24px;columns:2;column-gap:34px}.seances li{margin:0 0 6px;break-inside:avoid}.seances a{color:var(--teal2);font-weight:600}
+.aide{margin:-2px 0 8px!important;max-width:none!important}.neuf{margin:0 0 12px}.neuf li{margin:4px 0!important}.neuf a{color:var(--teal2);font-weight:700}.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 6px}
+.trois div{background:#f5faf9;border:1px solid var(--line);border-radius:12px;padding:12px 15px}.trois b{display:block;font:700 17px/1.3 Archivo,sans-serif;color:var(--teal2);margin-bottom:3px}
+.lab{display:block;font:700 19px/1.3 Archivo,sans-serif;margin:26px 0 8px}
+textarea{width:100%;min-height:120px;font:inherit;border:1px solid #a9babc;border-radius:10px;padding:12px;resize:vertical;background:#fff;color:var(--ink)}
+textarea::placeholder{color:#66787c}#evals{min-height:220px}
+.card ul,.card ol{margin:8px 0 0;padding-left:24px}.card li{margin:7px 0}.card ol.seances li{margin:0 0 6px}
+.regle{border:1px solid #e6b8ca;background:var(--magp);border-radius:12px;padding:12px 16px;margin:16px 0!important;max-width:none!important}
+.temps{counter-reset:t;display:grid;gap:26px;margin-top:22px}
+.temps>section{position:relative;padding-left:52px}.temps>section:before{counter-increment:t;content:counter(t);position:absolute;left:0;top:-3px;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font:700 18px/36px Archivo,sans-serif;text-align:center}
+.temps h3{margin:0 0 6px}.temps p{margin:0 0 10px}
+.dem{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 "Source Sans 3",system-ui,sans-serif;background:#f5f8f8;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 12px;max-height:400px;overflow:auto}
+.dem mark{background:#d9efec;color:var(--ink);border-radius:3px;padding:0 2px}.dem mark.manque{background:var(--amberp);color:#684800;font-weight:700}
+.ok{font-weight:700;color:var(--teal2);margin-left:10px}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.choix .btn{background:#fff;border:2px solid var(--line);color:var(--ink)}.choix .btn[aria-pressed=true]{border-color:var(--teal);background:#edf7f6;color:var(--teal2)}.temps a{color:var(--teal2);font-weight:700}
+.six{display:grid;grid-template-columns:210px minmax(0,1fr);margin:0;border-bottom:1px solid var(--line)}.six dt,.six dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}.six dt{font-weight:700;color:var(--teal2)}#perso{min-height:220px;margin-bottom:10px}
+.chemin{list-style:none!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px!important}.chemin li{margin:0!important;background:#f5faf9;border:1px solid var(--line);border-radius:12px;padding:12px 15px}.chemin span{display:block;margin-top:6px;color:var(--teal2);font-weight:700}
+.rel{list-style:none!important;padding:0!important}.rel li{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;margin:0!important}.rel .btn{flex:none;padding:7px 12px}
+details{border:1px solid var(--line);border-radius:12px;margin:18px 0 0;background:#fff}summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--teal2)}
+details>div{padding:0 18px 16px}details h4{font:700 17px/1.3 Archivo,sans-serif;margin:16px 0 4px}details p{margin:0 0 8px}
+.fic{border:1px solid #9fb0b3;border-radius:8px;padding:6px 18px 12px;background:#fdfefe}
+.cmd{display:flex;gap:12px;justify-content:space-between;margin:16px 0}
+body:not(.fin) .envoi-formateur,#papier{display:none}
+@media(max-width:700px){.trois,.chemin,.six{grid-template-columns:1fr}.six dd{border:0;padding-top:0}.seances{columns:1}.temps>section{padding-left:0}.temps>section:before{position:static;display:block;margin-bottom:8px}.rel li{align-items:flex-start;flex-direction:column;gap:6px}.pas button{flex-basis:44%}}
+@media print{.ecran,.envoi-formateur{display:none!important}#papier{display:block}#papier p{white-space:pre-wrap;overflow-wrap:anywhere}#papier h2{font-size:17px;margin:16px 0 4px}}
+</style></head><body><main class="page"><div class="ecran">
+<p class="retour"><a href="../index.html">← Formation enseignants</a></p>
+<header class="hero"><span class="brand">Atelier · 1 heure · en groupes</span>
 <h1>Évaluer pour faire apprendre</h1>
-<div class="obj"><h2>Objectif de l’atelier</h2><p>Savoir choisir quoi évaluer, à quel moment et comment, puis se servir des résultats pour faire progresser chaque élève.</p></div>
-<p class="lead"><strong>Pourquoi ?</strong> Un contrôle en fin de séquence dit si l’élève a appris, mais il arrive souvent trop tard pour l’aider. Une évaluation bien placée montre ce qui bloque quand vous pouvez encore agir.</p>
-<p class="identity"><strong>Votre point de départ :</strong> une séquence de 3e déjà écrite. Vous ne la réécrivez pas : vous décidez où, quand et comment y évaluer les élèves.</p>
-<div class="two but2"><div><h3>À la fin, vous saurez</h3><ul><li>choisir les 2 ou 3 apprentissages qui méritent d’être vérifiés ;</li><li>décider quand évaluer, et combien de fois, sans évaluer trop ;</li><li>rédiger une évaluation qui montre ce que chaque élève a compris ;</li><li>décider quoi faire des réponses dès la séance suivante.</li></ul></div>
-<div><h3>Votre groupe aura produit</h3><ul><li>un calendrier des évaluations de la séquence, avec vos raisons ;</li><li>une évaluation formative, pour aider les élèves pendant qu’ils apprennent ;</li><li>une évaluation de maîtrise, pour vérifier ce que chacun sait à la fin ;</li><li>vos décisions : ce que vous faites selon les résultats.</li></ul></div></div>
-<h3 class="dt">Le déroulement : 5 étapes, 1 heure</h3>
-<ol class="der"><li><b>1 · Démarrer<small>8 min</small></b><span>Choisir une séquence et les 2 ou 3 apprentissages à vérifier.</span></li><li><b>2 · Planifier<small>10 min</small></b><span>Placer les évaluations dans la séquence : à quelle séance, pendant combien de temps, pour décider quoi.</span></li><li><b>3 · Concevoir<small>20 min</small></b><span>Rédiger deux évaluations prêtes à donner aux élèves, avec la consigne et les critères.</span></li><li><b>4 · Exploiter<small>7 min</small></b><span>Décider ce que vous faites quand un tiers de la classe a compris, un tiers en partie et un tiers pas encore.</span></li><li><b>5 · Restituer<small>15 min</small></b><span>Présenter vos évaluations aux autres groupes en 2 minutes, puis retenir l’essentiel ensemble.</span></li></ol>
+<div class="obj"><b>Objectif de l’atelier</b><p>Savoir décider quoi évaluer et à quel moment, créer l’évaluation avec l’aide de l’IA, la vérifier, puis se servir des résultats pour faire progresser chaque élève.</p></div>
+<p class="lead"><strong>Pourquoi ?</strong> Un contrôle de fin de séquence arrive souvent trop tard pour aider l’élève. Et une IA rédige une évaluation en quelques secondes, sans savoir ce que vous voulez évaluer : cette décision reste la vôtre.</p>
+<p class="lead"><strong>Votre groupe repart avec</strong> deux évaluations prêtes à donner, pour une séquence de 3e déjà écrite.</p>
 </header>
-<nav class="nav" aria-label="Étapes de l'atelier"><a href="#demarrage">Démarrer</a><a href="#planifier">Planifier</a><a href="#concevoir">Concevoir</a><a href="#exploiter">Exploiter</a><a href="#restituer">Restituer</a><a href="bilan-evaluation.html" style="background:#0E6E6B;color:#fff" title="Diaporama de bilan à projeter">📽️ Bilan</a></nav>
-<section class="section" id="demarrage"><div class="card mission"><span class="kicker">Étape 1 · 8 minutes</span><h2>Comprendre l'enjeu et choisir votre séquence</h2>
-<p class="but"><strong>Objectif de l’étape : </strong>savoir exactement ce que vous allez vérifier : 2 ou 3 apprentissages importants de la séquence, écrits avec précision.</p>
-<p><strong>Ce que vous allez faire :</strong> en groupe de 3 ou 4, choisissez une séquence, ouvrez ses séances et repérez deux ou trois connaissances ou compétences importantes. Ne cherchez pas à réécrire les activités : votre travail porte sur <strong>la place et l'usage de l'évaluation</strong>.</p>
-<div class="timing"><div><strong>Diagnostique</strong><span>Avant ou au début : que savent déjà les élèves ?</span></div><div><strong>Formative</strong><span>Pendant : que comprennent-ils et que faut-il ajuster ?</span></div><div><strong>Sommative</strong><span>Après apprentissage : quel niveau de maîtrise est atteint ?</span></div></div>
-<p class="small">Une évaluation formative n'est pas nécessairement notée. Une même tâche peut avoir des usages différents selon ce que l'enseignant fait des réponses. Il n'est pas obligatoire de prévoir un contrôle sommatif à la fin de chaque séquence.</p>
-<h3>Choisissez une séquence (2 à 6)</h3><div class="choices" id="choices"></div>
-<div class="sourcebox" id="sessions" aria-live="polite">Sélectionnez une séquence pour accéder à ses séances.</div>
-<div class="field"><label for="group">Groupe et rapporteur</label><input id="group" data-save placeholder="Ex. Groupe 3 — rapporteur : …"></div>
-<div class="field"><label for="targets">Quels sont les 2 ou 3 apprentissages essentiels à vérifier ?</label><p class="hint">Écrivez des apprentissages précis : « expliquer le rôle d'un routeur » plutôt que « réussir l'activité réseau ». Vous pouvez citer une compétence ou connaissance du programme.</p><textarea id="targets" data-save placeholder="À la fin, chaque élève devrait être capable de…"></textarea></div>
-</div></section>
-<section class="section" id="planifier"><div class="card didactic"><span class="kicker">Étape 2 · 10 minutes</span><h2>Placez les évaluations dans la séquence</h2>
-<p class="but"><strong>Objectif de l’étape : </strong>décider à quels moments de la séquence une évaluation vous sera vraiment utile, et ce que vous ferez de chaque résultat.</p>
-<p><strong>Consigne :</strong> parcourez les séances et décidez des moments où une évaluation vous apportera une information utile. Ajoutez autant de lignes que nécessaire, sans multiplier les évaluations par principe. Indiquez une séance précise, une durée, une modalité et surtout <strong>ce que vous ferez des résultats</strong>.</p>
-<div class="example"><strong>Exemple, arrosage automatique :</strong> au début de la séance sur le seuil, un mini-questionnement individuel de 5 minutes révèle si les élèves distinguent la mesure d'humidité de la valeur de déclenchement. Les réponses servent à organiser une explication ciblée avant la programmation.</div>
-<div id="evals"></div>
-<div class="actions"><button type="button" class="btn secondary" id="add">+ Ajouter un temps d'évaluation</button></div>
-<p class="tot" id="total"></p>
-<div class="field"><label for="planwhy">Pourquoi avoir retenu ce nombre d'évaluations et ces moments ?</label><p class="hint">Quelles évaluations sont intégrées aux activités ? Lesquelles nécessitent un temps spécifique ? Quelle place laissez-vous aux apprentissages et aux reprises ?</p><textarea id="planwhy" data-save placeholder="Nous prévoyons … temps d'évaluation, car…"></textarea></div>
-</div></section>
-<section class="section" id="concevoir"><div class="card science"><span class="kicker">Étape 3 · 20 minutes</span><h2>Concevez deux évaluations réellement utilisables</h2>
-<p class="but"><strong>Objectif de l’étape : </strong>rédiger deux évaluations que vous pourriez donner demain : une pour aider pendant l’apprentissage, une pour vérifier la maîtrise.</p>
-<p>Ne vous contentez pas de nommer une modalité (« quiz », « exercice », « observation »). Rédigez la <strong>consigne exacte</strong> donnée aux élèves, les indices attendus et les critères de réussite. Chaque évaluation doit porter sur les apprentissages choisis à l'étape 1.</p>
-<h3>Évaluation A — Formative</h3><p class="hint">Elle sert à comprendre où en sont les élèves et à décider comment les aider à progresser. Elle peut être courte et intégrée à une séance.</p>
-<div class="field"><label for="fa_when">Quand ? Avec quelle durée ?</label><input id="fa_when" data-save placeholder="Séance … ; … minutes"></div>
-<div class="field"><label for="fa_task">Quelle consigne exacte donnerez-vous aux élèves ?</label><textarea id="fa_task" data-save placeholder="« À partir de…, expliquez / comparez / justifiez… »"></textarea></div>
-<div class="field"><label for="fa_criteria">Quelles réponses ou traces permettront de repérer la compréhension ?</label><textarea id="fa_criteria" data-save placeholder="Je chercherai… ; une erreur révélatrice serait…"></textarea></div>
-<div class="field"><label for="fa_action">Quels feedbacks et ajustements prévoyez-vous ?</label><textarea id="fa_action" data-save placeholder="Si les élèves confondent…, je proposerai… ; si la notion est maîtrisée…"></textarea></div>
-<h3>Évaluation B — Vérifier la maîtrise</h3><p class="hint">Proposez une tâche individuelle qui vérifie l'apprentissage, pas seulement le fonctionnement du prototype. Indiquez si vous lui donnez une fonction sommative et pourquoi.</p>
-<div class="field"><label for="su_when">Quand ? Quelle durée ? Sommative ou non ?</label><input id="su_when" data-save placeholder="Fin de séance … ; … minutes ; sommative car…"></div>
-<div class="field"><label for="su_task">Quelle consigne exacte donnerez-vous aux élèves ?</label><textarea id="su_task" data-save placeholder="Sur une situation nouvelle, chaque élève devra…"></textarea></div>
-<div class="field"><label for="su_criteria">Quels critères permettront de juger la maîtrise ?</label><textarea id="su_criteria" data-save placeholder="Critère 1 : … ; critère 2 : … ; critère 3 : …"></textarea></div>
-<div class="field"><label for="su_fair">Comment garantirez-vous une preuve individuelle et équitable ?</label><textarea id="su_fair" data-save placeholder="Travail individuel ; aides autorisées ; prise en compte des besoins…"></textarea></div>
-<div class="example"><strong>Point de vigilance :</strong> un objet qui fonctionne ne prouve pas à lui seul que chacun comprend son fonctionnement. Demandez une explication, un choix justifié, une correction d'erreur ou un transfert à un autre système.</div>
-</div></section>
-<section class="section" id="exploiter"><div class="card mirror"><span class="kicker">Étape 4 · 7 minutes</span><h2>Que ferez-vous des résultats ?</h2>
-<p class="but"><strong>Objectif de l’étape : </strong>transformer les réponses des élèves en décisions pour la séance suivante : qui aider, comment, et avec quel message.</p>
-<p><strong>Situation à discuter :</strong> après votre évaluation formative, un tiers des élèves maîtrise la notion, un tiers réussit partiellement et un tiers est encore en difficulté. Votre séance suivante commence demain.</p>
-<div class="field"><label for="responses">Quelles décisions pédagogiques prenez-vous ?</label><p class="hint">Précisez les groupes de besoins éventuels, la reprise ciblée, les aides graduées, les exercices de consolidation et les tâches d'approfondissement. Évitez « on réexplique à tout le monde » sans justification.</p><textarea id="responses" data-save placeholder="Pour les élèves qui…, nous… ; pour ceux qui…, nous…"></textarea></div>
-<div class="field"><label for="feedback">Quel feedback concret donneriez-vous à un élève ?</label><p class="hint">Le feedback doit informer sur ce qui est compris, ce qui manque et comment progresser. Donnez un exemple de phrase réellement adressée à un élève.</p><textarea id="feedback" data-save placeholder="« Tu as correctement identifié…, mais vérifie… ; essaie maintenant… »"></textarea></div>
-<div class="field"><label for="transfer">Comment vérifierez-vous la consolidation quelques semaines plus tard ?</label><p class="hint">Proposez une courte tâche de rappel ou une situation de transfert, sans nécessairement ajouter un nouveau contrôle noté.</p><textarea id="transfer" data-save placeholder="Trois semaines plus tard, dans une autre séquence, les élèves devront…"></textarea></div>
-</div></section>
-<section class="section" id="restituer"><div class="card mission"><span class="kicker">Étape 5 · 15 minutes : restitutions et bilan</span><h2>Présentez vos évaluations et défendez vos choix</h2>
-<p class="but"><strong>Objectif de l’étape : </strong>expliquer vos choix à des collègues, entendre les leurs, et repartir avec un changement précis pour vos classes.</p>
-<p><strong>Chaque groupe dispose de 2 minutes</strong> pour montrer ce qu'il a réellement conçu. Les questions des collègues sont regroupées à la fin. Les autres groupes doivent pouvoir comprendre votre stratégie sans avoir étudié votre séquence.</p>
-<ol><li><strong>20 s :</strong> la séquence et les apprentissages retenus.</li><li><strong>20 s :</strong> où vous avez placé les évaluations, combien et pourquoi.</li><li><strong>40 s :</strong> votre évaluation formative, sa consigne et l'usage des résultats.</li><li><strong>30 s :</strong> votre évaluation de maîtrise, sa consigne et ses critères.</li><li><strong>10 s :</strong> le choix pédagogique que vous jugez le plus important.</li></ol>
-<div class="field"><label for="defend">Pourquoi avons-nous construit nos évaluations de cette manière ?</label><p class="hint">Formulez 2 ou 3 arguments : lien avec les apprentissages, place dans la progression, observations attendues, feedback et faisabilité.</p><textarea id="defend" data-save placeholder="Nous avons choisi… parce que… ; les résultats permettront de…"></textarea></div>
-<div class="field"><label for="question">Quelle question souhaitez-vous poser aux autres groupes ?</label><textarea id="question" data-save placeholder="Auriez-vous évalué plus tôt ? Comment auriez-vous… ?"></textarea></div>
-<h3>Bilan collectif — cinq repères à retenir</h3>
-<ol><li><strong>Partir des apprentissages visés</strong>, pas du format du contrôle.</li><li><strong>Placer l'évaluation au moment utile</strong>, sans surcharger la séquence.</li><li><strong>Recueillir des preuves de compréhension individuelle</strong>, au-delà de la tâche réussie.</li><li><strong>Utiliser les résultats pour agir</strong> : feedback, régulation, différenciation.</li><li><strong>Vérifier la consolidation</strong> par un rappel ou un transfert différé.</li></ol>
-<div class="field"><label for="takeaway">Notre conclusion : qu'allons-nous changer dans notre façon d'évaluer ?</label><textarea id="takeaway" data-save placeholder="Désormais, nous veillerons à…"></textarea></div>
-<div class="actions"><button class="btn primary" type="button" id="export">↓ Télécharger le travail (JSON)</button><button class="btn secondary" type="button" id="print">🖨 Imprimer la fiche de restitution</button></div><div class="sourcebox" style="margin-top:18px;border-left:5px solid var(--teal);padding:18px"><h3>Déposer nos évaluations</h3><p>Une fois vos deux évaluations rédigées et votre stratégie justifiée, téléchargez votre travail au format JSON (ou imprimez-le en PDF), puis déposez le fichier dans l'espace de dépôt de la formation. Un seul dépôt par groupe suffit.</p><p><a class="btn primary" href="../../depot-formation.html?atelier=evaluation" target="_blank" rel="noopener" style="color:#fff">📤 Déposer nos évaluations ↗</a></p><p class="small">Dans le formulaire de dépôt : indiquez les membres du groupe, utilisez le code communiqué par le formateur et joignez le fichier téléchargé ci-dessus. La catégorie « Évaluer pour faire apprendre » sera présélectionnée.</p></div>
-<p class="small">Les réponses sont sauvegardées automatiquement dans le navigateur de cet appareil. Le fichier JSON permet de conserver l'intégralité du travail ; l'impression génère une fiche structurée. Aucune réponse n'est envoyée automatiquement à un serveur.</p><p class="status" id="status" role="status"></p>
-</div></section><footer class="footer">Formation enseignants de technologie · Évaluer pour faire apprendre · Atelier de 1 heure</footer></div><div id="printArea"></div></main>
-<script src="data.js?v=1"></script><script>
-(function(){'use strict';const $=id=>document.getElementById(id),KEY='techno_eval_v1_',seqs=window.PC.SEQ;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fields=['group','targets','planwhy','fa_when','fa_task','fa_criteria','fa_action','su_when','su_task','su_criteria','su_fair','responses','feedback','transfer','defend','question','takeaway'];
-let chosen=localStorage.getItem(KEY+'sequence')||'';
-if(!['2','3','4','5','6'].includes(chosen))chosen='';
-const focus={2:'Réseaux : architecture, communication, tests',3:'Programmation : algorithmes, conditions, erreurs',4:'Arrosage : mesures, seuils, automatisation',5:'Porte-courrier : cahier des charges, choix, validation',6:'Innovation : besoin, conception, prototype, tests'};
-$('choices').innerHTML=[2,3,4,5,6].map(n=>'<label><input type="radio" name="seq" value="'+n+'" '+(chosen==n?'checked':'')+'><strong>Séquence '+n+' · '+esc(seqs[n].t)+'</strong><small>'+esc(focus[n])+'</small></label>').join('');
-function show(){if(!chosen){$('sessions').textContent='Choisissez une séquence pour afficher les liens vers ses séances.';return}const s=seqs[chosen];$('sessions').innerHTML='<strong>Séquence '+chosen+' · '+esc(s.t)+'</strong><p>Ouvrez les séances pour identifier où une évaluation vous serait utile :</p><ol>'+s.s.map((x,i)=>'<li><a target="_blank" rel="noopener" href="../../'+encodeURI(x[2])+'">'+esc(x[0])+' ↗</a> <span class="small">('+esc(x[1])+')</span></li>').join('')+'</ol>'}
-document.querySelectorAll('input[name=seq]').forEach(x=>x.onchange=()=>{chosen=x.value;localStorage.setItem(KEY+'sequence',chosen);show()});show();
-fields.forEach(id=>{const e=$(id);e.value=localStorage.getItem(KEY+id)||'';e.addEventListener('input',()=>localStorage.setItem(KEY+id,e.value))});
-const blank=()=>({when:'',type:'Formative',duration:'5',mode:'',goal:'',action:''});
-let evals;try{evals=JSON.parse(localStorage.getItem(KEY+'evals')||'null')}catch(e){}if(!Array.isArray(evals))evals=[{when:'Début de séquence',type:'Diagnostique',duration:'5',mode:'Question individuelle',goal:'Identifier les prérequis',action:'Adapter le lancement'},{when:'Pendant la séquence',type:'Formative',duration:'10',mode:'Mini-défi argumenté',goal:'Repérer les obstacles',action:'Proposer une reprise ciblée'},{when:'Fin de séquence',type:'Sommative',duration:'20',mode:'Situation individuelle',goal:'Vérifier la maîtrise',action:'Faire un bilan et prévoir une consolidation'}];
-const labels={when:'Moment précis (séance)',type:'Fonction',duration:'Durée (min)',mode:'Modalité',goal:'Apprentissage / indice recherché',action:'Que faire des résultats ?'};
-function save(){localStorage.setItem(KEY+'evals',JSON.stringify(evals));$('total').textContent='Temps total prévu : '+evals.reduce((n,x)=>n+(Number(x.duration)||0),0)+' minutes, pour '+evals.length+' temps d’évaluation. Ce total est indicatif : une partie peut être intégrée aux activités.'}
-function render(){const root=$('evals');root.innerHTML=evals.map((x,i)=>'<div class="eval" data-i="'+i+'"><div class="actions" style="justify-content:space-between;align-items:center"><h3>Temps d’évaluation '+(i+1)+'</h3><button type="button" class="btn secondary remove" data-i="'+i+'">Retirer</button></div><div class="two">'+['when','type','duration','mode'].map(k=>'<div class="field"><label>'+labels[k]+'</label>'+(k==='type'?'<select data-k="type"><option'+(x.type==='Diagnostique'?' selected':'')+'>Diagnostique</option><option'+(x.type==='Formative'?' selected':'')+'>Formative</option><option'+(x.type==='Sommative'?' selected':'')+'>Sommative</option></select>':'<input data-k="'+k+'" '+(k==='duration'?'type="number" min="0" step="1"':'type="text"')+' value="'+esc(x[k])+'">')+'</div>').join('')+'</div>'+['goal','action'].map(k=>'<div class="field"><label>'+labels[k]+'</label><textarea data-k="'+k+'">'+esc(x[k])+'</textarea></div>').join('')+'</div>').join('');
-root.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>{evals[+e.closest('.eval').dataset.i][e.dataset.k]=e.value;save()}));
-root.querySelectorAll('.remove').forEach(b=>b.onclick=()=>{evals.splice(+b.dataset.i,1);render()});save()}
-$('add').onclick=()=>{evals.push(blank());render()};render();
-function getData(){return {atelier:'Évaluer pour faire apprendre',version:1,date:new Date().toISOString(),sequence:chosen?{numero:+chosen,titre:seqs[chosen].t}:null,evaluations:evals,reponses:Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]))}}
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='strategie-evaluation-technologie.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='Votre fichier JSON est prêt.'};
-const titles={group:'Groupe',targets:'Apprentissages visés',planwhy:'Justification du calendrier',fa_when:'Évaluation formative — moment',fa_task:'Évaluation formative — consigne',fa_criteria:'Évaluation formative — critères et erreurs',fa_action:'Évaluation formative — exploitation',su_when:'Évaluation de maîtrise — moment et fonction',su_task:'Évaluation de maîtrise — consigne',su_criteria:'Évaluation de maîtrise — critères',su_fair:'Évaluation de maîtrise — équité',responses:'Décisions après les résultats',feedback:'Exemple de feedback',transfer:'Vérification différée',defend:'Justification orale',question:'Question aux autres groupes',takeaway:'Bilan'};
-$('print').onclick=()=>{const d=getData();let h='<div class="print-sheet"><h1>Évaluer pour faire apprendre · Fiche de groupe</h1><p><strong>Séquence :</strong> '+esc(d.sequence?d.sequence.numero+' · '+d.sequence.titre:'Non sélectionnée')+'</p><h2>Planification des évaluations</h2>';d.evaluations.forEach((x,i)=>{h+='<section><h3>Temps '+(i+1)+' · '+esc(x.type)+' · '+esc(x.duration)+' min</h3><p><strong>Moment :</strong> '+esc(x.when)+' · <strong>Modalité :</strong> '+esc(x.mode)+'</p><p><strong>Objectif :</strong> '+esc(x.goal)+'</p><p><strong>Suite prévue :</strong> '+esc(x.action)+'</p></section>'});fields.forEach(id=>{h+='<section><h2>'+esc(titles[id])+'</h2><p>'+esc(d.reponses[id]||'Non renseigné')+'</p></section>'});$('printArea').innerHTML=h+'</div>';window.print();$('status').textContent='Fiche imprimable préparée.'};
+<nav class="pas" aria-label="Étapes de l’atelier">
+<button type="button">1 · Choisir<small>7 min</small></button><button type="button">2 · Placer<small>9 min</small></button><button type="button">3 · Créer avec l’IA<small>22 min</small></button><button type="button">4 · Exploiter<small>7 min</small></button><button type="button">5 · Partager<small>15 min</small></button></nav>
+
+<section class="etape card"><h2>Choisir ce que vous voulez évaluer</h2>
+<p class="but"><strong>Objectif de l’étape :</strong> partir du programme pour choisir deux ou trois connaissances ou compétences, avant d’ouvrir une IA.</p>
+<fieldset><legend>Votre séquence</legend><div class="seqs" id="seqs"></div></fieldset>
+<div id="seances" aria-live="polite"></div>
+<label class="lab" for="cibles">Quelles connaissances et compétences du programme voulez-vous évaluer ?</label>
+<p class="aide">Choisissez-en deux ou trois. Une compétence seule est trop large pour une évaluation : précisez ce que l’élève de 3e doit savoir ou savoir faire dans cette séquence.</p>
+<details class="neuf"><summary>Voir les neuf compétences du programme</summary><div><ol><li>Décrire les liens entre usages et évolutions technologiques des objets et des systèmes techniques</li><li>Décrire les interactions entre un objet ou un système technique, son environnement et les utilisateurs</li><li>Caractériser et choisir un objet ou un système technique selon différents critères</li><li>Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)</li><li>Identifier un dysfonctionnement d’un objet technique et y remédier</li><li>Comprendre et modifier un programme associé à une fonctionnalité d’un objet ou d’un système technique</li><li>Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences ou à la nécessité d’améliorations</li><li>Valider les solutions techniques par des simulations ou par des protocoles de tests</li><li>Concevoir, écrire, tester et mettre au point un programme</li></ol><p>Les repères de 3e et les connaissances de chaque compétence sont dans le <a href="https://www.education.gouv.fr/media/160767/download" target="_blank" rel="noopener">programme de technologie</a>.</p></div></details>
+<textarea id="cibles" data-k="cibles" placeholder="Par exemple, pour la compétence « Comprendre et modifier un programme » : l’élève explique le rôle du seuil, puis modifie la condition pour répondre à un nouveau besoin. Connaissance : l’instruction conditionnelle."></textarea>
+</section>
+
+<section class="etape card"><h2>Placer les évaluations dans la séquence</h2>
+<p class="but"><strong>Objectif de l’étape :</strong> retenir les seuls moments où une évaluation vous sera vraiment utile.</p>
+<div class="trois"><div><b>Avant : diagnostique</b>Que savent-ils déjà ?</div><div><b>Pendant : formative</b>Où en sont-ils, que faut-il ajuster ?</div><div><b>Après : sommative</b>Que maîtrise chacun ?</div></div>
+<h3>À discuter</h3>
+<ul><li>À quelle séance une évaluation formative aiderait-elle le plus vos élèves ?</li><li>Quand évaluer ce que chacun maîtrise ? Faut-il une note ?</li><li>Laquelle peut se glisser dans une activité déjà prévue ?</li></ul>
+<label class="lab" for="moments">À quels moments évaluer, et que ferez-vous des réponses ?</label>
+<textarea id="moments" data-k="moments" placeholder="Par exemple : séance 3, 5 minutes au début, pour voir si les élèves distinguent la mesure et le seuil. S’ils confondent, nous reprenons un exemple avant de programmer."></textarea>
+</section>
+
+<section class="etape card"><h2>Créer deux évaluations avec l’IA</h2>
+<p class="but"><strong>Objectif de l’étape :</strong> obtenir une évaluation formative et une évaluation de maîtrise, que vous avez vérifiées et corrigées vous-mêmes.</p>
+<div class="temps">
+<section><h3>Donnez-lui les bons documents</h3><p>Deux ou trois suffisent. Avec trop de documents, l’IA se disperse.</p>
+<ul><li><strong>La fiche élève de la séance concernée :</strong> elle montre ce que vos élèves ont vraiment fait. Ouvrez la séance, puis utilisez son bouton PDF, en bas de la page.</li><li><strong>Un extrait du <a href="https://www.education.gouv.fr/media/160767/download" target="_blank" rel="noopener">programme</a> :</strong> la compétence choisie, ses repères de 3e et ses connaissances. Pas le programme entier.</li><li><strong>Un modèle, si vous en avez un :</strong> une évaluation ou une grille dont la forme vous convient.</li></ul>
+<p class="regle"><strong>À ne pas donner :</strong> une copie, un nom ou une note d’élève, ni les pages d’un manuel protégé. Joignez seulement ce qui pourrait être publié.</p></section>
+<section><h3>Rédigez votre demande</h3>
+<div class="choix" role="group" aria-label="Votre façon de faire"><button type="button" class="btn" data-mode="prete">Partir de la demande préparée</button><button type="button" class="btn" data-mode="perso">Écrire la nôtre</button></div>
+<div id="m-prete"><p>Elle reprend vos réponses des étapes 1 et 2. Faites défiler le cadre pour la lire en entier. Une fois collée dans l’IA que votre établissement autorise, vous pouvez la modifier.</p>
+<div class="dem" id="demande" tabindex="0" role="region" aria-label="Demande à copier"></div>
+<button type="button" class="btn primary" data-copie="prete">Copier la demande</button><span class="ok" role="status"></span></div>
+<div id="m-perso"><p>Six éléments suffisent, dans cet ordre.</p>
+<dl class="six"><dt>1. Le contexte</dt><dd>La classe, la séquence, ce que les élèves ont déjà fait.</dd><dt>2. Les documents</dt><dd>« Appuie-toi uniquement sur les documents joints. »</dd><dt>3. Ce que vous évaluez</dt><dd>La compétence, et ce que l’élève de 3e doit savoir ou savoir faire.</dd><dt>4. La tâche</dt><dd>Une seule évaluation à la fois : à quel moment, combien de temps, seul ou non.</dd><dt>5. Le résultat attendu</dt><dd>La consigne, la réponse attendue, deux ou trois critères, les erreurs probables.</dd><dt>6. Les limites</dt><dd>Ce qu’elle ne doit pas faire, et ce qu’elle fait si une information manque.</dd></dl>
+<label class="lab" for="perso">Notre demande à l’IA</label>
+<textarea id="perso" data-k="perso" placeholder="Nous préparons une évaluation pour une classe de 3e. Les élèves viennent de…"></textarea>
+<button type="button" class="btn primary" data-copie="perso">Copier notre demande</button><span class="ok" role="status"></span></div></section>
+<section><h3>Faites-la avancer une étape à la fois</h3>
+<ol class="chemin"><li><b>Elle résume</b> ce qu’elle a compris.<span>Vous corrigez le malentendu avant qu’elle rédige.</span></li><li><b>Elle rédige la formative,</b> et rien d’autre.<span>Vous la vérifiez.</span></li><li><b>Elle rédige celle de maîtrise.</b><span>Vous la vérifiez.</span></li></ol>
+<p>Si elle s’éloigne du sujet :</p><ul class="rel" id="rappel"></ul></section>
+<section><h3>Vérifiez, puis faites corriger</h3><p>Faites d’abord l’évaluation vous-mêmes, comme un élève. Puis posez-vous ces cinq questions.</p>
+<ul><li><strong>Est-ce juste ?</strong> Les valeurs, le vocabulaire et surtout le corrigé.</li><li><strong>Est-ce bien ce que vous vouliez évaluer ?</strong> La connaissance ou la compétence choisie, déjà travaillée en classe.</li><li><strong>Un élève qui n’a pas compris peut-il réussir ?</strong> En devinant, en recopiant ou grâce au groupe.</li><li><strong>Est-ce au niveau de la 3e ?</strong> L’élève rédige, justifie ou construit lui-même un schéma.</li><li><strong>Est-ce faisable par tous dans le temps prévu ?</strong> Consigne claire, aides prévues, même exigence.</li></ul>
+<p>Dites ensuite à l’IA ce qui ne va pas. Trois exemples :</p><ul class="rel" id="relances"></ul></section>
+</div>
+<label class="lab" for="evals">Vos deux évaluations, prêtes à donner aux élèves</label>
+<textarea id="evals" data-k="evals" placeholder="Collez ici la version que vous gardez : la consigne exacte et les critères de réussite de chaque évaluation."></textarea>
+<label class="lab" for="change">Qu’avez-vous changé dans la proposition de l’IA, et pourquoi ?</label>
+<textarea id="change" data-k="change" placeholder="L’IA proposait… Nous avons préféré… parce que…"></textarea>
+<details><summary>Pas d’IA disponible ? Travaillez sur cette proposition</summary><div>
+<p>Ce que l’on veut évaluer : <strong>l’élève explique le rôle du seuil dans le programme d’arrosage automatique</strong> (séquence 4, compétence « Comprendre et modifier un programme »). Cet exemple a été écrit pour la formation, avec des défauts fréquents dans les réponses d’une IA.</p>
+<div class="fic"><h4>Évaluation formative, 10 minutes</h4><ol><li>Qu’est-ce qu’un capteur ?</li><li>Complète : si l’humidité est ……… au seuil, alors la pompe est ……… ; sinon, elle est ……… .</li><li>Le capteur d’humidité est-il un actionneur ? Oui / Non</li></ol>
+<h4>Évaluation de maîtrise, 20 minutes, en groupe</h4><ol><li>Réalisez le programme d’arrosage et vérifiez qu’il fonctionne.</li><li>L’indice d’humidité est de 62 % et le seuil de 50 %. Indiquez l’état de la pompe.</li></ol>
+<p><strong>Corrigé :</strong> la pompe est en marche, car 62 % est supérieur au seuil de 50 %.</p><p><strong>Critères :</strong> le programme fonctionne ; la réponse est claire.</p></div>
+<details><summary>Confronter votre analyse</summary><div>
+<ul><li><strong>Le corrigé est faux.</strong> À 62 %, la terre est plus humide que le seuil : la pompe est arrêtée.</li><li><strong>Deux questions sur trois ne portent pas sur le seuil.</strong> L’évaluation formative ne dira rien de l’obstacle.</li><li><strong>On peut réussir sans comprendre :</strong> une réponse sur deux au hasard, un texte à trous, un programme réalisé par le groupe.</li><li><strong>La situation est celle de la classe,</strong> avec le même seuil : on évalue la mémoire, pas la maîtrise.</li><li><strong>« Claire » ne s’observe pas.</strong> Un critère utile : « compare la mesure au seuil, puis en déduit l’état de la pompe ».</li></ul>
+<h4>Une version possible</h4>
+<p><strong>Formative, 5 minutes, seul.</strong> « L’indice d’humidité est de 62 % et le seuil de 50 %. La pompe est-elle en marche ? Explique en une ou deux phrases. On règle maintenant le seuil à 70 % : qu’est-ce qui change, et pourquoi ? » Un élève qui écrit que l’humidité passe à 70 % confond la mesure et le seuil.</p>
+<p><strong>Maîtrise, 15 minutes, seul.</strong> « Dans une serre, un ventilateur doit se mettre en marche quand il fait plus de 28 °C. a) Construis le logigramme de ce fonctionnement. b) Un camarade a écrit : si température &lt; 28, alors ventilateur en marche. Que se passe-t-il à 31 °C ? Explique son erreur et corrige-la. »</p></div></details></div></details>
+</section>
+
+<section class="etape card"><h2>Que ferez-vous des résultats ?</h2>
+<p class="but"><strong>Objectif de l’étape :</strong> transformer les réponses des élèves en décisions pour la séance suivante.</p>
+<p><strong>La situation :</strong> après votre évaluation formative, un tiers des élèves a compris, un tiers en partie, un tiers pas encore. La séance suivante est demain.</p>
+<h3>À discuter</h3>
+<ul><li>Que proposez-vous à chacun des trois groupes ?</li><li>Quelle phrase dites-vous à un élève pour qu’il sache ce qui est compris, ce qui manque et quoi essayer ?</li><li>Comment vérifierez-vous, quelques semaines plus tard, que c’est retenu ?</li></ul>
+<label class="lab" for="suite">Que faites-vous à la séance suivante ?</label>
+<textarea id="suite" data-k="suite" placeholder="Pour les élèves qui confondent…, nous… Pour ceux qui ont compris…, nous…"></textarea>
+<p>L’IA peut rédiger un exercice de reprise. C’est vous qui décidez pour qui, et pourquoi.</p>
+</section>
+
+<section class="etape card"><h2>Partager et retenir</h2>
+<p class="but"><strong>Objectif de l’étape :</strong> expliquer vos choix, entendre ceux des collègues, et repartir avec un changement précis pour vos classes.</p>
+<p><strong>Chaque groupe a 1 minute 30</strong> pour montrer une seule de ses évaluations :</p>
+<ol><li>la connaissance ou la compétence qu’elle évalue, et à quel moment ;</li><li>ce que l’IA proposait, ce que vous avez changé, et pourquoi ;</li><li>la question que vous posez aux autres groupes.</li></ol>
+<h3>À retenir</h3>
+<ol><li><strong>Partir d’une connaissance ou d’une compétence du programme,</strong> pas du format du contrôle.</li><li><strong>Évaluer au moment où cela peut encore servir.</strong></li><li><strong>Obtenir une preuve de chacun :</strong> un objet qui fonctionne ne dit pas ce que chaque élève a compris.</li><li><strong>L’IA propose, l’enseignant décide :</strong> plus votre intention est précise, plus sa proposition est utile, et elle reste à vérifier.</li><li><strong>Utiliser les réponses pour agir,</strong> puis vérifier plus tard ce qui est retenu.</li></ol>
+<label class="lab" for="demain">Qu’allons-nous changer dans notre façon d’évaluer ?</label>
+<textarea id="demain" data-k="demain" placeholder="Désormais, nous…"></textarea>
+<div class="actions"><button type="button" class="btn outline" id="imprimer">Imprimer notre fiche</button><a class="btn outline" href="bilan-ia.html">Diaporama du bilan</a></div>
+<details><summary>Pour le formateur</summary><div>
+<p><strong>À préparer :</strong> un ordinateur par groupe, une IA accessible sur chacun et, si possible, les fiches élèves déjà enregistrées en PDF. Sans connexion, l’étape 3 propose un exemple à analyser.</p>
+<p><strong>Étape 1.</strong> Demandez à chaque groupe : « Qu’est-ce que l’élève de 3e doit savoir ou savoir faire ? » La qualité de la demande à l’IA en dépend.</p>
+<p><strong>Étape 3.</strong> Commencez par une démonstration projetée de deux minutes : demandez d’abord « Fais-moi une évaluation sur l’arrosage automatique », puis collez la demande complète d’un groupe. Faites comparer. Rappelez ensuite que le corrigé se vérifie autant que les questions.</p>
+<p><strong>Étape 5.</strong> Huit groupes prennent 12 minutes ; il en reste 3 pour conclure. Le diaporama du bilan prend un quart d’heure de plus. Si le temps manque, projetez les diapositives 5, 8 et 12.</p></div></details>
+<details><summary>Sources</summary><div><ul class="resource-list"><li><a href="https://www.education.gouv.fr/cadre-d-usage-de-l-ia-en-education-450647" target="_blank" rel="noopener">Cadre d’usage de l’IA en éducation</a>, ministère de l’Éducation nationale</li><li><a href="https://www.cnil.fr/fr/enseignant-usage-systeme-ia" target="_blank" rel="noopener">Enseignant : comment utiliser un système d’IA</a>, CNIL</li><li><a href="https://www.education.gouv.fr/media/160767/download" target="_blank" rel="noopener">Programme de technologie du cycle 4</a>, BO n° 9 du 29 février 2024</li></ul></div></details>
+</section>
+<div class="cmd"><button type="button" class="btn outline" id="prec">← Étape précédente</button><button type="button" class="btn primary" id="suiv">Étape suivante →</button></div>
+</div><div id="papier"></div></main>
+<script>
+(function(){
+'use strict';
+var RACINE='../../',CLE='techno-eval-v2',st={};try{st=JSON.parse(localStorage.getItem(CLE)||'{}')||{}}catch(e){}
+function garder(){try{localStorage.setItem(CLE,JSON.stringify(st))}catch(e){}}
+function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* Séances : mêmes pages que l'accueil du site élève */
+var SEQ={
+2:['La circulation de l’information',[['Hub, switch, routeur et Wi-Fi','seq2-act1-p1'],['Jeu sans ordinateur : IP, routage, débit','seq2-act1-p2'],['IP, masque, paquets et routage','seq2-act1-p2bis'],['Configurer un réseau avec Filius','seq2-act1-p3'],['Lire une table et analyser le routage','seq2-act1-p4']]],
+3:['Programmer un objet',[['La micro:bit 1 : le dé','seq3-act1-p1'],['La micro:bit 2 : radio, algorithme, logigramme','seq3-act1-p2'],['L’IA qui reconnaît 1 : trois caméras','seq3-act2-p1'],['L’IA et le prompt','seq3-act2bis'],['L’IA qui reconnaît 2 : entraîner sa propre IA','seq3-act2-p2'],['L’IA qui reconnaît 3 : tester les limites','seq3-act2-p3'],['Jouer contre la machine 1 : je conçois','seq3-act3-p1'],['Jouer contre la machine 2 : je réalise et je teste','seq3-act3-p2']]],
+4:['L’arrosage automatique',[['De la plante aux données','seq4-act1'],['Calibrer le capteur','seq4-act2'],['Je conçois le programme','seq4-act3'],['Les opérateurs logiques','seq4-act4'],['Enregistrer les données','seq4-act5'],['Diagnostiquer et alerter','seq4-act6']]],
+5:['Porte-courrier augmenté',[['Un objet encore utile ?','seq5-act1'],['Avec quoi interagit-il ?','seq5-act2'],['Pourquoi l’existant pose-t-il problème ?','seq5-act3'],['Construire le cahier des charges','seq5-act4'],['Imaginer et choisir une solution','seq5-act5'],['Du croquis au modèle 3D','seq5-act6'],['Tester, améliorer et convaincre','seq5-act7']]],
+6:['J’invente, j’innove',[['Créer notre startup et observer la ville','seq6-act1'],['Persona et 5 Pourquoi','seq6-act2'],['Transformer un besoin en défi d’innovation','seq6-act3'],['Innovation ou déjà-vu ?','seq6-act4'],['Organiser le projet','seq6-act5'],['Décrire les usages avec SysML','seq6-act6'],['Construire le cahier des charges','seq6-act7'],['Prévoir le fonctionnement : l’algorigramme','seq6-act8'],['Choisir les solutions techniques','seq6-act9'],['Construire l’architecture du système','seq6-act10'],['Programmer, tester, corriger','seq6-act11'],['Du concept au croquis coté','seq6-act12'],['Modéliser la solution en 3D','seq6-act13'],['Valider et convaincre','seq6-act14']]]};
+$('#seqs').innerHTML=Object.keys(SEQ).map(function(n){return '<label><input type="radio" name="sequence" value="'+n+'"'+(st.seq===n?' checked':'')+'>'+n+' · '+SEQ[n][0]+'</label>'}).join('');
+function seances(){var s=SEQ[st.seq];$('#seances').innerHTML=s?'<h3>Ses séances, à parcourir</h3><ol class="seances">'+s[1].map(function(x){return '<li><a target="_blank" rel="noopener" href="'+RACINE+x[1]+'.html">'+x[0]+'</a></li>'}).join('')+'</ol>':''}
+/* La demande : m() entoure ce qui vient du groupe */
+function demande(m){
+ var s=SEQ[st.seq],v=function(k,vide){var t=(st[k]||'').trim();return m(t||vide,!t)};
+ return 'Tu aides un professeur de technologie à préparer deux évaluations pour ses élèves de 3e (programme français du cycle 4, BO du 29 février 2024).\n\n'+
+ 'CONTEXTE\nSéquence : '+m(s?s[0]:'[choisissez une séquence à l’étape 1]',!s)+(s?'\nSéances, dans l’ordre : '+s[1].map(function(x,i){return (i+1)+'. '+x[0]}).join(' ; '):'')+
+ '\n\nDOCUMENTS\nJe joins la fiche élève de la séance et un extrait du programme. Appuie-toi uniquement sur ces documents et sur ce message. S’il en manque un, dis-le-moi avant de commencer.'+
+ '\n\nCE QUE JE VEUX ÉVALUER\n'+v('cibles','[à compléter à l’étape 1]')+
+ '\n\nMOMENTS PRÉVUS ET USAGE DES RÉPONSES\n'+v('moments','[à compléter à l’étape 2]')+
+ '\n\nTRAVAILLE EN TROIS ÉTAPES. Arrête-toi après chacune et attends mon accord.\n1. Résume en cinq lignes au maximum ce que tu as compris, puis pose-moi trois questions au plus. Ne rédige encore aucune évaluation.\n2. Rédige seulement l’évaluation formative : courte, elle montre ce qui bloque pendant l’apprentissage.\n3. Rédige seulement l’évaluation de maîtrise : individuelle, sur une situation que les élèves n’ont pas travaillée en classe.\n\n'+
+ 'POUR CHAQUE ÉVALUATION, DONNE\n- la consigne exacte, telle que l’élève la lira ;\n- la réponse attendue ;\n- deux ou trois critères de réussite que l’on peut observer dans la copie ;\n- les erreurs probables, et ce que chacune révèle.\n\n'+
+ 'LIMITES\n- Un élève qui n’a pas compris ne doit pas pouvoir réussir en devinant ou en recopiant.\n- Demande au moins une réponse rédigée et justifiée.\n- Si un schéma est utile, l’élève le construit entièrement : pas de schéma à compléter.\n- Reste au niveau de la 3e et ne cite pas le programme de mémoire.\n- N’ajoute ni activité, ni cours, ni conseil que je n’ai pas demandé.\n- Signale ce dont tu n’es pas sûr.';
+}
+function montrer(){var O='\u0001',N='\u0002',F='\u0003';$('#demande').innerHTML=esc(demande(function(t,vide){return (vide?N:O)+t+F})).replace(/\u0001/g,'<mark>').replace(/\u0002/g,'<mark class="manque">').replace(/\u0003/g,'</mark>')}
+function copier(t,fait){
+ function secours(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();fait(ok)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){fait(true)},secours);else secours();
+}
+$$('[data-copie]').forEach(function(b){b.addEventListener('click',function(){var o=b.nextElementSibling,p=b.getAttribute('data-copie')==='perso',x=p?$('#perso').value.trim():demande(function(t){return t});if(!x){o.textContent='Écrivez d’abord votre demande.';return}copier(x,function(ok){o.textContent=ok?'Copié. Collez-la dans l’IA, avec vos documents.':'Sélectionnez le texte, puis copiez-le.'})})});
+function mode(){var p=st.mode==='perso';$('#m-perso').hidden=!p;$('#m-prete').hidden=p;$$('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-mode')==='perso')===p))})}
+$$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){st.mode=b.getAttribute('data-mode');garder();mode()})});
+function liste(id,T){$(id).innerHTML=T.map(function(r,i){return '<li><span>« '+r+' »</span><button type="button" class="btn outline" data-r="'+i+'" aria-label="Copier ce message">Copier</button></li>'}).join('');$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(b)copier(T[b.getAttribute('data-r')],function(ok){b.textContent=ok?'Copié':'À copier';setTimeout(function(){b.textContent='Copier'},1800)})})}
+liste('#rappel',['Tu t’éloignes de ma demande. Reprends uniquement la fiche élève jointe, et ne traite que l’étape en cours.']);
+liste('#relances',['Un élève peut réussir la question 2 en devinant. Transforme-la pour qu’il doive justifier sa réponse.','La situation ressemble trop à celle de la classe. Propose un autre objet technique, en évaluant la même compétence.','Le critère « réponse claire » est vague. Écris ce que je dois voir dans la copie pour accorder les points.']);
+$$('[data-k]').forEach(function(el){el.value=st[el.getAttribute('data-k')]||''});
+document.addEventListener('input',function(e){var k=e.target.getAttribute('data-k');if(k)st[k]=e.target.value;else if(e.target.name==='sequence'){st.seq=e.target.value;seances()}else return;garder();montrer()});
+var E=$$('.etape'),P=$$('.pas button'),cur=0;
+function voir(n,def){cur=Math.max(0,Math.min(E.length-1,n));E.forEach(function(x,i){x.classList.toggle('vu',i===cur)});P.forEach(function(x,i){if(i===cur)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});document.body.classList.toggle('fin',cur===E.length-1);$('#prec').style.visibility=cur?'visible':'hidden';$('#suiv').style.visibility=cur<E.length-1?'visible':'hidden';if(def)$('.pas').scrollIntoView({block:'start'})}
+P.forEach(function(b,i){b.addEventListener('click',function(){voir(i,true)})});
+$('#prec').addEventListener('click',function(){voir(cur-1,true)});$('#suiv').addEventListener('click',function(){voir(cur+1,true)});
+addEventListener('beforeprint',function(){var s=SEQ[st.seq];$('#papier').innerHTML='<h1>Évaluer pour faire apprendre</h1><p><strong>Séquence :</strong> '+(s?st.seq+' · '+s[0]:'non choisie')+'</p>'+$$('[data-k]').filter(function(el){return el.id!=='perso'||el.value.trim()}).map(function(el){return '<h2>'+esc($('label[for='+el.id+']').textContent)+'</h2><p>'+esc(el.value.trim()||'Non renseigné')+'</p>'}).join('')});
+$('#imprimer').addEventListener('click',function(){window.print()});
+seances();montrer();mode();voir(0,false);
 })();
-</script><script defer src="../envoi-formateur.js" data-activite="FORMATION — Évaluer pour faire apprendre · Nos évaluations"></script>
+</script>
+<script defer src="../envoi-formateur.js" data-activite="FORMATION — Évaluer pour faire apprendre · Nos évaluations"></script>
 </body></html>

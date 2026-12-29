@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr"><head><script src="../garde.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilan · Évaluer pour faire apprendre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14262b;--mut:#4f6166;--teal:#0e6e6b;--teal2:#0a5a58;--pale:#e2efee;--line:#cfdcdc;--mag:#b5164f}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#0a3f3e;color:var(--ink);font:34px/1.35 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,b.n,button,nav a{font-family:Archivo,system-ui,sans-serif}h1,h2{text-wrap:balance}
+#cadre{position:fixed;left:50%;top:0;width:1600px;height:900px;transform-origin:0 0;background:#f7fafa}
+.d{position:absolute;inset:0;padding:64px 90px 76px;display:none;flex-direction:column;justify-content:center;gap:32px}.d.on{display:flex}
+.d.plein{background:var(--teal2);color:#fff}
+h1{font-size:104px;line-height:1.05;letter-spacing:-.01em}h2{font-size:60px;line-height:1.12}
+.grande{font:600 52px/1.28 Archivo,sans-serif;max-width:1300px}
+.grande{text-wrap:balance}.et{visibility:hidden}.et.vu{visibility:visible}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:30px}.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.col{background:#fff;border:2px solid var(--line);border-radius:16px;padding:26px 32px 28px}.col h3{font-size:36px;line-height:1.2;color:var(--teal2);margin-bottom:12px}.col p+p{margin-top:12px}.col.fort{border-color:var(--teal);background:#edf7f6}.col ul{padding-left:34px}.col li{margin:9px 0}
+.mot{background:var(--teal2);color:#fff;border-radius:16px;padding:24px 34px;display:grid;grid-template-columns:430px 1fr;gap:36px;align-items:center}.mot b.n{font-size:38px;line-height:1.14}.mot small{display:block;font:400 26px "Source Sans 3",sans-serif;color:#cfe6e4;margin-top:6px}.mot p{font-size:33px;line-height:1.3}
+.bas{background:#fbefcf;border-radius:12px;padding:16px 26px}
+table{border-collapse:separate;border-spacing:0 12px;width:100%;font-size:32px}th{text-align:left;font:700 28px Archivo,sans-serif;color:var(--mut);padding:0 26px}td{background:#fff;padding:20px 26px;vertical-align:middle;line-height:1.26}td:first-child{border-radius:12px 0 0 12px;font-weight:700;color:var(--teal2)}td:last-child{border-radius:0 12px 12px 0;background:var(--pale)}
+.t3 td:first-child{width:510px}.t3 td:last-child{width:440px}.t5 td:first-child{width:330px}.t5 td{padding:17px 26px}
+.barre{display:grid;grid-template-columns:430px 1fr;gap:26px;align-items:center;margin:14px 0}.barre i{display:block;height:74px;border-radius:0 12px 12px 0;background:#9db4b5;color:#14262b;font:700 40px/74px Archivo,sans-serif;text-align:right;padding-right:22px}.barre.f i{background:var(--teal);color:#fff}
+.nb{font:700 96px/1 Archivo,sans-serif;color:var(--teal2);margin-bottom:10px}.nb.m{color:var(--mag)}
+ol.r{list-style:none;padding:0;display:grid;gap:20px;counter-reset:r}ol.r li{counter-increment:r;font:600 41px/1.25 Archivo,sans-serif;display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:baseline}ol.r li:before{content:counter(r);color:var(--teal);font-size:54px}
+.src{position:absolute;left:90px;bottom:24px;font-size:23px;color:var(--mut);max-width:1080px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#fff;border-top:4px solid var(--teal);padding:18px 24px 74px;font-size:19px;line-height:1.5;z-index:2}#notes p{max-width:100ch}#notes p+p{margin-top:8px}
+nav{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;align-items:center;z-index:3;background:#fffffff2;border:1px solid var(--line);border-radius:12px;padding:5px 8px;font:600 16px Archivo,sans-serif;opacity:.75}nav:hover,nav:focus-within{opacity:1}
+nav button,nav a{font:700 16px Archivo,sans-serif;min-width:44px;min-height:44px;border:0;border-radius:8px;background:none;color:var(--teal2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;text-decoration:none}nav button:hover,nav a:hover,nav button[aria-pressed=true]{background:var(--pale)}nav button:disabled{opacity:.35}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}#no{min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+@page{size:297mm 167mm;margin:0}
+@media print{html,body{height:auto;overflow:visible;background:#fff}nav,#notes{display:none!important}#cadre{position:static;transform:none!important;width:auto;height:auto;background:none}.d{display:flex!important;position:relative;inset:auto;width:1600px;height:900px;zoom:.7;break-after:page;background:#f7fafa;print-color-adjust:exact;-webkit-print-color-adjust:exact}.d:last-child{break-after:auto}.d *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.et{visibility:visible}}
+</style></head><body>
+<main id="cadre">
+<section class="d plein"><h1>Évaluer pour faire apprendre</h1><p class="grande">Ce que la didactique nous apprend, et ce que l’IA change</p>
+<template><p>Annoncez le fil : d’abord cinq idées solides sur l’évaluation, puis ce que l’IA y change. Un seul exemple sert partout, celui du seuil de l’arrosage automatique, pour que l’attention reste sur les idées.</p></template></section>
+
+<section class="d"><h2>Une évaluation est formative quand elle change la suite</h2>
+<p>La même question : « L’humidité est de 62 %, le seuil de 50 %. La pompe est-elle en marche ? »</p>
+<div class="deux"><div class="col et" data-k="1"><h3>Elle fait le point</h3><p>On note, on rend la copie, on passe à la séance suivante.</p></div><div class="col fort et" data-k="2"><h3>Elle fait apprendre</h3><p>Huit élèves se trompent. On reprend un exemple avec eux avant de programmer.</p></div></div>
+<div class="mot et" data-k="3"><div><b class="n">Évaluation formative</b><small>Black et Wiliam, 1998</small></div><p>Ce n’est pas un type d’exercice. C’est l’usage que l’on fait des réponses.</p></div>
+<template><p>À demander avant d’avancer : « Votre dernière interrogation a-t-elle changé votre séance suivante ? »</p><p>Black et Wiliam ont passé en revue environ 250 travaux. Pour eux, l’évaluation devient formative quand l’information recueillie sert réellement à adapter l’enseignement.</p></template></section>
+
+<section class="d"><h2>Réussir n’est pas encore comprendre</h2>
+<div class="deux"><div class="col et" data-k="1"><h3>L’élève a réussi</h3><p>Le programme fonctionne : la DEL s’allume quand la terre est sèche.</p><p>Il a peut-être suivi la fiche, ou son voisin.</p></div><div class="col fort et" data-k="2"><h3>L’élève a compris</h3><p>Il explique pourquoi la pompe s’arrête à 62 %.</p><p>Il prévoit ce qui change si l’on règle le seuil à 70 %.</p></div></div>
+<div class="mot et" data-k="3"><div><b class="n">Réussir et comprendre</b><small>Piaget, 1974</small></div><p>On peut réussir une action sans savoir dire pourquoi elle réussit. Expliquer et prévoir rendent la compréhension visible.</p></div>
+<template><p>C’est le piège propre à notre discipline : l’objet qui fonctionne donne l’impression que tout le groupe a compris.</p><p>Deux verbes à garder pour écrire une consigne : expliquer, prévoir. Ils demandent très peu de temps à l’élève et beaucoup d’informations nous reviennent.</p></template></section>
+
+<section class="d"><h2>On évalue ce que l’on a vraiment enseigné</h2>
+<table class="t3"><tr><th>Ce que vise le programme</th><th>Ce que l’élève a fait en classe</th><th>Ce qu’on lui demande</th></tr>
+<tr class="et" data-k="1"><td>Programmer un algorithme lié à une nouvelle fonctionnalité</td><td>Il écrit, puis teste l’algorithme de l’arrosage.</td><td><strong>Pas aligné.</strong> « Donne la définition d’un capteur. »</td></tr>
+<tr class="et" data-k="2"><td>Programmer un algorithme lié à une nouvelle fonctionnalité</td><td>Il écrit, puis teste l’algorithme de l’arrosage.</td><td><strong>Aligné.</strong> « Modifie-le pour que la pompe ne démarre pas la nuit. »</td></tr></table>
+<div class="mot et" data-k="3"><div><b class="n">Alignement pédagogique</b><small>Biggs, 1996</small></div><p>L’objectif, l’activité et l’évaluation demandent à l’élève la même opération : ici, programmer.</p></div>
+<template><p>Le repère de 3e cité figure sur la fiche élève de la séance 3 de la séquence 4.</p><p>Question utile à une équipe : « Quel verbe est dans le programme, et quel verbe est dans mon évaluation ? » Si les deux verbes diffèrent, l’évaluation porte sur autre chose.</p></template></section>
+
+<section class="d"><h2>Une erreur montre un raisonnement</h2>
+<table class="t3"><tr><th>Ce qu’écrit l’élève</th><th>Ce que cela révèle</th><th>Ce que l’on fait</th></tr>
+<tr class="et" data-k="1"><td>« La pompe marche, car 62 est plus grand que 50. »</td><td>Il compare deux nombres, sans revenir au besoin.</td><td>« La terre a-t-elle besoin d’eau ? »</td></tr>
+<tr class="et" data-k="2"><td>« Avec un seuil à 70 %, l’humidité passe à 70 %. »</td><td>Il confond la mesure et le réglage.</td><td>Faire varier l’une, puis l’autre.</td></tr>
+<tr class="et" data-k="3"><td>« Elle s’arrête, car le programme est terminé. »</td><td>Il ne voit pas que la mesure se répète.</td><td>Suivre deux tours de boucle à la main.</td></tr></table>
+<div class="mot et" data-k="4"><div><b class="n">L’erreur, un outil pour enseigner</b><small>Astolfi, 1997</small></div><p>L’erreur renseigne sur la façon de penser de l’élève. Une bonne question la fait apparaître.</p></div>
+<template><p>C’est l’idée la plus utile pour l’IA : si vous savez quelle erreur vous cherchez, vous savez quoi lui demander et vous repérez tout de suite une question inutile.</p><p>À faire chercher aux groupes : « Quelle erreur vos élèves feront-ils sur la notion que vous avez choisie ? »</p><p>Les trois réponses ont été écrites pour la formation.</p></template></section>
+
+<section class="d"><h2>Un retour utile répond à trois questions</h2>
+<div class="trois"><div class="col et" data-k="1"><h3>Où vais-je ?</h3><p>« Tu dois expliquer quand la pompe démarre. »</p></div><div class="col et" data-k="2"><h3>Où en suis-je ?</h3><p>« Tu as bien repéré la mesure. Tu la confonds encore avec le seuil. »</p></div><div class="col fort et" data-k="3"><h3>Que faire maintenant ?</h3><p>« Essaie avec 30 %, puis 60 %, et note l’état de la pompe. »</p></div></div>
+<p class="bas et" data-k="4"><strong>Et la note ?</strong> Dans une étude de 1988, le commentaire seul donnait de meilleurs résultats que la note, et que la note avec un commentaire.</p>
+<p class="src">Hattie et Timperley, 2007 · Butler, 1988</p>
+<template><p>La troisième question est celle que l’on oublie le plus souvent. « Revoir la leçon » n’y répond pas.</p><p>À propos de la note : l’étude de Butler porte sur l’intérêt et la réussite d’élèves plus jeunes que les nôtres, et les bons élèves notés gardaient leur intérêt. Elle ne dit pas de supprimer les notes. Elle invite à laisser d’abord l’élève travailler avec le commentaire, puis à noter plus tard.</p></template></section>
+
+<section class="d"><h2>Chercher dans sa mémoire fait apprendre</h2>
+<p>Ce que des étudiants retiennent d’un texte une semaine plus tard :</p>
+<div><div class="barre"><span>Ils l’ont relu plusieurs fois</span><i style="width:40%">40 %</i></div><div class="barre f et" data-k="1"><span>Ils l’ont lu, puis se sont testés trois fois</span><i style="width:61%">61 %</i></div></div>
+<div class="mot et" data-k="2"><div><b class="n">Effet du test</b><small>Roediger et Karpicke, 2006</small></div><p>Une question posée sans cahier ne mesure pas seulement la mémoire. Elle la renforce.</p></div>
+<p class="bas et" data-k="3"><strong>En classe :</strong> deux questions sans cahier au début de la séance, sur la semaine passée, puis sur le mois dernier. Sans note.</p>
+<template><p>Le plus surprenant : cinq minutes après, ce sont ceux qui ont relu qui réussissent le mieux. L’avantage du test n’apparaît qu’avec le temps. Relire donne donc une impression trompeuse de savoir.</p><p>Limite à dire : ce sont des étudiants qui apprennent des textes, pas des élèves de 3e qui programment. L’idée se transpose aux connaissances (vocabulaire, fonctions, principes), pas directement à la conception.</p></template></section>
+
+<section class="d"><h2>L’IA écrit vite. Elle ne connaît pas vos élèves.</h2>
+<div class="deux"><div class="col et" data-k="1"><h3>Ce qu’elle fait gagner</h3><ul><li>Changer la situation ou l’objet technique</li><li>Rédiger une première version du corrigé</li><li>Proposer plusieurs aides pour une question</li><li>Simplifier une consigne</li></ul></div><div class="col fort et" data-k="2"><h3>Ce que vous seuls savez</h3><ul><li>Ce que la classe a vraiment fait</li><li>Les erreurs que font vos élèves</li><li>Ce qui compte à ce moment de l’année</li><li>Si le corrigé est juste</li></ul></div></div>
+<div class="mot et" data-k="3"><div><b class="n">Le savoir didactique du professeur</b><small>Shulman, 1986</small></div><p>Savoir ce qui rend une notion difficile, et comment la rendre accessible. C’est ce savoir qui rend l’IA utile.</p></div>
+<template><p>Ce que dit la recherche : dans une étude de 2024 sur des questions à choix multiples en mathématiques, les modèles écrivaient des mauvaises réponses vraisemblables, mais anticipaient moins bien les vraies erreurs des élèves. Des travaux plus récents sont plus favorables : les outils progressent, la vérification reste nécessaire.</p><p>Conclusion à faire formuler : plus on connaît ses élèves, mieux on se sert de l’IA.</p></template></section>
+
+<section class="d"><h2>Cadrer l’IA pour qu’elle reste sur votre séquence</h2>
+<table class="t5"><tr class="et" data-k="1"><td>Le contexte</td><td>La classe, la séquence, ce que les élèves ont déjà fait.</td></tr><tr class="et" data-k="2"><td>Les documents</td><td>La fiche élève, l’extrait du programme, un modèle. Deux ou trois, pas plus.</td></tr><tr class="et" data-k="3"><td>L’objectif</td><td>La compétence, et l’erreur que vous voulez voir apparaître.</td></tr><tr class="et" data-k="4"><td>Le chemin</td><td>Elle résume, elle s’arrête, elle rédige une évaluation, elle s’arrête.</td></tr><tr class="et" data-k="5"><td>Les limites</td><td>Rien en dehors des documents. Elle signale ce qui manque.</td></tr></table>
+<p class="bas et" data-k="6"><strong>Jamais dans l’IA :</strong> un nom, une note ou une copie d’élève.</p>
+<template><p>Reliez à ce que les groupes viennent de vivre : « À quel moment l’IA est-elle sortie du sujet, et qu’est-ce qui l’a ramenée ? »</p><p>Le chemin est le repère le moins connu. Demander tout en une fois oblige à tout relire et à tout reprendre. Demander un résumé d’abord permet de corriger un malentendu avant la rédaction.</p><p>Le cadre d’usage du ministère autorise l’IA pour concevoir des évaluations, à condition de n’y mettre que des données publiables et de vérifier les réponses.</p></template></section>
+
+<section class="d"><h2>Trois demandes qui font progresser nos évaluations</h2>
+<table class="t3"><tr><th>Ce que vous demandez</th><th>Pourquoi c’est utile</th><th>Ce que vous vérifiez</th></tr>
+<tr class="et" data-k="1"><td>« Écris cinq réponses fausses, avec le raisonnement de l’élève. »</td><td>Préparer les questions et les reprises à partir des erreurs.</td><td>Vos élèves font-ils ces erreurs ?</td></tr>
+<tr class="et" data-k="2"><td>« Garde la même compétence, change d’objet technique. »</td><td>Évaluer la compréhension, puis la faire retrouver plus tard.</td><td>La difficulté est-elle la même ?</td></tr>
+<tr class="et" data-k="3"><td>« Garde la question, propose trois niveaux d’aide. »</td><td>Rendre la tâche accessible sans baisser l’exigence.</td><td>L’aide donne-t-elle la réponse ?</td></tr></table>
+<template><p>Chaque demande correspond à une idée vue plus tôt : l’erreur, la compréhension et le rappel, le retour qui fait avancer.</p><p>La première est la plus formatrice pour une équipe : comparez les erreurs inventées par l’IA à celles de vraies copies, sans jamais donner ces copies à l’IA.</p></template></section>
+
+<section class="d"><h2>Un travail réussi avec l’IA ne prouve pas que l’élève sait</h2>
+<p>Une étude avec près de 1 000 lycéens, en mathématiques. Résultats du groupe qui s’entraîne avec une IA de type ChatGPT, comparé au groupe sans IA :</p>
+<div class="deux"><div class="col et" data-k="1"><p class="nb">+ 48 %</p><p>pendant l’entraînement, avec l’IA</p></div><div class="col et" data-k="2"><p class="nb m">− 17 %</p><p>à l’examen, une fois l’IA retirée</p></div></div>
+<p class="bas et" data-k="3"><strong>Dans nos évaluations :</strong> une preuve produite en classe, un choix justifié, deux questions à l’oral sur ce que l’élève a rendu.</p>
+<p class="src">Bastani et collègues, revue PNAS, 2025</p>
+<template><p>La suite de l’étude est encourageante : avec une IA réglée pour donner des indices et non des réponses, la baisse disparaît presque. Ce n’est donc pas l’IA qui pose problème, mais ce qu’elle fait à la place de l’élève.</p><p>Les logiciels qui prétendent détecter un texte d’IA ne sont pas fiables : le cadre d’usage du ministère invite à les éviter et à mettre le raisonnement au premier plan.</p></template></section>
+
+<section class="d"><h2>À retenir</h2>
+<ol class="r"><li class="et" data-k="1">Une évaluation est formative si elle change ce que l’on fait ensuite.</li><li class="et" data-k="2">Demander d’expliquer ou de prévoir, pas seulement de réussir.</li><li class="et" data-k="3">Partir de l’erreur attendue pour écrire la question.</li><li class="et" data-k="4">Donner un retour, puis une nouvelle occasion d’essayer.</li><li class="et" data-k="5">Cadrer l’IA, vérifier son corrigé, et garder la décision et la note.</li></ol>
+<template><p>Pour le dernier point : le règlement européen sur l’IA classe à haut risque les systèmes qui évaluent les acquis des élèves. Préparer une évaluation avec une IA et lui confier la note sont deux choses très différentes.</p></template></section>
+
+<section class="d plein"><h1>Et votre prochaine évaluation ?</h1><p class="grande">Quelle erreur voulez-vous voir apparaître, et que ferez-vous quand vous la verrez ?</p>
+<template><p>Laissez une minute de silence, puis faites répondre deux ou trois personnes. Cette phrase complète la dernière case de l’atelier : « Qu’allons-nous changer dans notre façon d’évaluer ? »</p>
+<p><strong>Références.</strong> Black, P. et Wiliam, D. (1998), Inside the Black Box, Phi Delta Kappan. Piaget, J. (1974), Réussir et comprendre, PUF. Biggs, J. (1996), Enhancing teaching through constructive alignment, Higher Education. Astolfi, J.-P. (1997), L’erreur, un outil pour enseigner, ESF. Hattie, J. et Timperley, H. (2007), The Power of Feedback, Review of Educational Research. Butler, R. (1988), British Journal of Educational Psychology, 58. Roediger, H. et Karpicke, J. (2006), Test-Enhanced Learning, Psychological Science. Shulman, L. (1986), Those Who Understand, Educational Researcher. Feng et collègues (2024), Exploring Automated Distractor Generation, NAACL. Bastani, H. et collègues (2025), Generative AI without guardrails can harm learning, PNAS. Ministère de l’Éducation nationale (2025), Cadre d’usage de l’IA en éducation. Règlement (UE) 2024/1689, annexe III.</p></template></section>
+</main>
+<aside id="notes" aria-label="Notes du formateur" hidden></aside>
+<nav aria-label="Commandes du diaporama"><a href="index.html">Atelier</a><button id="av" aria-label="Revenir">←</button><span id="no"></span><button id="ap" aria-label="Avancer">→</button><button id="nt" aria-pressed="false">Notes</button><button id="pe">Plein écran</button><button id="im">Imprimer</button></nav>
+<script>
+{const $=s=>document.querySelector(s),cadre=$('#cadre'),S=[...document.querySelectorAll('.d')],fin=s=>Math.max(0,...[...s.querySelectorAll('.et')].map(n=>+n.dataset.k));
+let i=0,k=0;const h=/^#(\d+)$/.exec(location.hash);if(h)i=Math.min(S.length,Math.max(1,+h[1]))-1;
+function voir(){S.forEach((s,n)=>s.classList.toggle('on',n===i));S[i].querySelectorAll('.et').forEach(n=>n.classList.toggle('vu',+n.dataset.k<=k));$('#no').textContent=(i+1)+' / '+S.length;$('#av').disabled=!i&&!k;$('#ap').disabled=i===S.length-1&&k===fin(S[i]);$('#notes').replaceChildren(S[i].querySelector('template').content.cloneNode(true));try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+const av=()=>{if(k<fin(S[i]))k++;else if(i<S.length-1){i++;k=0}voir()},re=()=>{if(k)k--;else if(i){i--;k=fin(S[i])}voir()};
+function taille(){const n=$('#notes'),H=innerHeight-(n.hidden?0:Math.min(n.offsetHeight,innerHeight*.42)),z=Math.min(innerWidth/1600,H/900);cadre.style.transform=`translate(${-800*z}px,${(H-900*z)/2}px) scale(${z})`}
+const notes=()=>{const n=$('#notes');n.hidden=!n.hidden;$('#nt').setAttribute('aria-pressed',String(!n.hidden));taille()};
+$('#ap').onclick=()=>{av();taille()};$('#av').onclick=()=>{re();taille()};$('#nt').onclick=notes;$('#im').onclick=()=>print();$('#pe').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});$('#pe').blur()};
+cadre.onclick=()=>{av();taille()};addEventListener('resize',taille);
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const b=e.target.closest?.('nav');if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!b)){e.preventDefault();av();taille()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();re();taille()}else if(e.key==='n'||e.key==='N')notes();else if(e.key==='f'||e.key==='F')$('#pe').click()});
+voir();taille()}
+</script></body></html>
