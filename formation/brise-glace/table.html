@@ -29,13 +29,14 @@ button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline
 <header><b id="titre">Vous savez. Et vos élèves ?</b><span id="sous"></span><span class="sp"></span><span class="sec" id="sec"></span><button type="button" id="changer" hidden>Changer de table</button></header>
 <div class="coupure" id="coupure" role="alert" hidden>Connexion perdue. Nouvel essai en cours, votre texte est gardé.</div>
 <main id="m" aria-live="polite"></main>
-<script src="commun.js?v=5"></script>
+<script src="commun.js?v=6"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);},m=$('m'),esc=BG.esc;
   var moi=null,e=null,cle='',texteServeur='',sale=false,minuteur=0,fin=0,echecs=0,envoi=false;
-  try{moi=JSON.parse(sessionStorage.getItem('bg_table'));}catch(x){}
-  function garder(){try{sessionStorage.setItem('bg_table',JSON.stringify(moi));}catch(x){}}
+  var apercu=/[?&]apercu/.test(location.search);
+  if(!apercu)try{moi=JSON.parse(sessionStorage.getItem('bg_table'));}catch(x){}
+  function garder(){if(!apercu)try{sessionStorage.setItem('bg_table',JSON.stringify(moi));}catch(x){}}
   function met(h){m.innerHTML=BG.typo(h);}
 
   function accueil(){
@@ -46,11 +47,11 @@ button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline
   function attendre(t,s){met('<div class="attente"><h1>'+t+'</h1><p class="geste">'+s+'</p></div>');}
   function dessiner(){
     var d=BG.DEFIS[e.defi];
-    $('titre').textContent='Table '+moi.t;$('sous').textContent='';$('changer').hidden=false;
+    $('titre').textContent=apercu?'Écran d’une table':'Table '+moi.t;$('sous').textContent='';$('changer').hidden=apercu;
     if(e.phase==='chercher'){
       texteServeur=e.texte||'';sale=false;
       met('<h1>'+d.q+'</h1>'+(d.obj?'<p class="geste"><b>L’objectif</b> '+d.obj+'</p><p class="geste"><b>'+(d.lab||'En classe')+'</b> '+d.sit+'</p>':'<p class="geste">'+d.faire+'</p>')+(d.ex?'<p class="exemple"><b>Exemple avec un vélo</b> '+d.ex+'</p>':'')+'<p class="but">À écrire ensemble : '+d.but+'.</p><textarea id="txt" maxlength="200" aria-label="La réponse commune de votre table"></textarea><div class="bas"><button type="button" class="go" id="envoyer">Envoyer notre réponse</button><p class="etat" id="etat" role="status"></p></div>');
-      $('txt').value=texteServeur;$('txt').focus();if(texteServeur)dire('ok');
+      if(apercu){$('txt').disabled=$('envoyer').disabled=true;$('txt').placeholder='La table écrit ici sa réponse commune.';return;}$('txt').value=texteServeur;$('txt').focus();if(texteServeur)dire('ok');
     }else if(e.phase==='commun')attendre('Comparez les réponses.',d.comp);
     else if(e.phase==='accueil')attendre('Vous êtes connectés.','La séance va commencer.');
     else attendre('Regardez le grand écran.','La suite s’affichera ici toute seule.');
@@ -70,9 +71,10 @@ button:focus-visible,textarea:focus-visible{outline:4px solid var(--ink);outline
   $('changer').addEventListener('click',function(){moi=null;garder();cle='';lire();});
 
   function lire(){
-    return BG.api('bg_etat',moi?{p_table:moi.t,p_joueurs:moi.j}:{}).then(function(x){
+    return BG.api('bg_etat',moi&&!apercu?{p_table:moi.t,p_joueurs:moi.j}:{}).then(function(x){
       echecs=0;$('coupure').hidden=true;e=x;
       if(!e){if(cle!=='rien'){cle='rien';$('changer').hidden=true;$('sec').textContent='';attendre('En attente du formateur.','Le formateur doit d’abord ouvrir la séance. Laissez cette page ouverte : le choix de la table s’affichera tout seul.');}return;}
+      if(apercu)moi={t:1,j:4,s:e.id};
       if(moi&&(moi.s!==e.id||moi.t>e.tables)){moi=null;garder();}
       if(!moi){if(cle!=='accueil'+e.id+e.tables){cle='accueil'+e.id+e.tables;accueil();}return;}
       fin=e.reste===null?0:performance.now()+e.reste;

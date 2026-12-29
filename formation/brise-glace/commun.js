@@ -85,7 +85,7 @@ var BG=(function(){
      ex:'« Le pied pousse la pédale vers le bas. La manivelle transforme cette poussée en rotation. »',
      but:'« Elle tourne parce que… »',
      comp:'Cette question, la poseriez-vous telle quelle à vos élèves ?',
-     r:'Que se passe-t-il quand on appuie ?',
+     r:'Que se passe-t-il quand on appuie ?',cor:'Les dents sont en biais. Sortie des rainures, la pièce jaune glisse sur la pente, donc elle tourne.',
      schema:function(){return '<div class="etapes3d">'+etape(1,'1. Elle est coincée','Le bouton vert pousse la pièce jaune. Les rainures grises l’empêchent de tourner : elle avance tout droit.')+etape(2,'2. Elle sort des rainures','Poussée plus loin, elle n’est plus coincée. Elle peut maintenant tourner.')+etape(3,'3. Elle tourne','Le ressort la serre contre le bouton. Leurs dents sont en biais : elle glisse, et le repère noir descend.')+'</div>';},
      r2:'Pourquoi glisser sur une pente fait-il tourner ?',
      schema2:function(){return cartes([[equerre(1),'1. Prenez deux équerres','Posez-les pente contre pente sur la table.'],[equerre(2),'2. Appuyez sur celle du haut','Vous poussez vers le bas. Celle du bas part sur le côté.'],[equerre(3),'3. Enroulez la pente sur un tube','Sur un tube, partir sur le côté, c’est faire le tour : la pièce tourne.']]);},
@@ -94,7 +94,7 @@ var BG=(function(){
      schema4:cinematique,
      bilan3:'Un seul clic, trois liaisons. C’est ce changement qui fait marcher le stylo.',
      bilan:'On pousse tout droit. La pente change le sens du mouvement : la pièce jaune tourne.',
-     aide:'Faites l’expérience devant la salle avec deux équerres en carton : c’est ce qui parle le plus. La pièce jaune tourne un peu pendant l’appui, puis finit de tourner contre le bord des rainures quand on lâche. La toupie à piston utilise la même idée. Liaisons : le contact entre les dents est modélisé par une hélicoïdale, c’est une simplification. Ces symboles sont pour les professeurs : avec les élèves, on parle de translation et de rotation. Le ressort se déforme : il n’appartient à aucun groupe de pièces.'},
+     aide:'Elle tourne un peu pendant l’appui, puis finit de tourner contre le bord des rainures quand on lâche. Le contact entre les dents est représenté par une hélicoïdale : c’est une simplification.'},
     {c:'mag',court:'La connaissance',
      obj:'Choisir ce que vos élèves doivent retenir.',
      sit:'La panne est trouvée. Avant de ranger, chaque élève note une phrase dans son cahier.',
@@ -147,7 +147,7 @@ var BG=(function(){
     ['Ils ont fini. Ont-ils appris ?','Expertiser une séquence'],
     ['Quand évaluer, et pour quoi faire ?','Évaluer pour faire apprendre'],
     ['Quand ils réparent, qu’apprennent-ils ?','Réparer, est-ce apprendre ?'],
-    ['Comment construire une situation qui fait réfléchir ?','Concevoir une situation'],
+    ['Que demande le DNB 2027 à nos élèves ?','Évaluer aux exigences du DNB 2027'],
     ['Que doit faire l’élève lui-même, sans l’IA ?','L’IA en technologie']
   ];
 
@@ -161,28 +161,28 @@ var BG=(function(){
     function visibles(e,d){return (e.reponses||[]).filter(function(x){return x.d===d&&!x.m;}).sort(function(x,y){return x.t-y.t;});}
     function question(k){
       var d=DEFIS[k],n='Question '+k+' · ';
-      a({phase:'chercher',defi:k,q:k,pas:k,c:d.c,nom:n+'Travail de groupe',d:180,m:3,h:function(){return regle(d.q,[['L’objectif',d.obj],[d.lab||'En classe',d.sit],[local?'À trouver':'À écrire',d.but.charAt(0).toUpperCase()+d.but.slice(1)]]);}});
-      a({phase:'commun',defi:k,q:k,pas:k,c:d.c,nom:n+'Mise en commun',m:2,h:function(e){
+      a({phase:'chercher',defi:k,q:k,pas:k,c:d.c,nom:n+'Travail de groupe',note:'Passez de table en table. Demandez : « Pourquoi ce choix ? » Le bouton + 30 s donne un peu de temps.',d:180,m:3,h:function(){return regle(d.q,[['L’objectif',d.obj],[d.lab||'En classe',d.sit],[local?'À trouver':'À écrire',d.but.charAt(0).toUpperCase()+d.but.slice(1)]]);}});
+      a({phase:'commun',defi:k,q:k,pas:k,c:d.c,nom:n+'Mise en commun',note:'Donnez d’abord la parole à une table. Posez ensuite à toute la salle la question affichée en bas.',m:2,h:function(e){
         var l=visibles(e,k);
         return '<h2 class="big m4">'+d.q+'</h2>'+(l.length?idees(l):'<p class="sub">Chaque table donne sa réponse.</p>')+'<p class="retenir"><b>À toute la salle</b>'+d.comp+'</p>';}});
-      a({phase:'reponse',defi:k,q:k,pas:k,c:d.c+(d.schema2?' plein':''),nom:n+(d.schema2?'Correction':'Correction et bilan'),m:1,h:function(){return d.schema2?'<h2 class="big m3">'+d.r+'</h2>'+d.schema():'<h2 class="big m3">'+d.r+'</h2>'+d.schema()+'<p class="retenir"><b>Bilan</b>'+d.bilan+'</p>';}});
-      if(d.schema2)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Bilan',m:1,h:function(){return '<h2 class="big m3">'+d.r2+'</h2>'+d.schema2()+'<p class="retenir"><b>Bilan</b>'+d.bilan+'</p>';}});
-      if(d.schema3)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Les liaisons mécaniques',m:1,h:function(){return '<h2 class="big m3">'+d.r3+'</h2>'+d.schema3()+'<p class="retenir"><b>Pour les professeurs</b>'+d.bilan3+'</p>';}});
-      if(d.schema4)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Schéma cinématique',m:1,h:function(){return '<h2 class="big m3">Le schéma cinématique du stylo</h2><div class="large">'+d.schema4()+'</div>';}});
+      a({phase:'reponse',defi:k,q:k,pas:k,c:d.c+(d.schema2?' plein':''),nom:n+(d.schema2?'Correction':'Correction et bilan'),note:'Reliez la correction à deux réponses des tables, puis lisez le bilan.',m:1,h:function(){return d.schema2?'<h2 class="big m3">'+d.r+'</h2>'+d.schema():'<h2 class="big m3">'+d.r+'</h2>'+d.schema()+'<p class="retenir"><b>Bilan</b>'+d.bilan+'</p>';}});
+      if(d.schema2)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Bilan',note:'Faites l’expérience devant la salle avec deux équerres en carton.',m:1,h:function(){return '<h2 class="big m3">'+d.r2+'</h2>'+d.schema2()+'<p class="retenir"><b>Bilan</b>'+d.bilan+'</p>';}});
+      if(d.schema3)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Les liaisons mécaniques',note:'Facultatif, pour les professeurs. Avec les élèves, parlez de translation et de rotation.',m:1,h:function(){return '<h2 class="big m3">'+d.r3+'</h2>'+d.schema3()+'<p class="retenir"><b>Pour les professeurs</b>'+d.bilan3+'</p>';}});
+      if(d.schema4)a({phase:'reponse',defi:k,q:k,pas:k,c:d.c,nom:n+'Schéma cinématique',note:'Facultatif, pour les professeurs. Passez cette diapositive si le temps manque.',m:1,h:function(){return '<h2 class="big m3">Le schéma cinématique du stylo</h2><div class="large">'+d.schema4()+'</div>';}});
     }
-    a({phase:'accueil',defi:0,pas:0,c:'ink',nom:'Connexion',m:2,h:function(e){
+    a({phase:'accueil',defi:0,pas:0,c:'ink',nom:'Connexion',note:'Vérifiez que toutes les tables sont connectées avant de continuer.',m:2,h:function(e){
       if(local)return '<h2 class="big m2">Installez-vous par quatre.</h2><p class="sub">Sur chaque table : <em>un stylo rétractable</em>.</p>';
       var g='';for(var i=1;i<=e.tables;i++){var p=(e.presences||[]).some(function(x){return x.t===i;});g+='<span class="'+(p?'ok':'')+'"><b>Table '+i+'</b>'+(p?'connectée':'en attente')+'</span>';}
       return regle('Un ordinateur par table',[['1. Ouvrez','le site de formation, puis « Vous savez. Et vos élèves ? ».'],['2. Cliquez','sur « Rejoindre ma table », puis sur le numéro de votre table.']])+'<div class="tables">'+g+'</div>';}});
-    a({phase:'objectif',defi:0,pas:0,c:'ink',nom:'L’objectif',m:1,h:function(){return regle('Notre objectif : réfléchir ensemble à la façon dont vos élèves apprennent',[['Pourquoi ?','Savoir une chose ne suffit pas pour la faire apprendre.'],['Comment ?','Avec un simple stylo et cinq questions, travaillées en groupe.'],['À la fin','Nous aurons les questions qui vont nous guider pendant toute la formation.']]);}});
-    a({phase:'devinette',defi:0,pas:0,c:'ink',nom:'À votre table',d:60,m:1,h:function(){return '<p class="sub"><em>À votre table, stylo en main</em></p><h2 class="big m2">Qu’est-ce qui retient la pointe dehors quand on lâche le bouton ?</h2><p class="sub">Et pourquoi rentre-t-elle quand on appuie encore ?</p>';}});
-    a({phase:'stylo',defi:0,pas:0,c:'ink plein',nom:'Le stylo vu de l’intérieur',m:2,h:function(){return '<h2 class="big m4">Regardez bien la pièce jaune : que fait-elle ?</h2><iframe class="stylo3d" src="stylo-3d/index.html" title="Animation du stylo vu de l’intérieur"></iframe>';}});
+    a({phase:'objectif',defi:0,pas:0,c:'ink',nom:'L’objectif',note:'Dites le but en une phrase. Les ateliers viendront au bilan.',m:1,h:function(){return regle('Notre objectif : réfléchir ensemble à la façon dont vos élèves apprennent',[['Pourquoi ?','Savoir une chose ne suffit pas pour la faire apprendre.'],['Comment ?','Avec un simple stylo et cinq questions, travaillées en groupe.'],['À la fin','Nous aurons les questions qui vont nous guider pendant toute la formation.']]);}});
+    a({phase:'devinette',defi:0,pas:0,c:'ink',nom:'À votre table',note:'À l’oral, rien à écrire. Écoutez deux ou trois réponses sans corriger. Si une table répond « le ressort », gardez-la pour la question 4.',d:60,m:1,h:function(){return '<p class="sub"><em>À votre table, stylo en main</em></p><h2 class="big m2">Qu’est-ce qui retient la pointe dehors quand on lâche le bouton ?</h2><p class="sub">Et pourquoi rentre-t-elle quand on appuie encore ?</p>';}});
+    a({phase:'stylo',defi:0,pas:0,c:'ink plein',nom:'Le stylo vu de l’intérieur',note:'L’animation tourne en boucle. Demandez : « À quel moment la pièce jaune tourne-t-elle ? » Ne donnez pas encore la raison.',m:2,h:function(){return '<h2 class="big m4">Regardez bien la pièce jaune : que fait-elle ?</h2><iframe class="stylo3d" src="stylo-3d/index.html" title="Animation du stylo vu de l’intérieur"></iframe>';}});
     question(1);
-    a({phase:'stylo',defi:0,pas:1,c:'ink',nom:'Ce qu’il faut savoir',m:1,h:function(){return cartes([[coupe(true),'1er clic : la pointe sort','La pièce jaune tourne un peu et s’accroche. Elle retient la pointe dehors.'],[coupe(false),'2e clic : la pointe rentre','La pièce jaune tourne encore et se décroche. Le ressort ramène la pointe.']])+'<h2 class="big m3">Maintenant, vous le savez. <em>Comment le faire comprendre à vos élèves ?</em></h2>';}});
-    a({phase:'situation',defi:0,pas:1,c:'ink',nom:'La situation-problème',m:1,h:function(){return '<p class="sub"><em>La situation-problème posée à vos élèves</em></p><h2 class="big m2">Un stylo de la classe est en panne.</h2><p class="sub">On appuie : la pointe sort. On lâche : elle rentre aussitôt. Impossible d’écrire.</p><p class="trouver">D’où vient la panne, et peut-on réparer ce stylo ?</p>';}});
-    a({phase:'activite',defi:0,pas:1,c:'ink',nom:'Votre travail',m:1,h:function(){return regle('Vous préparez cette séance pour vos élèves',[['Le but','Vos élèves comprennent comment fonctionne le stylo pour trouver la panne.'],['La classe','Des groupes d’élèves, pendant une heure.'],['Le matériel','Par groupe : le stylo en panne, un stylo identique qui marche, des outils.'],['Votre travail','Quatre questions, les mêmes pour toutes les tables. Une réponse commune par table.']]);}});
+    a({phase:'stylo',defi:0,pas:1,c:'ink',nom:'Ce qu’il faut savoir',note:'Résumé rapide : la pièce jaune retient la pointe, le ressort la ramène.',m:1,h:function(){return cartes([[coupe(true),'1er clic : la pointe sort','La pièce jaune tourne un peu et s’accroche. Elle retient la pointe dehors.'],[coupe(false),'2e clic : la pointe rentre','La pièce jaune tourne encore et se décroche. Le ressort ramène la pointe.']])+'<h2 class="big m3">Maintenant, vous le savez. <em>Comment le faire comprendre à vos élèves ?</em></h2>';}});
+    a({phase:'situation',defi:0,pas:1,c:'ink',nom:'La situation-problème',note:'Lisez la situation. Faites remarquer que la pointe sort bien, mais qu’elle ne reste pas dehors.',m:1,h:function(){return '<p class="sub"><em>La situation-problème posée à vos élèves</em></p><h2 class="big m2">Un stylo de la classe est en panne.</h2><p class="sub">On appuie : la pointe sort. On lâche : elle rentre aussitôt. Impossible d’écrire.</p><p class="trouver">D’où vient la panne, et peut-on réparer ce stylo ?</p>';}});
+    a({phase:'activite',defi:0,pas:1,c:'ink',nom:'Votre travail',note:'Changement de rôle : les collègues ne cherchent plus la panne, ils préparent la séance.',m:1,h:function(){return regle('Vous préparez cette séance pour vos élèves',[['Le but','Vos élèves comprennent comment fonctionne le stylo pour trouver la panne.'],['La classe','Des groupes d’élèves, pendant une heure.'],['Le matériel','Par groupe : le stylo en panne, un stylo identique qui marche, des outils.'],['Votre travail','Quatre questions, les mêmes pour toutes les tables. Une réponse commune par table.']]);}});
     [2,3,4,5].forEach(question);
-    a({phase:'bilan',defi:0,pas:6,c:'ink',nom:'Bilan',m:2,h:function(){return '<h2 class="big m3">Les questions que nous allons nous poser ensemble</h2><div class="parcours">'+FORMATION.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('')+'</div><p class="sub">À votre table : <em>laquelle vous intéresse le plus ?</em></p>';}});
+    a({phase:'bilan',defi:0,pas:6,c:'ink',nom:'Bilan',note:'Reliez ces questions à ce que les tables viennent de dire. Laissez chaque table choisir celle qui l’intéresse le plus.',m:2,h:function(){return '<h2 class="big m3">Les questions que nous allons nous poser ensemble</h2><div class="parcours">'+FORMATION.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('')+'</div><p class="sub">À votre table : <em>laquelle vous intéresse le plus ?</em></p>';}});
     return S;
   }
   return {api:api,code:code,esc:esc,typo:typo,DEFIS:DEFIS,scenes:scenes};

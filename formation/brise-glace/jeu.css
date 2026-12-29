@@ -87,3 +87,7 @@
 .parcours div{background:#fff;color:#14262B;border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.1) calc(var(--u)*1.6)}
 .parcours b{display:block;font-weight:800;font-size:calc(var(--u)*2.5);line-height:1.15}.parcours span{font-weight:600;font-size:calc(var(--u)*1.9);color:#0A5A58}
 @media(max-width:700px){.idees,.parcours{grid-template-columns:1fr}}
+
+/* Aperçu dans la page du formateur */
+.apercu .g-ctl,.apercu #gSon,.apercu #gPlein,.apercu #gSeul{display:none!important}
+.apercu .g-pen{padding-bottom:calc(var(--u)*2)}

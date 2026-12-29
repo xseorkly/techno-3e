@@ -25,6 +25,11 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
 .pt{display:inline-block;width:11px;height:11px;border-radius:50%;background:#B5C2C4;margin-right:7px}.pt.ok{background:#148A5B}
 .vide{color:var(--muted);font-weight:400}.err{color:#A3134B;font-weight:700}.prep{margin:6px 0 0;padding-left:20px}
 @media(max-width:950px){.grille{grid-template-columns:1fr}}
+.cotes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:start}.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.tetec{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}.tetec h2{margin:0}.vues{display:flex;gap:8px}.vues [aria-pressed=true]{background:var(--ink);color:#fff}
+.apercu{position:relative;overflow:hidden;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:12px;background:var(--ink);margin-bottom:14px}.apercu iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none}
+.note{background:#FFF5D9;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-weight:600}
+@media(max-width:1050px){.cotes,.trois{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <header><h1>Administration : Vous savez. Et vos élèves ?</h1><span class="sp"></span><span id="tete"></span><span id="etatNet" class="err" role="alert"></span></header>
@@ -32,18 +37,19 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
 <section class="cartouche" id="porte" style="max-width:560px" hidden><h2>Code d’administration</h2><p>Ce code ouvre la page du formateur.</p><form id="fCode" style="display:flex;gap:10px;flex-wrap:wrap"><input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code d’administration" required><button class="b p">Entrer</button></form><p class="err" id="eCode" role="alert"></p></section>
 <div id="corps" hidden>
 <section class="cartouche" id="creer" style="margin-bottom:20px"><h2 id="creerT">Ouvrir une séance</h2><form id="fCreer" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label>Nombre de tables <input id="nb" type="number" min="1" max="10" value="6" required style="width:84px"></label><button class="b p" id="bCreer">Ouvrir la séance</button><button class="b" type="button" id="annuler" hidden>Annuler</button><span id="creerN"></span></form></section>
-<div class="grille" id="jeu" hidden>
-<div class="gauche">
-<section class="cartouche"><div class="act" id="act"></div><p class="puis" id="puis"></p><div class="cmd"><button class="b" id="prev" type="button">← Retour</button><button class="b p" id="next" type="button">Suivant →</button></div><div class="chr" id="chr"><output id="sec"></output><button class="b s" id="pause" type="button">Pause</button><button class="b s" id="plus" type="button">+ 30 s</button></div></section>
-<section class="cartouche"><h2>Écrans</h2><p style="margin:0 0 12px">Mettez votre ordinateur en mode « écran étendu » : la projection au vidéoprojecteur, cette page sur votre écran.</p><a class="b p" id="ouvrir" href="projection.html" target="bg_projection">Ouvrir la projection</a><h2 style="margin-top:20px">Après la séance</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="vieux" aria-label="Séance à télécharger"></select><button class="b" type="button" id="csv">Télécharger les réponses</button></div><p style="margin:16px 0 0"><button class="b s" type="button" id="nouvelle">Ouvrir une nouvelle séance</button></p></section>
-<section class="cartouche"><h2>À préparer</h2><ul class="prep"><li>Un ordinateur connecté par table.</li><li>Un stylo rétractable par table, qui se démonte.</li><li>Un numéro visible sur chaque table.</li></ul></section>
+<div id="jeu" hidden>
+<div class="cotes">
+<section class="cartouche"><div class="tetec"><h2>Ce que voient les stagiaires</h2><div class="vues" role="group" aria-label="Choix de l’écran"><button type="button" class="b s" data-vue="grand" aria-pressed="true">Grand écran</button><button type="button" class="b s" data-vue="table" aria-pressed="false">Ordinateur d’une table</button></div></div>
+<div class="apercu" id="apercu"><iframe id="vgrand" title="Aperçu du grand écran" tabindex="-1"></iframe><iframe id="vtable" title="Aperçu de l’ordinateur d’une table" tabindex="-1" hidden></iframe></div>
+<div class="cmd"><button class="b" id="prev" type="button">← Retour</button><button class="b p" id="next" type="button">Suivant →</button></div><div class="chr" id="chr"><output id="sec"></output><button class="b s" id="pause" type="button">Pause</button><button class="b s" id="plus" type="button">+ 30 s</button></div></section>
+<section class="cartouche"><h2>Votre côté formateur</h2><div class="act" id="act"></div><p class="puis" id="puis"></p><p class="note" id="note"></p><div class="ong" id="ong"></div><div class="att" id="att"></div><div class="def"><table><thead><tr><th>Table</th><th>Réponse</th><th></th></tr></thead><tbody id="lig"></tbody></table></div><p id="saut" style="margin:14px 0 0"><button class="b" type="button" id="sauter">Projeter cette question maintenant</button></p></section>
 </div>
-<section class="cartouche"><div class="ong" id="ong"></div><div class="att" id="att"></div><div class="def"><table><thead><tr><th>Table</th><th>Réponse</th><th></th></tr></thead><tbody id="lig"></tbody></table></div><p id="saut" style="margin:14px 0 0"><button class="b" type="button" id="sauter">Projeter cette question maintenant</button></p></section>
+<div class="trois"><section class="cartouche"><h2>Écrans</h2><p style="margin:0 0 12px">Mettez votre ordinateur en mode « écran étendu » : la projection au vidéoprojecteur, cette page sur votre écran.</p><a class="b p" id="ouvrir" href="projection.html" target="bg_projection">Ouvrir la projection</a></section><section class="cartouche"><h2>Après la séance</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="vieux" aria-label="Séance à télécharger"></select><button class="b" type="button" id="csv">Télécharger les réponses</button></div><p style="margin:16px 0 0"><button class="b s" type="button" id="nouvelle">Ouvrir une nouvelle séance</button></p></section><section class="cartouche"><h2>À préparer</h2><ul class="prep"><li>Un ordinateur connecté par table.</li><li>Un stylo rétractable par table, qui se démonte.</li><li>Un numéro visible sur chaque table.</li></ul></section></div>
 </div>
 <section class="cartouche" id="autres" style="margin-top:20px"><h2>Autres ateliers d’ouverture</h2><p style="margin:0 0 12px">Les anciens ateliers, gardés comme autres propositions. Ils n’apparaissent pas sur la page des stagiaires.</p><p style="margin:0 0 12px"><b>Le stylo tourne, version cartes</b> · 20 à 25 min · sans ordinateur, tables de 6. Chacun se présente en répondant à une carte tirée au sort : 16 questions, 2 jokers, pistes de relance.</p><a class="b" href="version-cartes.html">Ouvrir la version cartes</a><p style="margin:20px 0 12px"><b>Le stylo tourne, six questions</b> · 25 à 30 min · à projeter. Six questions courtes sur le stylo, puis on situe chacune en 5e, 4e ou 3e.</p><a class="b" href="six-questions.html" target="_blank" rel="noopener">Projeter les six questions</a></section>
 </div>
 </main>
-<script src="commun.js?v=5"></script>
+<script src="commun.js?v=6"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);},S=BG.scenes(false),D=BG.DEFIS,esc=BG.esc,code=BG.code(),e=null,vu=1,suivre=true,base=function(){return vu;},occupe=false,fin=0,vague=0,tourne=false,memo={};
@@ -56,15 +62,20 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
       .catch(function(x){if(x.code==='code')refuse('Ce code ne correspond pas. Vérifiez la saisie.');else $('etatNet').textContent='Connexion perdue. Nouvel essai…';});
   }
   function boucle(){tourne=true;lire().then(function(){if(code)setTimeout(boucle,1000);else tourne=false;});}
+  /* Aperçus : le vrai grand écran et le vrai ordinateur d'une table, en réduction */
+  function ouvrirVues(){['grand','table'].forEach(function(v){var f=$('v'+v);if(!f.src&&!f.hidden)f.src=(v==='grand'?'projection.html':'table.html')+'?apercu=1';});}
+  function taille(){var k=$('apercu').clientWidth/1280;['vgrand','vtable'].forEach(function(i){$(i).style.transform='scale('+k+')';});}
+  if(window.ResizeObserver)new ResizeObserver(taille).observe($('apercu'));else addEventListener('resize',taille);
+  document.querySelector('.vues').addEventListener('click',function(x){var b=x.target.closest('[data-vue]');if(!b)return;[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b);});$('vgrand').hidden=b.dataset.vue!=='grand';$('vtable').hidden=b.dataset.vue!=='table';ouvrirVues();});
   function dessiner(){
     var ouvert=!!e.id;$('jeu').hidden=!ouvert;if(!ouvert)$('creer').hidden=false;else if(!$('creer').dataset.force)$('creer').hidden=true;
     if(!ouvert){$('tete').textContent='';return;}
     var s=S[e.scene]||S[0],n=S[e.scene+1];if(suivre)vu=s.q===undefined?vu:s.q;
     var la=e.presences.filter(function(p){return p.la;});
     $('tete').textContent=la.length+' tables connectées sur '+e.tables;
-    $('act').textContent=s.nom;$('puis').textContent='Environ '+s.m+' min. '+(n?'Ensuite : '+n.nom:'Dernière diapositive');$('prev').disabled=!e.scene||occupe;$('next').disabled=!n||occupe;$('chr').style.visibility=s.d?'visible':'hidden';$('pause').textContent=e.pause?'Reprendre':'Pause';
+    $('act').textContent=s.nom;$('puis').textContent='Environ '+s.m+' min. '+(n?'Ensuite : '+n.nom:'Dernière diapositive');$('note').textContent=s.note||'';$('note').hidden=!s.note;ouvrirVues();$('prev').disabled=!e.scene||occupe;$('next').disabled=!n||occupe;$('chr').style.visibility=s.d?'visible':'hidden';$('pause').textContent=e.pause?'Reprendre':'Pause';
     met('ong',D.slice(1).map(function(d,i){return '<button type="button" class="b s" data-o="'+(i+1)+'" aria-pressed="'+(vu===i+1)+'">'+(i+1)+'. '+d.court+'</button>';}).join(''));
-    var d=D[vu];met('att',BG.typo((d.q?'<b>'+d.q+'</b>':'<b>'+d.court+'</b>')+(d.comp?'<p>À demander à la salle : '+d.comp+'</p>':'')+(d.r?'<p>Correction : '+d.r+'</p>':'')+(d.aide?'<p>À savoir : '+d.aide+'</p>':'')));
+    var d=D[vu];met('att',BG.typo((d.q?'<b>'+d.q+'</b>':'<b>'+d.court+'</b>')+(d.comp?'<p>À demander à la salle : '+d.comp+'</p>':'')+(d.r?'<p>Correction : '+(d.cor||d.r)+'</p>':'')+(d.aide?'<p>À savoir : '+d.aide+'</p>':'')));
     var h='';for(var t=1;t<=e.tables;t++){
       var p=e.presences.filter(function(x){return x.t===t;})[0],r=e.reponses.filter(function(x){return x.t===t&&x.d===base();})[0];
       h+='<tr'+''+'><td class="t"><i class="pt '+(p&&p.la?'ok':'')+'" title="'+(p&&p.la?'connectée':'non connectée')+'"></i>Table '+t+'</td><td class="x'+(r&&r.m?' m':'')+'">'+(r?esc(r.x):'<span class="vide">pas encore de réponse</span>')+'</td><td class="v">'+(r?'<button type="button" class="b s" data-m="'+t+'" data-e="'+(r.m?0:1)+'">'+(r.m?'Réafficher':'Masquer')+'</button>':'')+'</td></tr>';}
