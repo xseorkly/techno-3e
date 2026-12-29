@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr"><head><script src="../garde.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combien de points ? · Noter les nouvelles questions du DNB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Caveat:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../formation.css">
+<style>
+.page{max-width:1000px}
+.retour{margin:0 0 14px}.retour a{color:var(--teal2);font-weight:700}
+.obj{background:var(--teal2);color:#fff;border-radius:14px;padding:18px 22px;margin:18px 0;position:relative;z-index:1}
+.obj b{display:block;font:700 16px Archivo,sans-serif;color:#d5ebe9;margin-bottom:6px}
+.obj p{font:600 clamp(19px,2.5vw,24px)/1.35 Archivo,sans-serif;margin:0}
+.pas{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+.pas button{flex:1 1 150px;text-align:left;font:600 16px/1.3 "Source Sans 3",sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 13px;cursor:pointer}
+.pas small{display:block;color:var(--muted);font-weight:400}
+.pas button[aria-current=step]{background:var(--teal);border-color:var(--teal);color:#fff}.pas button[aria-current=step] small{color:#dcefed}
+.pas button:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.etape{display:none}.etape.vu{display:block}
+.card h2{font-size:27px;margin:4px 0 12px}.card h3{font-size:19px;margin:26px 0 8px}
+.but{background:var(--pale);border-radius:10px;padding:13px 17px;margin:0 0 16px;max-width:none!important}
+.sujet{border:1px solid #9fb0b3;border-radius:6px;padding:18px 22px;background:#fff;margin:16px 0}
+.sujet h3{margin:0 0 8px}.sujet ol{padding-left:22px;margin-bottom:0}.sujet li{margin:9px 0}
+.copies{display:grid;gap:18px;margin:18px 0}
+.copie{border:1px solid #c9d4e4;border-radius:6px;padding:16px 20px 18px 34px;background:linear-gradient(90deg,transparent 21px,#eeb4bf 21px,#eeb4bf 22px,transparent 22px),#fdfefe}
+.copie h3{margin:0 0 6px;font-size:18px}
+.copie .q{font:700 14px Archivo,sans-serif;color:var(--muted);margin:14px 0 2px}
+.copie .m{font:500 25px/1.25 Caveat,"Segoe Print","Bradley Hand",cursive;color:#1c3f8f;margin:0;max-width:none}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 6px;margin:8px 0}
+.bl{border:2px solid currentColor;border-radius:4px 7px 5px 8px;padding:5px 11px;text-align:center;line-height:1.15}
+.bl small{display:block;font-size:.84em;opacity:.85}
+.en{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:.86em}
+.en:after{content:"→";font-size:1.45em;line-height:.85}
+.copie .ch{font:500 24px Caveat,"Segoe Print","Bradley Hand",cursive;color:#1c3f8f}
+.copie .bl:nth-of-type(2n){transform:rotate(-.8deg)}.copie .bl:nth-of-type(3n){transform:rotate(.9deg)}
+.net{font-size:15.5px}.net .bl{border-color:var(--teal);background:#f5faf9;border-radius:8px;font-weight:700}.net .bl small{font-weight:400;opacity:1;color:var(--muted)}.net .en{color:var(--teal2)}
+table.notes{margin-top:12px}.notes td,.notes th{text-align:center}.notes td:first-child,.notes th:first-child{text-align:left;width:auto}
+.notes input{width:82px;max-width:100%;font:600 18px "Source Sans 3",sans-serif;text-align:center;padding:8px 4px;border:1px solid #a9babc;border-radius:8px}
+.ecart{font-weight:700;font-size:18px;color:var(--mag);white-space:nowrap}
+.bareme td:last-child,.bareme th:last-child{width:110px;text-align:center}.bareme td:first-child{width:auto}
+.bareme select{font:600 18px "Source Sans 3",sans-serif;padding:7px 8px;border:1px solid #a9babc;border-radius:8px;background:#fff;min-width:78px}
+body:not(.fin) .envoi-formateur{display:none}
+.tot{font:700 18px Archivo,sans-serif;color:var(--teal2)}
+.cas{border-top:1px solid var(--line);padding:18px 0 6px}.cas p{margin:0 0 10px}.cas b.t{font:700 18px/1.35 Archivo,sans-serif;display:block;margin-bottom:4px}
+.cas label{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}.cas label:has(input:checked){border-color:var(--teal);background:#edf7f6}
+.cas input{margin-right:8px;accent-color:var(--teal)}
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#fff}summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--teal2)}
+details>div{padding:0 18px 14px}
+textarea{width:100%;min-height:92px;font:inherit;border:1px solid #a9babc;border-radius:10px;padding:11px;resize:vertical;background:#fff}
+.lab{display:block;font-weight:700;margin:16px 0 5px}
+.grille{min-width:820px}.grille th:first-child,.grille td:first-child{width:120px}.grille td{font-size:15px;line-height:1.4}.grille td:first-child{font-size:16px}
+.choix{display:flex;gap:6px;margin-top:9px}.choix label{font-weight:700;font-size:14px;border:1px solid #a9babc;border-radius:8px;padding:5px 9px;cursor:pointer;background:#fff;white-space:nowrap}
+.choix input{position:absolute;opacity:0;width:1px;height:1px}.choix label{position:relative}.choix label:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}.choix label:has(input:focus-visible){outline:3px solid var(--mag);outline-offset:2px}
+.avap{background:var(--amberp);border-radius:10px;padding:12px 16px;font-size:18px;max-width:none!important}
+.suite{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
+.ret{padding-left:22px}.ret li{margin:11px 0}
+.lu td:first-child{width:auto}.lu td{font-size:16px}
+@media(max-width:640px){.copie{padding:14px 14px 16px 30px}.sujet{padding:14px 16px}.notes input{width:52px;padding:8px 2px}.notes td,.notes th{padding:7px 4px;font-size:14px}.pas button{flex-basis:44%}}
+@media print{.pas,.suite,.retour,.noprint{display:none!important}.etape{display:block}.copie,.sujet{break-inside:avoid}}
+</style></head><body><main class="page">
+<p class="retour"><a href="../index.html">← Formation enseignants</a></p>
+<header class="hero"><span class="brand">Activité · 35 minutes</span>
+<h1>Combien de points ?</h1>
+<div class="obj"><b>Objectif de l’activité</b><p>Savoir donner des points justes quand l’élève construit lui-même son schéma et rédige son explication.</p></div>
+<p class="lead"><strong>Pourquoi ?</strong> Un schéma à compléter se corrige en une minute : c’est juste ou faux. Sur une feuille blanche, deux élèves ne rendent jamais la même chose. Que vaut une chaîne inachevée ? Une belle phrase qui dit faux ? Une idée juste mal écrite ?</p>
+</header>
+
+<nav class="pas" aria-label="Étapes de l’activité">
+<button type="button">1 · Lire<small>5 min</small></button>
+<button type="button">2 · Noter<small>10 min</small></button>
+<button type="button">3 · S’accorder<small>10 min</small></button>
+<button type="button">4 · Transformer<small>5 min</small></button>
+<button type="button">5 · Retenir<small>5 min</small></button>
+</nav>
+
+<section class="etape card"><h2>La question posée aux élèves</h2>
+<p class="but"><strong>Ce que vous faites :</strong> lisez l’exercice, tracez rapidement votre schéma sur une feuille, puis repérez l’endroit où vos élèves hésiteront.</p>
+<div class="sujet"><h3>Le volet roulant solaire</h3>
+<p>Ce volet roulant n’est relié à aucune prise électrique. Un panneau solaire, fixé sur le coffre, charge une batterie. Un capteur de luminosité et une télécommande envoient des informations à une carte électronique. Selon ces informations, la carte commande un relais, qui laisse passer ou coupe le courant vers le moteur. Le moteur entraîne des engrenages, qui font tourner le tube sur lequel s’enroule le volet.</p>
+<ol><li>Relevez dans le texte les constituants qui appartiennent à la chaîne d’énergie.</li>
+<li>Représentez cette chaîne d’énergie par un schéma bloc. Indiquez la fonction de chaque constituant et la nature de l’énergie transmise.</li>
+<li>Un élève affirme : « Le capteur de luminosité fournit de l’énergie au volet quand il y a du soleil. » A-t-il raison ? Rédigez une réponse justifiée.</li></ol></div>
+<p><strong>Remarquez ce qui n’est pas donné :</strong> ni cases vides, ni liste de mots, ni nombre de blocs. C’est ce que demande le programme en 3e : l’élève <em>élabore</em> la chaîne d’énergie. La question 1 est l’étape accessible ; la question 2 vise le niveau de 3e.</p>
+<details><summary>Voir un schéma attendu</summary><div>
+<div class="ch net"><span class="en">lumineuse</span><span class="bl">Panneau solaire<small>alimenter</small></span><span class="en">électrique</span><span class="bl">Batterie<small>stocker</small></span><span class="en">électrique</span><span class="bl">Relais<small>distribuer</small></span><span class="en">électrique</span><span class="bl">Moteur<small>convertir</small></span><span class="en">mécanique</span><span class="bl">Engrenages et tube<small>transmettre</small></span><span class="en">mécanique</span><span>volet</span></div>
+<p class="small">Pour le panneau solaire, « convertir » est aussi juste : il transforme l’énergie lumineuse en énergie électrique. Le capteur, la télécommande et la carte appartiennent à la chaîne d’information.</p></div></details>
+</section>
+
+<section class="etape card"><h2>Trois copies, votre note</h2>
+<p class="but"><strong>Ce que vous faites :</strong> chacun note d’abord les trois copies seul, sur 5 points, sans barème. Comparez ensuite vos notes et cherchez d’où viennent les écarts.</p>
+<div class="copies">
+<article class="copie"><h3>Copie 1</h3>
+<p class="q">Question 1</p><p class="m">panneau solaire, batterie, relais, moteur, engrenages, tube</p>
+<p class="q">Question 2</p><div class="ch"><span class="bl">panneau solaire</span><span class="en"></span><span class="bl">batterie</span><span class="en"></span><span class="bl">moteur</span><span class="en"></span></div>
+<p class="q">Question 3</p><p class="m">Non. Il donne une information.</p></article>
+<article class="copie"><h3>Copie 2</h3>
+<p class="q">Question 1</p><p class="m">Les constituants qui appartiennent à la chaîne d’énergie sont : le panneau solaire, le capteur de luminosité, la batterie, la carte électronique, le relais, le moteur, les engrenages et le tube.</p>
+<p class="q">Question 2</p><div class="ch"><span class="en">lumineuse</span><span class="bl">Panneau solaire<small>alimenter</small></span><span class="en">électrique</span><span class="bl">Capteur<small>capter</small></span><span class="en">électrique</span><span class="bl">Batterie<small>stocker</small></span><span class="en">électrique</span><span class="bl">Carte<small>commander</small></span><span class="en">électrique</span><span class="bl">Relais<small>distribuer</small></span><span class="en">électrique</span><span class="bl">Moteur<small>convertir</small></span><span class="en">mécanique</span><span class="bl">Engrenages, tube<small>transmettre</small></span></div>
+<p class="q">Question 3</p><p class="m">Oui, cet élève a raison. Lorsque le soleil éclaire le capteur de luminosité, celui-ci transforme la lumière en électricité. Cette énergie est ensuite envoyée à la batterie, ce qui permet au volet de fonctionner.</p></article>
+<article class="copie"><h3>Copie 3</h3>
+<p class="q">Question 1</p><p class="m">paneau solaire baterie relais moteur engrenage tube</p>
+<p class="q">Question 2</p><div class="ch"><span class="en">lumière</span><span class="bl">paneau<small>alimenter</small></span><span class="en">électrique</span><span class="bl">baterie<small>stocker</small></span><span class="en">électrique</span><span class="bl">relais<small>distribuer</small></span><span class="en">électrique</span><span class="bl">moteur<small>convertir</small></span><span class="en">mécanique</span><span class="bl">engrenage + tube<small>transmettre</small></span><span class="en">mécanique</span><span>volet</span></div>
+<p class="q">Question 3</p><p class="m">Non il a pas raison. le capteur il donne pas énergie il dit seulement a la carte si il y a du soleil. C’est le paneau qui donne énergie a la baterie. Donc le capteur c’est dans la chaine d’information.</p></article>
+</div>
+<h3>Vos notes sur 5</h3>
+<div class="table-wrap"><table class="notes"><thead><tr><th>Copie</th><th>Collègue 1</th><th>Collègue 2</th><th>Collègue 3</th><th>Collègue 4</th><th>Écart</th></tr></thead><tbody id="notes"></tbody></table></div>
+<p class="small">L’écart est la différence entre la note la plus haute et la plus basse. Un grand écart n’est pas un problème : il montre où votre groupe a besoin d’une règle commune.</p>
+</section>
+
+<section class="etape card"><h2>Pour quoi donne-t-on les points ?</h2>
+<p class="but"><strong>Ce que vous faites :</strong> répartissez ensemble les 5 points, situez la langue des copies 2 et 3 sur la grille du DNB, puis tranchez les trois cas.</p>
+<div class="table-wrap"><table class="bareme"><thead><tr><th>Ce que l’on regarde</th><th>Nos points</th></tr></thead><tbody id="bareme"></tbody></table></div>
+<p class="tot" id="total" aria-live="polite"></p>
+<details><summary>Voir une répartition possible</summary><div><p>Repérer : 1 · Organiser : 1 · Fonctions et énergies : 1 · Expliquer : 1,5 · Langue : 0,5.</p><p class="small">La langue vaut 1 point sur 10 en technologie au DNB, soit 0,5 sur un exercice de 5 points. Au brevet, le barème est fixé par le sujet et ses corrigés ; celui-ci est une proposition de formation.</p></div></details>
+<h3>La langue : la grille du DNB</h3>
+<p>Dans chaque ligne, choisissez un palier pour la copie 2 et un pour la copie 3.</p>
+<div class="table-wrap"><table class="grille"><thead><tr><th></th><th>Très insuffisant</th><th>Insuffisant</th><th>Satisfaisant</th><th>Très satisfaisant</th></tr></thead><tbody id="grille"></tbody></table></div>
+<p class="small">Grille nationale, commune à toutes les disciplines (note de service du 11 septembre 2026).</p>
+<p><strong>Aucun texte ne dit combien de points vaut un palier.</strong> Chaque ligne donne une tendance ; c’est vous qui décidez ensuite des points.</p>
+<details><summary>Confronter vos paliers</summary><div><ul>
+<li><strong>Copie 2.</strong> Orthographe, syntaxe et organisation : très satisfaisant. Lexique : satisfaisant, car les mots sont techniques mais « énergie » est employé à tort pour le capteur. La tendance est nette : les points de langue sont acquis, même si l’explication est fausse.</li>
+<li><strong>Copie 3.</strong> Orthographe et syntaxe : insuffisant. Lexique et organisation : satisfaisant, car « capteur », « carte » et « chaîne d’information » sont bien employés, et « donc » conclut le raisonnement. Deux lignes tirent vers le bas, deux vers le haut : 0 et 0,5 se défendent.</li></ul></div></details>
+<h3>Trois cas à trancher</h3>
+<div id="cas"></div>
+<details><summary>Voir une lecture possible des trois copies</summary><div>
+<div class="table-wrap"><table class="lu"><thead><tr><th>Copie</th><th>Repérer /1</th><th>Organiser /1</th><th>Fonctions, énergies /1</th><th>Expliquer /1,5</th><th>Langue /0,5</th><th>Total</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>0,5</td><td>0</td><td>0,5</td><td>0,5</td><td><strong>2,5</strong></td></tr>
+<tr><td>2</td><td>0,5</td><td>0,5</td><td>0,5</td><td>0</td><td>0,5</td><td><strong>2</strong></td></tr>
+<tr><td>3</td><td>1</td><td>1</td><td>1</td><td>1,5</td><td>0 ou 0,5</td><td><strong>4,5 ou 5</strong></td></tr></tbody></table></div>
+<p><strong>Les copies 1 et 2 ont presque la même note, mais pas le même besoin.</strong> La première a compris et n’a pas fini : elle a besoin d’entraînement. La seconde confond énergie et information : elle a besoin de reprendre la notion.</p>
+<p class="small">Copie 1 : le peu qui est écrit est correct, mais il y a très peu de texte à juger. C’est une raison de demander une vraie rédaction dans la question 3.</p></div></details>
+</section>
+
+<section class="etape card"><h2>Une consigne à transformer</h2>
+<p class="but"><strong>Ce que vous faites :</strong> réécrivez cette consigne pour que l’élève construise tout le schéma, avec une première étape accessible à tous.</p>
+<p class="avap">« Complétez le schéma bloc : alimenter → stocker → distribuer → convertir. »</p>
+<label class="lab" for="consigne">Votre nouvelle consigne, et ce qui rapporte des points</label>
+<textarea id="consigne" data-k="consigne"></textarea>
+<details><summary>Voir un exemple</summary><div><p>« a) Relevez dans le texte les constituants de la chaîne d’énergie. b) Représentez cette chaîne par un schéma bloc, avec la fonction de chaque constituant et l’énergie transmise. »</p><p>Le a) permet à chacun de gagner des points. Le b) montre qui sait construire. Pour y préparer les élèves, on fournit un peu moins à chaque séance : un schéma à critiquer, des constituants en vrac à organiser, puis un texte seul.</p></div></details>
+</section>
+
+<section class="etape card"><h2>À retenir</h2>
+<p class="but"><strong>Ce que vous faites :</strong> chaque groupe annonce son plus grand écart de notes et la règle qui l’a réduit.</p>
+<ol class="ret"><li><strong>Une chaîne imparfaite vaut des points.</strong> Quelques constituants bien ordonnés montrent déjà un savoir.</li>
+<li><strong>Deux temps, deux niveaux.</strong> Repérer est accessible ; représenter est l’attendu de 3e.</li>
+<li><strong>La langue a ses propres points.</strong> On ne retire rien ailleurs pour une faute, et une belle phrase ne rachète pas une idée fausse.</li>
+<li><strong>Deux notes proches peuvent cacher deux besoins.</strong> C’est l’erreur, plus que le total, qui dit quoi retravailler.</li></ol>
+<label class="lab" for="change">Dans notre prochaine évaluation de 3e, nous changerons…</label>
+<textarea id="change" data-k="change"></textarea>
+<details><summary>Pour le formateur</summary><div>
+<p><strong>À préparer :</strong> des groupes de trois ou quatre, un ordinateur par groupe, une feuille blanche par personne. Les trois copies peuvent être imprimées.</p>
+<ul><li><strong>Étape 1.</strong> Demandez où les élèves hésiteront. Réponse fréquente : la carte électronique, qui commande mais ne transmet pas l’énergie du moteur.</li>
+<li><strong>Étape 2.</strong> Tenez au temps de notation individuelle : sans lui, le groupe s’aligne sur la première note annoncée.</li>
+<li><strong>Étape 3.</strong> C’est le cœur de l’activité. Demandez toujours : « Quelle preuve voyez-vous dans la copie ? » Si le temps manque, limitez la grille de langue à la copie 3</li>
+<li><strong>Étape 5.</strong> Relevez les règles des groupes au tableau. Cherchez ce qu’elles ont en commun.</li></ul>
+<p><strong>En 30 minutes :</strong> proposez l’étape 4 comme prolongement.</p></div></details>
+<details><summary>Sources</summary><div><ul>
+<li><a href="https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20de%20technologie%20du%20cycle%204-368016.pdf">Programme de technologie du cycle 4</a>, BO n° 9 du 29 février 2024</li>
+<li><a href="https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-technologie-serie-generale-n01-129676.pdf">Sujet de référence de technologie</a>, Éduscol</li>
+<li><a href="https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2623228N">Définition des épreuves du DNB à compter de 2027</a>, note de service</li>
+<li><a href="https://www.education.gouv.fr/bo/2026/Special4/MENE2623195N">Maîtrise de la langue aux examens, avec la grille</a>, note de service</li>
+<li><a href="../rencontre-inspection-generale/index.html">Rencontre avec l’inspecteur général</a>, compte rendu du 2 décembre 2026</li></ul>
+<p class="small">L’exercice et les trois copies ont été écrits pour cette formation.</p></div></details>
+</section>
+
+<div class="suite"><button type="button" class="btn outline" id="prec">← Étape précédente</button><button type="button" class="btn primary" id="suiv">Étape suivante →</button></div>
+<p class="small noprint">Vos réponses restent sur cet ordinateur tant que vous ne les envoyez pas. <button type="button" class="btn outline" id="vider">Effacer nos réponses</button></p>
+<footer class="footer">Fehmi KLABI · Formation des enseignants de technologie</footer>
+</main>
+<script>
+(function(){
+'use strict';
+var CLE='noter-dnb-v1',st={};try{st=JSON.parse(localStorage.getItem(CLE)||'{}')}catch(e){}
+function garder(){try{localStorage.setItem(CLE,JSON.stringify(st))}catch(e){}}
+function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
+function nb(v){v=parseFloat(String(v||'').replace(',','.'));return isFinite(v)?v:null}
+function fr(n){return String(Math.round(n*100)/100).replace('.',',')}
+$('#notes').innerHTML=[1,2,3].map(function(c){return '<tr><td>Copie '+c+'</td>'+[1,2,3,4].map(function(p){return '<td><input inputmode="decimal" data-k="n'+c+p+'" aria-label="Copie '+c+', note du collègue '+p+'"></td>'}).join('')+'<td class="ecart" id="e'+c+'">–</td></tr>'}).join('');
+var B=['Repérer les constituants (question 1)','Organiser les blocs dans le bon ordre (question 2)','Indiquer les fonctions et les énergies (question 2)','Expliquer et justifier (question 3)','Maîtriser la langue : orthographe, phrases, mots techniques, organisation'];
+$('#bareme').innerHTML=B.map(function(b,i){return '<tr><td>'+b+'</td><td><select data-k="b'+i+'" aria-label="Points pour : '+b+'"><option value="">–</option>'+[0,.5,1,1.5,2,2.5,3].map(function(v){return '<option value="'+v+'">'+fr(v)+'</option>'}).join('')+'</select></td></tr>'}).join('');
+var C=[
+['Copie 1 · Le schéma s’arrête au moteur','Il manque le relais, les engrenages, les fonctions et les énergies. Mais l’ordre est logique.',['Aucun point : la chaîne n’est pas complète','Une partie des points : ce qui est placé est bien ordonné','Tous les points d’organisation : l’idée est là'],'Une partie des points. Les démarches non abouties sont prises en compte au DNB, et l’inspection générale invite à sortir du « juste ou faux ». Donner tous les points effacerait la différence avec un schéma complet.'],
+['Copie 2 · La même erreur revient trois fois','Le capteur est placé dans la chaîne d’énergie à la question 1, au schéma, puis dans l’explication.',['On la sanctionne chaque fois','On la sanctionne une fois, puis on suit la logique de l’élève','On valorise surtout la qualité de la rédaction'],'Les deux premières réponses se défendent. L’important est de le décider avant de corriger. Dans la lecture proposée, chaque question vérifie un savoir différent : l’élève garde donc la moitié des points au schéma, mais aucun à l’explication, qui affirme le contraire du fonctionnement réel. La rédaction rapporte les points de langue, pas ceux de l’explication.'],
+['Copie 3 · L’idée est juste, la langue est fragile','L’élève explique bien le rôle du capteur, avec des fautes d’orthographe et de syntaxe.',['On retire des points à la question 3','On donne tous les points à la question 3 ; la langue se note à part','On ne tient pas compte de la langue'],'Tous les points à la question 3, et la langue notée à part. Sinon, la même faute coûte deux fois. Dans nos classes, où beaucoup d’élèves apprennent en français sans l’avoir pour langue maternelle, cette règle change vraiment les notes.']];
+$('#cas').innerHTML=C.map(function(c,i){return '<div class="cas question"><b class="t">'+c[0]+'</b><p>'+c[1]+'</p>'+c[2].map(function(r,j){return '<label><input type="radio" name="cas'+i+'" value="'+j+'" data-k="cas'+i+'">'+r+'</label>'}).join('')+'<details><summary>Confronter votre choix</summary><div><p>'+c[3]+'</p></div></details></div>'}).join('');
+var NIV=['Très insuffisant','Insuffisant','Satisfaisant','Très satisfaisant'],G=[
+['Orthographe','Erreurs très fréquentes, notamment sur des règles simples (accords sujet-verbe, accords dans le groupe nominal…).','Erreurs fréquentes ou répétées (accords, conjugaison, homophones…).','Erreurs ponctuelles, lexicales ou grammaticales, qui ne se répètent pas de façon systématique.','Orthographe lexicale et grammaticale maîtrisée ; erreurs isolées, sans caractère systématique.'],
+['Syntaxe','Syntaxe très défaillante : nombreuses phrases mal construites, incompréhensibles ou ponctuation inopérante.','Construction des phrases fragile : maladresses récurrentes, phrases parfois mal structurées.','Phrases globalement bien construites malgré quelques maladresses ponctuelles.','Phrases correctement construites, syntaxe maîtrisée, voire riche (subordination, coordination…).'],
+['Lexique','Le lexique, notamment celui de la discipline, est employé à mauvais escient ou très pauvre.','Le lexique, notamment celui de la discipline, est pauvre et parfois employé à mauvais escient.','Le lexique, notamment celui de la discipline, est globalement correct.','Le lexique, notamment celui de la discipline, est riche et correctement utilisé.'],
+['Organisation','Le propos n’est pas organisé.','Le propos est organisé de manière peu pertinente.','Le propos est organisé de manière globalement cohérente.','Le propos est organisé de manière cohérente, avec un fil conducteur perceptible et pertinent.']];
+$('#grille').innerHTML=G.map(function(g,i){return '<tr><td>'+g[0]+'</td>'+NIV.map(function(n,j){return '<td>'+g[j+1]+'<div class="choix">'+[2,3].map(function(c){return '<label><input type="radio" name="Langue, copie '+c+', '+g[0].toLowerCase()+'" value="'+(j+1)+'" data-k="g'+c+i+'" aria-label="'+n+'">Copie '+c+'</label>'}).join('')+'</div></td>'}).join('')+'</tr>'}).join('');
+function calc(){
+ [1,2,3].forEach(function(c){var v=[1,2,3,4].map(function(p){return nb(st['n'+c+p])}).filter(function(x){return x!==null});$('#e'+c).textContent=v.length>1?fr(Math.max.apply(0,v)-Math.min.apply(0,v))+(Math.max.apply(0,v)-Math.min.apply(0,v)>=2?' points':' point'):'–'});
+ var b=B.map(function(_,i){return nb(st['b'+i])}).filter(function(x){return x!==null}),t=b.reduce(function(a,x){return a+x},0);
+ $('#total').textContent=b.length?'Total : '+fr(t)+' sur 5'+(t>5?' : '+fr(t-5)+' de trop':t<5?' : encore '+fr(5-t)+' à placer':''):'';
+}
+function remplir(){$$('[data-k]').forEach(function(el){var k=el.getAttribute('data-k');if(el.type==='radio')el.checked=st[k]===el.value;else el.value=st[k]||''});calc()}
+document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k)return;st[k]=e.target.value;garder();calc()});
+var E=$$('.etape'),P=$$('.pas button'),cur=0;
+function voir(n,def){cur=Math.max(0,Math.min(E.length-1,n));E.forEach(function(x,i){x.classList.toggle('vu',i===cur)});P.forEach(function(x,i){if(i===cur)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});document.body.classList.toggle('fin',cur===E.length-1);$('#prec').style.visibility=cur?'visible':'hidden';$('#suiv').style.visibility=cur<E.length-1?'visible':'hidden';if(def)$('.pas').scrollIntoView({block:'start'})}
+P.forEach(function(b,i){b.addEventListener('click',function(){voir(i,true)})});
+$('#prec').addEventListener('click',function(){voir(cur-1,true)});$('#suiv').addEventListener('click',function(){voir(cur+1,true)});
+var arme=false;$('#vider').addEventListener('click',function(){var b=this;if(!arme){arme=true;b.textContent='Confirmer l’effacement';setTimeout(function(){arme=false;b.textContent='Effacer nos réponses'},4000);return}st={};garder();remplir();arme=false;b.textContent='Effacer nos réponses'});
+remplir();voir(0,false);
+})();
+</script>
+<script defer src="../envoi-formateur.js" data-activite="FORMATION — Combien de points ? · Noter les questions du DNB"></script>
+</body></html>
