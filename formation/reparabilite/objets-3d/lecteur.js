@@ -30,7 +30,9 @@ export function monter(hote,nom,C,mode){
   for(const [c,n,l] of C.chaines){const d=el('div','ch '+c+' n'+l.length,`<p>${n}</p>`);if(l.length){const r=el('div','rang');l.forEach((k,i)=>{if(i&&c!=='hs')r.append(el('i','','→'));const num=`<span data-n="${l.length>1&&c!=='hs'?i+1+'. ':''}">${BL[k].n}</span>`,b=el('div','bloc',cas?`<button type="button" class="t">${num}</button>`:num+'<small></small>');blocs[k]=b;
     if(cas){const t=el('textarea','case');t.rows=1;t.placeholder='À remplir';t.setAttribute('aria-label',`${TITRES[nom]} · ${c==='hs'?'Hors chaîne':n} · ${BL[k].n}`);t.value=lireS(CLE+k,'');cases[k]=t;b.append(t,el('em','m'));
       t.addEventListener('input',()=>{sel=null;garder(CLE+k,t.value);tailler(t);b.classList.toggle('plein',!!t.value.trim())});t.addEventListener('change',()=>reconnaitre(k));
-      b.append(el('small','lu'));t.addEventListener('focus',()=>{if(!appui)ouvrirCase(k)});b.addEventListener('click',e=>{if(onglet==='panne'||e.target!==t||(sel&&!range[sel]))clicBloc(k);else ouvrirCase(k)})}
+      b.append(el('small','lu'));t.addEventListener('focus',()=>{if(!appui)ouvrirCase(k)});b.addEventListener('click',e=>{if(onglet==='panne'){clicBloc(k);return}const nu=e.target===t;if(!nu&&!Object.keys(range).some(o=>OBJ[o].b.includes(k)))t.focus({preventScroll:true});
+      /* on attend la fin du clic avant de déplacer quoi que ce soit, puis on remet le curseur dans la case */
+      setTimeout(()=>{if(!nu||(sel&&!range[sel]))clicBloc(k);else ouvrirCase(k);curseur(k)})})}
     r.append(b)});d.append(r)}hote.append(d)}
   hote.append(el('div','pied','<span>Objet simplifié, sans marque. Faites glisser pour tourner.</span>'+(self.PIECES3D||/objets-3d\//.test(location.pathname)?'':`<a href="${new URL('index.html',ICI)}#${nom}" target="_blank" rel="noopener">Afficher seul, pour projeter</a>`)+(C.maquette?`<a href="${C.maquette}" target="_blank" rel="noopener">Maquette Claude 3D Builds ↗</a>`:'')));
   /* champ relevé par l'envoi au formateur : ce qui est jugé suspect ou hors de cause */
@@ -41,6 +43,7 @@ export function monter(hote,nom,C,mode){
   const fixe=(k,f)=>{const y=blocs[k].getBoundingClientRect().top;f();const d=blocs[k].getBoundingClientRect().top-y;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})};
   const apresAppui=f=>appui?setTimeout(()=>apresAppui(f),40):f();
   const ouvrirCase=k=>{if(onglet!=='objet')return;fixe(k,()=>{ouverte=k;aider()});montrerAide()};
+  const curseur=k=>{const t=cases[k];if(document.activeElement===t)t.setSelectionRange(t.selectionStart,t.selectionEnd)};
   const aide=el('div','aide');aide.hidden=true;
   function aider(msg){aide.hidden=!ouverte||onglet!=='objet';if(aide.hidden)return;const zone=blocs[ouverte].closest('.ch');if(aide.parentNode!==zone)zone.append(aide);
     const l=Object.keys(OBJ).filter(o=>!range[o]);for(const k in blocs)blocs[k].classList.toggle('active',k===ouverte);
@@ -97,7 +100,7 @@ export function monter(hote,nom,C,mode){
   function clicBloc(k){
     if(onglet==='panne'){casse=k;test=null;horloge=-1;ouvert=true;change(0);maj();return}
     if(onglet!=='objet')return;
-    if(sel&&!range[sel]){ranger(sel,k);cases[k].focus({preventScroll:true});return}
+    if(sel&&!range[sel]){ranger(sel,k);const t=cases[k];t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length);return}
     const d=Object.keys(range).filter(o=>OBJ[o].b.includes(k));sel=null;const m=d.map(o=>`<p><b>${OBJ[o].n}.</b> ${OBJ[o].d}</p>`).join('');fixe(k,()=>{ouverte=k;maj(m);aider(m)});if(!m)cases[k].focus({preventScroll:true});montrerAide()
   }
   function suite(){const reste=Object.keys(OBJ).filter(x=>!range[x]);return reste.length?`<p>${nbR()} sur ${tot}.${reste.length===1?' Il reste : '+OBJ[reste[0]].n[0].toLowerCase()+OBJ[reste[0]].n.slice(1)+'.':''}</p>`:`<p><b>Tout est rangé.</b> ${C.fin}</p>`}
