@@ -556,6 +556,7 @@ table.routage th{background:var(--teal-pale);color:var(--teal);font-family:"Arch
 @media print{.pager{display:none!important}}
 </style>
 
+<script defer src="assets/oeil-mdp.js"></script>
 </head>
 <body>
 
@@ -1087,7 +1088,7 @@ var champsId=["nom","prenom","classe","groupe","role","date"];
 var etat=document.getElementById("etat"), alerte=document.getElementById("alerte");
 function el(id){return document.getElementById(id)}
 function tous(sel){return Array.prototype.slice.call(document.querySelectorAll(sel))}
-function controles(){return tous("input[id],textarea[id],select[id]")}
+function controles(){return tous("input[id]:not(#corr-mdp):not(#eval-mdp),textarea[id],select[id]")}
 function sauver(){var d={};controles().forEach(function(c){if(c.type==="checkbox"||c.type==="radio")d[c.id]=!!c.checked;else d[c.id]=c.value});try{localStorage.setItem(CLE,JSON.stringify(d))}catch(e){}}
 function restaurer(){try{var d=JSON.parse(localStorage.getItem(CLE)||"{}");controles().forEach(function(c){if(!(c.id in d))return;if(c.type==="checkbox"||c.type==="radio")c.checked=!!d[c.id];else c.value=d[c.id]});if(Object.keys(d).length)etat.textContent="Réponses retrouvées sur cet appareil."}catch(e){}}
 function grandir(z){if(z&&z.tagName==="TEXTAREA"){z.style.height="auto";z.style.height=(z.scrollHeight+4)+"px"}}

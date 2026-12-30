@@ -136,7 +136,7 @@
         try{
           var sections=JSON.parse(decode64(cfg.coffre));
           cible.innerHTML=sections.map(function(s){return '<section class="corr-section"><h3>'+s[0]+'</h3>'+rendreLignes(s[1])+'</section>';}).join('');
-          cible.hidden=false; zone.classList.add('ouverte');
+          cible.hidden=false; zone.classList.add('ouverte'); inp.value='';
           ajouterBoutonImpression(zone,cible);
           cible.scrollIntoView({behavior:'smooth',block:'nearest'});
         }catch(e){ refus.textContent='Impossible de charger la correction.'; refus.hidden=false; }

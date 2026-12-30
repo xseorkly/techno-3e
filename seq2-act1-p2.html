@@ -404,6 +404,7 @@ table.routage th{background:var(--teal-pale);color:var(--teal);font-family:"Arch
 #bilan .qcm label{display:flex;gap:10px;align-items:flex-start;margin:7px 0;cursor:pointer}#bilan .qcm .lt{font-weight:700;min-width:1.2em}
 @media print{.docsprof{display:none}}
 </style>
+<script defer src="assets/oeil-mdp.js"></script>
 </head>
 <body>
 
@@ -663,7 +664,7 @@ document.getElementById("navfiches").addEventListener("change", function(){
 var FICHE={id:"seq2-act1-p2",ref:"Seq2-Act1-P2",sequence:2,activite:1,titre:"Le réseau postal de la classe — adresse IP, routage et débit"};
 var CLE="fiche-techno:"+FICHE.id, etat=document.getElementById("etat"), alerte=document.getElementById("alerte");
 function el(id){return document.getElementById(id)} function tous(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
-function controles(){return tous("input[id],textarea[id],select[id]")}
+function controles(){return tous("input[id]:not(#corr-mdp):not(#eval-mdp),textarea[id],select[id]")}
 function sauver(){var d={};controles().forEach(function(c){if(c.type==="checkbox"||c.type==="radio"){if(c.checked)d[c.id]=true}else d[c.id]=c.value});try{localStorage.setItem(CLE,JSON.stringify(d))}catch(e){}}
 function restaurer(){try{var b=localStorage.getItem(CLE);if(!b)return;var d=JSON.parse(b);controles().forEach(function(c){if(!(c.id in d))return;if(c.type==="checkbox"||c.type==="radio")c.checked=true;else c.value=d[c.id]});etat.textContent="Réponses retrouvées sur cet appareil."}catch(e){}}
 function grandir(z){z.style.height="auto";z.style.height=(z.scrollHeight+4)+"px"}

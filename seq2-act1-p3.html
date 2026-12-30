@@ -440,6 +440,7 @@ table.tab .radios label{padding:5px 9px;font-size:14px}
 @media print{.pager{display:none!important}}
 </style>
 
+<script defer src="assets/oeil-mdp.js"></script>
 </head>
 <body>
 
@@ -1216,7 +1217,7 @@ tous("select[data-assoc]").forEach(function(s){
   });
 });
 
-function controles(){ return tous("input[id], textarea[id], select[id]"); }
+function controles(){ return tous("input[id]:not(#corr-mdp):not(#eval-mdp), textarea[id], select[id]"); }
 
 function sauver(){
   var d = {};

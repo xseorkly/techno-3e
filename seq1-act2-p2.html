@@ -269,6 +269,7 @@ textarea::placeholder{color:#9FB0B3}
 @media print{.pager{display:none!important}}
 </style>
 
+<script defer src="assets/oeil-mdp.js"></script>
 </head>
 <body>
 
@@ -726,7 +727,7 @@ function tous(sel){ return Array.prototype.slice.call(document.querySelectorAll(
 
 /* Toutes les commandes de saisie de la page, repérées par leur id. */
 function controles(){
-  return tous("input[id], textarea[id], select[id]");
+  return tous("input[id]:not(#corr-mdp):not(#eval-mdp), textarea[id], select[id]");
 }
 
 function sauver(){

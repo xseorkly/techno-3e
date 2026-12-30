@@ -358,6 +358,7 @@ ul.defs{list-style:none;padding:0;margin:6px 0 12px}ul.defs li{margin:0 0 4px}
 .lignevoc select,.lignespam select,.lignespam input{font:inherit;padding:7px 9px;border:1px solid var(--trait,#D2DEDE);border-radius:7px;background:#fff;width:100%}
 @media(max-width:560px){.lignespam{grid-template-columns:50px 62px 1fr 68px;gap:6px}.lignespam.tete{font-size:12px}}
 </style>
+<script defer src="assets/oeil-mdp.js"></script>
 </head>
 <body>
 
@@ -802,7 +803,7 @@ function tous(sel){ return Array.prototype.slice.call(document.querySelectorAll(
 
 /* Toutes les commandes de saisie de la page, repérées par leur id. */
 function controles(){
-  return tous("input[id], textarea[id], select[id]");
+  return tous("input[id]:not(#corr-mdp):not(#eval-mdp), textarea[id], select[id]");
 }
 
 function sauver(){
