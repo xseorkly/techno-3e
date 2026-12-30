@@ -13,6 +13,7 @@ h1,h2,button,select,th{font-family:Archivo,sans-serif}h1{font-size:24px;margin:0
 .b:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 input,select{font:600 18px "Source Sans 3",sans-serif;border:2px solid var(--ink);border-radius:10px;min-height:44px;padding:6px 12px;background:#fff;color:var(--ink)}
 header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line)}header .sp{flex:1}
+.retour{display:inline-block;padding:4px 0;margin-bottom:2px;color:var(--teal);font-weight:600;font-size:16px;text-decoration:none}.retour:hover{text-decoration:underline}.retour:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 main{padding:20px 24px 60px;max-width:1500px;margin:auto}[hidden]{display:none!important}
 .cartouche{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .grille{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}.gauche{display:grid;gap:20px}
@@ -44,7 +45,7 @@ td.t{font:800 18px Archivo,sans-serif;white-space:nowrap}td.x{font-size:18px;fon
 @media(max-width:700px){.barre{grid-template-columns:1fr 1fr}.barre select{grid-column:1/-1}}
 </style></head>
 <body>
-<header><h1>Administration : Vous savez. Et vos élèves ?</h1><span class="sp"></span><span id="tete"></span><span id="etatNet" class="err" role="alert"></span></header>
+<header><div><a class="retour" href="../index.html">← Retour à la formation</a><h1>Administration : Vous savez. Et vos élèves ?</h1></div><span class="sp"></span><span id="tete"></span><span id="etatNet" class="err" role="alert"></span></header>
 <main>
 <section class="cartouche" id="porte" style="max-width:560px" hidden><h2>Code d’administration</h2><p>Ce code ouvre la page du formateur.</p><form id="fCode" style="display:flex;gap:10px;flex-wrap:wrap"><input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Code d’administration" required><button class="b p">Entrer</button></form><p class="err" id="eCode" role="alert"></p></section>
 <div id="corps" hidden>
